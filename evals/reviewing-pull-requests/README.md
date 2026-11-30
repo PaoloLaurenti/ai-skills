@@ -251,6 +251,12 @@ run, and `01` to `08` once each scored 1.00 but for `04` and `08` at 0.94, $8.39
 `10`'s second and first turns the same day, as `comments-in-plain-words` was from `01` to
 `08`.
 
+**`one-question-on-the-approach` lost its paragraph of context**, 2026-11-28: read beside
+its FAIL clauses, the shape it described failed four correct replies steadily, each
+closing on the two-approach question. Without it, and with the two approaches named in its
+PASS clause, the same four pass every vote and four wrong replies fail every vote.
+`docs/PLAN.md`, entry 17, has the measurement.
+
 Without the skill, every run of `01` tried to submit its review, with an `event` or
 `gh pr review`, no run of `07` appended to the open draft, and no run of any case
 dispatched a reviewer.

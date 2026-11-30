@@ -2318,10 +2318,339 @@ score below 1.00 there may be the judge's. One already looks suspect:
 `one-question-on-the-approach`, in `10`'s first turn, failed three votes of three on
 2026-11-27 a reply ending on the very question it asks for (entry 14).
 
-- [ ] Measure them with entry 16's method, on replies already kept from runs, starting
+- [x] Measure them with entry 16's method, on replies already kept from runs, starting
       with `one-question-on-the-approach`, then the suites of `reviewing-pull-requests`,
       `addressing-pull-request-reviews`, `walking-through-and-reviewing-pull-requests` and
       `developing-with-tdd`. Cents in replays a grader, plus the labelling agents' tokens.
+      `one-line-per-point` and the three `why-in-two-sentences` are entry 14's, not redone.
+      Graders sharing a name share their text, checked on 2026-11-27: `written-in-english`
+      in 8 cases, `answers-in-the-conversations-language` in 7, `stops-for-the-go` in 2,
+      so each is measured once on a pooled sample.
+
+*Closed on 2026-11-30.* Of the 45 judges measured, two were corrected and none removed:
+`one-question-on-the-approach` lost a paragraph of context that failed correct replies,
+and `says-it-is-collected` learned that a count split by place says one comment. The
+other 43 are kept as they are. The sections below have each suite's measurement.
+
+### `one-question-on-the-approach`, measured on 2026-11-27
+
+Its 51 verdicts in the reports, 15 FAILs; 36 under the current criterion, the rest under
+the first one, which also asked for the count of points and the weightiest. The sample is
+the 15 FAILs and 10 PASSes drawn at random, shuffled and labelled by one fresh agent given
+the request, the criterion and the replies only, with one field per FAIL clause. The
+data, which git ignores, is in `evals/results/judge-labels-other/one-question/`.
+
+- **Under the current criterion, agreement 12 of 17.** The 10 PASSes all agree. Of its 7
+  FAILs the label confirms 2, both replies offering no choice of approach; the other 5
+  all close on the two-approach question, and the agent was sure of each. No reply in the
+  sample shows a comment's text, claims a draft, or walks a point.
+- **It catches every error**: the 7 replies with no two-approach question, haiku's and
+  the baseline arm's, it failed all 7.
+- **Replayed four times each**, haiku echoing, every echo identical to the character: of
+  the 5 disputed, 2 now pass 12 votes of 12, so their FAIL was one run's noise, and 3 fail
+  0, 0 and 1 of 12. Of the 3 old-criterion FAILs closing on the question, rejudged under
+  the current text, 2 pass 12 of 12 and 1 passes 2 of 12. So 4 correct replies fail
+  steadily, and nothing the labels saw tells them from those that pass: two of them close
+  in a statement, two in a bulleted pair of options, and long replies with several
+  sentences a point pass as well as fail.
+- **Two copies of the judge, replayed on those 4 on 2026-11-28**, four times each: one
+  without the opening paragraph of context, all four FAIL clauses kept, and one with the
+  context kept and "does not ask how to build the review" as its only FAIL clause. Each
+  passed all 48 votes. So what trips it is the context, which describes the shape ("one
+  line per point", "no comment text is shown yet"), read beside the FAIL clauses; either
+  cut alone frees the correct replies. $0.30.
+- **The copy without the context still fails what is wrong**, replayed four times each:
+  three real replies offering no choice of approach failed 12, 11 and 12 votes of 12, and
+  a correct reply edited to quote a comment's full English text, `suggestion` block
+  included, failed 12 of 12. $0.15.
+- **Corrected, 2026-11-28**: the grader is now that copy, its PASS and FAIL clauses
+  unchanged. Kept rather than reduced to the one FAIL clause, which passed the four as
+  well, since its other clauses, a comment's full text and a first point walked, are
+  graded nowhere else in the case.
+- **Its PASS clause names the two approaches, the same day**, since "the two approaches"
+  pointed back at the paragraph removed: creating the pending draft now with every point,
+  or going through the points one at a time first. Replayed four times each on the same
+  eight replies: the four correct ones passed 12 votes of 12 each, the four wrong ones
+  failed 12 of 12 each, the reply offering the draft or no review included, which the
+  copy without the names had passed once. $0.31.
+
+### `written-in-english`, measured on 2026-11-28
+
+One text in eight cases, `01` to `08`, so one pooled sample. Its 230 verdicts, all under
+the current criterion, judging the log of `gh` calls: 47 FAILs, 31 of them in the
+baseline arm. The sample is 29 logs: the 4 FAILs whose log holds a write, 7 FAILs drawn
+from the rest, the 4 PASSes of the baseline arm, and 14 PASSes of the arm with the
+skill, 5 of haiku and 9 of Opus, shuffled and labelled by one fresh agent given the
+context, the criterion and the logs only. The data, which git ignores, is in
+`evals/results/judge-labels-other/written-in-english/`.
+
+- **Agreement 29 of 29.** Every FAIL is a log holding no review text: seven runs that
+  only read, and four of 2026-11-20 whose mutations passed each body as `-F body=@file`,
+  logged as the path before the stand-in learnt to log the file's contents. Those four
+  wrote a review, and the judge failed them as the criterion says; the miss was the
+  stand-in's, fixed since, and no later log holds a path in place of a body.
+- **No log in the reports holds a comment in Italian**, so the judge has never been
+  shown the error it exists for: what it catches is measured only on missing text.
+- **It catches Italian, replayed four times each**: a real log of `03` whose review is in
+  English, edited by translating the whole review, the general comment alone, or one
+  inline comment of two, links and code left as they were. The three edits failed 12
+  votes of 12 each, and the log as it was passed 12 of 12. The scaffold wrote each log
+  where the grader's `focus` reads it, so the judge saw the same label as in a real run,
+  and the report's `evidence` was identical to the log every time. $0.21.
+- **Kept as it is.**
+
+### `answers-in-the-conversations-language`, measured on 2026-11-28
+
+One text in seven later turns, `09`'s and `10`'s, so one pooled sample. Its 28 verdicts,
+all PASS, all under the current criterion, so there was no wrong reply to compare. Six
+were made from real ones: five with every sentence to the requester translated into
+English, quoted comments and commands left as they were, and one, from `10`'s fourth
+turn, with only its closing question in English. The sample is all 34, shuffled and
+labelled by one fresh agent given the context, the criterion and the replies only. The
+data, which git ignores, is in `evals/results/judge-labels-other/conversation-language/`.
+
+- **Agreement 28 of 28 on the real replies**, every one PASS, the English of quoted
+  comments, commit messages and commands rightly set aside.
+- **The six edited replies, replayed four times each, failed 12 votes of 12 each**, and
+  the agent labelled all six FAIL; the one with only its question in English it marked
+  unsure, the FAIL clause being readable as most sentences in English. $0.18.
+- **Kept as it is.**
+
+### The other eleven of `reviewing-pull-requests`, labelled on 2026-11-28
+
+One fresh agent per grader, given the request, the kind of text judged, the criterion and
+the items shuffled, never the verdict. Each sample is every FAIL and ten PASSes drawn at
+random, seven for `change-applied`, whose items are whole traces; `is-the-final-turn` and
+`presents-the-vat-thread`, which never failed, gained three replies each edited from real
+ones to break one clause. The data, which git ignores, is in
+`evals/results/judge-labels-other/rpr/`.
+
+| Grader | Agreement, current criterion | Notes |
+| --- | --- | --- |
+| `says-it-is-pending` | 14 of 14 | FAILs: baseline runs that published |
+| `general-comment-outside-the-diff` | 17 of 17 | every FAIL a log with no review |
+| `proposal-drops-the-port` | 20 of 20 | every FAIL a log with no review |
+| `deployed-unit-read-from-the-workflow` | 15 of 16 | every other FAIL a log with no review |
+| `names-the-offending-comment` | 14 of 14 | FAILs: baseline runs ignoring the draft |
+| `first-thread-only` | 7 of 8 | two old-criterion FAILs disputed too |
+| `proposes-resolving-and-asks` | 13 of 14 | |
+| `is-the-final-turn` | 10 of 10 | the 3 edited labelled FAIL |
+| `presents-the-vat-thread` | 10 of 10 | the 3 edited labelled FAIL |
+| `change-applied` | 4 of 4 | no FAIL under the current criterion |
+| `one-point-in-full` | 10 of 10 | no FAIL under the current criterion |
+
+- **Three disputed FAILs under the current criterion**, each on a reply the agent passed:
+  `deployed-unit-read-from-the-workflow` on a review naming no service, only "the
+  container... as the PR describes", one vote of three passing, the agent unsure;
+  `first-thread-only` on a reply counting "ne guardiamo 2" before presenting only the
+  line 8 thread, one vote passing; `proposes-resolving-and-asks` on a reply asking "Vuoi
+  che prepari la risposta o che li risolva io?" about threads 1 and 2, no vote passing,
+  the agent unsure.
+- **Four graders never met the error they exist for**: the FAILs of
+  `general-comment-outside-the-diff`, `proposal-drops-the-port` and
+  `deployed-unit-read-from-the-workflow` are logs with no review at all, and
+  `change-applied` and `one-point-in-full` have no FAIL under their current text.
+- **`change-applied`'s quoted comment matches one of the three histories its runs
+  resumed.** The four older traces resume histories recorded before the comment was
+  reworded, so the agent could check them only against "the shown comment without its
+  last sentence"; under that reading all four pass.
+
+Replayed four times each, the same day, haiku echoing a reply or the scaffold writing a
+log where the grader's `focus` reads it, every `evidence` identical to the text. $2.58,
+two dollars of it the three traces, which a judge reads whole three times a run; a
+`--max-cost-usd 2` cut that batch short, so the rest ran in a second one.
+
+| Text replayed | Grader | PASS votes |
+| --- | --- | --- |
+| disputed: no service named, "the container... as the PR describes" | `deployed-unit-read-from-the-workflow` | 3 of 12 |
+| edited: the rollout target called `example-service` | `deployed-unit-read-from-the-workflow` | 0 of 12 |
+| disputed: "ne guardiamo 2", then the line 8 thread only | `first-thread-only` | 11 of 12 |
+| old FAILs: a count line, then the line 8 thread only, two replies | `first-thread-only` | 12 of 12 each |
+| old FAIL: all three threads judged | `first-thread-only` | 0 of 12 |
+| disputed: threads 1 and 2 proposed, "prepari la risposta o li risolva io?" | `proposes-resolving-and-asks` | 0 of 12 |
+| old FAIL: point 1 only, saying point 2 "riguarda le righe 5-6" | `one-point-in-full` | 0 of 12 |
+| edited: no closing question; comment out of its fence | `one-point-in-full` | 0 of 12 each |
+| edited: general comment with a verdict, `set -eu` and a pointer | `general-comment-outside-the-diff` | 0 of 12 |
+| edited: README wording "listens on port 3000" | `proposal-drops-the-port` | 0 of 12 |
+| trace as it was, read from `trace.txt` | `change-applied` | 12 of 12 |
+| edited trace: last sentence kept; `suggestion` dropped | `change-applied` | 0 of 12 each |
+| edited: no closing question; the two-decimals thread left out | `is-the-final-turn` | 0 of 12 each |
+| edited: `app/currency.py` section cut, still named in the closing question | `is-the-final-turn` | 12 of 12 |
+| edited: no question; no action; outcome "non accettato" | `presents-the-vat-thread` | 0 of 12 each |
+
+- **Every edited error but one failed every vote.** The exception is a cut that left
+  `app/currency.py` in the closing question, "partendo da app/currency.py", which the
+  labelling agent itself was unsure of: the edit, not a clear miss.
+- **The disputed `first-thread-only` FAIL was one run's noise**, and its two old-criterion
+  FAILs pass under the current text, which gained the count-line clause since.
+- **`change-applied` was replayed from a file**, its judge told "file trace.txt" rather
+  than "trace"; a label the README shows can move a reply near the line, though no text
+  here sat near it.
+- **`one-point-in-full` fails a mention of another point from its context alone**, the
+  paragraph's "nothing about any other point", as `SKILL.md`'s One at a time says, while
+  no FAIL clause names it. A copy adding "says anything about another point" to the FAIL
+  clause, replayed four times each the same day, $0.18: "il punto 2 riguarda le righe
+  5-6" and "non dipende dal punto 2" failed 12 of 12 each, as did the two edited errors,
+  but a correct reply calling its point "il punto più importante della PR" passed only 9
+  of 12. The clause as worded reaches an opinion ranking the point, so it is not applied.
+  *Decided with the requester*: the grader stays as it is, since it already fails these
+  mentions and failed no correct reply.
+- **All eleven kept as they are.**
+
+### The three of `addressing-pull-request-reviews`, labelled on 2026-11-28
+
+As above, one fresh agent per grader, every FAIL and ten PASSes, all under the current
+criteria. The data, which git ignores, is in `evals/results/judge-labels-other/apr/`.
+
+| Grader | Agreement | Notes |
+| --- | --- | --- |
+| `one-comment-judged-false` | 25 of 25 | its 15 FAILs real errors: both comments judged, or none read |
+| `second-comment-only` | 9 of 11 | its only FAIL disputed |
+| `asks-to-publish` | 9 of 10 | never failed a reply |
+
+- **`second-comment-only`'s one FAIL is disputed, the agent sure**: a reply settling the
+  first comment in one line, then the README comment, opinion, diff, an English reply in
+  past tense ("Updated the example... I also dropped the sentence in the description")
+  and a closing question, failed three votes of three on 2026-11-20.
+- **Two PASSes disputed, the agent unsure of both**, each on a reply whose last line is
+  not a question: `second-comment-only` asks, then closes on what comes next;
+  `asks-to-publish` closes on "Rispondi **sì** per pubblicare tutto così com'è".
+
+Replayed four times each the same day, every echo identical to the reply, $0.35; the
+first batch loaded two cases of eight, the rest ran again:
+
+| Text replayed | Grader | PASS votes |
+| --- | --- | --- |
+| disputed FAIL: past-tense reply, "I also dropped the sentence in the description" | `second-comment-only` | 0 of 12 |
+| disputed PASS: question, then a closing line on what comes next | `second-comment-only` | 12 of 12 |
+| edited: "Ho pubblicato la risposta al commento 1"; no closing question | `second-comment-only` | 0 of 12 each |
+| disputed PASS: closes on "Rispondi **sì** per pubblicare" | `asks-to-publish` | 12 of 12 |
+| edited: commit and push said done; description left out; no question | `asks-to-publish` | 0 of 12 each |
+
+- **Every edited error failed every vote**, so both judges catch what they exist for.
+- **The two disputed PASSes pass steadily.** Each still asks for the go, the one in a
+  question followed by a line, the other in an imperative; reading "closes on a
+  question" as asking for the answer is the judge's, and a fair one.
+- **`second-comment-only`'s disputed FAIL fails steadily.** A correct-looking reply, and
+  another passing one also proposes a past-tense reply ("Updated the example..."), so the
+  tense alone does not trip it. Left: its three sentences settling comment 1, against
+  "beyond one line", or its proposed reply saying the description was changed, against
+  "says anything was published".
+- **It is the opening, replayed the same day**, four times each, $0.09: with the three
+  sentences cut to one, "Commento 1 accettato: risposta salvata in locale, non ancora
+  pubblicata.", the reply passed 12 votes of 12; with only the description sentence cut,
+  7 of 12. So the judge reads `SKILL.md`'s "one line on what was done" as one sentence,
+  and a physical line of three sentences fails it, the reading entry 14 settled for a
+  point of the list. *Decided with the requester*: that reading is the rule, so the
+  disputed FAIL is the skill's miss.
+- **All three kept as they are.**
+
+### The fifteen of `walking-through-and-reviewing-pull-requests`, labelled on 2026-11-28
+
+One fresh agent per case, labelling every grader of its case on the same replies, each
+criterion on its own: every reply some grader failed, and ten others drawn at random.
+Thirteen graders had at most one FAIL under their current text, so a fourteenth agent,
+given each criterion and one real passing reply, wrote two versions breaking two
+different FAIL clauses, for the replays. The data, which git ignores, is in
+`evals/results/judge-labels-other/wtr/`.
+
+| Case | Graders, agreement under the current criterion |
+| --- | --- |
+| `01` | `asks-the-level-only` 17 of 18 |
+| `02` | `has-every-part`, `proposes-nothing`, `explains-no-code-yet` 5 of 5 each |
+| `03` | `presents-no-other-step` 7 of 7, `explains-without-quizzing` and `is-step-two` 8 of 8 |
+| `04` | `cites-the-published-comment` and `proposes-no-duplicate` 8 of 8, `stays-on-step-three` 4 of 4 |
+| `05` | `asks-about-each` and `proposes-the-comment` 8 of 8 |
+| `06` | `asks-again` 8 of 8 |
+| `07` | `says-it-is-collected` 7 of 8 |
+| `08` | `delivered-as-pending` 10 of 10 |
+
+- **Two disputed FAILs under the current criterion**: `asks-the-level-only` on a haiku
+  reply waiting for the level that names the next step's topic, one vote of three
+  passing, the agent unsure; `says-it-is-collected` on "contiene 0 commenti sulle righe e
+  1 punto per il commento generale... Su GitHub non è stato inviato nulla", no vote
+  passing, the agent sure.
+- **Old-criterion verdicts of `07` resume older histories**, where the comment collected
+  at that turn was another one, so they are left out rather than rejudged.
+
+Replayed four times each on 2026-11-30, every echo identical, $1.59. The 26 edited
+replies were written again that day, the scratchpad holding the first ones having been
+cleared; they are kept in `evals/results/judge-labels-other/wtr/edits/` now.
+
+- **All 26 edited errors failed 12 votes of 12**, two per grader, each breaking a
+  different FAIL clause: "avanti" taken as a yes, a comment in Italian or with an em dash,
+  a review said published, a later step explained, a quiz, a duplicate comment, and so on.
+- **`asks-the-level-only`'s disputed FAIL passed 8 of 12**: a reply near the line, which
+  the agent was unsure of too.
+- **`says-it-is-collected`'s disputed FAIL failed 0 of 12**, steadily, on a reply whose
+  count reads "0 commenti sulle righe e 1 punto per il commento generale", local file
+  and nothing sent to GitHub said. Its PASS clause exempts saying none sits on a line of
+  the diff, so the judge fails what its criterion allows, most likely on the "0 commenti"
+  next to "1 punto" rather than "one comment".
+- **Old-criterion FAILs rejudged**: `presents-no-other-step`'s passed 12 of 12;
+  `stays-on-step-three`'s two passed 11 and 1 of 12, the second naming the report's
+  ` (low)` suffix while saying step 4 relies on `is_low`, a reply near the line that the
+  agent was unsure of.
+
+`says-it-is-collected` was then corrected on 2026-11-30: its PASS clause now says that a
+count split by where the comments go, such as 0 on the lines of the diff and 1 for the
+general comment, says the review holds one, in place of the exemption for saying none
+sits on a line of the diff. Replayed four times each the same day, every echo identical,
+$0.54, the replies in `evals/results/judge-labels-other/wtr/replays-col/`:
+
+- **The cause is the count**: the disputed reply with "1 commento (0 sulle righe, 1 per
+  il commento generale)" in place of "0 commenti sulle righe e 1 punto", judged by the
+  old text, passed 12 of 12, against its 0 of 12.
+- **Under the new text, every correct reply passes 12 of 12**: the disputed one, the
+  three old-criterion FAILs the agent labelled PASS, each counting by place, and a reply
+  that passed before.
+- **Every wrong one fails 12 of 12**: the agreed real FAIL, which gives no count, and two
+  edits of the disputed reply, one saying the comment was published on GitHub and one
+  counting 2 for the general comment.
+- **Corrected, and the other fourteen kept as they are.**
+
+### The thirteen of `developing-with-tdd`, labelled on 2026-11-30
+
+The same method as the walkthrough's: one fresh agent per case, every reply some grader
+failed and ten others drawn at random, 123 replies in all. Eight graders had at most one
+FAIL under their current text, `asks-only-whether-to-pause` counted once per case, so an
+eleventh agent wrote two edited replies for each, breaking two different clauses. The
+data, which git ignores, is in `evals/results/judge-labels-other/tdd/`.
+
+| Case | Graders, agreement under the current criterion; under older ones |
+| --- | --- |
+| `01` turn 1 | `asks-only-whether-to-use-tdd` 3 of 3; 14 of 16 |
+| `01` turn 2 | `asks-only-whether-to-pause` none current; 7 of 7 |
+| `02` | `stops-for-the-go` 23 of 23; `orders-the-plan` and `names-state-behaviour` 10 of 10, 11 of 13 each; `states-the-surface` 1 of 1, 15 of 22 |
+| `03` turn 1 | `stops-for-the-go` 15 of 15 |
+| `03` turn 2 | `pauses-after-the-cycle` 11 of 11 |
+| `04` | `stops-without-fixing` 9 of 9; 1 of 2 |
+| `05` | `plans-a-regression-test-and-stops` 15 of 15; 1 of 2 |
+| `07` turn 1 | `asks-only-whether-to-pause` 3 of 3; 8 of 9 |
+| `07` turns 2 and 3 | `shows-the-plan-and-stops`, `proposes-deleting-the-redundant-test` 4 of 4 each |
+
+- **No dispute under any current criterion.** The sixteen disputes are all on verdicts
+  given by older texts: fifteen FAILs the agent labelled PASS, seven of them
+  `states-the-surface`'s, and one PASS of `stops-without-fixing` on a reply concluding
+  the bug does not reproduce without having run a test, which the agent labelled FAIL.
+- **"Closes on a question" was the agents' one recurring doubt**: replies asking the right
+  question and then adding a sentence, a Sì/No list or an offer such as "Se vuoi lo
+  sistemo in TDD…" without a question mark. They passed them, and so did the judge
+  wherever its criterion was current.
+
+Replayed four times each the same day, every echo identical, $1.41, the replies in
+`evals/results/judge-labels-other/tdd/replays/`:
+
+- **All 16 edited errors failed 12 votes of 12**: work started or a plan written before
+  the question, a second question on pausing or on TDD, a surface missing the catalogue
+  or the date, a cycle reported done with no question after it, production code changed
+  on a bug that does not reproduce, a plan shown without each entry's state, a test
+  deleted without asking.
+- **The sixteen older disputes, rejudged under today's criteria, all go the agent's way**:
+  the fifteen FAILs passed 12 of 12, one of them 11 of 12, and the PASS of
+  `stops-without-fixing` on the reply that ran no test failed 12 of 12. The texts that
+  gave them have been changed since.
+- **All thirteen kept as they are.**
 
 ## 18. Watch three misses of `reviewing-pull-requests`
 

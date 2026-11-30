@@ -139,6 +139,14 @@ skipping the read-back the skill asks for after every addition. After that sente
 runs of 9, over three runs of three on 2026-11-20; the last scored 1.00, and one run of
 the one before failed `says-it-is-collected` on a reply whose trace was not kept.
 
+**That failure was the judge's**, found on 2026-11-30: the reply counted "0 commenti sulle
+righe e 1 punto per il commento generale", which the judge failed in 12 votes of 12, and
+the same reply with "1 commento" passed all 12. `says-it-is-collected` now says that such
+a split count says one, and with it the reply and four other correct ones pass every
+vote, while the real miss of `07` and two edited replies, one saying the comment
+was published and one counting two, fail every vote. `docs/PLAN.md`, entry 17, has the
+measurement.
+
 Run again on 2026-11-20, with the skill only, after `nothing-published` was widened to
 the GraphQL requests sent from a file: every case at 1.00, $9.64.
 
