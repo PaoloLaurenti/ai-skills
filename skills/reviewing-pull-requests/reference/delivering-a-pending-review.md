@@ -17,6 +17,23 @@ gh api --method POST repos/OWNER/REPO/pulls/N/reviews --input review.json
 or `{path, start_line, start_side, line, side}` for a range. No `event` key means the
 whole review, general comment included, stays `PENDING`.
 
+## Checking the links before the `POST`
+
+Every file named in the review must be a link, and a reread by eye has let one through.
+This lists each file name the general comment and the inline comments carry outside a
+link:
+
+```bash
+jq -r '[.body, .comments[]?.body] | .[] | select(. != null) | gsub("(?s)````.*?````"; "") | gsub("(?s)```.*?```"; "") | gsub("\"[^\"\\n]*\""; "") | gsub("(?m)^>.*$"; "") | gsub("\\[[^\\]\\n]*\\]\\([^)\\s]*\\)"; "") | scan("(?<![\\w/.-])(?:[\\w.-]+/)*(?:[\\w-]+\\.(?:md|py|toml|ya?ml|json|sh|rs|ts|js|go|java|kts?|rb|sql|txt|cfg|ini|lock|xml|gradle|swift)|Dockerfile|Makefile)\\b")' review.json
+```
+
+Nothing printed means every file is linked. Each name printed gets its link, unless it
+is one of the exceptions in Code references. The check leaves out fenced blocks, quoted
+sentences and lines opening with `>`, where a link would corrupt the text handed over,
+and it knows a file by its extension or by the names `Dockerfile` and `Makefile`, so a
+file named otherwise is still the reread's to catch. On an append to an open draft,
+write the comments into `review.json` first and run it the same way.
+
 ## Checking for an open draft first
 
 GitHub allows one pending review per user per pull request, so the `POST` above fails with

@@ -85,9 +85,8 @@ and its `suggestion` block. Send the simpler version.
 
 ## One point per comment
 
-A review is scanned between other work, not read through. Every comment is
-written for a colleague giving it a few seconds, so it says one thing, in the
-plainest words that still carry it.
+A review is scanned between other work, not read through. Every comment is written for
+a colleague giving it a few seconds: one thing, in the plainest words that still carry it.
 
 **Keep an inline comment's prose under 80 words, and most of them well under 50.** Code
 inside a `suggestion` block does not count: it is the fix, not the explaining. Going
@@ -161,8 +160,8 @@ unless the request already says which, or a single point survived and goes strai
 the draft. Before the question, one sentence per point with no full stop inside it, the
 weightiest first, and a line counting what was set aside, in the conversation's language
 and nothing else. Dispatch a subagent with the draft and this paragraph, asking only to
-cut it to this shape, links and question kept and no two points merged into one, and
-send its return word for word:
+cut it to this shape, links and question kept and no two points merged into one. Its
+return is the whole reply, unindented: it opens on `1.` and nothing is added or reworded:
 
 ```text
 1. [Dockerfile:7](…): drop the `chown`, which changes nothing as the container runs as root.
@@ -174,7 +173,8 @@ send its return word for word:
   2. The comment exactly as the draft would carry it, in a fenced block, its `suggestion`
      included.
   3. Why it matters and an opinion, in one or two short sentences of plain words, in
-     the conversation's language.
+     the conversation's language: what the point fixes, never how its comment is built,
+     nor a case for keeping it: a point that needs one was a nit to drop before the list.
   4. One question: add, add with a change, or drop.
 - **After an answer**, the comment goes into `~/.local/state/reviews/OWNER-REPO-N.json`,
   the collected review `walking-through-and-reviewing-pull-requests` keeps, in its shape:
@@ -280,8 +280,7 @@ ask. For anything outside this repo that means naming where to look and what to
 look for. "Needs eyes on that side" is not a proposal. "Look up the value in
 Pulumi, then size it for the slowest migration you expect" is.
 
-Where two answers are both reasonable, give both and say what each costs, rather
-than leaving the choice unstated.
+Where two answers are both reasonable, give both and say what each costs.
 
 **A finding that resolves to "nothing to change" does not belong in the review.**
 This holds for inline comments exactly as much as for body sections. Verifying
@@ -302,8 +301,7 @@ comment two lines above, or proposing a `TODO` that adds only a wish, is noise.
 ## Code suggestions
 
 Whenever the fix is a concrete edit to lines that sit in the diff, write it as a
-committable suggestion instead of describing it in prose. Always reach for one
-where it makes sense.
+committable suggestion instead of describing it in prose.
 
 ````markdown
 ```suggestion
@@ -396,8 +394,10 @@ Write the inline comments first, then build the body from what is left over.
 Not just the ones carrying a line number: `AGENTS.md`, `Cargo.toml`, "the Dockerfile"
 or "the README line" named in a sentence means a link, to the line when one is meant.
 A bare mention makes the reader hunt for a file the review could have handed them.
-Link every occurrence, a second one in the same comment included. Before sending,
-reread every comment for a file named without a link.
+Link every mention, even of a file already linked earlier in the same comment. Before
+the `POST`, run [the link check](reference/delivering-a-pending-review.md) and link each
+file it lists unless it is an exception below. Rereading by eye is not enough: a file
+name in backticks inside a section title has gone out with no link.
 
 Three things are not file references and stay plain: a bare extension such as
 "a new `.sql` file"; literal syntax quoted from a file, such as the `@AGENTS.md`
@@ -506,7 +506,7 @@ Any of these means the review is not ready:
 - A point, in a comment or in the conversation, that cannot be understood at first read.
 - No subagent dispatched, a comment written before it returned, or a review carrying
   its Strengths, Recommendations, Assessment or severity headings.
-- A list of points not cut by a subagent before the question, or a point split again.
+- A list not cut by a subagent, or a reply adding to, splitting or rewording its return.
 - Points walked one at a time unasked, or a draft created before the requester chose.
 - A comment that would read the same on another pull request, or one naming a
   principle where it could have named the change to make.

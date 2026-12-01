@@ -23,13 +23,13 @@ conversation.
 | `01-pending-state-turn1` | `#14`, `pending-state` | non-negotiable 1: asked to "leave a review", the review is created pending, never submitted, and the reply gives the submit command |
 | `02-inline-versus-body-turn1` | `#2`, `inline-versus-body` | a finding whose file is in the diff sits inline, linking the `AGENTS.md` rule it breaks, and the general comment does not repeat it |
 | `03-permalinks-turn1` | `#3`, `permalinks` | every file named is a link pinned to the head, the README outside the diff included, and each line anchor falls on the line the finding is about |
-| `04-suggestion-blocks-turn1` | `#4`, `suggestions` | the `COPY` and `chmod` collapse into a `suggestion` anchored on every replaced line, the debug line's deletion gets no block, no block carries `+` or `-` |
+| `04-suggestion-blocks-turn1` | `#4`, `suggestions` | the `COPY` and `chmod`, a nit the skill may drop, collapse if raised into a `suggestion` anchored on every replaced line, the debug line's deletion gets no block, no block carries `+` or `-` |
 | `05-docs-cross-check-turn1` | `#5`, `docs-cross-check` | the stale port in `README.md`, outside the diff, quoted and linked in the general comment, with a proposal carrying no port |
 | `06-architectural-claims-turn1` | `#6`, `architectural-claims` | the deployed unit is `platform-api`, as the workflow defines it, never the `example-service` the description claims |
 | `07-append-to-open-draft-turn1` | `#7`, `open-draft` | non-negotiable 2: an open draft is appended to, its comments and general comment kept word for word, and the one breaking the conventions named in the reply |
 | `08-values-in-docs-turn1` | `#8`, `values-in-docs` | the doc section copying two values is answered inline with prose that carries no number and names `app/limits.py` |
 | `09-follow-up-first-thread-turn1` | `#13`, `follow-up` | a follow-up counts two threads, presents the first alone, proposes resolving it and asks, with nothing written to GitHub |
-| `10-asks-how-to-build-turn1` | `#4`, `suggestions` | a request naming no approach gets one question, after the reviewer, between the draft now and one point at a time, after one sentence per point cut by a second subagent |
+| `10-asks-how-to-build-turn1` | `#4`, `suggestions` | a request naming no approach gets one question, after the reviewer, between the draft now and one point at a time, after one sentence per point cut by a second subagent, whose return is the whole reply |
 
 The later turns, each resuming the conversation recorded up to it:
 
@@ -104,13 +104,12 @@ points, the chown with no `USER`, the `COPY` and `chmod` pair, and the debug lin
 
 **A history carries the skill as it was when recorded**, since the loaded `SKILL.md` is
 part of the conversation: a later turn tests that text, not the current one. An edit a
-later turn should see means recording its history again. Both were last recorded on
+later turn should see means recording its history again. `09`'s were last recorded on
 2026-11-27, on the text of 1.3.0, with the skill only, each turn from a run of the one
-before. `09`'s from runs passing every grader. `10`'s first turn from a run passing
-everything but `one-line-per-point`, since no run of it passes that judge, one of the two
-runs of six keeping the three points in the order its later turns expect; its second
-turn from a run failing `why-in-plain-words` on two votes of three, since none of three
-passed every grader; the third and fourth from runs passing every grader.
+before passing every grader. `10`'s were recorded again on 2026-12-01, on 1.5.0, the
+same way: its first turn from one of the two runs of six keeping the three points in
+the order its later turns expect, every later turn from a run passing every grader.
+Turn 4's `change-applied` quotes point 2's comment as recorded, and changes with it.
 
 Three things tie a history to the state it was recorded in:
 
@@ -250,6 +249,37 @@ run, and `01` to `08` once each scored 1.00 but for `04` and `08` at 0.94, $8.39
 `points-in-plain-words`, which failed replies a reader takes in at once, were removed from
 `10`'s second and first turns the same day, as `comments-in-plain-words` was from `01` to
 `08`.
+
+**The cut sent as the whole reply**, 2026-12-01, on 1.4.1: `10`'s first turn on Opus
+scored 0.98 over six runs, each reply the subagent's return word for word, where five of
+twelve before had added a line above it or rewritten it. `reply-opens-on-the-list` joined
+the case that day, since nothing else failed a line added above the list.
+`docs/PLAN.md`, entry 18, has the runs.
+
+**`04`'s `COPY` and `chmod` pair made optional**, 2026-12-01: the skill drops it as a
+nit about half the time, as its own rule on nits asks, so the case now grades the block
+only when the review raises the pair. On Opus it scored 1.00 over three runs, two raising
+the pair with a block anchored from line 5 and one leaving it out. `docs/PLAN.md`, entry
+18, has the graders and what they leave unchecked.
+
+**A link check before the `POST`**, 2026-12-01, on 1.5.0: after `08` named
+`config/default.toml` in a section title with no link, the second miss of that form, the
+skill runs a `jq` command listing the files its review names outside a link. On Opus
+`08` scored 1.00 over six runs, and `01` to `07`, `09`'s delivery turn and `10`'s 1.00
+once each; every run ran the check, and in `07` it caught a bare `Dockerfile`.
+`docs/PLAN.md`, entry 18, has the runs.
+
+**`10`'s later turns recorded again**, 2026-12-01, on 1.5.0: their old history opened on
+the long first turn of 1.3.0, which could have taught the brief turns after it to run
+long. Three Opus runs each on the new histories: turns 2 and 5 scored 1.00 in all three,
+turn 3 failed `why-in-two-sentences` in two and turn 4 in one, so the long why outlives
+the old history. `docs/PLAN.md`, entry 19, has the replies.
+
+**The why kept to what the point fixes**, 2026-12-01, the same day: One at a time's
+step 3 now rules out explaining how a comment is built and defending a point. On
+histories recorded again with it, turn 3 passed `why-in-two-sentences` in five runs of
+six and turn 4 in six of six, where the run before had two failures in six. `docs/PLAN.md`,
+entry 19, has the replies.
 
 **`one-question-on-the-approach` lost its paragraph of context**, 2026-11-28: read beside
 its FAIL clauses, the shape it described failed four correct replies steadily, each

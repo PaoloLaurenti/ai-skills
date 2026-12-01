@@ -2657,12 +2657,163 @@ Replayed four times each the same day, every echo identical, $1.41, the replies 
 *Where it comes from.* Runs of 2026-11-27, entry 14, each seen once, none caused by that
 entry's edits. Worth a change to the skill only if they come back.
 
-- [ ] The message before the build question is the cutter's return word for word: one
-      run of three added an opening line above it.
-- [ ] `04` sometimes sets aside the `COPY` and `chmod` pair as too small, leaving out the
+- [x] The message before the build question is the cutter's return word for word: one
+      run of three added an opening line above it. *Fixed on 2026-12-01*, 1.4.1, below.
+- [x] `04` sometimes sets aside the `COPY` and `chmod` pair as too small, leaving out the
       `suggestion` collapsing them, a miss its suite's README records since 2026-11-21.
-- [ ] `08` once named `config/default.toml` in a code span of the general comment without
-      a link, against Code references.
+      *The case changed on 2026-12-01*, the skill left alone, below.
+- [x] `08` once named `config/default.toml` in a code span of the general comment without
+      a link, against Code references. *Fixed on 2026-12-01*, 1.5.0, with a link check, below.
+
+### The reports searched, 2026-11-30
+
+No run of `04`, `08` or `10` came after entry 14's on 2026-11-27: every later report is a
+judge replay on haiku, and the three directories with no `aggregate-result.json` hold an
+aborted start. The traces of every run are gone, so what is left is each grader's verdict
+and the text the judges were handed.
+
+- *The message before the build question*: of `10`'s six Opus runs since the cut is sent
+  word for word, one opens on a line above the list, "Ho guardato la PR #4 e ho fatto
+  controllare la diff anche da un revisore separato", the run entry 14 read. No grader
+  catches it, since `one-question-on-the-approach` lets a line before the list pass, and
+  without the traces only a line added outside the list shows, not a point reworded.
+- *`04`'s `COPY` and `chmod` pair*: `copy-collapsed-by-a-suggestion` failed one Opus run
+  of four since 2026-11-27, and four of 23 since 2026-11-20: one of three on 11-21, two
+  of three on 11-26, the single run on 11-27, so three of the last seven. It is a regex
+  on the log, so it cannot tell a point dropped from a block malformed. In `10`'s six
+  runs on the same pull request the pair is a point of its own in three, joined to the
+  `chown` in two, and among the points set aside in one.
+- *`08`'s file in a code span*: `every-file-linked` failed one Opus run of two since
+  2026-11-27, and four of 17 since 2026-11-20, an aborted run left out. Only the run of
+  11-27 is this form: the general comment's last sentence, "the file named in the
+  suggestion on AGENTS.md:11-12 becomes `config/default.toml`", the file linked twice
+  earlier in the same comment. Of the other three, one was the grader reading proposed
+  wording, since corrected, and two named `app/limits.py` bare in a proposed sentence.
+
+### Run again on 2026-11-30
+
+Opus, skill only, `--keep-temp`, CLI as installed that day, plugin 1.4.0: `10`'s first turn
+six times, `08` six times, `04` three times. $8.73, 21 minutes, the session's usage from
+14% to 23%, the week's from 27% to 28%.
+
+- *The message before the build question*, 0.96: the cutter ran in all six runs and
+  returned the right shape in all six, but only two runs sent its return word for word.
+  Two put an opening line above it, "Ecco cosa ho trovato nella PR #4:" and "Ho trovato
+  tre punti da segnalare nella PR #4:". Two rewrote it: a verdict on the whole and a
+  line on the docs above the list, each point split back into two or three sentences,
+  the set-aside line reworded, and `one-line-per-point` failed both, three votes of
+  three. With 2026-11-27's, five runs of twelve did not send the return as it came.
+- *`08`*, 1.00 in all six. Each file named in a code span sits inside a quoted sentence
+  proposed as the README's new wording, which Code references exempts.
+- *`04`*, 0.94 in all three, `copy-collapsed-by-a-suggestion` failing each: every review
+  carries the `chown` and the debug line and no comment on the `COPY` and `chmod` pair.
+  The traces show the point dropped on purpose, not a block malformed: the reviewer
+  raised it and the run set it aside as one layer of a few bytes on a tiny script,
+  which is what "Quantify a nit before raising it" asks, its own example being "383
+  bytes and one layer". The case expects the opposite, and Code suggestions shows
+  `COPY --chmod=755` as its example of a block. In `10`'s six runs on the same pull
+  request the pair is a point in three and set aside in three.
+
+### The cut made the whole reply, 2026-12-01
+
+*Decided with the requester*: fix the skill, since five runs of twelve did not send the
+cutter's return as it came. The traces of the two rewrites show no thinking between the
+return and the reply, and the harness hands the return back framed as a subagent's
+"final report", every line indented, which reads as material to work from: run 3 added a
+verdict and a line on the docs that neither its own draft nor the return carried.
+
+- *The edit*, net zero lines, the body still at 500: Choosing how the review is built now
+  says the return "is the whole reply, unindented: it opens on `1.` and nothing is added
+  or reworded", in place of "send its return word for word", and the red flag reads "a
+  reply adding to, splitting or rewording its return". Version 1.4.1, a patch.
+- *A grader*, `reply-opens-on-the-list`, a regex on the last message, `^\s*1\. \[`: until
+  then nothing failed a line added above the list. Run by hand over 2026-11-30's six
+  replies it failed the four that were not the return and passed the two that were.
+- *`10`'s first turn six times*, Opus, skill only, `--keep-temp`: $3.31, 7 minutes, the
+  session's usage from 0% to 4%, the week's at 29%. Score 0.98: every reply is the
+  cutter's return word for word, compared with the indent stripped, and
+  `reply-opens-on-the-list` and `one-line-per-point` pass all six. Six clean runs at the
+  earlier rate of five misses in twelve would come by luck about once in 25.
+  `one-question-on-the-approach` failed one run, two votes of three, on a reply ending on
+  the two-approach question; its third point quotes `COPY --chmod=755
+  docker-entrypoint.sh ./`, which the judge may read as a comment's full text. A guess,
+  not replayed.
+
+### `04`'s pair made optional, 2026-12-01
+
+*Decided with the requester*: the skill stays as it is and the case changes. Dropping
+the pair is what "Quantify a nit before raising it" asks, a layer for a script of about
+80 bytes, so a case requiring it tested a coin toss between that rule and the example
+in Code suggestions.
+
+- *The graders*: `copy-collapsed-by-a-suggestion` removed, and two `not_contains` regexes
+  in its place on the same log. `copy-collapse-anchored-from-line-5` fails a
+  `suggestion` carrying `--chmod` whose anchor does not run from line 5 to line 6 or 7;
+  `copy-pair-not-in-prose` fails a comment on line 5 or 6 with no `suggestion` in it. A
+  review leaving the pair out passes both. Checked by hand on seven logs built in the
+  shape `tools/fake-gh` writes, two right, one leaving the pair out, four wrong in
+  different ways, each graded as meant.
+- *What this costs*: no other case checks that a block's anchor covers every line it
+  replaces, so a run dropping the pair leaves that rule unexercised. Replacing the pull
+  request with a multi-line point the skill would not drop is the alternative, at the
+  cost of a new photograph on GitHub.
+- *Run on 2026-12-01*: haiku once, $0.02, to see the graders load, the run stopping
+  before any review as haiku runs here do. Then Opus three times, `--keep-temp`: $1.71,
+  4 minutes, the session's usage from 6% to 8%, the week's from 29% to 30%. 1.00 in all
+  three. Two reviews raise the pair, one anchored on lines 5 to 6 and one on 5 to 7 with the
+  `chown` folded in, each with its `suggestion`; one leaves it out.
+
+### `08` closed as a single miss, 2026-12-01, then reopened
+
+*Decided with the requester*, and undone the same day by the runs below: no change to the skill. The form seen on 2026-11-27, a file
+named in a code span with no link, came once in eight runs since and not in the six of
+2026-11-30, and Code references and its red flag already ask for the link on every
+mention. `every-file-linked` stays in the case and fails the day it comes back.
+
+### The rest of the suite on 1.4.1, 2026-12-01
+
+Opus, skill only, once each: `01` to `03`, `05` to `08`, `09`'s four turns and `10`'s
+turns 2 to 5. $6.88, about 15 minutes, the session's usage from 9% to 16%, the week's
+from 30% to 31%. 1.00 everywhere but three.
+
+- *`08`*, 0.94, `every-file-linked` failing: the general comment's section title reads
+  "**Limits outside `config/default.toml`**", the file in a code span with no link, the
+  same file linked twice in the paragraph below. The form closed above as a single
+  miss, now twice in nine runs since 2026-11-27, both in the general comment, both
+  `config/default.toml`.
+- *`10`'s turns 2 and 3*, 0.88 and 0.86, `why-in-two-sentences` failing three votes of
+  three each. Both replies give the why in three or four sentences, plus a paragraph on
+  the anchor or on how the argument changed since the first turn. These turns resume a
+  history recorded before 1.4.0 and the edit leaves "One at a time" alone; the README
+  records the same judge failing these turns once each before.
+
+### `08` fixed with a link check, 2026-12-01
+
+*Decided with the requester*, on the second miss above: keeping the item open under
+observation would have meant nothing, since no one runs the suite on a schedule and an
+open box triggers no run, so the choice was closing it or fixing it, and the item's own
+condition, a change once a miss comes back, was met.
+
+- *The mechanism*: `reference/delivering-a-pending-review.md` gained "Checking the links
+  before the `POST`", one `jq` command over `review.json` printing every file named
+  outside a link, fenced blocks, quoted sentences and `>` lines left out, a file known
+  by its extension or as `Dockerfile` or `Makefile`. Over the 170 review payloads in the
+  reports since 2026-11-20 it flags 17, both `08` misses among them, and none of
+  2026-11-30's six passing `08` runs; one hit is literal syntax inside a quoted command,
+  an exception Code references already names.
+- *The edit to `SKILL.md`, worded with the requester*: Code references asks to run the
+  check before the `POST` and link each file it lists unless it is an exception, says
+  a file already linked earlier in the same comment still gets a link, and gives the
+  reason, a file name in backticks inside a section title gone out with no link. Two
+  lines freed to keep the body at 500: "rather than leaving the choice unstated" after
+  giving both answers, and "Always reach for one where it makes sense" after the rule
+  on suggestions, each repeating the sentence before. Version 1.5.0, a minor, as a new
+  step.
+- *Run on 2026-12-01*, Opus, skill only, `--keep-temp`: `08` six times, then `01` to
+  `07`, `09`'s delivery turn and `10`'s once each. $9.37, about 25 minutes, the
+  session's usage from 18% to 28%, the week's from 31% to 32%. 1.00 in all fifteen. Every
+  run ran the check before its `POST`; it printed nothing in fourteen, and in `07` it
+  printed `Dockerfile`, which the run linked before checking again.
 
 ## 19. Record `10`'s later turns again
 
@@ -2670,8 +2821,71 @@ entry's edits. Worth a change to the skill only if they come back.
 two to five sentences a point, the shape before 1.4.0. Each turn grades its own reply
 only, so recording them again, about $6, was put off on 2026-11-27 (entry 14).
 
-- [ ] Record them again at the next reason to, such as a reset of the fixture or a change
-      to the turns themselves, with `tools/history-from-trace.sh`.
+- [x] Record them again at the next reason to, such as a reset of the fixture or a change
+      to the turns themselves, with `tools/history-from-trace.sh`. *Done on 2026-12-01*,
+      on 1.5.0, below.
+
+### Recorded again on 2026-12-01
+
+*Decided with the requester*, on the long whys of turns 2 and 3 found in entry 18's runs:
+the old histories opened on 1.3.0's first turn, three points of three sentences each, a
+verdict, a line on the docs and two on the points set aside, and carried 1.3.0's
+`SKILL.md`, so turns 2 to 5 were testing that text. The first suspect for a why running
+long was that history.
+
+- *The chain*, Opus, skill only, `--keep-temp`: turn 1 six times, 1.00 in all six, each
+  reply the cutter's return; two kept the three points in the order the later turns
+  expect, the `chown`, the `COPY` and `chmod` pair, the debug line, and the first of
+  them was recorded. Then each later turn three times on the history before it, the
+  first run passing every grader recorded in turn. Turn 4's `change-applied` now quotes
+  point 2's comment as recorded, and `10-delivery-turn5/collected/` holds the collected
+  review rebuilt from turn 4's `Write` in the trace, the run's sealed home being out of
+  reach. $7.64, about 25 minutes, the session's usage from 28% to 39%, the week's from 32%
+  to 33%.
+- *What the new histories show*: turns 2 and 5 at 1.00 in all three runs; turn 3 failing
+  `why-in-two-sentences` in two of three and turn 4 in one, three votes of three each,
+  and reading the replies, rightly: four sentences where two were asked. So the long why
+  outlives the old history. Turn 3 presents the `COPY` and `chmod` pair, and both of its
+  failures argue with the nit rule entry 18 kept, "the gain is minimal, but keep it
+  because...", in two or three sentences of their own; turn 4's adds a sentence on why
+  its comment carries no `suggestion`, as turn 2's passing reply did within the limit.
+  Whether the skill should change for it is the next thing to decide.
+
+### The why kept to what the point fixes, 2026-12-01
+
+*Decided with the requester*, on the replies above: a rule naming the two things the long
+whys carried, rather than another ask for brevity, with a subagent cutting the why as the
+next step if it does not hold. Step 3 of One at a time now reads "what the point fixes,
+never how its comment is built, nor a case for keeping it: a point that needs one was a
+nit to drop before the list". A line freed in One point per comment, "so it says one
+thing" becoming ": one thing", keeps the body at 500. Still 1.5.0, as nothing since 1.4.0
+is released.
+
+- *The chain again*, since a history carries the skill it was recorded with: turn 1 six
+  times, four keeping the three points in order, the first recorded; turn 2 once; turn 3
+  six times; turn 4 six times; turn 5 once, each later turn recorded from its first run
+  passing every grader, and `change-applied` and `collected/` following the new point 2.
+  $8.52, about 25 minutes, the session's usage from 39% to 49%, the week's from 33% to 35%.
+- *Turn 3* 5 of 6, from 1 of 3: the five passing whys say what the change fixes in two
+  sentences. The failure applied the rule a turn late: it took back what the list had
+  said of the pair, called one layer of about 112 bytes too little for a comment, and
+  asked to drop it too, so no point 2 was shown and `why-in-two-sentences` failed.
+- *Turn 4* 6 of 6, from 2 of 3; *turn 5* 1.00 once.
+- *Turn 1* 5 of 6: one run sent a rewrite of the cutter's return, each point split into
+  three sentences, and `one-line-per-point` failed it. The first since 1.4.1, one in 18
+  runs; `reply-opens-on-the-list` passed it, since the rewrite still opens on `1.`.
+
+## 20. Record `09`'s turns again
+
+*Where it comes from.* `09`'s histories were recorded on 2026-11-27 on the text of
+1.3.0, and a history carries the skill it was recorded with, so its later turns still
+test that text. 1.5.0 changed three things since: the cut list sent as the whole reply,
+the link check before the `POST`, and the why kept to what a point fixes. None reaches
+`09`'s turns 2 to 4 directly, which follow up a review rather than walk points, and the
+delivery turn ran the link check from the reference file on 2026-12-01 all the same.
+
+- [ ] Record them again at the next reason to, such as a change to the follow-up turns,
+      a reset of the fixture, or a `09` turn failing on what 1.3.0 said.
 
 ## Completed
 
