@@ -2911,14 +2911,14 @@ tested against:
 
 - **Two artifacts, two readers.** A document for the team, to collect feedback and
   agree, and an artifact for the review, to compare the diff with the plan. The first
-  format mixed the two and served neither. This skill writes the first; the second is
-  still to be designed, see Open.
+  format mixed the two and served neither. This skill writes the first; the second
+  belongs to a skill of its own, entry 22, decided on 2026-12-02.
 - **The team document lives in the tracker, as a document attached to the card.** A
   pull request was the alternative, dropped. The session first claimed the tracker drew
   no diagrams and took less precise comments, and the tracker's own docs proved it
   wrong: Linear renders Mermaid diagrams, collapsible blocks and tables, takes comments on
-  a piece of text that can be resolved, and keeps the version history. Whether the skill
-  body names a tracker is open.
+  a piece of text that can be resolved, and keeps the version history. The body names no
+  tracker, as decided below.
 - **The reader** is a colleague who does not have the card in mind and should not need
   to read all of it, understands a diagram better than a paragraph, and wants the
   solution at a high level: no function, type or variable names unless they are
@@ -2928,15 +2928,21 @@ tested against:
      never one long one.
   2. **The problem**: it opens on the problem. The context a reader outside the domain
      needs goes in a collapsible block. A "before" diagram.
-  3. **The solution**: an "after" diagram beside the "before" one, colours marking the
-     point of the problem and the new part. Under it, a "Before / After" table, point by
+  3. **The solution**: an "after" diagram, colours marking the point of the problem and
+     the new part. It is the only diagram here, drawn with the layout and the names of
+     the "before" one so a reader scrolling up sees what changed; repeating the "before"
+     above it was dropped on 2026-12-02, since Markdown cannot set two diagrams side by
+     side and the table below already compares them point by point. Under it, a "Before / After" table, point by
      point. For each decision, the idea and at most two reasons; a sequence diagram only
      when a flow changes. The decisions that cost dearly to change later, such as a
      stored format, a public interface or a boundary between modules, come first, under
      "Hard-to-reverse decisions", each with its "Dropped" lines.
   4. **Scope**: "In scope", what this card delivers, and "Deferred", what stays out on
      purpose, with a reason for each item. What is already decided to be put off goes
-     here, not among the open points.
+     here, not among the open points. Each "Deferred" item names the card that takes it,
+     or says no card takes it yet, as `writing-cards`' "Out of scope" does, decided on
+     2026-12-02: the reader can follow the work put off, and an item with no card shows
+     the risk of it being forgotten. The skill creates no card.
   5. **How we verify**: a table of three columns. "What must hold"; "Why", either
      "Acceptance criterion of the card" or "Not in the card, found in planning"; and
      "How we check it", which tells in words what the test does and opens with "Every
@@ -2946,10 +2952,18 @@ tested against:
      new criteria or known limits. They are proposals: the card is updated only once the
      team has accepted them in the comments, so the card stays the source of truth on
      what to build.
-  7. **Open points**: each with "Today", how it is now, and "We ask", what is needed and
-     from whom, split between "before the release" and "later". Every "We ask" ends with
+  7. **Risks and open points**, renamed on 2026-12-02, since the document's purpose asks
+     for the risks and they had no section. The risks come first, one line each: what can
+     go wrong and what is done about it; when the answer is separate work, the line
+     names the card that takes it, or says no card takes it yet, as "Deferred" does. Then
+     the open points, each with "Today", how it is now, and "We ask", what is needed and
+     from whom, split between "before building", the questions whose answer changes how
+     the code is written, and "later", those that can close during the work or after it
+     without redoing anything. "Before the release" was replaced on 2026-12-02, since it
+     never said which release. Every "We ask" ends with
      "Default:" and the recommended answer, so the reader can reply with one word.
-- **Style.** The length follows the size of the card. The document is in English. Once
+- **Style.** The length follows the size of the card. The document is in the language the
+  cache holds, English by default. Once
   it is finished, it goes through blader's `humanizer`.
 - **Rejected**: a "What we'd like your feedback on" section.
 - **Out**: technical detail, such as code sketches, type names or tables of errors, even
@@ -2967,6 +2981,12 @@ tested against:
     becomes the first draft of "The problem" and of its collapsible block.
   - **Facts are looked up, only decisions are asked**: one question per message, short
     and in plain words, with a recommended answer.
+  - **A glossary of the domain is read and linked when the repository has one**, such
+    as `domain-modeling`'s `GLOSSARY.md`, decided on 2026-12-02: it is read before
+    asking what a term means, and the collapsible block links it instead of repeating
+    it. Had the repository carried an entry on the two lists, the requester would not
+    have asked twice what they were for. The skill never creates one: that is work on
+    the repository, larger than a plan, and `domain-modeling`'s job.
   - **The card's agent notes are checked against the code, and against which base.** The
     notes are a proposal, not a fact. When the card was written on a pull request not yet
     merged, the plan says so among the open points, with the order in which the two
@@ -2984,18 +3004,179 @@ tested against:
     corrected twice.
   - **The requester sees a draft before judging the format**, and the document reaches
     the tracker only after an explicit yes.
+  - **The work in progress lives in one file a card**, decided on 2026-12-02:
+    `~/.local/state/planning-cards/<repository>/<card>.md`, beside the cache and never in
+    the work repository, where the draft would land among the files to commit. It holds
+    the draft and, at its end, every decision taken so far with the alternatives
+    dropped, which later become the "Dropped" lines. Each decision is written there as
+    soon as it is taken, so a session that closes halfway loses nothing and a new one
+    does not ask again. When the file exists, the opening step shows it beside the cache
+    and asks whether to resume from it or start over. It is deleted once the document is
+    published, since from then on the document lives in the tracker.
+  - **Every automatic step comes before the requester's review**, decided on 2026-12-02
+    by the requester. The decisions are asked while preparing, one per message, but the
+    draft is shown only once all of these have passed, in this order: the whole draft
+    written; `humanizer`, where it is installed, as `writing-cards` uses it; the
+    automatic check, corrected and run again until it passes; reader testing, whose
+    rewritten sections go back through `humanizer` and the check. Then the requester
+    reviews the document; their corrections go through the same steps again before it
+    comes back, and the explicit yes publishes it. Showing the draft section by section
+    as it was written, as the session did, was dropped: the requester's review comes
+    once, on a document the automatic steps can no longer improve.
   - **Reader testing before publishing**, taken from `doc-coauthoring` and replacing the
     builder check of `brainstorming`, which the session had first proposed. Write five to
     ten questions a real reader would ask, such as "why does the test break today?" or
-    "what stays the same?". Give each one to a fresh subagent holding the document alone,
-    without the card or the conversation, and check its answer. A further subagent
-    answers "what knowledge does this document take for granted?", "what is ambiguous?"
-    and "does it contradict itself?". The sections behind a wrong answer go back to
-    writing, and the test ends when the answers are right and no new gap appears. In the
+    "what stays the same?". Give them all to one fresh subagent holding the document
+    alone, without the card or the conversation, and check its answers. A second
+    subagent answers "what knowledge does this document take for granted?", "what is
+    ambiguous?" and "does it contradict itself?". The sections behind a wrong answer go
+    back to writing, and the test ends when the answers are right and no new gap
+    appears. *Sized on 2026-12-02*: two subagents a round rather than one a question, since
+    a fresh reader is what matters and a real one reads the whole document once; five
+    questions for a small card, up to ten for a large one; at most three rounds, after
+    which the gaps left are shown to the requester at the review, beside the document,
+    for them to decide. *Without subagents*, decided the same day: an agent that cannot
+    start a fresh one, as Codex or GitHub Copilot may not, skips reader testing and says
+    so at the review, so the requester knows that check is theirs or a colleague's. It
+    never asks the questions of itself, since it knows the card and the conversation and
+    would answer right on an unclear document. In the
     session the requester found by hand a summary that did not explain the test, two
     terms of the domain never explained, and a table column nobody could read: the kind of
     gap this test catches first.
 - **The home is a skill in this repo**, decided on 2026-12-01.
+- **Its name is `planning-cards`**, decided on 2026-12-02: the requester's own word for
+  the job, in the form of `writing-cards` and beside it. `designing-cards` was dropped,
+  since it reads as designing the card rather than the work it asks for. Superpowers'
+  `writing-plans` writes the implementation plan, for whoever builds, so the description
+  must keep the two apart, with a "Not for" on the implementation plan.
+- **Colours in the "after" diagram, never as the only signal**, decided on 2026-12-02.
+  Mermaid's `classDef` and `style` are old enough not to depend on the version a
+  tracker ships; the real risks are a tracker that ignores them and a dark theme that
+  makes the text unreadable. So the part that is new also carries the word "New" and the
+  point of the problem the word "Problem", and every colour sets both the fill and the
+  text. Nothing is then checked tracker by tracker, which the first proposal asked.
+- **An automatic check of the document's rules**, on the model of `local-review
+  check-doc`, decided on 2026-12-02: without it the rules rest on the agent's memory and
+  on `humanizer`. The rules first listed for it were no dashes as asides, no "not X but
+  Y" constructions, no reference to the conversation or to earlier drafts, every "We
+  ask" with its "Default:", and every required section present; the teammate's tool
+  also checks the order of the sections, titles of at most 70 characters, unknown or
+  empty Mermaid blocks, remote images and leftover template comments. Which of them the
+  script takes is below.
+  - **Where and when it runs**, decided on 2026-12-02: on the local Markdown draft, the
+    same text the tracker receives, after every round of corrections and always before
+    asking the requester's yes to publish. A draft that fails it never reaches that
+    question. The script ships inside the skill's folder, under `scripts/`, so whoever
+    installs the skill gets it, through `npx skills` too.
+  - **It checks the mechanical rules only**: the seven sections present and in order,
+    every "We ask" with its "Default:", no dashes as asides, titles of at most 70
+    characters, no empty Mermaid block, no remote image. The rules that need the text
+    understood, such as "not X but Y" or a reference to the conversation, stay with the
+    agent, `humanizer` and reader testing, since a script would miss them and flag
+    innocent sentences alike.
+  - **Diagrams checked by drawing them**, decided on 2026-12-02. A Mermaid diagram with
+    a syntax error is drawn by the tracker as an error message, and neither the script,
+    which checks only that a block is not empty, nor a review of the Markdown as text
+    sees it. The `mermaid` library was dropped: about 130 MB with some twenty
+    dependencies at 12.4.1, against a skill installed as a copy of files, and its
+    `parse()` is meant for a browser, an open issue (#6370, read by its title only)
+    reporting it false in Node on diagrams the browser accepts. `@mermaid-js/mermaid-cli`
+    draws them in a headless Chromium through Puppeteer, so it catches every syntax
+    error and gives images the agent shows beside the document at the review. The skill
+    checks whether it is available; when it is not, it says so and asks to install it,
+    and when the requester declines, that check is skipped. The answer is saved in the
+    repository's cache, so it is not asked again there; a separate file for the machine,
+    which would spare the question in every new repository, was dropped by the
+    requester. A tracker running an older Mermaid may still fail
+    on a diagram the tool accepts: rare, and accepted.
+  - **Written in TypeScript, run by Node directly**, decided on 2026-12-02. Node strips
+    the types of a `.ts` file by default since 22.18 (its docs' version table), and the
+    `README.md` already asks for 22.20 or later, so whoever installs the skill builds
+    nothing. Rust was dropped since `npx skills` copies files and builds nothing; Python
+    since macOS lacks it until the developer tools are installed; shell with awk since
+    parsing sections and fences that way is fragile and hard to test. Node checks no
+    type, so `tools/check.sh` and CI run `tsc --noEmit`, with `erasableSyntaxOnly` on
+    since Node rejects `enum`, `namespace` with code and parameter properties; the tests
+    use `node:test`. TypeScript comes from a `package.json` at the root, needed by whoever
+    develops the repo only.
+- **No tracker named in the body; the tracker asked once and cached**, decided on
+  2026-12-02. The body names the features the document needs, diagrams drawn from
+  Mermaid, collapsible blocks and comments on a piece of text, and when the card's
+  tracker lacks one it says so and asks how to go on, rather than publishing a diagram
+  nobody sees drawn. Trackers appear in the description only, as triggers, as in
+  `writing-cards`. The tracker in use is asked explicitly the first time and kept in a
+  local cache outside the project, like `writing-cards`' team settings; on every later
+  run the opening step shows everything cached and asks whether to go on with it or
+  update it, so it is never asked again.
+  - **One cache per repository**, decided on 2026-12-02, in
+    `~/.local/state/planning-cards/<repository>.md`, where `writing-cards` keeps its own, keyed
+    on the repository's `git remote` with nothing asked. A single cache per person was
+    dropped, since a requester working for two teams with two trackers would see the
+    wrong one proposed at every switch; one per tracker and team, `writing-cards`' key,
+    since choosing the file would need the tracker the cache is there to remember. A
+    repository shared by two teams is corrected at the opening step; outside a
+    repository everything is asked and nothing saved.
+  - **What it holds**, decided on 2026-12-02: the tracker; the team or project in it
+    where the repository's cards live, to find the card and attach the document; and
+    the features the tracker offers the document, diagrams drawn from Mermaid,
+    collapsible blocks and comments on a piece of text, each with its syntax, such as
+    `+++ Title` ... `+++` for a collapsible block in Linear. The first run checks them on
+    the tracker's docs and saves them, so the syntax of every tracker is learned and
+    remembered by the skill rather than kept in a file of this repo for one tracker.
+    Also, decided the same day, how the agent writes to the tracker, the MCP server or
+    command-line tool it uses, and how a document is attached to a card, such as a
+    linked document, a comment or an attachment, both checked on the first run like the
+    syntax. Where the agent cannot write to the tracker, it says so at the opening step,
+    and at the yes it hands over the final Markdown file with the steps to publish it by
+    hand. Where it cannot even read the card, decided the same day, it says so at the
+    opening step and asks for the card's text, its agent notes included, then goes on as
+    usual and hands over the final file instead of publishing.
+    Also the document's language, English by default, so a team writing in another
+    language uses the skill unchanged, as `writing-cards` keeps the language of its
+    cards. With it, decided the same day, every fixed word of the model in that
+    language: the seven section titles, the sub-headings such as "In scope", "Deferred"
+    and "Hard-to-reverse decisions", the column headers and fixed cells of the tables,
+    and the labels such as "Today", "We ask", "Default:", "Dropped:", "New", "Problem",
+    "Every commit:", "By hand, once:", "before building" and "later". English ships in the skill;
+    for another language the first run proposes a translation for the requester to
+    confirm or correct. The automatic check reads them from the cache, so it works the
+    same in every language and the words stay the same across a team's documents.
+  - **No `reference/linear.md`**, decided on 2026-12-02. What the session learned on
+    Linear is kept elsewhere. A feature's syntax may have two forms, the one written and
+    the one the tracker gives back on a read, such as a collapsible block written
+    `+++ Title` ... `+++` and stored as `>>>`, and the cache holds both. An edit through
+    the API does not refresh a page already open, and writing again from that page
+    overwrites the edit: this becomes a rule of the body for every tracker, to read the
+    document from the tracker before writing to it, merge rather than overwrite when it
+    changed, and ask whoever has the page open to reload it after an edit.
+  - **A card that already has a plan document**, decided on 2026-12-02. When the card is
+    planned again, after the team turned the solution down or the card changed, the
+    opening step looks for a plan document already attached. If there is one, it says
+    so and proposes to update it, read from the tracker and taken as the starting
+    point, rather than publishing a second one the team could not tell apart. The
+    comments already there stay the requester's; the agent reads them only so as not to
+    propose again a road the team has dropped.
+- **The skill ends once the document is published**, decided on 2026-12-02. It prepares
+  the plan and publishes it after the requester's yes, nothing more: following the
+  comments, updating the document after them and updating the card are the requester's.
+  Covering the comments up to the team's approval, proposed the same day, was dropped
+  by the requester.
+- **"Changes to the card" stays in plain sentences**, decided on 2026-12-02, since the
+  team reads them there to decide. Writing them in the card's form already in the
+  document, the session's first idea, was dropped. Rewriting the card once the team
+  accepts them is the requester's, with `writing-cards` if they choose; the skill loading
+  it at that point was decided earlier the same day and dropped with the decision
+  above.
+- **No worked example for now**, decided on 2026-12-02. One is added only once an eval
+  case fails on the form of a section in two runs in a row, after an attempt to make
+  the rule in the body clearer, and it is then written from scratch on a made-up card.
+  The first real document was dropped as its source: it comes from a work repository,
+  removing names by hand guarantees nothing in a public repo, and an agent holding an
+  example copies its shape where the card differs, a small card coming out as long as
+  the example.
+- **Anyone may use it**, decided on 2026-12-02, installed from this repo like every
+  other skill: nothing in the body holds to one person or one team, and what varies by
+  team lives in the cache.
 
 ### What was taken from other skills, and what was not
 
@@ -3020,99 +3201,95 @@ Recorded with the reasons, so that a later session does not propose them again.
   "In scope" and "Deferred". Not taken: its plan is one document for both readers, much
   like the first format this session rejected, kept in the repository under
   `docs/plans/`. Its visual guide forbids colours in Mermaid, since renderers ship
-  different versions, which this model's coloured "after" diagram contradicts, see Open.
-  `local-recap` and its "Deviations" section belong to the review artifact, see Open.
+  different versions, which this model's coloured "after" diagram contradicts; see the
+  decision on colours above.
+  `local-recap` and its "Deviations" section belong to the review artifact, entry 22.
 - **Anthropic's `doc-coauthoring`**
   ([source](https://github.com/anthropics/skills/blob/main/skills/doc-coauthoring/SKILL.md)).
   Taken: reader testing, in the form above, and the summary written last. Not taken: it
   asks five to ten questions at once and offers five to twenty options per section,
   against one question per message and too heavy for a small card; its opening
   questions, the kind of document, the audience, the template, are already settled by
-  this model, so its first stage shrinks to explaining the card; and it suggests
-  attaching the conversation to the document, against a document that stands on its own.
+  this model, so its first stage shrinks to explaining the card; it suggests attaching
+  the conversation to the document, against a document that stands on its own; and,
+  dropped on 2026-12-02, asking what can be cut after three rounds of corrections with
+  no change of substance. The agent would have to judge alone what counts as substance,
+  where it errs easily, the document's length already has four guards, and it costs the
+  requester one more question a document. Taken up again with a measurable condition if
+  the evals show documents growing at every round.
 - **Not examined, at the requester's choice, since they are already known**:
   `writing-cards` and Matt Pocock's `domain-modeling`. What the session noted about them
-  is under Proposed.
+  became the decisions on `writing-cards` and on the glossary, above.
 - **Found on the web and dropped by the requester**: the design document and RFC skills
   `rfc` by Anmolnoor, `design-doc` by OmexIT, `doc-rfc` by eriklieben and `rfc-creator`
-  by duyphaphach; and, for the review artifact, `review-plan` by vpaivag,
-  `shadcn/improve` and nicobailon's `visual-explainer`.
+  by duyphaphach. Those found for the review artifact are in entry 22.
 
 ### Proposed, not yet confirmed
 
-- **After three rounds of corrections with no change of substance, ask what can be cut**
-  without losing information. From `doc-coauthoring`; added to the session's note with
-  an offer to remove it, which got no answer.
-- **An automatic check of the document's rules**, on the model of `local-review
-  check-doc`. Today the rules rest on the agent's memory and on `humanizer`. The rules it
-  would check: no dashes as asides, no "not X but Y" constructions, no reference to the
-  conversation or to earlier drafts, every "We ask" with its "Default:", and every
-  required section present. The teammate's tool also checks the order of the sections,
-  titles of at most 70 characters, unknown or empty Mermaid blocks, remote images and
-  leftover template comments. Where it would run is open.
-- **`writing-cards` for the proposed changes**: "Changes to the card" could come out
-  already in the card's own structure and its form of acceptance criteria. Its "Out of
-  scope" names the card that takes each item, which "Deferred" could do too. And its team
-  settings, asked once and kept in a user cache, are a precedent for how this skill could
-  keep what varies by team.
-- **A glossary of the domain**, `domain-modeling`'s `GLOSSARY.md`: had the repository
-  carried an entry on the two lists, the requester would not have asked twice what they
-  were for, and the collapsible block could link the glossary instead of repeating it.
-  Work on the repository, larger than a plan.
+None: the last were settled on 2026-12-02, and are among the decisions above or under
+what was not taken.
 
 ### Open
 
-1. **The review artifact.** Not yet designed, and not yet decided whether this skill
-   writes it or another one does. What the session gathered for it:
-   - *The first format*, which the requester asked for and then kept as a base for it: a
-     frontmatter with the card, the modules touched, and lists of the structural changes,
-     public interfaces with the tool's commands and flags, migrations, dependencies, new
-     edges between modules and whether the login is touched, plus the links of the plan's
-     and the implementation's pull requests; then the approach, the structural changes,
-     the diagrams, each acceptance test named and mapped to the criterion it proves, and
-     the risks and questions for whoever validates.
-   - *`writing-plans`' output*, files touched, names, signatures and tests, is close to
-     what a review compares the diff with.
-   - *`local-recap`*: the outcome, the contract changes, the dependency changes, the
-     files changed, three to eight key changes with an annotated diff each, and review
-     notes; approval recorded in the plan's frontmatter, and a "Deviations" section,
-     dated, for what changed after approval, leaving the approved sections as they were.
-2. **Where the automatic check runs**, since the document lives in the tracker, not in a
-   repository.
-3. **Whether the body names a tracker.** Default: no, as in `writing-cards`, with the
-   trackers in the description as triggers only.
-4. **The skill's name.** Default: `planning-cards`, in the form of `writing-cards`.
-5. **Colours in the "after" diagram**, against renderers that ship different Mermaid
-   versions. Default: keep them where the tracker renders them, checked on the first
-   document.
-6. **Whether a teammate who plans the same way uses it too.** Default: yes, installed
-   from this repo like every other skill.
-7. **A `reference/linear.md`.** The session learned that a collapsible block is written
-   `+++ Title` and closed by `+++`, and is stored as `>>>`; and that an edit through the
-   API does not refresh a page already open, so the right move is to ask for a reload,
-   never to write again from the stale page, which would overwrite the edit. The
-   requester ruled both out of the retrospective as detail: ask once whether the skill
-   needs them.
-8. **A worked example.** The first document written on this model could become one in
-   `reference/`, with the project's names removed. Default: only if the evals show the
-   sections misread without it.
+None: the last were settled on 2026-12-02, and are among the decisions above.
 
 ### Tasks
 
-- [ ] Settle the open points, one per message.
+- [x] Settle the open points, one per message. *Done on 2026-12-02*, with the proposals.
 - [ ] Draft the skill here, and read it end to end with the requester.
-- [ ] Create `skills/<name>/SKILL.md` from it.
+- [ ] Create `skills/planning-cards/SKILL.md` from it.
 - [ ] Add its row to the skills table in `README.md`, since `tools/check.sh` fails on a
       skill with no row.
-- [ ] Write its cases in `evals/<name>/`: the card explained before any question, one
-      question per message, the seven sections, reader testing run before publishing,
-      and nothing written to the tracker before a yes, which needs a stand-in tracker
-      like entry 10's.
+- [ ] Write its cases in `evals/planning-cards/`: the cache shown at the opening step,
+      or the tracker asked when there is none; the card explained before any question;
+      one question per message; the seven sections; the draft shown only after
+      `humanizer`, the automatic check and reader testing have passed; and nothing
+      written to the tracker before a yes, which needs a stand-in tracker like entry
+      10's.
 - [ ] Bump the minor version in `.claude-plugin/plugin.json`, since a new skill breaks
       nothing.
 - [ ] Link the skill into `~/.agents/skills/` with `tools/link-skills.sh`, for Codex and
       GitHub Copilot.
+- [ ] Say in `AGENTS.md` that a skill may ship a script, since it states today that the
+      only code is the crate under `tools/`; add the `package.json` with TypeScript, and
+      `tsc --noEmit` and the script's `node:test` tests to `tools/check.sh` and CI.
 - [ ] Run `tools/check.sh`.
+
+## 22. Add a skill for the review artifact
+
+*Where it comes from.* Entry 21 splits the plan of a card into two artifacts for two
+readers: a document for the team, to agree before the code is written, and an artifact
+for whoever reviews the code, to compare the diff with what was agreed. On 2026-12-02 the
+requester decided that the second is written by a skill of its own, not by entry 21's.
+The two are written at different times, before the code and once it exists; they are
+read by different people, the team and the reviewer; and they live in different places,
+the tracker and near the pull request. Kept in one skill, they would bring back the mix
+of readers the first format failed on, and entry 21 would wait on a design that does not
+exist yet.
+
+### What the session of entry 21 gathered for it
+
+- *The first format*, which the requester asked for and then kept as a base for it: a
+  frontmatter with the card, the modules touched, and lists of the structural changes,
+  public interfaces with the tool's commands and flags, migrations, dependencies, new
+  edges between modules and whether the login is touched, plus the links of the plan's
+  and the implementation's pull requests; then the approach, the structural changes,
+  the diagrams, each acceptance test named and mapped to the criterion it proves, and
+  the risks and questions for whoever validates.
+- *`writing-plans`' output*, files touched, names, signatures and tests, is close to
+  what a review compares the diff with.
+- *`local-recap`*: the outcome, the contract changes, the dependency changes, the
+  files changed, three to eight key changes with an annotated diff each, and review
+  notes; approval recorded in the plan's frontmatter, and a "Deviations" section,
+  dated, for what changed after approval, leaving the approved sections as they were.
+- *Found on the web and dropped by the requester*: `review-plan` by vpaivag,
+  `shadcn/improve` and nicobailon's `visual-explainer`.
+
+### Tasks
+
+- [ ] Design the artifact, one point per message, starting from what was gathered: what
+      it holds, when it is written, where it lives, and the skill's name.
+- [ ] Add the tasks that build the skill, on the model of entry 21's.
 
 ## Completed
 
