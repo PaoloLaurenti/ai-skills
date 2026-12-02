@@ -3233,6 +3233,17 @@ what was not taken.
 
 None: the last were settled on 2026-12-02, and are among the decisions above.
 
+### Left to the draft
+
+Details too small to ask about, settled while writing the draft, recorded here so a new
+session finds them:
+
+- where the work-in-progress file goes when the skill runs outside a repository;
+- telling `humanizer` to leave the section titles, the fixed labels and the Mermaid
+  blocks as they are;
+- how the repository's `git remote` becomes the cache's file name, such as
+  `github.com/org/repo` becoming `github.com-org-repo.md`.
+
 ### Tasks
 
 - [x] Settle the open points, one per message. *Done on 2026-12-02*, with the proposals.
