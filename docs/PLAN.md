@@ -3906,39 +3906,10 @@ values are in the plan's language; English is shown.
 
 ## 22. Add a skill for the review artifact
 
-*Where it comes from.* Entry 21 splits the plan of a card into two artifacts for two
-readers: a document for the team, to agree before the code is written, and an artifact
-for whoever reviews the code, to compare the diff with what was agreed. On 2026-12-02 the
-requester decided that the second is written by a skill of its own, not by entry 21's.
-The two are written at different times, before the code and once it exists; they are
-read by different people, the team and the reviewer; and they live in different places,
-the tracker and near the pull request. Kept in one skill, they would bring back the mix
-of readers the first format failed on, and entry 21 would wait on a design that does not
-exist yet.
-
-### What the session of entry 21 gathered for it
-
-- *The first format*, which the requester asked for and then kept as a base for it: a
-  frontmatter with the card, the modules touched, and lists of the structural changes,
-  public interfaces with the tool's commands and flags, migrations, dependencies, new
-  edges between modules and whether the login is touched, plus the links of the plan's
-  and the implementation's pull requests; then the approach, the structural changes,
-  the diagrams, each acceptance test named and mapped to the criterion it proves, and
-  the risks and questions for whoever validates.
-- *`writing-plans`' output*, files touched, names, signatures and tests, is close to
-  what a review compares the diff with.
-- *`local-recap`*: the outcome, the contract changes, the dependency changes, the
-  files changed, three to eight key changes with an annotated diff each, and review
-  notes; approval recorded in the plan's frontmatter, and a "Deviations" section,
-  dated, for what changed after approval, leaving the approved sections as they were.
-- *Found on the web and dropped by the requester*: `review-plan` by vpaivag,
-  `shadcn/improve` and nicobailon's `visual-explainer`.
-
-### Tasks
-
-- [ ] Design the artifact, one point per message, starting from what was gathered: what
-      it holds, when it is written, where it lives, and the skill's name.
-- [ ] Add the tasks that build the skill, on the model of entry 21's.
+*Dropped on 2026-12-03*: the requester judged the skill not needed. It was to write, for
+whoever reviews the code, an artifact comparing the diff with what the team agreed, apart
+from entry 21's plan. What entry 21's session gathered for it is in this file's history
+before that date.
 
 ## 23. Add a skill for implementing a card from its plan
 
