@@ -126,12 +126,14 @@ Taken in the retrospective on 2026-12-02, one point per message.
    is not there, a name that changed); open pull requests touching the same files; bugs
    noticed outside the card's scope. One question per message, each saying "point x of
    n".
-5. **TDD runs without its stops.** `developing-with-tdd` asks whether to use TDD, whether
-   to pause after every cycle, and for a yes to the test list and to every change of it.
-   Here the answers are fixed: TDD, no pause, the test list comes from the plan. Each stop
-   becomes a note in the report. The agent stops for real only when a stop would change a
-   behaviour that the plan or the card does not foresee. This repo's `CLAUDE.local.md`
-   sets the same rule for TDD on `tools/fake-gh`.
+5. **TDD runs in `developing-with-tdd`'s no-stop mode**, which plan entry 24 adds to that
+   skill. The test list comes from the plan. This skill names the mode and sets no rule of
+   its own about the stops, since the stops belong to `developing-with-tdd`. *Changed on
+   2026-12-03*, after a teammate reviewed the card's pull request. The first version of
+   this decision said "each stop becomes a note in the report". It turned two stops that
+   the project's rules required into debt: a type that rules out a forbidden state, and
+   the test of a rule that the touched code states. Nobody filed that debt, and the
+   teammate's review raised both.
 6. **Four reasons to stop during the work:** a doubt that changes a behaviour the plan or
    the card does not foresee; a rule of the project or of the requester that would be
    broken; an action that is hard to undo or visible outside, beyond the defaults (a
@@ -148,6 +150,14 @@ Taken in the retrospective on 2026-12-02, one point per message.
    - Three rounds, then a fourth, short one on the third round's fixes alone.
    - A check against the team's Definition of Done. Where the DoD lives is asked the first
      time and cached, as decision 2 says.
+   - A finding on code the change touches is applied, even when the problem was there
+     before the change. A finding the agent wants to leave out is a question to the
+     requester, never a note in the report.
+   - Every round after the first gets the code alone, never the findings left out with
+     their reasons. *Added on 2026-12-03:* on 2026-12-02 the reviewer itself suggested
+     follow-up cards for two findings. The agent left out those two and a third, and asked
+     the later rounds whether its reasons held, and those rounds answered that they did. The
+     teammate's review raised all three again.
 8. **Commit messages say what the commit changes**, the fixes after a review included.
    Before the push, the agent reads the subjects of the branch's commits and rewrites any
    that names a review, a reviewer or feedback. Before the push the rewrite is local and
@@ -193,8 +203,8 @@ Taken in the retrospective on 2026-12-02, one point per message.
   violations), "report every finding, nits included, with line, problem and fix", and
   "read-only".
 - **Later rounds:** the same, plus the last commit as the one that applied the previous
-  round, the list of what was applied, and what was not, each with its reason, asking
-  whether a reason does not hold.
+  round. Never the findings left out or the reasons for leaving them out, which anchor the
+  reviewer on the agent's conclusion (decision 7).
 - **The fourth round:** only the third round's fixes, as `git show` of their commits.
 
 ### The plan verifier prompt

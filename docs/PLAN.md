@@ -3941,12 +3941,13 @@ In short; the context file gives each one with its reason.
   worktree goes is configurable.
 - **The opening is a grilling on the card alone**, in a loop of at most five passes,
   one question per message, saying at the end whether it used all five.
-- **TDD with `developing-with-tdd`, without its stops**, which become notes in the
-  report; four cases stop the work for real.
+- **TDD with `developing-with-tdd` in its no-stop mode**, which entry 24 adds; four
+  cases stop the work for real.
 - **The review:** the project's reviewer, or superpowers' `requesting-code-review`;
   a plan verifier in parallel with a fixed prompt; three rounds and a short fourth on the
   third's fixes; a check against the Definition of Done, whose place is asked once and
-  cached.
+  cached. Every finding on code the change touches is applied, one left out is a question
+  to the requester, and the rounds after the first get the code alone.
 - **Commit subjects say what changes**, checked before the push; secret files come from
   their templates and environment variables; the pull request follows a shape in
   `reference/pull-request.md`.
@@ -3965,6 +3966,81 @@ In short; the context file gives each one with its reason.
 - [ ] Bump the minor version in `.claude-plugin/plugin.json`.
 - [ ] Link the skill into `~/.agents/skills/` with `tools/link-skills.sh`.
 - [ ] Move what is still true in the context file into the skill, and delete the file.
+- [ ] Run `tools/check.sh`.
+
+## 24. Improve `developing-with-tdd` and `addressing-pull-request-reviews` from a pull request's review
+
+*Where it comes from.* On 2026-12-03 a teammate reviewed the pull request that entry 23's
+session had opened, and the agent answered the review with `addressing-pull-request-reviews`.
+A retrospective compared the teammate's three comments with the reports of the reviewer
+subagent on 2026-12-02, before the push. That reviewer had raised all three. The agent
+had left them out: two as follow-up cards, which nobody filed, and one as a choice. Two
+`developing-with-tdd` stops, a structural refactoring and Another Test, had become notes
+in the report, because the requester had turned the stops off and nothing said what to
+do in their place. While answering the review, three more gaps showed up: in the
+refactoring steps, and in the walkthrough itself. [`implementing-cards-context.md`](implementing-cards-context.md)
+has the session that produced the pull request. Entry 23's decisions 5 and 7 carry the
+part of this retrospective that concerns that skill.
+
+### Decisions already taken
+
+**`developing-with-tdd`, a no-stop mode.** A section for the run in which the requester,
+or a skill that calls this one, turns the stops off. It says what happens to each stop:
+
+- **Done without asking:** what a rule of the project or a code principle requires, since
+  no choice is left. Examples: a type that makes a forbidden state impossible to write,
+  and the test of a rule that the touched code states in its documentation.
+- **A note in the report:** only a real design choice, where more than one road is
+  valid.
+- **Still a real stop:** a change of behaviour that the plan does not foresee, and a
+  flaky test.
+
+A caller that turns the stops off names this mode and writes no rule of its own about
+them. Today three places improvise one: a requester's prompt, this repo's
+`CLAUDE.local.md` for `tools/fake-gh`, and the first version of entry 23.
+
+**`developing-with-tdd`, three rules for refactoring:**
+
+- **A new public item has a test.** A refactoring that adds a public item to a module
+  with its own tests gives that item a test in that module's suite, seen red once by a
+  targeted break. The rule on collaborators that get no tests of their own covers items
+  inside a module, not a new public surface. In the session, two accessors added in a
+  refactoring step had no test, and swapping their bodies left the whole suite green.
+- **A public item with no outside caller is narrowed.** A refactoring that leaves a
+  public item with no caller outside its module makes it private or removes it, in the
+  same step.
+- **The expected value holds no failure of production code.** When the expected value
+  passes through production code that can fail, such as a constructor that validates,
+  it is unwrapped, and the comparison is with the success. A failure of that code then
+  cannot make both sides equal. In the session, `expected = Type::new(..)` would have
+  passed with `new` refusing valid input.
+
+**`addressing-pull-request-reviews`:**
+
+- **The reviewer's code is a starting point.** The proposed change is checked against the
+  project's rules like any new code before the requester sees it. In the session, a
+  struct copied from the comment kept public fields that allowed a forbidden state, and
+  the final review sent it back for one more decision.
+- **Everything is published together at the end, and the skill explains why.** The skill
+  already publishes at the end. When the requester asks to commit, push or reply before
+  the last comment, it explains why the work goes this way, then moves to the next
+  comment. A later comment or the final review can change an answer already given. A
+  rebase changes the hashes that a reply cites. In the session, the agent published after
+  each comment on request. A later finding changed the first answer, and a rebase then
+  invalidated the hashes in two replies, which had to be edited.
+- **A reply cites a commit only when it is published after the last push.**
+
+### Tasks
+
+- [ ] Draft the changes to both skills here, and read them with the requester.
+- [ ] Write the eval cases: the no-stop mode doing a required refactoring and noting a
+      design choice; a refactoring that adds a public item and tests it; the expected
+      value unwrapped; the walkthrough explaining why it does not publish before the last
+      comment.
+- [ ] Apply the changes to both `SKILL.md` files.
+- [ ] Point the line on TDD for `tools/fake-gh` in `CLAUDE.local.md` at the no-stop mode,
+      and drop its own rule.
+- [ ] Bump the minor version in `.claude-plugin/plugin.json`.
 - [ ] Run `tools/check.sh`.
 
 ## Completed
