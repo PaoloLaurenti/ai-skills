@@ -3940,6 +3940,62 @@ exist yet.
       it holds, when it is written, where it lives, and the skill's name.
 - [ ] Add the tasks that build the skill, on the model of entry 21's.
 
+## 23. Add a skill for implementing a card from its plan
+
+*Where it comes from.* On 2026-12-02 an agent implemented, from its approved plan, the
+card entry 21's session had planned, as autonomously as the requester could ask: a
+grilling of the request, TDD with no stops, the reviewer and a plan verifier as
+subagents, a draft pull request and a short summary. The implementation took 12 minutes
+with no stop, and its review 25. The requester's time went elsewhere: 49 minutes of
+grilling, mostly on standing preferences rather than on the card, and about 90 minutes
+fixing the summary, the pull request description and the commit messages. A
+retrospective then settled how a skill would do the same run with the requester's time
+spent only on the card.
+
+[`implementing-cards-context.md`](implementing-cards-context.md) holds the detail: the
+session's numbers, what worked and what cost time, the fourteen decisions with their
+reasons, and the material for the draft (the reviewer and verifier prompts, the pull
+request shape, the segregated test recipe).
+
+### Decisions already taken
+
+In short; the context file gives each one with its reason.
+
+- **A generic skill in this repo**, `implementing-cards`, after `planning-cards` in the
+  chain. Project details are read from the project's own documentation, and what is
+  missing is asked once and cached in `~/.local/state/implementing-cards/`.
+- **Fixed defaults, one configurable.** Commits by the agent, push and a draft pull
+  request, every reviewer finding applied, the plan never edited, future cards only
+  listed, no wait for CI, and the rest of the list in the context file. Only where the
+  worktree goes is configurable.
+- **The opening is a grilling on the card alone**, in a loop of at most five passes,
+  one question per message, saying at the end whether it used all five.
+- **TDD with `developing-with-tdd`, without its stops**, which become notes in the
+  report; four cases stop the work for real.
+- **The review:** the project's reviewer, or superpowers' `requesting-code-review`;
+  a plan verifier in parallel with a fixed prompt; three rounds and a short fourth on the
+  third's fixes; a check against the Definition of Done, whose place is asked once and
+  cached.
+- **Commit subjects say what changes**, checked before the push; secret files come from
+  their templates and environment variables; the pull request follows a shape in
+  `reference/pull-request.md`.
+- **The report is an index, then one point per message**, filtered against what the
+  requester already knows and against the tracker; CI, ready for review and cleanup wait
+  for a request.
+
+### Tasks
+
+- [ ] Draft the skill here, and read it end to end with the requester, settling the
+      points under "Left to the draft" in the context file.
+- [ ] Create `skills/implementing-cards/SKILL.md`, `reference/pull-request.md` and the
+      settings reference from it.
+- [ ] Add its row to the skills table in `README.md`.
+- [ ] Write its cases in `evals/implementing-cards/`.
+- [ ] Bump the minor version in `.claude-plugin/plugin.json`.
+- [ ] Link the skill into `~/.agents/skills/` with `tools/link-skills.sh`.
+- [ ] Move what is still true in the context file into the skill, and delete the file.
+- [ ] Run `tools/check.sh`.
+
 ## Completed
 
 **Make the README readable by a first-time reader, read twice by an agent that knew

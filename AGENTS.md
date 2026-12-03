@@ -26,6 +26,7 @@ README.md                       what the repo is, how it is wired up, how to add
 AGENTS.md                       this file
 CLAUDE.md                       an @AGENTS.md include, nothing else
 docs/PLAN.md                    queued work, with the reasoning behind each item
+docs/implementing-cards-context.md  the detail behind plan entry 23, deleted once its skill exists
 LICENSE                         MIT, and one of the two places allowed to name the owner
 tools/skill-check/              the checks over every SKILL.md and over the tree, as cargo tests
 tools/fake-gh/                  the stand-in for `gh` the pull request suites run against
