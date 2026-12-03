@@ -18,12 +18,16 @@ each one stops and asks you before any step that is yours to decide.
 | [`addressing-pull-request-reviews`](skills/addressing-pull-request-reviews/SKILL.md) | When your own pull request has been reviewed and you have to answer. The agent goes through the comments one at a time, checks each one against the code, tells you whether it agrees, and drafts a reply and the change. Nothing is posted until you say so. | "help me address the feedback on PR 82" |
 | [`developing-with-tdd`](skills/developing-with-tdd/SKILL.md) | When you develop code with Test-Driven Development, the tests driving the design. The agent first proposes the list of behaviours to test and waits for your approval, then builds them one at a time: a failing test, the least code that makes it pass, a refactoring. It stops and asks whenever a decision about the design is yours. | "let's TDD this". Asked to add a feature or fix a bug without a word about TDD, it first asks whether you want to work in TDD, and does nothing else until you answer. |
 | [`writing-cards`](skills/writing-cards/SKILL.md) | When a feature has to become cards in a tracker such as Linear, Jira or GitHub Issues, or existing cards need rewriting. The agent cuts the feature into the smallest slices a person can see working, has a second agent check whether any can be cut thinner, and drafts one short card at a time for your approval, following your team's Definition of Ready when there is one. Nothing reaches the tracker until you say yes. | "split this feature into cards on Linear"; "rewrite this card" |
+| [`planning-cards`](skills/planning-cards/SKILL.md) | When a card needs a plan the team can read and agree on before the code is written. The agent explains the card in plain words, asks you the decisions one at a time, and writes a short plan with diagrams that a colleague reads in under ten minutes. A script and fresh readers check it before you see it, and nothing reaches the tracker until you say yes. | "plan card ENG-123 for the team"; "write the design doc for this ticket" |
 
 ## Using the skills
 
 ### Requirements
 
 - [Node.js](https://nodejs.org/) 22.20 or later, for `npx skills`.
+- `planning-cards` draws the diagrams of a plan to check them with the
+  [Mermaid CLI](https://github.com/mermaid-js/mermaid-cli), which it offers to install
+  the first time; without it, that check is skipped.
 - The three pull request skills act on GitHub through the
   [GitHub CLI](https://cli.github.com/), `gh`, signed in with `gh auth login` to an
   account that can read the repository and comment on it.
@@ -127,6 +131,9 @@ first, and once a day checks the stand-in for `gh` the evaluations use against G
 
 `claude plugin list` shows the plugin under the heading "Skills-directory plugins", and
 `claude plugin validate <repo-path>` checks its manifest.
+
+`tools/check.sh` needs Rust and Node at the versions `.tool-versions` names, which asdf
+resolves in the clone, and TypeScript, which `npm ci` at the root installs once.
 
 ### Adding a skill
 

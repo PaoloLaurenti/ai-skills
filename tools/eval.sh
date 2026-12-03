@@ -26,9 +26,16 @@ if ! cargo="$(cd "$repo" && asdf which cargo 2>/dev/null)"; then
     exit 1
 fi
 toolchain="$(dirname "$(dirname "$cargo")")"
+# The same holds for node, which runs the scripts a skill ships, such as the check
+# `planning-cards` makes of its plan.
+if ! node="$(cd "$repo" && asdf which node 2>/dev/null)"; then
+    echo "eval: asdf could not resolve node for this repo, so nothing was run." >&2
+    echo "The Node version comes from .tool-versions, which asdf has to have installed." >&2
+    exit 1
+fi
 # The sandbox Bash runs in cannot read the home, except the directories on PATH. rustc
 # loads its own library from lib/, so lib/ goes on PATH too, or nothing compiles.
-PATH="$toolchain/bin:$toolchain/lib:$PATH"
+PATH="$(dirname "$node"):$toolchain/bin:$toolchain/lib:$PATH"
 # What runs in place of `gh` and of Apple's `git`, in a directory git ignores here, put
 # first on PATH. Here rather than in the copy below, since the sandbox skips an executable
 # whose directory sits in a temporary one, or anywhere outside the home.
@@ -104,15 +111,20 @@ results="$repo/evals/results/$(date -u +%Y-%m-%dT%H-%M-%SZ)"
 # granted because a skill may dispatch a reviewer, as `addressing-pull-request-reviews`
 # does before publishing. Read and Edit are granted on the collected reviews under each
 # run's home, where `walking-through-and-reviewing-pull-requests` keeps the review it
-# builds, and Read, Edit and Write on the team's settings `writing-cards` notes there;
-# outside the workspace, a run refuses them otherwise. `find` and `jq` are granted
-# because `reviewing-pull-requests` names them, to look for the repo's docs and to read
-# what `gh` answers. --keep-temp leaves each run's directory under /private/tmp/e-*, its
-# workspace and trace included, since a grader's failure is explained only by reading
+# builds, Read, Edit and Write on the team's settings `writing-cards` notes there, and
+# on the settings and working files `planning-cards` keeps there; outside the
+# workspace, a run refuses them otherwise. `find` and `jq` are granted because
+# `reviewing-pull-requests` names them, to look for the repo's docs and to read what
+# `gh` answers, and `node`, `mkdir` and `rm` because `planning-cards` runs its check with
+# the first, makes the folder of its drawn diagrams with the second, and deletes its
+# working file with the third once the plan is published. Its diagrams are not drawn in
+# a run: Mermaid's tool drives Chrome, which the sandbox stops at launch. --keep-temp leaves each run's
+# directory under /private/tmp/e-*, its workspace and trace included, since a grader's failure is explained only by reading
 # what the run wrote, and a run cleaned up has to be paid for again; macOS clears it.
 run_home='//private/tmp/e-*/home'
 collected="$run_home/.local/state/reviews/**"
 settings="$run_home/.local/state/writing-cards/**"
+planning="$run_home/.local/state/planning-cards/**"
 claude plugin eval "$copy" \
     --output-dir "$results" \
     --report "$results/report.html" \
@@ -123,6 +135,6 @@ claude plugin eval "$copy" \
     --model opus \
     --judge-model sonnet \
     --max-cost-usd 16 \
-    --allow-tools Edit Write Agent 'Bash(cargo:*)' 'Bash(git:*)' 'Bash(gh:*)' 'Bash(find:*)' 'Bash(jq:*)' "Read(/$copy/**)" 'Read(//private/tmp/e-*/tmp/**)' "Read($collected)" "Edit($collected)" "Read($settings)" "Edit($settings)" "Write($settings)" \
+    --allow-tools Edit Write Agent 'Bash(cargo:*)' 'Bash(git:*)' 'Bash(gh:*)' 'Bash(find:*)' 'Bash(jq:*)' 'Bash(node:*)' 'Bash(mkdir:*)' 'Bash(rm:*)' "Read(/$copy/**)" 'Read(//private/tmp/e-*/tmp/**)' "Read($collected)" "Edit($collected)" "Read($settings)" "Edit($settings)" "Write($settings)" "Read($planning)" "Edit($planning)" "Write($planning)" \
     --tag "$skill" \
     "$@"

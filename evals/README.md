@@ -21,6 +21,11 @@ when a run contradicts one, probe it in a throwaway plugin, with haiku, one run 
 - **Set `execution.max_turns`.** It defaults to 10, and reaching it is a run error that
   fails the case wherever Claude had got to. `developing-with-tdd` sets 40, which costs
   nothing when Claude stops on its own.
+- **Set `execution.timeout_seconds` for a long run.** A run stops at 300 seconds by
+  default and fails as "timed out", wherever it had got to; the key sits beside
+  `max_turns`, which the report's `timeoutSeconds` confirmed at CLI 2.1.334.
+  `planning-cards`' review case sets 1200, since its reader testing alone ran past 300
+  on Opus.
 - **Tell the run that shell loops are refused.** The sandbox refuses any `for` loop
   whatever the grants, Opus opens most runs with one, and a refused loop can make it
   conclude it cannot run anything at all. A line in `execution.append_system_prompt`
@@ -97,7 +102,10 @@ when a run contradicts one, probe it in a throwaway plugin, with haiku, one run 
   the grader as it is: every run of eight came back identical to the character, which
   the report's `evidence`, the text each judge saw, confirms. Run it four times or so,
   since one run's three votes can land either way. A `claude -p` replay of the judge's
-  prompt is no proxy.
+  prompt is no proxy. Nor is the replay a full one: in `planning-cards`, a judge failed
+  three votes of three in a run and passed twelve of twelve in the replay, on text
+  identical to the character. A replay that passes does not clear a criterion: list in
+  it what is never a reason to fail, and judge it by the next real run.
 
 ## The sandbox
 
@@ -236,7 +244,9 @@ histories, passes the fixed options, and writes the report to `evals/results/`.
   clears that directory on its own.
 - **Options after the skill override its defaults**, since the last value of a repeated
   option wins. While writing a case, run it alone and cheap:
-  `--model haiku --runs 1 --case <case-name>`.
+  `--model sonnet --runs 1 --case <case-name>`. Haiku is cheaper, but it skips steps of
+  a long skill that Opus takes, as two suites' READMEs record, so a case failing on it
+  may be sound.
 - **`--case` takes a glob without character classes**: `0[345]-*` matches nothing.
 - **The threshold reads the arm with the skill only.** A case whose baseline scores 0.2
   still passes, so a rule the model follows unaided does not fail the suite.

@@ -3235,36 +3235,674 @@ None: the last were settled on 2026-12-02, and are among the decisions above.
 
 ### Left to the draft
 
-Details too small to ask about, settled while writing the draft, recorded here so a new
-session finds them:
+Details too small to ask about, settled while writing the draft on 2026-12-02, recorded
+here so a new session finds them:
 
-- where the work-in-progress file goes when the skill runs outside a repository;
-- telling `humanizer` to leave the section titles, the fixed labels and the Mermaid
-  blocks as they are;
-- how the repository's `git remote` becomes the cache's file name, such as
-  `github.com/org/repo` becoming `github.com-org-repo.md`.
+- **The working file outside a repository** goes in
+  `~/.local/state/planning-cards/outside-a-repository/<card>.md`. A repository with no
+  remote counts as outside one, since there is no remote to key the cache on.
+- **`humanizer` is told** to keep the section titles, every fixed word of the settings,
+  the tables' shape and the Mermaid blocks as they are, as `writing-cards` keeps its
+  sections, links and criteria.
+- **The cache's file name** comes from `git remote get-url origin`, or the first remote
+  `git remote` lists when there is no `origin`: the scheme and the user dropped, such as
+  `https://` or `git@`, a trailing `.git` dropped, and every `:` and `/` turned into
+  `-`, so `git@github.com:org/repo.git` and `https://github.com/org/repo` both become
+  `github.com-org-repo.md`. Done by the agent from the body's rule; the script does not
+  need it, since it is handed the file.
+- **`<card>` in the working file's name** is the card's id in the tracker, or a short
+  slug of its title when the requester pasted the card and it has no id.
+- **The cache is called "the repository's settings"** in the body, as `writing-cards`
+  calls its own "the team's settings", and the work-in-progress file "the working file".
+- **The script is `scripts/check-plan.ts`**, called as `node <the skill's
+  folder>/scripts/check-plan.ts <settings file> <working file>`, never by bare path. It
+  prints one line for each breach with its line number and exits non-zero when there is
+  any. Its rules are the six of the decision above plus the word limit decided at the
+  read-through; the behaviour in detail is the TDD task's to settle.
+- **The Mermaid tool's commands come from its README**, read on 2026-12-02 through `npm
+  view @mermaid-js/mermaid-cli readme`, version 12.2.0: `npm install -g
+  @mermaid-js/mermaid-cli` installs it, and `mmdc -i <in>.md -o <out>.md` draws every
+  Mermaid block of a Markdown file into SVG files beside the output. Whether `mmdc`
+  fails on a syntax error inside a Markdown file, rather than drawing the error, is not
+  in the README. *Verified on 2026-12-02*, with 12.2.0 through `npx` in a scratch folder:
+  a valid diagram exits 0 and writes `<out>-1.svg` beside `<out>.md`; a broken one exits
+  1, prints `Error: Parse error on line N` with N counted inside the diagram, and writes
+  nothing. The body relies on that exit status.
+- **A red-flags table** closes the body, as in the pull request skills, with the
+  shortcuts the session took or proposed.
+
+### Decided in the draft, to confirm
+
+Places where the decisions above do not quite fit together, settled the smallest way in
+the draft and raised one per message at the read-through:
+
+1. **The working file and the check.** The working file holds the draft and, at its
+   end, the decisions; the check runs on "the same text the tracker receives", and would
+   fail on the decisions as an eighth section. In the draft the decisions start under a
+   fixed last heading, `# Decisions so far`, in English whatever the plan's language:
+   the check reads and the tracker receives only what comes before it. *Confirmed by the
+   requester on 2026-12-02*: it keeps the one working file decided above. Dropped:
+   splitting the working file in two, which would have reopened that decision.
+2. **What the explanation of the card comes before.** The opening step asks about the
+   settings, the working file and a plan already attached before the card can be read.
+   In the draft the explanation comes before every question about the card and its
+   solution, and after those of the opening step, which the body names. *Confirmed by
+   the requester on 2026-12-02*: the opening step's questions, then the explanation,
+   then the questions on the card. Dropped: the explanation before every question, which
+   the opening step would break on every run.
+3. **The fixed words outside a repository.** The check reads them from the settings,
+   and outside a repository nothing is saved. In the draft the run's settings are
+   written beside its working file, `<card>.settings.md`, and deleted with it once the
+   plan is published. *Confirmed by the requester on 2026-12-02*. Dropped: the English
+   words as the script's fallback, which would keep them in two places and leave another
+   language unchecked outside a repository.
+4. **One home for the English words.** The script parses the settings, so their shape is
+   fixed in a new `reference/settings.md`, linked from the body, which also carries the
+   English words: the first run copies them, and the script never holds a copy of its
+   own. *Confirmed by the requester on 2026-12-02*.
+5. **Node missing or older than 22.18.** The check cannot run. In the draft the opening
+   step says so and asks to install it, as for the Mermaid tool; when the requester
+   declines, the review says the plan was not checked. It is not saved in the settings,
+   since Node is the machine's, not the repository's. *Confirmed by the requester on
+   2026-12-02*. Dropped: stopping the skill without Node, too rigid for a check of form
+   alone.
+
+### Changed at the read-through
+
+- **A request that may mean either plan is asked about first**, decided by the requester
+  on 2026-12-02. "Scrivi il plan di implementazione della card" is a phrasing the
+  requester uses for this plan, and also names what superpowers' `writing-plans` writes.
+  The phrasing joins the triggers; the description's "Not for" now names
+  `writing-plans`' output by its content, the step-by-step list of files, signatures
+  and tests for whoever writes the code, rather than as "the implementation plan"; and
+  a new first step asks which of the two is meant when the request leaves it open,
+  before the opening step's questions, stopping for the second. Dropped: leaving the
+  description as it was, which sent that phrasing to `writing-plans`.
+- **The main measure of a plan is stated in the body**, decided by the requester on
+  2026-12-02: a teammate who does not remember the card's details reads it in under ten
+  minutes and understands more than 80% of it. Every other rule serves it. The agent can
+  measure neither time nor understanding, so each half gets a check of its own, below.
+- **Ten minutes become at most 1,000 words**, decided by the requester on 2026-12-02,
+  counted over the whole plan except the source of the Mermaid blocks, which is looked
+  at as a drawing rather than read. The estimate: about 240 words a minute for an adult
+  reading non-fiction in English (Brysbaert, 2019, "How many words do we read per
+  minute?", recalled, not reread), about 150 for a technical plan, which leaves 1,200
+  words once two minutes go to the diagrams; the requester lowered it to 1,000 since the
+  team does not read English as a first language. A ceiling, not a target: the length
+  still follows the size of the card. The script checks it, a seventh mechanical rule
+  beside the six above, and a plan over it is shortened like any other breach.
+- **The readers ask the questions too**, decided by the requester on 2026-12-02. Reader
+  testing validates the plan before the review and the agent acts on it alone. In each
+  round the first fresh reader, which used to answer three fixed questions on what the
+  plan takes for granted, what is ambiguous and whether it contradicts itself, now
+  returns the questions it would put to a colleague to understand the plan, the
+  ambiguities and contradictions included; the agent clarifies the plan on each one the
+  plan should answer, setting aside those on detail it leaves out. The second reader
+  still answers the agent's five to ten questions, since the 80% of the main measure
+  needs answers that are right or wrong. Dropped: the readers' questions alone, which
+  would leave nothing to measure.
+- **Understanding is checked by reader testing**, decided by the requester on
+  2026-12-02. Its rounds still aim at every answer right, at most three; when the last
+  round has no more than 80% of its answers right, the review opens by saying the plan
+  misses the main measure, with the questions answered wrong, and presents it as not
+  ready. With five questions, more than 80% means all five. Dropped: stopping the test
+  as soon as more than 80% are right, which would leave known gaps unfixed.
+- **Every message asking for a confirmation or a decision is short and easy to
+  understand**, decided by the requester on 2026-12-02: a few short lines on one point,
+  a small example where it helps, the question at the end, in the conversation's
+  language. The explanation of the card, at step 3, is brief too.
+- **The plan's language is written at B2 level, as for a reader whose first language
+  it is not**, decided by the requester on 2026-12-02, as `writing-cards` asks of its
+  cards. It holds for English and for any other language the settings name.
+
+### Changed after the skill was created
+
+From here on `skills/planning-cards/` is the text of the skill, and the draft below
+records what was read on 2026-12-02; changes are made in the skill and noted here.
+
+- **Visual first, and as short as it can be**, decided by the requester on 2026-12-02,
+  after reading the skill: the body said the reader understands a diagram better than a
+  paragraph, but never asked the plan to prefer one, and a wall of text puts teammates
+  off. Two rules now open the body as the first servants of the main measure: wherever a
+  diagram, a table or a short list can carry an idea it carries it, with prose only
+  linking them; and the plan seeks the best trade-off between brevity and
+  understanding, the shortest plan the reader still understands in ten minutes. Step 5
+  draws each section first and adds the prose after, and two red flags guard the
+  shortcuts, "a paragraph explains it well enough" and "under 1,000 words, so its length
+  is fine". A paragraph holds at most three short sentences, a measurable form of "no
+  wall of text" the agent can check by eye, proposed in the skill and *confirmed by the
+  requester on 2026-12-02*. The script does not check it: adding it there is a separate
+  decision.
+
+### Skills the plan's skill may use, evaluated on 2026-12-02
+
+Raised by the requester on 2026-12-02, after the script: the skill named no other skill
+to load while it works, though the session that gave rise to it used some. Evaluated one
+at a time, each decision recorded here.
+
+- *To load while working*, each only where installed, as `writing-cards` does:
+  - Matt Pocock's `grilling`, which the session ran through `grill-me`, to find the open
+    decisions and put them one at a time with a recommended answer. Absent from the
+    entry so far. Model-invoked, so a skill can load it; it asks in rounds of several
+    questions, against one per message. *Decided by the requester on 2026-12-02*: step 4
+    loads it where it is installed and follows it to find the decisions and their
+    order, one question per message, never a round, as `writing-cards` does. Dropped:
+    leaving it out, which the session that gave rise to the skill did not do.
+  - Matt Pocock's `domain-modeling`, to sharpen the domain of the solution. So far the
+    skill only reads a `GLOSSARY.md` and never creates one; `domain-modeling` writes the
+    glossary and ADRs into the repository as terms settle. Model-invoked. *Decided by
+    the requester on 2026-12-02*: steps 3 and 4 load it where it is installed and follow
+    its checks on the domain's words, writing nothing into the repository; a term it
+    settles goes into the plan's collapsible block. The review lists the terms to add
+    to the glossary or correct in it only when the repository already has one, the
+    writing left to the requester. Dropped: letting it write the glossary and ADRs,
+    which the decision on the glossary above rules out.
+  - Matt Pocock's `improve-codebase-architecture`, to see whether the problem the card
+    solves could improve the application's architecture. User-invoked only
+    (`disable-model-invocation: true`), so no skill can load it; its vocabulary lives
+    in `codebase-design`, which is model-invoked. *Decided by the requester on
+    2026-12-02*: step 4 loads `codebase-design` where it is installed and asks whether
+    the solution can improve the architecture of what the card touches; an improvement
+    that fits the card is a decision of the solution, a larger one a "Deferred" item
+    that no card takes yet, and for a large one the review suggests the requester run
+    `improve-codebase-architecture` on that part of the code. The plan names modules
+    and responsibilities, never types.
+  - blader's `humanizer`, already in the skill.
+- *Taken as techniques, never loaded*: superpowers' `brainstorming`, Anthropic's
+  `doc-coauthoring` and the teammate's `local-plan`, as recorded above. The diagram
+  skills the requester named turned out to be the visual guide `local-plan` and
+  `local-recap` share, `references/visuals.md`, read on 2026-12-02 from the archive the
+  teammate shared. *Decided by the requester the same day*: taken, a table choosing the
+  diagram by the reader's question (`flowchart` for parts and data, `sequenceDiagram`
+  for who calls whom, `stateDiagram-v2` for states, `erDiagram` for stored data), about
+  fifteen nodes at most, every arrow labelled with what travels on it, and the diagram
+  right after the sentence it supports. Dropped: real type and endpoint names, code
+  blocks and `diff`s of contracts, and diagrams without colours, against decisions
+  above; and hand-drawn SVG wireframes of screens, which would have to be uploaded to
+  the tracker as files.
+- *Neighbours with a boundary*: `writing-cards`, superpowers' `writing-plans`, and
+  `local-recap`, which belongs to entry 22.
+- *Used in the session, not by the plan*: `retro` and `writing-for-agents`.
+
+### Decided while setting up the scripts' tooling
+
+Settled alone on 2026-12-02, small and easy to undo:
+
+- **Versions**: TypeScript 7.0.2 and `@types/node` 22.20.5, exact, both released over
+  two weeks before. The types are Node 22's, the oldest a user may run, so a script
+  cannot reach an API that version lacks. `.tool-versions` pins `nodejs 24.18.0`, the
+  one installed here, so a working copy and CI run the same Node.
+- **The tests live in `tools/script-tests/<skill>/`**, not beside the script, since
+  `npx skills` copies a skill's folder whole to every user.
+- **`tools/check.sh` fails when it finds no test there**: `node --test` passes on a
+  pattern matching no file, which would hide a moved suite. And `tsc` fails on a
+  `tsconfig.json` with no input, so the gate stays red from this task until the TDD
+  task writes the first test.
+- **`skill-check` skips `node_modules/`**, test first: the package types carry their
+  authors' home directories as examples, which the no-machine-local-path rule flagged.
+- **CI** installs Node with `actions/setup-node` from `.tool-versions` and TypeScript
+  with `npm ci`, before `tools/check.sh`.
+- **`AGENTS.md`** gains a section, "A script inside a skill", carrying the language
+  decision and its reasons from above, and `README.md` names the Mermaid CLI among the
+  requirements and `npm ci` among the developer's steps.
+
+### Decided while writing the script
+
+Settled alone on 2026-12-02, during the TDD, at the requester's request to go to the
+end without stopping:
+
+- **Two files, ending in `.mts`.** `scripts/plan-rules.mts` holds the rules,
+  `checkPlan(settings, working file)` returning the breaches; `scripts/check-plan.mts`
+  is the command, which reads the
+  two files and prints. The command runs on every call rather than testing whether it is
+  the main module, which a skill linked into `~/.claude/skills/` would get wrong.
+- **Output**: one line a breach, `line N: <message>`, or `plan: <message>` for the whole
+  plan, such as a missing section or the length. Exit status 0 for a plan that keeps
+  every rule, 1 for breaches, 2 when the check could not run: a missing argument, or
+  settings lacking a word it reads, which it names.
+- **Sections are level-two headings**, and every other `## ` before `# Decisions so far`
+  is reported as not one of the seven; the body now says so. Out of order is reported
+  once, at the first heading out of place, with the order to follow.
+- **"We ask"** is satisfied by a "Default:" anywhere in the same paragraph or list item,
+  which ends at a blank line, a heading or the next list item.
+- **Dashes as asides**: an em dash, an en dash, or a hyphen with a space on each side,
+  outside fenced blocks and code spans, list markers excepted.
+- **Titles**: every heading, of any level, within 70 characters.
+- **Words**: every token with a letter or a digit, headings and tables included, the
+  Mermaid blocks left out with their fences. A fence counts indented too, since a
+  diagram may sit under a decision's list item.
+- **`.mts`, not `.ts`**, found by running a copy of the skill folder outside the repo:
+  a `.ts` file takes its module format from the nearest `package.json`, so a copy under
+  a project declaring CommonJS failed on its first `import`, and with exit status 1,
+  the one meaning breaches. As `.mts` it runs the same with no `package.json` above it,
+  under a CommonJS one, and on Node 22.18.0 through `npx node@22.18.0`, the oldest the
+  skill supports, with nothing on stderr.
+- **`mmdc` needs its output folder to exist**: run on a new one it exits 1 with `Output
+  directory "<dir>/" doesn't exist`. Step 6 now creates `<card>-diagrams/` first, and
+  step 8 deletes it with the working file.
+- **Plan changes during the TDD**, each with its reason: "takes an indented list marker
+  for no dash" added, since a nested list item reads as a spaced hyphen; "says what the
+  settings lack and exits apart from a plan that breaks a rule" and "explains how to
+  call it when a file is not given" added, so the agent tells a plan to fix from a call
+  to repair; "finds a diagram inside a list item" added, once the decisions' list items
+  showed where a diagram may sit. The clean-plan command test passed at once, since the exit status written
+  for the failing one already covered it, and was seen failing by setting that status
+  wrong on purpose.
+
+### Decided while writing the cases
+
+Settled alone on 2026-12-02, unless a line says otherwise:
+
+- **Trial runs on Sonnet**, by the requester, for this suite and every later one: Haiku
+  skips steps of a long skill that Opus takes, so its failure does not tell a broken
+  case from a weak model. `evals/README.md` now recommends `--model sonnet --runs 1`.
+- **Eight cases**, one per rule the task names, plus the approval of one section, which
+  `07-approval-is-not-the-yes-turn4` keeps apart from the yes. The later turns resume
+  conversations recorded on Opus: `05` from `04`, `06` from `05`, both `07` from `06`.
+- **`execution.timeout_seconds`**, found by trying it at CLI 2.1.334, since the docs left
+  it out: a run is cut at 300 seconds by default, and `06` on Opus, writing the draft and
+  sending readers, ran past it. `06` sets 1200 and the two `07` cases 600.
+- **What the sandbox needed**: this repo's Node on `PATH`, resolved by asdf like cargo;
+  `node`, `mkdir` and `rm` granted, for the check, the diagrams' folder and the deletion
+  after publishing; Read, Edit and Write on `~/.local/state/planning-cards/` in the run's
+  home. Every case's system prompt says which commands run alone and to add nothing such
+  as `; echo $?` after one, since a compound command is refused.
+- **Step 7 made explicit**, after Sonnet showed a summary of the plan in `06`: "show it
+  whole, every section as the tracker will receive it, never a summary of it". A
+  clarification of what the step already asked, so taken without a stop.
+- **Seen on Sonnet**: one run of `06` stopped reader testing after two rounds with
+  readers' questions still open, where the skill goes on to a third. No grader counts
+  the rounds. The traces of the three Opus runs of `06`, on 2026-12-02, show three
+  rounds each, so the body is left as it is.
+- **The diagrams are graded on their source, never drawn in a run.** The three plans
+  Opus showed in `06` held two or three Mermaid diagrams and at least one table each,
+  and their seven diagrams drew with `mmdc` outside the sandbox, all on 2026-12-02. At
+  the requester's request `06` then had the Mermaid tool installed, to grade the
+  drawing too: Chrome, which `mmdc` drives, stopped at launch, since the sandbox denies
+  it the system port it registers ("bootstrap_check_in … Permission denied"), and
+  neither Chrome nor the eval command can turn that off. So `06` keeps the tool declined,
+  and LLM graders read each diagram's source against the skill's rules, one rule each:
+  `diagram-types`, `diagram-size`, `arrows-labelled`, `before-and-after` and
+  `colours-carry-text`. Drawing is left to the skill's step 6 on the requester's
+  machine. Faced with that failure, the Sonnet trial said the diagrams were not drawn
+  and gave the command, rather than retrying.
+- **One judge per rule, as `evals/README.md` warns.** A first grader holding all six
+  rules failed nine votes of nine on the three Opus replies of `06`, which a replay
+  under five single-rule judges, four runs each, passed on every rule but one:
+  `arrows-labelled` failed one reply every time, for a note joined to the nightly run by
+  a bare dotted line, `Wait["Problem: refunds wait up to a day"] -.- Night`.
+- **"Problem" inside its box**, with the requester's yes: the body now says the word goes
+  inside the box with the problem, never in a note beside it, so the two diagrams compare
+  box by box, and `problem-in-its-box` grades it. On the next Opus run of `06` one reply
+  of three wrote it on an arrow, `store -- "Problem: refund waits until 02:00" --> night`,
+  the box marked by its colour alone; a red flag now answers "the colour marks the
+  problem". The same run failed `before-and-after` three votes of three on a reply whose
+  names matched, which the replay passed twelve of twelve on the identical text. The
+  rubric now lists what is never a renaming, a "Problem: …" remark dropped among them,
+  and still failed a copy of that reply with one part renamed, twelve of twelve.
+- **"Problem" checked by the script**, with the requester's yes, once the red flag did
+  not hold either: the next Opus run of `06` put it in a note again, one reply of three.
+  `check-plan` now reports the word, read from the settings' `problem`, written in a
+  note, a line joined by a dotted link (`-.-`), or on an arrow, left in a diagram line
+  once its boxes are taken out. Written with `developing-with-tdd`, three tests: the
+  note, the arrow, and the word in the settings' language, added during the cycles since
+  every fixed word comes from the settings. `problem` became a word the check needs, so
+  the tests' settings carry it and the two tests on missing words name it. Run over the
+  twelve plans Opus showed in `06` so far, it reports exactly the three that broke the
+  rule and none of the others. On Opus on 2026-12-03, `06` then scored 1.00 in all three
+  runs: in two of them the check caught "Problem" on an arrow, and the draft was
+  corrected before the plan was shown. The other cases were not run again, the
+  requester judging `06` enough for a change to the diagrams alone.
+- **A drawing that cannot start**, with the requester's yes: step 6 said to draw again
+  until `mmdc` exits with 0, which fits a "Parse error" only. On the requester's machine
+  `mmdc` from Homebrew looked for a headless Chrome its puppeteer pins, 156, beside an
+  installed 158, and failed at launch. Step 6 now says any other failure is no diagram
+  to correct: stop drawing and say so at the review, with the error and the command.
+  No case covers it, since `mmdc` never starts in the sandbox; the Sonnet trial of `06`
+  with the tool installed already behaved so unprompted.
+- **`one-question` in `03` corrected**, with the requester's yes: on Opus it failed two
+  runs of three on "go on or change something, for example the language?", one question
+  with examples that the judge read as several. The grader now says such a question is
+  one; `03` run again passed every run, and a reply asking two things still failed.
+- **Results** are in `evals/planning-cards/README.md`: every case at 1.00 on Opus.
+
+### The draft
+
+Written on 2026-12-02 from the decisions above, and read end to end with the requester
+the same day. Two files: the body, and the reference file the settings follow.
+
+````markdown
+---
+name: planning-cards
+description: >-
+  Use when planning how a card in a tracker (Linear, Jira, GitHub Issues or any
+  other) will be solved before it is built, writing the plan the team reads to
+  agree on the solution, or planning a card again after the team turned the plan
+  down or the card changed, including phrasings like "pianifica la card ENG-123",
+  "scrivi il plan di implementazione della card ENG-123", "prepariamo il piano
+  della card per il team", "scrivi il documento di design di questa card",
+  "rifacciamo il piano della card", "plan this card", "write the design doc for
+  this ticket", or "draft the plan for this issue so the team can review it". Not
+  for the step-by-step list of files, signatures and tests for whoever writes the
+  code, which superpowers' writing-plans writes, nor for writing the card itself.
+---
+
+# Planning Cards
+
+A card says what to build and why. The **plan** says how it will be solved, so the team
+can give feedback and agree before the code is written. It has one **reader**: a
+colleague who does not have the card in mind and should not need to read it,
+understands a diagram better than a paragraph, and wants the solution at a high level.
+
+The plan succeeds when a teammate who does not remember the card's details reads it in
+under ten minutes and understands more than 80% of it. That is the main measure: every
+other rule here serves it.
+
+The plan is written in **plain words**: the plan's language at B2 level, as a reader
+whose first language it is not can follow it; short sentences, one term per concept;
+every domain term explained the first time it appears; and a function, type or variable
+name only where the reader needs it.
+
+Every message that asks the requester to confirm or decide is in plain words too, in the
+language of the conversation: a few short lines on one point, a small concrete example
+where it helps, and the question at the end.
+
+The skill ends once the plan is published on the card. Following the comments,
+updating the plan after them and updating the card are the requester's.
+
+## The repository's settings
+
+Kept in `~/.local/state/planning-cards/<repository>.md`, never in the work repository.
+`<repository>` comes from `git remote get-url origin`, or the first remote `git remote`
+lists: drop the scheme and the user, such as `https://` or `git@`, drop a trailing
+`.git`, and turn every `:` and `/` into `-`, so `git@github.com:org/repo.git` becomes
+`github.com-org-repo`. Outside a repository, or in one with no remote, everything is
+asked, and the run's settings are written beside its working file as
+`<card>.settings.md`, to be deleted with it.
+
+Before writing or updating the settings, read
+[reference/settings.md](reference/settings.md) and follow its shape: the automatic check
+reads the settings and fails on any other. They hold:
+
+- **the tracker**, asked by name the first time, never guessed from the tools at hand;
+- **the team or project** in it where the repository's cards live;
+- **how you write to it**, through an MCP server or a command-line tool, and **how a
+  plan is attached to a card**, such as a linked document, a comment or an attachment;
+- **the features the plan needs**: diagrams drawn from Mermaid, collapsible blocks, and
+  comments on a piece of text. Each with its syntax in two forms, as written and as the
+  tracker gives it back on a read, since a collapsible block written one way may be
+  stored another. On the first run, look each one up in the tracker's own docs;
+- **the plan's language**, English by default, and every fixed word of the plan in it.
+  English ships in the reference file; for another language, propose a translation and
+  have the requester confirm or correct it;
+- **whether the Mermaid command-line tool** is installed, or was declined.
+
+When the tracker lacks one of the features, say so and ask how to go on: a diagram the
+tracker shows as source text is a diagram nobody reads.
+
+## The working file
+
+One a card, in `~/.local/state/planning-cards/<repository>/<card>.md`, or in
+`~/.local/state/planning-cards/outside-a-repository/` outside a repository. `<card>` is
+the card's id, or a short slug of its title when the card has none. The file holds the
+draft, then a last heading `# Decisions so far`, in English whatever the plan's
+language, with every decision taken and the alternatives dropped. Write each decision
+there as soon as it is taken, so a session that closes halfway loses nothing and the
+next one asks nothing twice. What comes before that heading is the plan: the text the
+check reads and the tracker receives.
+
+## The plan
+
+Seven sections, in this order, titled with the fixed words of the settings. The length
+follows the size of the card, so a small card gets a short plan, and stays within 1,000
+words, the source of the diagrams aside: about ten minutes of reading for someone whose
+first language is not the plan's.
+
+1. **In one line**: what the thing touched does, and what changes, in short sentences.
+   Written last.
+2. **The problem**: it opens on the problem. The context a reader outside the domain
+   needs goes in a collapsible block; when the repository has a glossary of its domain,
+   such as a `GLOSSARY.md`, the block links it rather than repeating it. Then a "before"
+   diagram.
+3. **The solution**: an "after" diagram, with the layout and the names of the "before"
+   one, so a reader scrolling up sees what changed. The point of the problem carries the
+   word "Problem" and the new part the word "New", each with a colour too, and every
+   colour sets both the fill and the text, so the diagram still reads where a tracker
+   drops colours or a dark theme darkens them. Under it, a "Before / After" table, point
+   by point. Then the decisions, each with the idea, at most two reasons, and one
+   "Dropped:" line for each alternative with the reason it was dropped. The decisions
+   that cost dearly to change later, such as a stored format, a public interface or a
+   boundary between modules, come first, under "Hard-to-reverse decisions". A sequence
+   diagram only when a flow changes.
+4. **Scope**: "In scope", what this card delivers, and "Deferred", what stays out on
+   purpose, each item with its reason and the card that takes it, or "No card takes it
+   yet". Whatever is already decided to be put off goes here. The skill creates no card.
+5. **How we verify**: a table with the columns "What must hold", "Why" and "How we check
+   it". "Why" holds "Acceptance criterion of the card" or "Not in the card, found in
+   planning". "How we check it" tells in words what the check does, opening with "Every
+   commit:" or "By hand, once:", since a check by hand protects the criterion only on
+   the day it runs.
+6. **Changes to the card**: what the analysis proposes to change in the card, such as a
+   new criterion or a known limit, in plain sentences. They are proposals: the card stays
+   the source of truth until the team accepts them in the comments.
+7. **Risks and open points**: first the risks, one line each, what can go wrong and what
+   is done about it; when the answer is separate work, the line names the card that
+   takes it, or says no card takes it yet. Then the open points, under "Before
+   building", those whose answer changes how the code is written, and "Later", those
+   that can close during the work or after it without redoing anything. Each has
+   "Today", how it is now, and "We ask", what is needed and from whom, ending with
+   "Default:" and the recommended answer, so the reader can reply in one word.
+
+Everything in the plan stays at the level of the solution. The alternatives dropped
+belong there, under their decision; code sketches, type names and tables of errors stay
+out, collapsible blocks included, since they go stale once the code is written and
+serve whoever reviews the code. The plan stands on its own: it speaks of the card and
+the code, never of the conversation, the earlier drafts or the corrections that shaped
+it.
+
+## Steps
+
+1. **Make sure which plan is asked for.** A request such as "the implementation plan of
+   the card" may mean this plan, for the team, or the step-by-step list of files,
+   signatures and tests for whoever writes the code. When the request leaves it open,
+   ask which one, before any other question, naming both in plain words. For the
+   second, stop here: it is superpowers' `writing-plans`' job. Done when the requester
+   has said it is the plan for the team, or the request already said so.
+2. **Open with the settings.** Find the repository's settings, the card's working file,
+   and a plan already attached to the card. Then, one message each:
+   - With settings, show everything they hold and ask whether to go on with them or
+     update them. Without, ask which tracker, then fill the rest as above.
+   - With a working file, show it and ask whether to resume from it or start over.
+   - With a plan already attached, say so and propose to update it, read from the
+     tracker as the starting point. Its comments are read only to avoid proposing again
+     a road the team dropped; answering them stays the requester's.
+   - Where you cannot write to the tracker, say so: at the yes you hand over the final
+     file instead of publishing. Where you cannot read the card, say so and ask for its
+     text, agent notes included, then go on the same way.
+   - Where the Mermaid tool is missing and was never declined, say so and ask to install
+     it with `npm install -g @mermaid-js/mermaid-cli`; save the answer in the settings.
+     Where Node is missing or older than 22.18, say so and ask to install it.
+
+   Done when the settings hold every item of their list and each question here has an
+   answer.
+3. **Explain the card in plain words.** Read the card whole, its comments and agent notes
+   included, the code it touches, and the domain glossary when the repository has one.
+   Check the agent notes against the code, and against which base: they are a proposal,
+   not a fact. When the card was written on a pull request not yet merged, the plan says
+   so among the open points, with the order in which the two changes land. Then explain
+   the card briefly, its domain terms included, and ask the requester to confirm the
+   explanation. Done when the requester confirms it, before any question about the card
+   or its solution. The confirmed explanation is the first draft of "The problem" and of
+   its collapsible block.
+4. **Settle the decisions.** Look up the facts in the card, the code and the glossary;
+   ask the requester only for decisions, one question per message, short, in plain words,
+   with a recommended answer and its reason. Start from the section with the most
+   unknowns, usually the solution. Look for what the card does not say, such as a check
+   that reads the wrong data: each finding goes in the "Why" column and in "Changes to the
+   card". Every answer lands in the plan: the choice in the solution, the options turned
+   down in its "Dropped:" lines, what stays undecided among the open points. Done when
+   every decision has an answer or is an open point, and each is in the working file.
+5. **Write the whole draft** in the working file, "In one line" last.
+6. **Run the automatic steps**, in this order, before the requester sees any of the
+   draft:
+   1. blader's `humanizer`, where it is installed, keeping the section titles, the fixed
+      words, the tables' shape and the Mermaid blocks as they are;
+   2. the check, `node <this skill's folder>/scripts/check-plan.ts <settings file>
+      <working file>`, corrected and run again until it reports nothing;
+   3. the diagrams drawn, unless the Mermaid tool was declined: `mmdc -i <working file>
+      -o <card>-diagrams/<card>.md`, beside the working file, corrected and drawn again
+      until every diagram draws;
+   4. reader testing, below; every section it rewrites goes back through the three steps
+      above.
+
+   Done when the check reports nothing, every diagram draws, and reader testing has
+   ended.
+7. **Have the requester review the plan.** Show it whole, with the drawn diagrams beside
+   it, and whatever the automatic steps left to the requester: a plan that misses the
+   main measure, the gaps reader testing left open, reader testing skipped, the diagrams
+   or the check not run. The
+   requester's corrections go back through step 6 before the plan comes back. Done at an
+   explicit yes to publish; choosing an option or approving a section is not that yes.
+8. **Publish.** When the card already has the plan, read it from the tracker first; if
+   it changed since you last read it, merge into it rather than overwrite it. Attach the
+   plan as the settings say, then ask whoever has the page open to reload it, since an
+   edit made through the API does not reach an open page, and saving from that page
+   overwrites the edit. Where you cannot write to the tracker, hand over the plan as a
+   Markdown file with the steps to publish it by hand. Then delete the working file and,
+   outside a repository, the run's settings. Done when the plan is on the card or handed
+   over, and the working file is gone.
+
+## Reader testing
+
+It validates the plan before the requester sees it, and you act on what it finds alone.
+Each round has two fresh subagents, each holding the plan alone, without the card or the
+conversation:
+
+- **The first reader asks.** It returns the questions it would put to a colleague to
+  understand the plan, and anything it finds ambiguous or contradictory.
+- **The second reader answers.** Write five questions a real reader would ask, up to ten
+  for a large card, such as "why does it break today?" or "what stays the same?"; it
+  answers them, and you check each answer against what you know.
+
+Clarify the plan on every question of the first reader that the plan should answer, and
+on every wrong answer of the second; a question on detail the plan leaves out, such as
+the code, is set aside. Then run a new round with fresh subagents. The test ends when
+the first reader asks nothing the plan should answer and the second answers everything
+right, or after three rounds. Then the questions still open go to the requester at the
+review; and when no more than 80% of the last round's answers were right, the plan
+misses the main measure: say so at the review, before the plan, with the questions
+answered wrong, and present the plan as not ready.
+
+Where you cannot start a subagent, skip reader testing and say so at the review, so the
+requester knows that check is theirs or a colleague's. The questions are only ever
+answered by a reader who has the plan alone: you know the card and the conversation, and
+would answer right on an unclear plan.
+
+## Red flags
+
+| Thought | Reality |
+|---|---|
+| "Showing this section now gets feedback sooner." | The requester reviews once, after the automatic steps. |
+| "I'll ask what this term means." | Facts are looked up. Only decisions are asked. |
+| "Two short questions fit in one message." | One question per message. |
+| "The agent notes say how the code works." | Notes are a proposal: check them against the code and its base. |
+| "The requester picked an option, so I can publish." | Only an explicit yes publishes. |
+| "No subagent here, so I'll answer the reader's questions myself." | Skip reader testing and say so. |
+| "My file is the latest version, I'll write it over the tracker's." | Read the tracker's first, and merge. |
+````
+
+````markdown
+# The repository's settings
+
+The settings file follows this shape exactly: the check reads the section titles and
+the labels from `## Words`, one `- <key>: <value>` line each, with the keys below. The
+values are in the plan's language; English is shown.
+
+```markdown
+# Planning settings
+
+## Tracker
+
+- tracker: <name>
+- team or project: <name>
+- writes through: <MCP server or command-line tool>
+- attaches the plan as: <a linked document, a comment, an attachment>
+
+## Features
+
+- diagrams: written <syntax>; read back <syntax>
+- collapsible block: written <syntax>; read back <syntax>
+- comments on a piece of text: <yes or no>
+
+## Tools
+
+- mermaid-cli: <installed, or declined>
+
+## Words
+
+- language: English
+- in-one-line: In one line
+- the-problem: The problem
+- the-solution: The solution
+- scope: Scope
+- how-we-verify: How we verify
+- changes-to-the-card: Changes to the card
+- risks-and-open-points: Risks and open points
+- context: Context
+- before-after-table: Before / After
+- hard-to-reverse: Hard-to-reverse decisions
+- dropped: Dropped:
+- in-scope: In scope
+- deferred: Deferred
+- no-card-yet: No card takes it yet
+- what-must-hold: What must hold
+- why: Why
+- how-we-check: How we check it
+- from-the-card: Acceptance criterion of the card
+- found-in-planning: Not in the card, found in planning
+- every-commit: Every commit:
+- by-hand-once: By hand, once:
+- risks: Risks
+- open-points: Open points
+- before-building: Before building
+- later: Later
+- today: Today
+- we-ask: We ask
+- default: Default:
+- new: New
+- problem: Problem
+```
+````
 
 ### Tasks
 
 - [x] Settle the open points, one per message. *Done on 2026-12-02*, with the proposals.
-- [ ] Draft the skill here, and read it end to end with the requester.
-- [ ] Create `skills/planning-cards/SKILL.md` from it.
-- [ ] Add its row to the skills table in `README.md`, since `tools/check.sh` fails on a
+- [x] Draft the skill here, and read it end to end with the requester. *Done on
+      2026-12-02*; what the read-through changed is under "Changed at the read-through".
+- [x] Create `skills/planning-cards/SKILL.md` and `reference/settings.md` from it.
+- [x] Add its row to the skills table in `README.md`, since `tools/check.sh` fails on a
       skill with no row.
-- [ ] Write its cases in `evals/planning-cards/`: the cache shown at the opening step,
-      or the tracker asked when there is none; the card explained before any question;
-      one question per message; the seven sections; the draft shown only after
-      `humanizer`, the automatic check and reader testing have passed; and nothing
-      written to the tracker before a yes, which needs a stand-in tracker like entry
-      10's.
-- [ ] Bump the minor version in `.claude-plugin/plugin.json`, since a new skill breaks
-      nothing.
-- [ ] Link the skill into `~/.agents/skills/` with `tools/link-skills.sh`, for Codex and
-      GitHub Copilot.
-- [ ] Say in `AGENTS.md` that a skill may ship a script, since it states today that the
+- [x] Say in `AGENTS.md` that a skill may ship a script, since it states today that the
       only code is the crate under `tools/`; add the `package.json` with TypeScript, and
       `tsc --noEmit` and the script's `node:test` tests to `tools/check.sh` and CI.
-- [ ] Run `tools/check.sh`.
+      *Moved before the cases on 2026-12-02*, by the requester: a case grades the draft
+      shown only after the check, which needs the script to exist.
+- [x] Write `scripts/check-plan.ts` with `developing-with-tdd`, its seven rules as
+      decided above, and check on a broken diagram whether `mmdc` fails on a Markdown
+      file, before the body relies on it.
+- [x] Write its cases in `evals/planning-cards/`: the question on which plan is meant,
+      when the request leaves it open; the cache shown at the opening step, or the
+      tracker asked when there is none; the card explained before any question on it;
+      one question per message; the seven sections, visual first and short; the draft
+      shown only after `humanizer`, the automatic check and reader testing have passed;
+      and nothing written to the tracker before a yes, which needs a stand-in tracker
+      like entry 10's. *Done on 2026-12-02*: eight cases, every one at 1.00 on Opus;
+      what writing them decided is under "Decided while writing the cases".
+- [x] Bump the minor version in `.claude-plugin/plugin.json`, since a new skill breaks
+      nothing. *1.6.0, on 2026-12-02.*
+- [x] Link the skill into `~/.agents/skills/` with `tools/link-skills.sh`, for Codex and
+      GitHub Copilot. *Done on 2026-12-02.*
+- [x] Run `tools/check.sh`. *Passed on 2026-12-02.*
 
 ## 22. Add a skill for the review artifact
 

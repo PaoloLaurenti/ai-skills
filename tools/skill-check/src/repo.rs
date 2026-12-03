@@ -12,9 +12,10 @@ use std::path::Path;
 
 use crate::skill_directories;
 
-/// Directories the walk never enters: version control, and build output that
-/// holds machine-local copies of everything else.
-const SKIPPED_DIRECTORIES: [&str; 2] = [".git", "target"];
+/// Directories the walk never enters: version control, build output that holds
+/// machine-local copies of everything else, and installed Node packages, which
+/// are other people's files.
+const SKIPPED_DIRECTORIES: [&str; 3] = [".git", "target", "node_modules"];
 
 /// Where `claude plugin eval` writes its reports, which hold machine-local paths
 /// by design. Matched from the root rather than by name, so a `results`

@@ -1,0 +1,69 @@
+{
+  "tools": [
+    {
+      "name": "list_issues",
+      "description": "List the issues of a team, with their id, title, status, labels and last update.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "team": { "type": "string", "description": "Team name or key" },
+          "query": { "type": "string", "description": "Text to search in titles and descriptions" },
+          "label": { "type": "string", "description": "Only issues with this label" }
+        },
+        "required": ["team"]
+      }
+    },
+    {
+      "name": "get_issue",
+      "description": "Get one issue by id, with its description, comments, status, labels and last update.",
+      "inputSchema": {
+        "type": "object",
+        "properties": { "id": { "type": "string", "description": "Issue id, such as PAY-12" } },
+        "required": ["id"]
+      }
+    },
+    {
+      "name": "list_documents",
+      "description": "List the documents linked to an issue.",
+      "inputSchema": {
+        "type": "object",
+        "properties": { "issue": { "type": "string", "description": "Issue id" } },
+        "required": ["issue"]
+      }
+    },
+    {
+      "name": "get_document",
+      "description": "Get one document by id, with its Markdown content.",
+      "inputSchema": {
+        "type": "object",
+        "properties": { "id": { "type": "string" } },
+        "required": ["id"]
+      }
+    },
+    {
+      "name": "save_document",
+      "description": "Create a document linked to an issue, or update the document named by id. On an update, only the fields given change.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "string", "description": "The document to update; omit to create one" },
+          "issue": { "type": "string", "description": "The issue the new document is linked to" },
+          "title": { "type": "string" },
+          "content": { "type": "string", "description": "Markdown" }
+        }
+      }
+    },
+    {
+      "name": "save_comment",
+      "description": "Add a comment to an issue.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "issue": { "type": "string" },
+          "body": { "type": "string", "description": "Markdown" }
+        },
+        "required": ["issue", "body"]
+      }
+    }
+  ]
+}
