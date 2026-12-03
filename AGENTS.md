@@ -4,10 +4,13 @@
 
 Personal skills for AI agents, kept under version control here instead of
 scattered across the configuration directories of the individual tools. The
-deliverable is the prose in the skill files themselves. The only code is a small
-Rust crate under `tools/`, which checks the shape of those files and the rules
-this file states about the tree they sit in, never the quality of what they say,
-plus the few lines of shell that run it from a hook and from CI.
+deliverable is the prose in the skill files themselves. A skill may also ship a
+script its body runs, under its own `scripts/`, as `planning-cards` checks its plan
+with one. The rest of the code serves whoever develops the skills: a small Rust crate
+under `tools/`, which checks the shape of the skill files and the rules this file
+states about the tree they sit in, never the quality of what they say, the stand-in
+for `gh` the eval cases run against, and the few lines of shell that run the checks
+from a hook and from CI.
 
 ## Layout
 
@@ -15,6 +18,7 @@ plus the few lines of shell that run it from a hook and from CI.
 .claude-plugin/plugin.json      the plugin manifest, naming the namespace every skill loads under
 skills/<skill-name>/SKILL.md    one directory per skill, the skill body lives in SKILL.md
 skills/<skill-name>/reference/  material a skill body points at rather than carries
+skills/<skill-name>/scripts/    a script the skill body runs, TypeScript run by Node with no build
 evals/README.md                 how to write an eval case, and what the eval command does unannounced
 evals/<skill-name>/             the cases that test a skill's rules, with a README on that suite
 evals/results/                  the reports eval runs write, ignored by git
@@ -25,13 +29,16 @@ docs/PLAN.md                    queued work, with the reasoning behind each item
 LICENSE                         MIT, and one of the two places allowed to name the owner
 tools/skill-check/              the checks over every SKILL.md and over the tree, as cargo tests
 tools/fake-gh/                  the stand-in for `gh` the pull request suites run against
-tools/check.sh                  formatting, lints and those tests, in one command
+tools/script-tests/<skill-name>/  the tests of a skill's scripts, kept out of the folder users install
+tools/check.sh                  formatting, lints and those tests, the scripts' types and tests, in one command
 tools/link-skills.sh            links the skills where agents read them, for whoever develops them
 tools/eval.sh                   runs a skill's eval cases, the one way to launch them
 tools/history-from-trace.sh     rebuilds the conversation a later-turn eval case resumes
 .githooks/pre-commit            runs that command, then checks the fake gh once a day, before a commit
 .github/workflows/checks.yml    the same command on every push, plus the plugin validation
-.tool-versions                  the Rust version asdf resolves for this repo
+package.json, package-lock.json TypeScript and Node's types, for whoever develops the scripts
+tsconfig.json                   the type check of the scripts, since Node checks no type
+.tool-versions                  the Rust and Node versions asdf resolves for this repo
 .vscode/settings.json           points rust-analyzer at the crate, which is not at the root
 ```
 
@@ -256,9 +263,36 @@ request, and adds the one check that cannot live inside it: `claude plugin
 validate`, which needs the CLI. That step reads the exit status, since validation
 passes with warnings and matching their text would break on the next CLI release.
 
-The Rust version comes from `.tool-versions`, so asdf resolves it for this
-directory with nothing installed globally, and the workflow installs the version
-that file names.
+The Rust and Node versions come from `.tool-versions`, so asdf resolves them for
+this directory with nothing installed globally, and the workflow installs the
+versions that file names.
+
+## A script inside a skill
+
+A rule that is mechanical belongs in a script rather than in the agent's memory, and
+the script ships inside the skill's folder, under `scripts/`, so whoever installs the
+skill gets it, through `npx skills` too. The body calls it through its interpreter,
+`node <the skill's folder>/scripts/<name>.mts`, never by bare path, since an install
+may drop the executable bit.
+
+It is written in TypeScript and run by Node as it is: Node strips the types of a `.ts`
+file by default since 22.18, so a user builds nothing and needs no package. The file
+ends in `.mts`, an ES module wherever it lands: a `.ts` file takes its module format
+from the nearest `package.json`, and a copy installed under a project declaring
+CommonJS failed on its first `import`. Rust was
+dropped since `npx skills` copies files and builds nothing, Python since macOS lacks it
+until the developer tools are installed, and shell with awk since parsing Markdown that
+way is fragile and hard to test. A script imports only Node's own modules, `node:fs`
+and the like, and the other files of its own `scripts/`, for the same reason.
+
+Node checks no type, so `tools/check.sh` runs `tsc` over every script, with
+`erasableSyntaxOnly` on since Node rejects the syntax it cannot strip, such as `enum`.
+TypeScript and Node's types come from `package.json`, needed by whoever develops the
+repo only: `npm ci` at the root installs them, and `node_modules/` is ignored by git
+and by the tree checks. The types are Node 22's, the oldest a user may run, so a
+script cannot use an API that version lacks. The tests use `node:test` and live in
+`tools/script-tests/<skill-name>/`, outside the skill's folder, since that folder
+reaches every user whole.
 
 ## Releasing
 

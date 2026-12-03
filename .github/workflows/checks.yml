@@ -27,9 +27,18 @@ jobs:
           rustup toolchain install "$version" --profile minimal --component rustfmt,clippy
           rustup default "$version"
 
+      # Node and TypeScript for the scripts some skills ship, Node from the same
+      # .tool-versions and TypeScript from the committed lockfile.
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .tool-versions
+      - name: Install TypeScript
+        run: npm ci
+
       # Formatting, lints, then every SKILL.md's shape and the repo-wide rules
-      # AGENTS.md states in prose. The same script the pre-commit hook runs, so
-      # this job cannot start disagreeing with a working copy about what passes.
+      # AGENTS.md states in prose, and the types and tests of the skills' scripts.
+      # The same script the pre-commit hook runs, so this job cannot start
+      # disagreeing with a working copy about what passes.
       - name: Run the checks
         run: tools/check.sh
 

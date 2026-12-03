@@ -120,6 +120,19 @@ fn build_output_and_version_control_are_not_scanned() {
     assert_eq!(problems(&repo), vec![]);
 }
 
+/// Installed packages are other people's files, examples with their authors'
+/// home directories included.
+#[test]
+fn installed_node_packages_are_not_scanned() {
+    let repo = repo();
+    write(
+        repo.path(),
+        "node_modules/@types/node/process.d.ts",
+        &machine_local("Users"),
+    );
+    assert_eq!(problems(&repo), vec![]);
+}
+
 #[test]
 fn eval_reports_are_not_scanned() {
     let repo = repo();

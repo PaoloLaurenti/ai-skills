@@ -29,3 +29,30 @@ for crate in $crates; do
     echo "==> $crate: tests"
     cargo test --locked --manifest-path "$manifest"
 done
+
+# The scripts some skills ship, written in TypeScript and run by Node as they are,
+# since Node strips the types itself. Node checks no type, so tsc does it here.
+root="$tools/.."
+
+if ! command -v node >/dev/null 2>&1; then
+    echo "check: node is not on PATH, so the skills' scripts were not checked." >&2
+    echo "The version comes from .tool-versions, as for cargo above." >&2
+    exit 1
+fi
+
+if [ ! -x "$root/node_modules/.bin/tsc" ]; then
+    echo "check: TypeScript is not installed. Run \`npm ci\` at the repo root." >&2
+    exit 1
+fi
+
+echo "==> skill scripts: types"
+"$root/node_modules/.bin/tsc" -p "$root"
+
+# node --test passes on a pattern matching no file, which would hide a moved suite.
+if [ -z "$(find "$root/tools/script-tests" -name '*.test.ts' 2>/dev/null)" ]; then
+    echo "check: no test of the skills' scripts under tools/script-tests/." >&2
+    exit 1
+fi
+
+echo "==> skill scripts: tests"
+node --test "$root/tools/script-tests/**/*.test.ts"
