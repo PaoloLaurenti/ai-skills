@@ -3899,7 +3899,7 @@ values are in the plan's language; English is shown.
       like entry 10's. *Done on 2026-12-02*: eight cases, every one at 1.00 on Opus;
       what writing them decided is under "Decided while writing the cases".
 - [x] Bump the minor version in `.claude-plugin/plugin.json`, since a new skill breaks
-      nothing. *1.6.0, on 2026-12-02.*
+      nothing. *1.6.0, on 2026-12-02, released as `v1.6.0` on 2026-12-03.*
 - [x] Link the skill into `~/.agents/skills/` with `tools/link-skills.sh`, for Codex and
       GitHub Copilot. *Done on 2026-12-02.*
 - [x] Run `tools/check.sh`. *Passed on 2026-12-02.*
