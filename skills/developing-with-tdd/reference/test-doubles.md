@@ -16,3 +16,15 @@ is in the skill body; this file holds what each kind is.
   verifying them itself.
 - **Fake**: a simplified working implementation of the real dependency, such as an
   in-memory repository or a fake payment gateway.
+
+## Building them
+
+Each constructor opens with the kind it sets up, and the variable takes the concept's
+name:
+
+```text
+clock    = ClockDouble.stubFixedAt(10:00)
+notifier = NotifierDouble.spy()
+bookings = BookingRepositoryDouble.fakeInMemory()
+logger   = LoggerDouble.dummy()
+```

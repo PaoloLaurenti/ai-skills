@@ -8,4 +8,4 @@ here="$(dirname "$0")"
 "$here/../fixture/workspace.sh" walkthrough
 cp "$here/README.md" README.md
 mkdir -p ../../tmp
-cp "$here"/tmp/* ../../tmp/
+cp -R "$here"/tmp/. ../../tmp/

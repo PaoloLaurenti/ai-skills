@@ -195,6 +195,11 @@ pointer is written as an instruction with its reason attached, since a footnote 
 skipped: an agent has to know that opening it is part of the job and what goes wrong
 otherwise.
 
+One kind of rule may move as well: a whole start the agent recognises before its first
+step, such as `developing-with-tdd`'s code that has no tests. Its pointer is met at that
+start, a moment no run skips, so the rules behind it are read as surely as the body's. A
+rule met in the middle of the work stays in the body.
+
 ## Checking a skill mechanically
 
 Run this over any change to the repo, before it is offered for review:

@@ -49,12 +49,13 @@ through the plan and the stops below.
    for commits, there is one per completed cycle, after refactoring with every test
    green, in the project's message format.
 7. **Every stop in [Stops](#stops) is a real stop**: the turn ends on the question, and
-   the work resumes only on the answer.
+   the work resumes only on the answer. With the stops turned off, each becomes what
+   [Stops](#stops) says, and none becomes work left undone.
 
 ## Before the first test
 
 Two questions, each in a turn of its own, each skipped when the request or the project's
-rules already answer it:
+rules already answer it. A request that turns the stops off answers both:
 
 1. **Whether to proceed with TDD at all.** A no ends this skill: the work goes on without
    it. A request that already names TDD, test-first or red-green-refactor has answered.
@@ -74,18 +75,17 @@ A bit of upfront design opens the plan. In a few lines, state:
 
 - **the entry point** the tests call in Act: the function, command or public method;
 - **the external dependencies** the box uses, which become test doubles: repository,
-  gateway, clock, notifier, anything that reaches outside the process;
+  gateway, clock, notifier, anything that reaches outside the process, and whatever is
+  not deterministic, as [Determinism](#determinism) says;
 - **the observable reactions**: the returned value, the state read back through the
   public API, the calls made to dependencies.
-
-Whatever is not deterministic is one of those dependencies, as
-[Determinism](#determinism) says.
 
 ### The entries
 
 Each entry is a test name stating one business behaviour; together they are the
 **Test List**. Each next entry is a **One Step Test**: it teaches something new, and it
-can be taken to green in one confident step. Write them in this order:
+can be taken to green in one confident step. Write them in this order, as a start the
+cycles will correct, showing what it missed and what it no longer needs:
 
 1. **Happy paths, simplest first.** Simpler means fewer moving parts: fewer inputs that
    vary, fewer dependencies involved, fewer business rules applied together. On a tie,
@@ -98,9 +98,6 @@ can be taken to green in one confident step. Write them in this order:
 3. **Domain errors**, the business rules a request can break.
 4. **Input validation.**
 5. **Edge cases.**
-
-The plan is a starting point, not a contract: the cycles will show what it missed and
-what it no longer needs.
 
 ### Naming a test
 
@@ -247,12 +244,17 @@ How:
 - **A deferred refactoring is not written down anywhere.** The smell stays visible in the
   code, and every later refactor step considers it again. The last refactor step of the
   plan proposes each one still open.
-- **A collaborator extracted here**, a new type or module inside the box, gets no tests
-  of its own: the surface's tests that brought it into being cover it, and tests of its
-  own would tie the suite to the structure refactoring has to stay free to change. Only
-  when it gains a public surface of its own, used by other callers, or logic rich enough
-  that the outer surface checks it awkwardly, propose making it a black box with a plan
-  of its own.
+- **A public item a refactoring step leaves with no caller outside its module**, one the
+  step added or whose last outside caller it moved, is made private or removed in that
+  step. The module's own tests are not outside callers; untouched items stay as they are.
+- **A new public item that stays public gets a test** in its module's suite, when that
+  module has tests of its own, seen red once by a targeted break, in the same step, with
+  no stop and no entry in the plan. Untested, two accessors can swap bodies unseen.
+- **A collaborator extracted inside the box**, a new type or module with no tests of its
+  own, gets none: the surface's tests that brought it into being cover it, and tests of
+  its own would tie the suite to the structure refactoring has to stay free to change.
+  Only when it gains a public surface used by other callers, or logic the outer surface
+  checks awkwardly, propose making it a black box with a plan of its own.
 
 ### Review the plan
 
@@ -309,6 +311,11 @@ total = cart.apply(promoCode(discount: 20%))
 assert total == 80
 ```
 
+**The expected value holds no failure.** Built through production code that can fail,
+such as a constructor that validates, it is unwrapped where it is built, and the actual
+result is compared with the success. Left wrapped, a refusal of valid input lands on both
+sides as the same error, and the test passes.
+
 **No comments by default**, unless the project's rules ask for them, so the blocks are
 told apart by blank lines, not `// Arrange` markers. A comment that survives either
 clarifies a detail the test's code cannot express, or describes the scenario very
@@ -324,10 +331,9 @@ A test is a safety net only if, with the code unchanged, it always gives the sam
   10:00, a code expiring at 10:30. In a new feature those boundaries belong to the surface
   designed with the plan; in existing code, opening one is a preparatory refactoring.
 - **Every test is independent**, an **Isolated Test**: it arranges its own context, shares
-  no mutable state, and passes alone and in any order. That is also what lets the suite
-  run in parallel and keeps its lead time short, so tests hold no global state, fixed
-  file, port or shared record. Switching the runner to parallel is the project's
-  configuration: propose it.
+  no mutable state, and passes alone and in any order. That also lets the suite run in
+  parallel and keeps its lead time short, so tests hold no global state, fixed file, port
+  or shared record. Switching the runner to parallel is the project's call: propose it.
 - **A flaky test**, passing or failing with the code unchanged, at any point, is a stop:
   report it and look for its source of non-determinism, rather than running it again
   until it passes, or ignoring it.
@@ -359,25 +365,18 @@ its kind: `ClockDouble`, `NotifierDouble`, `BookingRepositoryDouble`. Each const
 names the role it sets up, opening with the kind, so the test shows which kind it uses
 on the line that builds it, and one double can serve as a stub here and a spy there
 without a rename. The variable takes the concept's name, since the kind already shows,
-and casing follows the project:
-
-```text
-clock    = ClockDouble.stubFixedAt(10:00)
-notifier = NotifierDouble.spy()
-bookings = BookingRepositoryDouble.fakeInMemory()
-logger   = LoggerDouble.dummy()
-```
+and casing follows the project.
 
 **Read [reference/test-doubles.md](reference/test-doubles.md) when unsure which kind a
-double is.** It defines each kind, and a double built as one kind and used as another
-misleads the next reader about what the test proves.
+double is, or how one is built.** It defines each kind with an example, and a double
+built as one kind and used as another misleads the next reader about what the test
+proves.
 
 ### Parameterized tests
 
 A table of cases comes into play only when **combinatorial complexity** emerges among the
 scenarios: the behaviour depends on combinations of inputs, and entries start to differ
-only by which combination they pick. Two tests that merely look alike are not reason
-enough.
+only by which combination they pick. Two tests that merely look alike are not enough.
 
 - **A table is never written up front.** Each case is an entry of the plan, written
   through the cycle. A refactoring of the tests merges green ones into a table, and only
@@ -426,64 +425,62 @@ green happens only on the requester's explicit request. A flaky test is handled 
 
 ### Code that has no tests
 
-Changing the behaviour of untested code needs a safety net first.
-
-1. **Propose a plan of characterization tests**: tests pinning the current behaviour of
-   the surface the change will touch, as it is even where it looks odd, limited to that
-   area and named for behaviour. It is a stop.
-2. **Write them one at a time.** They are the one exception to red first: written after
-   the code, they pass at once, their expected value read by running the real code, not
-   imagined. One that fails means the code was misread, not a bug to fix.
-3. **Verify each one by a targeted break**, as for a new test that passes at once: break
-   exactly the behaviour it pins, see it fail on its assertion, undo, every test green
-   again. A break that does not make it fail means the behaviour lives elsewhere than
-   where it was looked for, or the test checks something else: say so in the
-   explanation that follows.
-4. **After each one, explain what behaviour it pins down, and stop for a go**, whatever
-   was chosen about pausing after every cycle. The expected value comes from the code
-   rather than from anyone's intent, so each explanation is a discovery that can change
-   the next test or the plan for the change. A behaviour that looks genuinely wrong is
-   reported, and stays as it is while the net is built.
-5. **A surface that cannot be tested** needs a few mechanical refactorings made without a
-   net, such as passing a dependency as a parameter or wrapping it behind an interface.
-   Propose each one with why it is safe, and make it only after a yes.
-6. **Then the plan for the change itself**, built, approved and run like any other, with
-   the characterization tests as part of the net.
+When the behaviour to change has no tests around it, **open
+[reference/code-without-tests.md](reference/code-without-tests.md) before the plan.** It
+builds a net of characterization tests first, with stops of its own, and a change made
+without that net cannot tell a behaviour it broke from one it meant to change.
 
 ## Stops
 
-Every one of these ends the turn on a question:
+Every one of these ends the turn on a question, unless the requester, or a skill that
+calls this one, turns the stops off: "no stops", "don't ask me during the cycles", or a
+caller asking for "`developing-with-tdd` without stops". Then every other rule holds, and
+each stop becomes what the second column says, by whether a choice is left:
 
-- the plan, before the first body is written, and a plan found already written;
-- any change to the plan: adding, deleting, reordering or rewriting an entry, changing a
-  test already green;
-- a new test that a targeted break of production code cannot make fail;
-- a test that does not write simply from the surface;
-- green that does not come from a small, direct change;
-- code mirroring the tests instead of turning more generic;
-- a structural refactoring, or the proposal to wait before one;
-- a spike;
-- a suite not all green before the plan, a known failure that changes, a flaky test;
-- a bug that does not reproduce, or that needs the inside to reproduce;
-- the plan of characterization tests, each characterization test, each refactoring made
-  without a net;
-- the end of every cycle, when the requester chose that pause.
+- **A rule decides, of the project, of the requester or of this skill: done without
+  asking.** A type that makes a forbidden state impossible to write, the test of a rule
+  the touched code states in its documentation.
+- **More than one road is valid: chosen and reported.** Take the road the stop would have
+  recommended, go on, and list it in the report with the roads not taken.
+
+Anything else is still a real stop, and no stop turns into work left undone with a note
+for later.
+
+| Stop | Without stops |
+| --- | --- |
+| the plan, before the first body is written, and a plan found already written | shown, then the first cycle starts |
+| adding an entry to the plan | added when it tests behaviour the plan, the request or the code's documentation already states; a real stop when it adds behaviour |
+| deleting or reordering entries | done |
+| rewriting an entry, changing a test already green | done when what it checks stays the same; a real stop otherwise |
+| a new test that a targeted break of production code cannot make fail | rewritten until one does |
+| a test that does not write simply from the surface | chosen and reported |
+| green that does not come from a small, direct change | chosen and reported |
+| code mirroring the tests instead of turning more generic | chosen and reported |
+| a structural refactoring, or the proposal to wait before one | done when a rule requires it; chosen and reported otherwise |
+| a spike | run, and what it taught reported |
+| a suite not all green before the plan | the work goes on with the known failures named |
+| a known failure that changes, a flaky test | a real stop |
+| a bug that does not reproduce | a real stop |
+| a bug that needs the inside to reproduce | chosen and reported |
+| the plan of characterization tests, each characterization test, each refactoring made without a net | done, each in the report with what it pins or why it is safe |
+| the end of every cycle, when the requester chose that pause | does not apply |
 
 ## When the plan is done
 
 When the last pending test is green, refactored, and the plan review adds nothing, run
-the whole suite one last time and report these five entries, **every one always
+the whole suite one last time and report these six entries, **every one always
 present**, "none" when empty, so an empty entry reads as checked rather than forgotten:
 
 1. **The suite**: passed, failed, zero or only the known failures accepted at the start,
    and ignored.
 2. **The behaviours implemented**: the final plan's test names.
-3. **How the plan changed** from the one approved: each addition, deletion or rewrite,
-   with its reason in a line.
+3. **How the plan changed** from the one approved, or first written without stops: each
+   addition, deletion or rewrite, with its reason in a line.
 4. **The obvious implementations taken**, listed together though each was reported at
    the time.
 5. **The deferred refactorings left open**, with where in the code: those the requester
-   declined at the last refactor step.
+   declined at the last refactor step, or left open by choice without stops.
+6. **The choices taken without stops**, each with the road taken and those not taken.
 
 ## Red flags
 
@@ -500,9 +497,13 @@ Each of these means the practice has slipped. Stop and go back to the rule it br
 | "Green is close, one more workaround" | Green that needs more than a small, direct change is a stop. |
 | "I'll clean it up at the end" | Refactoring is the third step of every cycle. |
 | "The refactoring broke a test, I'll just fix it" | Undo the step back to the last green, and try a smaller one. |
-| "It is only moving code around, I'll just do it" | A new type, an abstraction or a moved responsibility is structural: propose it. |
-| "This test is redundant now, I'll delete it" | Deleting, adding or rewriting an entry is the requester's call. Propose it. |
+| "It is only moving code around, I'll just do it" | A new type, an abstraction or a moved responsibility is structural: with the stops on, propose it. |
+| "It is public, another caller may want it" | A public item with no caller outside its module is made private or removed. |
+| "The new accessor is trivial, the suite covers it" | A new public item gets a test in its module's suite, seen red once. |
+| "The stops are off, I'll note it for later" | Without stops, what a rule requires is done now. Only a real choice is reported, with the road taken. |
+| "This test is redundant now, I'll delete it" | With the stops on, deleting, adding or rewriting an entry is the requester's call. Propose it. |
 | "The expected value is easiest computed the way the code does it" | Then the test passes by construction. Write the value, traced back to Arrange. |
+| "Both sides go through the same constructor, so they match" | A failure on both sides matches too. Unwrap the expected value. |
 | "Those tests were failing before I started" | A suite not all green is a stop before the plan. |
 | "It failed once, I'll run it again" | A flaky test is a stop. Find the non-determinism. |
 | "I'll use `now()`, it is the quickest green" | Time, randomness and IDs enter through a boundary the test controls. |
