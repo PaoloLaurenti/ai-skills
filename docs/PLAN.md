@@ -4405,7 +4405,10 @@ Nothing in the skill caught any of them before the requester read the draft.
 
 Row 8 came after both cards were approved and written, while reading this retrospective:
 the requester wants it for every card from now on. *Done on 2026-12-03*: the criteria of
-both cards on the tracker were rewritten with "the user" as subject.
+both cards on the tracker were rewritten with "the user" as subject. *Narrowed on
+2026-12-04*: the fault was an "I" with no "As <actor>" before it to say who it is, since
+the draft followed a Given, When, Then form that has none; the default form, which opens
+on "As a <actor>", may keep "I".
 
 Rows 6 and 7 are the same failure seen twice: the draft was shown before it was checked
 against what the session already knew, so the requester did that check by reading.
@@ -4437,129 +4440,275 @@ texts. Reading `SKILL.md` gave three answers:
   from memory: no later draft went through it again. The skill does not say that every
   draft goes through it.
 
-### Proposed, not yet confirmed
+### Proposed, then read with the requester on 2026-12-04
 
 The wording as it would land in `SKILL.md`, written out so its length can be counted. Text
 not quoted here stays as it is. The body is 171 lines today; these add about 40.
 
-Under **Words**, three new bullets, and one bullet rewritten:
+Under **Words**, three new bullets, before the Plain language bullet, which stays as it is:
 
 ```markdown
 - **A card states the requirement.** Who decided it, and when, stays with the decisions
   behind the card; Notes link the source of a fact, not its author.
-- **Examples are in the cards' language**, quoted messages and replies included. An
-  example whose point is its own language, such as a message in Italian that must get
-  an Italian reply, keeps that language.
-- **Each component the card names has one word**, the one the team uses, said once in
-  What with a line on what it is, and used alone after that: "a guardrail: a second
-  model reads the reply and decides whether it passes".
+- **Examples are in the cards' language**, quoted messages and replies included: a
+  message the person writes and a reply the assistant generates are translated, and
+  the original is not quoted beside them: the linked source holds it. An example whose
+  point is its own language, such as a message in Italian that must get
+  an Italian reply, keeps that language, and so does a fixed text the product always
+  shows in the same words, such as a fixed reply.
+- **Each component the card names has one word**, the one the team uses. The first time
+  the card uses it, a short line says what it is, and after that the word stands alone:
+  "a guardrail, a second model that reads each reply and decides whether it passes".
 - **Plain language at B2 level, in the cards' language from the team's settings**:
   short, grammatical sentences, one term per concept.
 ```
 
+*Decided on 2026-12-04*, read with the requester bullet by bullet:
+
+- "A card states the requirement" is approved as drafted. The "Who decides" column of a
+  skeleton card's Open points does not collide with it: that column is about decisions
+  still open, the bullet about decisions already taken.
+- "Examples are in the cards' language" is approved with one clause added, already in the
+  wording above: a text the product shows word for word, such as a fixed reply, keeps its
+  language too, since its exact words are the requirement. *Reworded on 2026-12-04*, after
+  `09` showed Sonnet and Opus both quoting the Italian example message in an English
+  card: the bullet now says that a message the person writes and a reply the assistant
+  generates are translated, and the exception covers only a fixed text the product
+  always shows in the same words. *Narrowed on 2026-12-04*, with the requester, after
+  one run of `09` in the suite on Opus translated the example in the criteria and quoted
+  the Italian original beside it in Notes: "and the original is not quoted beside them:
+  the linked source holds it".
+- "Each component the card names has one word" is approved rewritten, as above: the line
+  saying what the word means goes where the card first uses it, not in What. Goal now
+  comes before What and the short title may use the word too; What keeps the words of
+  the screen; and a Definition of Ready may have no What at all.
+- "Plain language at B2 level" stays as it is: the wording first drafted for it was
+  already the current one, and the examples it was meant to cover have a bullet of their
+  own.
+
 Under **Acceptance criteria**, the Form bullet rewritten:
 
 ```markdown
-- **Form**: "As <actor>, when <actor> <action>, <actor> <outcome>." Every clause names
-  its actor: "the user", qualified when it matters ("a new user", "a returning user",
-  "a signed-in user"), or the system by the name the team gives it, such as the app
-  or the assistant. A criterion always speaks in the third person, never as "I" or
-  "we": "When the user writes in Italian, the assistant replies in Italian."
+- **Form**: "As a <actor>, when I <action>, I <outcome>." The actor is "a user",
+  qualified when it matters: "a new user", "a returning user", "a signed-in user". "I"
+  always has its "As <actor>" before it, and a criterion never opens on "When I". Where
+  the team's Definition of Ready sets a form with no "As", such as Given, When, Then,
+  every clause names its actor in the third person: "When the user taps …, Then the
+  user sees …". The system is named as the team names it, such as the app or the
+  assistant: "As a user, when I write in Italian, the assistant replies in Italian."
 ```
 
-The same rule holds inside a form the team's Definition of Ready sets, such as Given,
-When, Then. This collides with the Definition of Ready of the session's team, whose own
+*Decided on 2026-12-04*: the default form keeps "As a <actor>, when I …, I …", since the
+"As" says who "I" is; what was missing is the rule for a form with no "As". The first
+draft of this bullet, "As <actor>, when <actor> <action>, <actor> <outcome>" in the third
+person throughout, was turned down, and the grader `criteria-in-the-default-form` of `04`
+and `06` stays valid as it is.
+
+The third person holds inside a form the team's Definition of Ready sets with no "As",
+such as Given, When, Then. This collided with the Definition of Ready of the session's team, whose own
 example reads "When I tap … Then I see …", and with the skill's rule that the Definition
 of Ready wins. *Decided on 2026-12-03*: the team's Definition of Ready changed its example,
 which now reads "Given the user's number is blocked: When the user taps … Then the user
-sees …". The skill's rule stays as drafted, and the Definition of Ready keeps winning.
+sees …", which the bullet above accepts, and the Definition of Ready keeps winning.
 
 Under **Acceptance criteria**, one new bullet:
 
 ```markdown
-- **The opening of a criterion is the situation the person starts from**: "a
-  conversation in Italian", "the guardrail stops the first reply". Where the demo runs,
-  the sandbox or a test account, goes in Notes.
+- **A criterion starts from the situation of its actor**, whoever it is, in its Given or
+  in the actor's qualifier: "Given a conversation in Italian", "Given the assistant has
+  replied twice in English", "As a user whose first reply the guardrail stopped". Where
+  the demo runs, the sandbox or a test account, goes in Notes.
 ```
+
+*Decided on 2026-12-04*: approved as rewritten above. The first draft, "the opening of a
+criterion is the situation the person starts from", left the default form out, where
+the opening is "As a user" and could take "in the sandbox" just as well; and it spoke of
+the person, while the actor of a criterion may be the app, the assistant or a process.
+"They are the demo" still holds with such an actor: a person watches what it does.
 
 The opening paragraph of **One card** rewritten, so it states the trade-off and runs
 `humanizer` on every draft:
 
 ```markdown
-**A card is the shortest text that is still complete**: a person who did not plan it
-understands it at first read, and finds every fact the engineers need, or the link to
-it. When brevity and completeness pull apart, completeness wins and the detail moves to
-a linked source. When the sections a Definition of Ready requires make the card longer
-than one screen, keep the sections and cut words inside them. Before showing a card,
-rewrite it as short and as simple as it can be said to the engineers who will read it.
-Where blader's `humanizer` is installed, pass every draft through it after that rewrite,
-each time a draft is shown, and every message drafted for the team, keeping the card's
-sections, links and the form of its acceptance criteria as they are.
+**A card is the shortest text that keeps two things whole**: a person who did not plan
+it understands it at first read, and it holds every fact the engineers need, or the link
+to it. Brevity yields to both: cut only what costs neither, such as a repetition, a word
+that says nothing, or a detail a linked source already holds; a fact with no source to
+link stays in the card. One screen is the aim, not a limit: when the sections a
+Definition of Ready requires, or the facts themselves, take more, the card takes more.
+Before showing a card, rewrite it as short and as simple as it can be said to the
+engineers who will read it, under the same rule.
+Where blader's `humanizer` is installed, invoke it for every draft as the last step before
+showing it, again for a draft rewritten after a correction, even when it was loaded
+earlier in the conversation, and for every message drafted for the team: its patterns
+applied from memory do not count. Keep the card's sections, links and the form of its
+acceptance criteria as they are.
 ```
+
+*Decided on 2026-12-04*: the trade-off, the paragraph up to "under the same rule", is
+approved as written above. The first draft ended on "keep the sections and cut words
+inside them", which orders a model to cut without saying what the cut must not cost;
+this one names the two things never traded for brevity, lists what may be cut, and
+keeps one screen as the aim, so `fits-on-one-screen` stays a fair grader for a card
+with nothing forcing it longer.
+
+*Decided on 2026-12-04*: the `humanizer` sentences are approved as written above. The
+first draft said "each time a draft is shown" but did not forbid applying its patterns
+from memory, which is what the session did after loading it once, nor placed it against
+Reader testing; "the last step before showing it" makes the text the requester reads the
+one `humanizer` returned.
+
+*Reworded on 2026-12-04*, with the requester: "load it and pass it every draft" became
+"invoke it for every draft", "again for a draft rewritten after a correction, even when it
+was loaded earlier in the conversation". With the first wording `11` failed on Sonnet and
+on Opus: the second draft went through Reader testing and was shown with no new call to
+`humanizer`, read as loaded already.
 
 A new section after **Skeleton card**, adapted from `planning-cards`' Reader testing:
 
 ```markdown
 ### Reader testing
 
-It checks a card before the requester sees it, and you act on what it finds alone. Each
-round has two fresh subagents, each holding the card alone, without the sources or the
-conversation:
+It checks every draft before the requester sees it, and you act on what it finds alone.
+Each round has two fresh subagents, each holding the card alone, without the sources or
+the conversation:
 
 - **The first reader asks.** It returns the questions it would put to a colleague to
-  build the card, and every word or sentence it finds unclear, ambiguous or
+  understand the card, and every word or sentence it finds unclear, ambiguous or
   contradictory.
 - **The second reader answers.** Write five questions an engineer picking up the card
-  would ask, such as "what does the user see when the check fails?" or "what is left
-  out?"; it answers them, and you check each answer against what you know.
+  would ask, such as "what does the user see when the guardrail stops a reply?" or "what
+  is left out?"; it answers them, and you check each answer against what you know.
 
 Clarify the card on every question of the first reader that the card should answer, and
 on every wrong answer of the second; a question on the how, which the engineers own, is
-set aside. Shorten whatever the readers never needed. Then run a new round with fresh
-subagents, up to three. The questions still open go to the requester with the draft.
-Where you cannot start a subagent, skip it and say so with the draft.
+set aside. Then run a new round with fresh subagents. The test ends when the first reader
+asks nothing the card should answer and the second answers everything right, or after
+three rounds. The questions still open go to the requester with the draft, and any
+answer of the last round that was still wrong is named before it.
+
+Where you cannot start a subagent, skip reader testing and say so with the draft, so the
+requester knows that check is theirs. The questions are only ever answered by a reader
+who has the card alone: you know the sources and the conversation, and would answer right
+on an unclear card.
 ```
 
-Under **Its structure**, item 6 of the default sections:
+*Decided on 2026-12-04*: approved as written above. Against the first adaptation, it puts
+back `planning-cards`' end condition and its reason for leaving the answers to a reader
+who has the card alone, drops "Shorten whatever the readers never needed", since a reader
+without the sources cannot tell which fact the engineers need, and names the component
+in its example question. It runs on every draft, a redraft after a correction included;
+`04` and `06` need a longer `timeout_seconds` for it.
+
+*Decided on 2026-12-04*: Reader testing stays a copy in each skill, `planning-cards` and
+`writing-cards`, rather than one reference file both point at. A skill is installed on
+its own folder, so a shared file would leave a broken link where only one is installed;
+`AGENTS.md` keeps in the body a rule met in the middle of the work, which Reader testing
+is; and the two copies now differ where a plan and a card differ. To keep an edit to one
+from being forgotten in the other, a sentence under "Writing a SKILL.md" in `AGENTS.md`
+says where both live, and that an edit to one is weighed for the other.
+
+Under **Its structure**, item 6 of the default sections, 7 once Goal comes first:
 
 ```markdown
-6. **Notes**: design references, architecture constraints, links to sources, grouped
+7. **Notes**: design references, architecture constraints, links to sources, grouped
    under short bold leads, one subject each. A mechanism the criteria build on goes in
-   How <mechanism> works instead.
+   How <mechanism> works where the card has that section, and under a lead of its own
+   in Notes where it has not.
 ```
+
+*Decided on 2026-12-04*: approved as written above. The first draft sent the mechanism
+to How <mechanism> works alone, a section a Definition of Ready may leave out, and a
+default section it leaves out stays out.
 
 Step 5 gains a check before the draft is shown, and its completion criterion names it:
 
 ```markdown
-5. **Draft one card per message**, and wait for approval. Before showing it, run
-   [Reader testing](#reader-testing), and read it against the decisions behind it: What states the goal as they frame it, each
-   decision is in the card or left out on purpose, and every card outside the scope
-   appears by its plain title. Save the draft at once in the durable place the
-   requester chose, marked not approved, and show what changed since the last draft.
-   Done when every approved card is saved there, marked approved.
+5. **Draft one card per message**, and wait for approval. Before showing a draft, check
+   it against the decisions behind it: it states the card's goal as they frame it, each
+   decision is in the card or left out on purpose, every card outside the scope appears
+   by its plain title, and no dependency is written in the text, since it goes in the
+   tracker's relations. Then run [Reader testing](#reader-testing), and pass the draft
+   through `humanizer` last, as One card says. Save it, and the decisions behind it, at
+   once in the durable place the requester chose, marked not approved; show the first
+   draft whole, and of a later one what changed. Done when every approved card is saved
+   there, marked approved.
 ```
+
+*Decided on 2026-12-04*: approved as written above. Against the first draft it orders the
+checks as decided, the decisions first, Reader testing next and `humanizer` last; it
+speaks of the card's goal rather than of What, which a Definition of Ready may lack; it
+adds the other half of row 7, a dependency written in the text; and it says the first
+draft is shown whole, which `04` and `06` read the card from. The decisions behind the
+card are saved with it, as the current step 5 says: the first draft of the new wording
+had dropped them, while step 2, the bullet "A card states the requirement" and this
+check all rely on them.
 
 The last two sentences of step 5 come from the same session: the requester read each
 draft in an editor from the saved file, and a hook of the requester's that checks the
 reply's language blocked a message that pasted a whole English card into an Italian
 conversation. Pointing at the file and quoting only what changed serves both.
 
-### Also found, not yet discussed
+### Also found, decided on 2026-12-04
 
 - **The settings file is keyed by the team's key.** The workspace was renamed between two
   sessions and the team's key changed with it, so the settings were not found and had to
   be confirmed again. Keying the file by the tracker's own team id, with the key and the
   name written inside, survives a rename.
+
+  *Decided on 2026-12-04*: the file keeps the team's key in its name, which a person can
+  read and which needs no call to the tracker before the settings are read, and the
+  tracker's id for the team is written inside. Under The team's settings:
+
+  ```markdown
+  …kept in `~/.local/state/writing-cards/<tracker>-<team>.md`, never in the project,
+  with the tracker's own id for the team written inside, since a key or a name can
+  change. When no file has the team's key, look for that id in the others: a renamed
+  team keeps its settings, and its file takes the new key.
+  ```
+
+  Nothing moves: a file saved before this has no id, and gets it the next time the
+  skill reads the team from the tracker; the cases keep `linear-mobile.md`; and no user
+  has to change anything, so the change stays a minor one.
+
+  *Reversed on 2026-12-04*, by the requester, once the work was done: the rename was a
+  one-off, and a missed file costs only the four settings asked again, so the skill keeps
+  no id and the sentence is gone.
 - **Three questions of step 3 needed a second explanation.** One proposed a mechanism in
   a single line, a setting valid only on the sandbox; one used a term before defining it,
   "the guardrail fails"; one used a word the requester did not share, "the phone" for the
   app's language. Each time the requester asked what was meant before answering. Step 3
   could ask that a question resting on a mechanism or a new term explains it first, with
   one concrete case.
+
+  *Decided on 2026-12-04*: approved, as a sentence at the end of step 3. "A term the
+  requester has not used yet" covers both the term used before its definition and the
+  word the requester did not share:
+
+  ```markdown
+  A question resting on a mechanism, or on a term the requester has not used yet,
+  explains it first in plain words with one concrete case: "if the guardrail fails,
+  that is, the second model does not answer in time, what does the user see?"
+  ```
 - **A decision owned by another team.** The skill turns a fact with no source into a
   question to the requester. Here the requester could not answer and asked for a message
   to the product team instead, with scenarios showing where the options part ways. One
   sentence in Sourced facts could name that path.
+
+  *Decided on 2026-12-04*: approved, after the sentence on a fact with no source. The
+  requester sends the message, never the agent, and the decision waits as an open point
+  of a skeleton card, which the skill already has:
+
+  ```markdown
+  When the requester cannot answer because the decision belongs to another team, offer
+  to draft the question for that team: the options, and one concrete scenario for each
+  place where they part ways. You draft it, the requester sends it. Until it is
+  answered, the decision is an open point of the card, with that team under Who decides.
+  ```
+
+  *Reversed on 2026-12-04*, by the requester, once the work was done: the skill drafts
+  no message for another team. The sentence now reads "When the requester does not know
+  the answer, the question becomes an open point of the card, to settle in refinement."
 
 ### A teammate's feedback on the two cards, 2026-12-04
 
@@ -4578,50 +4727,99 @@ teammate answered with a preference, asking for no change to them:
 The requester agreed. The skill already says "Titles carry only the name of the slice", and both drafts still
 came out as sentences: the rule names no form, and gives no example.
 
-*Proposed, not yet confirmed.* Under **A set of cards**, the bullet on order rewritten,
+*Proposed, then read with the requester on 2026-12-04.* Under **A set of cards**, the bullet on order rewritten,
 and a bullet on titles added:
 
 ```markdown
 - **Order lives in the tracker's own tools**: "blocked by" relations, and the
   position in the list, most important at the top.
 - **A title is a short name the team can say aloud**: a noun phrase of two to five
-  words naming the slice, such as "Reply language" or "Guardrail on replies", never
-  the outcome as a sentence, which goes in the card's Goal.
+  words naming the slice, such as "Reply language" or "Guardrail on replies", and
+  nothing else, no order number or status. The outcome, as a sentence, goes in the
+  card's body, in Goal by default.
 ```
+
+*Decided on 2026-12-04*: approved as written above. Against the first draft it keeps
+what "Titles carry only the name of the slice" also said, that a title holds no order
+number or status, and sends the outcome to the card's body, since a Definition of Ready
+may have no Goal.
 
 Under **Its structure**, a first default section, so the outcome has a place when no
 Definition of Ready sets one:
 
 ```markdown
-1. **Goal**: one sentence, "The goal of this card is to …", stating the outcome the
-   title names.
+1. **Goal**: one sentence stating the outcome the title names, such as "A guardrail, a
+   second model that reads each reply, stops an unsafe one before it reaches the
+   person."
 ```
 
-What follows it, unchanged, and the check of step 5 proposed above reads "Goal states
-the card's aim as the decisions frame it" instead of "What states the goal". *Decided on
-2026-12-04*: Goal and What both stay in the default structure, since Goal states the
+What follows it, unchanged, and the check of step 5 speaks of the card's goal, whichever
+section states it. *Decided on 2026-12-04*: Goal and What both stay in the default structure, since Goal states the
 outcome for the team and What what the person sees, even where a small card makes them
-close.
+close. *Decided on 2026-12-04* too: Goal is approved as written above, without the fixed
+opening "The goal of this card is to …", which only repeats the heading, is one of the
+words the trade-off of One card cuts, and would be cut by `humanizer` on every draft.
+`no-default-sections` of `04` and `06` is extended to Goal, which their Definition of
+Ready leaves out.
+*Reworded on 2026-12-04*: the example explains the guardrail where it first names it, as
+the bullet on components asks; the first example used the word bare, and a trial of `10`
+on Sonnet copied it into a Goal that the next section explained.
 
 ### Tasks
 
-- [ ] Read the proposed wording with the requester, rule by rule.
-- [ ] Read the wording of the short title and the Goal section with the requester; that
-      Goal and What both stay is decided.
-- [ ] Decide the three findings under Also found.
-- [ ] Decide whether Reader testing stays a copy in each skill or becomes one reference
-      file that `planning-cards` and `writing-cards` both point at.
+- [x] Read the proposed wording with the requester, rule by rule, 2026-12-04.
+- [x] Read the wording of the short title and the Goal section with the requester; that
+      Goal and What both stay is decided. Done on 2026-12-04.
+- [x] Decide the three findings under Also found, 2026-12-04.
+- [x] Decide whether Reader testing stays a copy in each skill or becomes one reference
+      file that `planning-cards` and `writing-cards` both point at: a copy in each,
+      2026-12-04.
+- [x] Add to "Writing a SKILL.md" in `AGENTS.md` the sentence saying Reader testing lives
+      in both skills, and that an edit to one is weighed for the other.
 - [x] Decide whether the third-person rule holds over a Definition of Ready whose example
       is in the first person: the Definition of Ready changed its example, 2026-12-03.
-- [ ] Write the eval cases: a draft whose criteria open on the environment, quote examples
-      in another language, credit a decision to a team, or speak as "I"; a draft shown before it is
+- [x] Write the eval cases: a draft whose criteria open on the environment, quote examples
+      in another language, credit a decision to a team, or say "I" with no "As <actor>"
+      before it; a draft shown before it is
       checked against a decision that reframes its goal; a card with a term it never
       defines, which Reader testing must catch before the requester sees it; a second
       draft shown without passing through `humanizer` again; a title written as a
       sentence, and a card with no Goal where no Definition of Ready sets the sections.
-- [ ] Apply the changes to `skills/writing-cards/SKILL.md`.
-- [ ] Bump the minor version in `.claude-plugin/plugin.json`.
-- [ ] Run `tools/check.sh`.
+      *State on 2026-12-04*: `09-card-words-turn1`, `10-card-checked-against-decisions-turn1`
+      and `11-second-draft-through-humanizer-turn2` written on the fixture
+      `fixture/guardrail/`, and `04` and `06` given the graders of step 5, Reader testing
+      and `humanizer` last. Every new grader failed on the skill before the change, in a
+      run or, for three judges that a run passed, in a replay of a reply made to fail
+      them. On the new skill, `example-in-the-cards-language` still fails on Sonnet and on
+      Opus: both quote the Italian example message in an English card. The bullet was
+      reworded with the requester, and `09` passed on Opus. The Goal example was
+      reworded too, to explain the guardrail where it names it. `11`'s history was
+      recorded again on the new skill, from a run of `06` that passed every grader on
+      Opus, with the draft it saved and the copy it gave the readers. `11` still fails
+      on Sonnet and on Opus: both run Reader testing on the second draft and show it
+      without loading `humanizer` again, the session's own fault. The sentence on
+      `humanizer` was reworded with the requester to say it is invoked again even when
+      loaded earlier, the same sentence put into the skill's text inside `11`'s history,
+      and `11` gained `06`'s `humanizer-after-readers`. `11` then passed on Opus; on
+      Sonnet it loaded `humanizer` again, but before the readers rather than after.
+- [x] Apply the changes to `skills/writing-cards/SKILL.md`, 2026-12-04.
+- [x] Bump the minor version in `.claude-plugin/plugin.json`: 1.8.0.
+- [x] Run `tools/check.sh`: it passes.
+- [x] Run the suite of `writing-cards` on Opus, as `AGENTS.md` asks after an edit to a
+      `SKILL.md`, once `11`'s history is recorded again on the new skill, and record the
+      results in `evals/writing-cards/README.md`: done on 2026-12-04, every case at 1.00
+      once `criteria-in-the-default-form` accepted an outcome naming the system and the
+      examples bullet forbade the original beside the translation.
+- [x] Give a case to the two rules left ungraded, decided with the requester on
+      2026-12-04: the question that explains its mechanism first, and the answer the
+      requester does not know becoming an open point. The rule on the team's id in its
+      settings file, and the offer to draft a question for another team, were dropped
+      instead, and the suite run again without them scored 1.00 on every case.
+      *State on 2026-12-04*: `12-question-explains-the-mechanism-turn1` and
+      `13-unknown-answer-is-an-open-point-turn2` written, each passing one run on Opus,
+      `12` failing one on the skill before the change and `13`'s judge failing a
+      replayed card that states the recommended answer. Three runs each on Opus: 1.00
+      for both.
 
 ## 26. Photograph `addressing-pull-request-reviews`' pull request again, with every field
 
@@ -4641,6 +4839,147 @@ while the skill does the right thing.
 - [ ] Record `02`, `03` and `04` again, since a photograph reposts the planted comments
       under new ids that the histories and `04`'s graders name.
 - [ ] Run the suite, and `tools/check.sh`.
+
+## 27. Add a skill for reviewing a development plan
+
+*Where it comes from.* On 2026-12-04 the requester asked for a review of a colleague's
+development plan, a Markdown file in a pull request, against the card it implements: a
+sign-in with an email code through an identity provider's hosted page, across a mobile app
+and its backend. The request asked to present the points one at a time, each with where it
+stands in the total; to use `grilling` to find the questions and answer them alone, bringing
+only the ones worth the requester's thought; to use `improve-codebase-architecture` to find
+choices that damage the overall architecture or improvements the plan misses; and to find
+what could move to later cards, given the project's stage: speed matters, nothing is in
+production, the first release is still ahead.
+
+The session brought eleven points. The requester kept six, which became six line comments
+in a review on the pull request, edits to the card, and a cancelled card reopened in the
+backlog. Two more reviews followed: one listing the card's edits, one on the plan's
+delivery organisation. A retrospective on the session found that no skill says at which
+level a plan is reviewed, so the tools in use pulled the points down to the code, and that
+several points reached the requester before they were checked against what the session
+already knew.
+
+### What the requester corrected
+
+| # | The session did | The requester asked for | Where it comes from |
+| --- | --- | --- | --- |
+| 1 | Four of eleven points went down to implementation: a list of the new texts and what one waiting screen shows; moving a flow into a module of its own inside the app; where a client module of the backend's protocol sits; documentation updated per pull request | Points at the level of the plan's design; each of the four dropped as "too low a level of detail" | No skill for plans; `improve-codebase-architecture` looks for modules to restructure and `grilling` walks every branch down |
+| 2 | Recommended a native welcome screen with one sign-in button, against the card, which opened the provider's page at launch | Reversed by the requester: once the provider's page shows every sign-in method, the native screen only adds a tap. This followed from a decision taken two points earlier, that the backend no longer chooses the method | Nothing checks a point against the decisions already taken |
+| 3 | Said the design had no waiting screen for the sign-in | The screen was in the design file, as a frame outside the section the card linked; found only when the whole file was scanned for another question | Only the sections the card linked were read |
+| 4 | Stated that retrying after a network error cannot help, since the token is handed over once | True only when the answer is lost on the way back; a request that never reached the backend succeeds on retry. Corrected after the requester challenged it | A claim stated without the case it holds in |
+| 5 | The first version of this retrospective read the four dropped points as a plan "too implementation-heavy" | Detailed design (internal states, module layout, interfaces) is fine in a plan; only the organisation of the delivery, how the work splits into pull requests and when the docs are updated, does not belong there, and became one comment | The reason for a rejection was inferred instead of asked |
+| 6 | Explained a point with dense, technical sentences | Asked three times for a simpler explanation: on the method the backend passes to the provider, on what `prompt=login` is, and on why a retry fails | The global rule "say every technical term in everyday words the first time" was in context and was overrun |
+| 7 | Offered to apply each card edit as soon as it was decided | All card edits collected and applied at the end, in the order the requester chose ("one point at a time, I drive") | Nothing |
+
+### What worked, to keep
+
+- Weighing each deferral against the project's stage: three parts moved to later cards
+  (handling a session the backend no longer accepts, cleaning up expired sign-in attempts,
+  the general-purpose parts of an in-app browser), and one deferral was refused with a
+  reason the requester accepted (restoring an attempt after the system kills the app,
+  since every user leaves the app to read the code).
+- Checking a claim in the code before stating it: the backend's write-then-redirect order
+  and its one-time token handover were read, not assumed.
+- Naming, for each deferral, the card that takes it and its state, after reading that card;
+  a cancelled card was reopened rather than a new one written.
+- Plan feedback delivered as line comments in a pending review, with `suggestion` blocks,
+  through `reviewing-pull-requests`.
+
+### Proposed, not yet confirmed
+
+A model-invoked skill, `reviewing-development-plans`, fired by a request to review or give
+an opinion on a development plan, its trigger phrasings in English and Italian. Its content:
+
+- **A plan is reviewed for its design**: the choices that shape what the user gets and how
+  the system is built, and that cost the most to change once code exists. Every point is
+  one of those choices; the rest of the plan is read to understand them.
+- **What a point is about**, measured against the card or request the plan implements:
+  behaviour (what a person sees and does, every case of the card's criteria; plan and card
+  disagreeing is a point whichever is right); contracts (what crosses a boundary between
+  parts of the system); architecture (where responsibilities sit, what depends on what,
+  which choice is hard to reverse, a part more general than any planned work needs); scope
+  (what the plan adds, leaves out, or can move to a later card at the project's stage);
+  risk (security, data loss, failures the user notices).
+- **What a plan may hold without a point**: detailed design (types, internal states,
+  module layout, interfaces, lists of tests), raised only where it breaks one of the
+  choices above. The organisation of the delivery and the wording of texts and names are
+  decided while writing the code; a plan carrying them earns at most one comment.
+- Kept abstract on purpose: the skill names no technology, layer or part of any one
+  system, so it holds for any plan.
+
+Steps the retrospective's second finding adds, written as completion criteria:
+
+- Before the first point: the card, the plan, every source the card links read whole (a
+  design file whole, not only the linked section), and every card related to it. Done when
+  each is read.
+- Before each point reaches the requester: checked against the decisions already taken in
+  the session and the other points; a claim carries the case it holds in; a deferral names
+  the card that takes it, after reading that card.
+- When the requester rejects a point: ask why rather than infer it.
+- Presenting: one point per message with its place in the total. Before sending, list every
+  technical term in the message: each one gets an everyday explanation, with a small
+  example where it helps, or it leaves the message. The global rule "say every technical
+  term in everyday words the first time it appears" was in context and was overrun three
+  times in this session, so the step is a check with a clear result rather than advice.
+- Changes to the card and to the plan are collected and applied at the end, in the order
+  the requester chooses; plan feedback goes through `reviewing-pull-requests`.
+
+*Confirmed on 2026-12-04*: the requester kept these steps as written, and the check on
+technical terms went into the requester's global `CLAUDE.md` too.
+
+### Also found, decided
+
+The same retrospective found three more items, outside this skill, each decided with the
+requester on 2026-12-04:
+
+- A card id written in chat without its title, though a standing rule asks for both.
+  *Done on 2026-12-04* outside this repo: a Stop hook in the requester's own configuration
+  blocks a reply that names a card by its id alone. *Decided on 2026-12-04*: the skills
+  state the rule too, since this plugin runs without that hook elsewhere and in the eval
+  sandbox. `writing-cards`, `planning-cards` and `reviewing-development-plans` get one
+  sentence: "in a message to the requester, a card is named by its id and its title
+  together". Inside a card the rule of `writing-cards` stays as it is.
+- `reviewing-pull-requests` lacks two rules the requester asked for in this session, kept
+  today only in the agent's memory: review comments in English as a non-native B2 writer
+  would write them, since `humanizer` removes AI tells but does not make text simple; and a
+  link to a tracker card carries the card's id and title in its text.
+  *Decided on 2026-12-04*: two sentences go into `reviewing-pull-requests`. Under
+  Understood at once: "Write the review in plain English, as a non-native B2 writer would:
+  short sentences, the reason before the ask. `humanizer` removes AI tells; it does not make
+  a text simple." Under Code references: "A link to a tracker card carries the card's id and
+  title in its text: `[ABC-123 Sign in with email](…)`."
+- `reference/delivering-a-pending-review.md` of `reviewing-pull-requests` has no recipe for
+  editing a comment in a pending draft. In this session a shell loop over JSON broke on
+  zsh, an error body from a failed lookup was written into a pending comment, and a review
+  was refused with 422 because `gh pr view` ran outside a repository and left `commit_id`
+  empty. `updatePullRequestReviewComment` edits a pending comment in place and keeps it
+  pending; building every body in one process, and passing the repository to `gh`
+  explicitly, avoids the other two.
+  *Decided on 2026-12-04*: three recipes go into that reference. Editing a comment of a
+  pending draft in place with `updatePullRequestReviewComment`, which keeps it pending,
+  beside today's delete-and-recreate. Building every body and payload in one process
+  rather than a shell loop. Reading the head commit with `gh api repos/OWNER/REPO/pulls/N`,
+  which works from any directory, and stopping when a lookup answers empty or with an
+  error rather than writing its output anywhere.
+
+### Tasks
+
+- [ ] Read the proposed content with the requester, rule by rule.
+- [x] Decide the three items under Also found, one at a time.
+- [ ] Write the eval cases: an Italian request to review a plan fires the skill; a plan
+      carrying detailed design and a delivery split gets points only at design level, and
+      one comment on the split; a plan that contradicts its card gets that point; a design
+      frame outside the linked section is found.
+- [ ] Write `skills/reviewing-development-plans/SKILL.md`.
+- [ ] Add the card-naming sentence to `writing-cards`, `planning-cards` and
+      `reviewing-development-plans`.
+- [ ] Add the two review-writing sentences to `reviewing-pull-requests`, with an eval case
+      on each.
+- [ ] Add the three recipes to `reviewing-pull-requests`'
+      `reference/delivering-a-pending-review.md`.
+- [ ] Bump the minor version in `.claude-plugin/plugin.json`.
+- [ ] Run `tools/check.sh`.
 
 ## Completed
 

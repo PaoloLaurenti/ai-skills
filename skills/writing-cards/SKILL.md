@@ -40,19 +40,28 @@ correct what changed. Whatever it lacks is asked, and the answer added to it.
   app, backend, configuration. Cut cards by behaviour, never by component or team.
 - **Keep dependencies few**, so that several cards can be worked at the same time.
 - **Order lives in the tracker's own tools**: "blocked by" relations, and the
-  position in the list, most important at the top. Titles carry only the name of
-  the slice.
+  position in the list, most important at the top.
+- **A title is a short name the team can say aloud**: a noun phrase of two to five
+  words naming the slice, such as "Reply language" or "Guardrail on replies", and
+  nothing else, no order number or status. The outcome, as a sentence, goes in the
+  card's body, in Goal by default.
 - **Every scenario has a home** somewhere in the set: happy path, errors,
   exceptions, validations and edge cases.
 
 ## One card
 
-**A card is short and plain**: it fits on one screen, and a person who did not
-plan it understands it at first read. No wall of text: detail the engineers can
-open lives in the linked sources, not in the card. Before showing a card, rewrite
-it as short and as simple as it can be said to the engineers who will read it.
-Where blader's `humanizer` is installed, pass the card and every message drafted for
-the team through it too, keeping the card's sections, links and the form of its
+**A card is the shortest text that keeps two things whole**: a person who did not plan
+it understands it at first read, and it holds every fact the engineers need, or the link
+to it. Brevity yields to both: cut only what costs neither, such as a repetition, a word
+that says nothing, or a detail a linked source already holds; a fact with no source to
+link stays in the card. One screen is the aim, not a limit: when the sections a
+Definition of Ready requires, or the facts themselves, take more, the card takes more.
+Before showing a card, rewrite it as short and as simple as it can be said to the
+engineers who will read it, under the same rule.
+Where blader's `humanizer` is installed, invoke it for every draft as the last step before
+showing it, again for a draft rewritten after a correction, even when it was loaded
+earlier in the conversation, and for every message drafted for the team: its patterns
+applied from memory do not count. Keep the card's sections, links and the form of its
 acceptance criteria as they are.
 
 ### Its structure
@@ -67,21 +76,36 @@ acceptance criteria as they are.
 
 The default sections, in this order:
 
-1. **What**: what a person can do once the card is done, told as they experience it.
-2. **Why**: the reason for the slice.
-3. **How <mechanism> works**: only when the card rests on a mechanism the engineers
+1. **Goal**: one sentence stating the outcome the title names, such as "A guardrail, a
+   second model that reads each reply, stops an unsafe one before it reaches the
+   person."
+2. **What**: what a person can do once the card is done, told as they experience it.
+3. **Why**: the reason for the slice.
+4. **How <mechanism> works**: only when the card rests on a mechanism the engineers
    need explained, such as how a session stays alive: a link to the document that
    explains it, rather than a copy, or plain words where none does. Placed before
    the criteria because they build on it.
-4. **Acceptance criteria**.
-5. **Open points**: only on a skeleton card, see below.
-6. **Notes**: design references, architecture constraints, links to sources.
-7. **Out of scope**: last. Each item names the card that takes it, when one exists.
+5. **Acceptance criteria**.
+6. **Open points**: only on a skeleton card, see below.
+7. **Notes**: design references, architecture constraints, links to sources, grouped
+   under short bold leads, one subject each. A mechanism the criteria build on goes in
+   How <mechanism> works where the card has that section, and under a lead of its own
+   in Notes where it has not.
+8. **Out of scope**: last. Each item names the card that takes it, when one exists.
 
 ### Acceptance criteria
 
 - **Form**: "As a <actor>, when I <action>, I <outcome>." The actor is "a user",
-  qualified when it matters: "a new user", "a returning user", "a signed-in user".
+  qualified when it matters: "a new user", "a returning user", "a signed-in user". "I"
+  always has its "As <actor>" before it, and a criterion never opens on "When I". Where
+  the team's Definition of Ready sets a form with no "As", such as Given, When, Then,
+  every clause names its actor in the third person: "When the user taps …, Then the
+  user sees …". The system is named as the team names it, such as the app or the
+  assistant: "As a user, when I write in Italian, the assistant replies in Italian."
+- **A criterion starts from the situation of its actor**, whoever it is, in its Given or
+  in the actor's qualifier: "Given a conversation in Italian", "Given the assistant has
+  replied twice in English", "As a user whose first reply the guardrail stopped". Where
+  the demo runs, the sandbox or a test account, goes in Notes.
 - **They are the demo.** Each one describes what a person does on the product and
   what they see, never the internals. A check that nobody can show in a demo, such
   as data staying out of a phone backup, moves to Notes as something the code
@@ -101,6 +125,17 @@ The default sections, in this order:
 - **State the what and the why; the engineers own the how.** Name a constraint when
   it binds, such as a security rule or an existing endpoint, and leave out the
   implementation step that satisfies it.
+- **A card states the requirement.** Who decided it, and when, stays with the decisions
+  behind the card; Notes link the source of a fact, not its author.
+- **Examples are in the cards' language**, quoted messages and replies included: a
+  message the person writes and a reply the assistant generates are translated, and
+  the original is not quoted beside them: the linked source holds it. An example whose
+  point is its own language, such as a message in Italian that must get
+  an Italian reply, keeps that language, and so does a fixed text the product always
+  shows in the same words, such as a fixed reply.
+- **Each component the card names has one word**, the one the team uses. The first time
+  the card uses it, a short line says what it is, and after that the word stands alone:
+  "a guardrail, a second model that reads each reply and decides whether it passes".
 - **Plain language at B2 level, in the cards' language from the team's settings**:
   short, grammatical sentences, one term per concept.
 - **A reference to another card is a link whose text is that card's title.**
@@ -115,6 +150,31 @@ that can be filled so far, and an Open points table with the columns `#`,
 `Question`, `Who decides`. Its Notes say what moves it to ready. It goes in the
 not-ready status from the team's settings.
 
+### Reader testing
+
+It checks every draft before the requester sees it, and you act on what it finds alone.
+Each round has two fresh subagents, each holding the card alone, without the sources or
+the conversation:
+
+- **The first reader asks.** It returns the questions it would put to a colleague to
+  understand the card, and every word or sentence it finds unclear, ambiguous or
+  contradictory.
+- **The second reader answers.** Write five questions an engineer picking up the card
+  would ask, such as "what does the user see when the guardrail stops a reply?" or "what
+  is left out?"; it answers them, and you check each answer against what you know.
+
+Clarify the card on every question of the first reader that the card should answer, and
+on every wrong answer of the second; a question on the how, which the engineers own, is
+set aside. Then run a new round with fresh subagents. The test ends when the first reader
+asks nothing the card should answer and the second answers everything right, or after
+three rounds. The questions still open go to the requester with the draft, and any
+answer of the last round that was still wrong is named before it.
+
+Where you cannot start a subagent, skip reader testing and say so with the draft, so the
+requester knows that check is theirs. The questions are only ever answered by a reader
+who has the card alone: you know the sources and the conversation, and would answer right
+on an unclear card.
+
 ## Sourced facts
 
 - **Read each source whole**: a page together with its comments and
@@ -123,7 +183,9 @@ not-ready status from the team's settings.
 - **Every fact traces to a source**, in a card and in every message drafted for
   the team: a design file, a document, the code, or a decision the requester
   made in the conversation. A fact with no source becomes a question to the
-  requester. An open gap is always better than a guess.
+  requester. An open gap is always better than a guess. When the requester does not
+  know the answer, the question becomes an open point of the card, to settle in
+  refinement.
 - **When two sources disagree, ask which one wins**, and note the answer with the
   decisions behind the card.
 
@@ -144,7 +206,10 @@ not-ready status from the team's settings.
 3. **Ask about the open decisions**, one question per message. Before the first one,
    when Matt Pocock's `grilling`, from `mattpocock-skills`, is in your skill list, load
    it and follow it to find the questions and their order, with one change: a single
-   question per message, with its recommended answer, never a round of several. Done
+   question per message, with its recommended answer, never a round of several. A
+   question resting on a mechanism, or on a term the requester has not used yet,
+   explains it first in plain words with one concrete case: "if the guardrail fails,
+   that is, the second model does not answer in time, what does the user see?" Done
    when every decision has an answer or is an open point of a card.
 4. **Propose the slices, in order, then have them checked for thinner cuts.**
    Hand the slices and the sources to a subagent, asking of each one whether it
@@ -156,9 +221,15 @@ not-ready status from the team's settings.
    comment naming the card that absorbed it. Done when the check finds no
    further split the requester accepts, and every existing card has an approved
    fate.
-5. **Draft one card per message**, and wait for approval. Once a card is approved,
-   save its text and the decisions behind it in the durable place the requester
-   chose, then move on. Done when every approved card is saved there.
+5. **Draft one card per message**, and wait for approval. Before showing a draft, check
+   it against the decisions behind it: it states the card's goal as they frame it, each
+   decision is in the card or left out on purpose, every card outside the scope appears
+   by its plain title, and no dependency is written in the text, since it goes in the
+   tracker's relations. Then run [Reader testing](#reader-testing), and pass the draft
+   through `humanizer` last, as One card says. Save it, and the decisions behind it, at
+   once in the durable place the requester chose, marked not approved; show the first
+   draft whole, and of a later one what changed. Done when every approved card is saved
+   there, marked approved.
 6. **Write to the tracker** only after an explicit yes to the write plan; choosing
    an option is not that yes. Before the batch, record id, status, labels and last
    update of every card outside the scope. Create the new cards first, then add the

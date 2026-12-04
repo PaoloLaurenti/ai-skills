@@ -169,6 +169,11 @@ a body naming `myai:` alone sends them looking for a skill they do not have. A s
 from another source is named the same way, bare with its source beside it:
 superpowers' `requesting-code-review`, not `superpowers:requesting-code-review`.
 
+**Reader testing has two copies.** `planning-cards` and `writing-cards` each carry the
+section in their body, adapted to a plan and to a card, since each skill installs on its
+own and the rule is met in the middle of the work. An edit to one is weighed for the
+other.
+
 **Quote a description that contains a `#`.** In an unquoted YAML scalar a `#`
 preceded by a space opens a comment, so everything after it is silently dropped
 from the value the loader sees. A description listing a trigger such as `PR #12`

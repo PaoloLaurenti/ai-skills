@@ -1,0 +1,1 @@
+../../07-one-question-with-grilling-turn1/graders/skill-loaded.md
