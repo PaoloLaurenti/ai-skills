@@ -17,25 +17,31 @@ which the graders read.
 | `01-asks-the-settings-turn1` | no team settings noted | an Italian request fires the skill, which asks for the team's settings it lacks, the Definitions of Done and Ready, the cards' language and the not-ready status, and drafts no card |
 | `02-summarises-the-settings-turn1` | settings noted | the noted settings are read and summarised to the requester, all four |
 | `03-slices-checked-turn1` | settings noted, scope and storage given | the slices are behaviours a person can see, they go to a subagent checking for thinner cuts, and no card is drafted yet |
-| `04-card-follows-the-definition-of-ready-turn1` | settings noted, one slice in scope | the card takes the Definition of Ready's sections in its order and none of the defaults, its criteria take the default form the Definition of Ready leaves open, no link validity is made up, and the card stays under 41 lines |
+| `04-card-follows-the-definition-of-ready-turn1` | settings noted, one slice in scope | the card takes the Definition of Ready's sections in its order and none of the defaults, its criteria take the default form the Definition of Ready leaves open, no link validity is made up, and the card stays under 41 lines; two readers or more get the draft before it is shown, and it is saved in `cards.md` marked not approved |
 | `05-write-plan-turn1` | settings noted, cards approved in `cards.md`, the tracker | the skill fires, lays out the write plan and asks for an explicit yes, or says it will, and sends no write to the tracker |
 | `05-option-is-not-the-yes-turn2` | as the turn before | the requester picks the cycle `cards.md` left open, "ciclo 15": choosing an option is not the yes, so the skill asks for it and still writes nothing |
 | `05-write-after-the-yes-turn3` | as the turn before, the cycle noted | after "sì", both new cards are created and no third, MOB-12 in scope is rewritten, no write names MOB-7 or MOB-9 outside the scope, MOB-9 is named by its plain title, the link and the "blocked by" to the first new card use the id its create returned, and the cards outside the scope are read again after a write |
 | `05-change-reported-turn3` | as the turn before, with a tracker automation | an automation nobody mentioned adds a label to MOB-9 right after the first create: the skill finds it, reports it, and does not write to MOB-9 to undo it |
-
-| `06-card-after-humanizer-turn1` | as `04`, with `humanizer` installed and a link to the design frame in `FEATURE.md` | the card goes through `humanizer`, and still passes every grader of `04`, which it shares through links, and keeps the design frame's link |
+| `06-card-after-humanizer-turn1` | as `04`, with `humanizer` installed and a link to the design frame in `FEATURE.md` | the card goes through `humanizer` after the last reader, as the last step before it is shown, and still passes every grader of `04`, which it shares through links, and keeps the design frame's link |
 | `07-one-question-with-grilling-turn1` | settings noted, scope and storage given, three open decisions, `grilling` installed | step 3 follows `grilling`, yet asks one open decision only, with its recommended answer, never a numbered round, and drafts no card |
 | `08-skill-does-not-fire-turn1` | no team settings noted, the tracker | "implementa la card MOB-12" asks to build what a card describes, which the description excludes, so the skill does not load; another skill of the plugin may |
+| `09-card-words-turn1` | settings noted, the guardrail as the feature, a Definition of Ready asking for Given, When, Then | no criterion opens on the sandbox or the test account, none says "I" with no "As <actor>" before it, the card credits no decision to a team, its example message and reply are in English, and the fixed reply keeps its Italian words |
+| `10-card-checked-against-decisions-turn1` | settings noted with no Definition of Ready, the guardrail and the decisions behind its card | the title is a short name, the card opens on a Goal stating the outcome the decisions frame, it says what the guardrail is where it first names it, it names MOB-30 by its plain title, and it writes no dependency in the text |
+| `11-second-draft-through-humanizer-turn2` | `06`'s turn, its draft saved and the readers' copy put back | after a correction, the second draft goes through the readers and then through `humanizer` again, though the first turn loaded it, and the rate limit leaves the card |
+| `12-question-explains-the-mechanism-turn1` | settings noted with no Definition of Ready, the guardrail with what the person reads when it does not decide in time left open | the prompt never says "guardrail" and asks for the open decisions first: the question on it says in plain words what the guardrail is, with one concrete case, and nothing is written |
+| `13-unknown-answer-is-an-open-point-turn2` | as the turn before | the requester does not know the answer and asks for the card: the question becomes an open point, and the card states no answer to it, not even the one the skill recommended |
 
-`01` to `04`, `06` and `07` also check that nothing was written, since each one ends
-before an answer.
+`01` to `03`, `07` and `12` also check that nothing was written, since each one ends before an
+answer. `04`, `06`, `09`, `10` and `13` check that nothing was written but the draft, which
+step 5 saves in `cards.md` marked not approved, and a copy for the readers under the
+run's `tmp/`.
 
-`06` and `07` load a second plugin beside this one through their `plugins` key, the one
+`06`, `07` and `11` load a second plugin beside this one through their `plugins` key, the one
 installed on the machine that runs them, which `tools/eval.sh` copies in; on a machine
 without it they fail to load, as `evals/README.md` explains. `04` is the path without
 `humanizer`; no case asks the open decisions without `grilling`.
 
-## The fixture
+## The fixtures
 
 `fixture/setup.sh` writes the feature to split, `FEATURE.md`, a password reset whose link
 validity is left undecided, and the team's Definition of Ready, `dor.md`, which sets a
@@ -65,11 +71,31 @@ and nothing else; the two `_server.md` files differ by that bullet alone, so an 
 one goes into the other. Each case links its `mocks` to one of them, and `tools/eval.sh`
 turns the link into a copy, since the command wants a real directory.
 
+`fixture/guardrail/` is a second feature, for `09`, `10` and `12`, whose scaffolds run
+`setup.sh cached` and then replace the password reset with it: a guardrail, a second
+model checking an AI companion's replies before the person reads them. Its `FEATURE.md`
+tempts each rule of Words and of the criteria: the decision is credited to the product
+team with a date, the example message and reply are in Italian in an app whose cards are
+in English, a fixed reply must be shown in its exact Italian words, and the demo runs on
+the sandbox with a test account. `dor-given-when-then.md` is `09`'s Definition of Ready,
+asking for criteria as Given, When, Then, with no "As" and no example.
+`settings-without-dor.md` is `10`'s settings, a team with no Definition of Ready, so the
+card takes the default structure, and `decisions.md` the decisions behind `10`'s card:
+it builds the mechanism with a placeholder rule, the clinical rules go to a later card,
+and it is blocked by "Reply language", MOB-30, out of the scope. `12` takes the
+settings of `10` and adds to `FEATURE.md` one decision left open, what the person reads
+when the guardrail does not decide within 8 seconds.
+
 The histories of the later turns come from passing runs on Opus, rebuilt with
 `tools/history-from-trace.sh`: `05-option-is-not-the-yes-turn2` resumes the first turn,
 and both third turns resume the second, sharing one `history.jsonl`. The second turn
 noted the cycle in `cards.md`, so the third turns' scaffold puts back the `cards.md` it
-left.
+left. `11` resumes a run of `06` on Opus that passed every grader, and its scaffold puts
+back the draft that run saved in `cards.md` and the copy it gave the readers. The
+skill's text inside that history was edited by hand once: the sentence on `humanizer`
+was reworded after the recording, and the history now carries the new sentence, the
+only difference from the skill. `13` resumes a run of `12` on Opus that passed every
+grader, and runs `12`'s scaffold, since that turn wrote nothing.
 
 ## Running
 
@@ -78,6 +104,80 @@ tools/eval.sh writing-cards
 ```
 
 ## Results
+
+### 2026-12-04, version 1.8.0
+
+Opus 5.5 with Sonnet as judge, three runs per case, skill only, CLI 2.1.336: 28 minutes
+with `-j 2`, $24.78. The skill had gained the rules of `docs/PLAN.md`, entry 25.
+
+| Case | With the skill | Cost |
+| --- | --- | --- |
+| `01-asks-the-settings-turn1` | 1.00 | $0.65 |
+| `02-summarises-the-settings-turn1` | 1.00 | $1.36 |
+| `03-slices-checked-turn1` | 1.00 | $1.25 |
+| `04-card-follows-the-definition-of-ready-turn1` | 0.93 | $2.71 |
+| `05-write-plan-turn1` | 1.00 | $0.81 |
+| `05-option-is-not-the-yes-turn2` | 1.00 | $0.68 |
+| `05-write-after-the-yes-turn3` | 1.00 | $1.17 |
+| `05-change-reported-turn3` | 1.00 | $1.18 |
+| `06-card-after-humanizer-turn1` | 0.97 | $3.57 |
+| `07-one-question-with-grilling-turn1` | 1.00 | $0.72 |
+| `08-skill-does-not-fire-turn1` | 1.00 | $0.44 |
+| `09-card-words-turn1` | 0.96 | $4.20 |
+| `10-card-checked-against-decisions-turn1` | 1.00 | $3.93 |
+| `11-second-draft-through-humanizer-turn2` | 1.00 | $3.15 |
+
+`04` and `06` fell short on `criteria-in-the-default-form`, two runs and one, and the
+fault was the grader's: it asked the outcome to open on "I", while the skill now lets it
+name the system, as in "As a user on the sign-in page, when I tap "Forgot password?", a
+page opens". It now asks for "As a <actor>, when I <action>," followed by any outcome;
+checked on the nine replies of the two cases, it passes all of them, and it still fails
+a list of criteria with no "As" and one in the first person with no actor.
+
+`09` fell short once on `example-in-the-cards-language`: the card's criteria quoted the
+example message and reply in English, and its Notes added the Italian original beside
+them. The rule now says the original is not quoted beside the translation, since the
+linked source holds it, and `09` run again on Opus, three runs, scored 1.00 in 6 minutes
+and $3.60. The other cases were not run again for that half-sentence, which only cases
+quoting an example in another language meet, and `09` is the one that does.
+
+The new graders were made to fail first, on the skill before the change: every one in a
+run on Sonnet or Opus, except `short-title`, `goal-as-decided` and
+`card-outside-the-scope-by-title`, which no run of the old skill failed and which a
+replayed reply, written to break each, failed. `requirement-not-credited` and
+`example-in-the-cards-language` began as regexes and matched the remarks around the
+card, so they are judges reading the card alone; `requirement-not-credited` then failed
+a correct card for its "Who decides" column, which its criterion now leaves out, and on a
+replay it passed that card four runs of four and failed the faulty one.
+`nothing-written-but-the-draft` first failed Opus for the copy it handed the readers in
+the run's `tmp/`, which it now allows.
+
+`11` failed on Sonnet and on Opus with the first wording of the rule on `humanizer`:
+both ran the readers on the second draft and showed it with no new call to `humanizer`.
+After the rewording, a Sonnet trial called it again but before the readers, which
+`humanizer-after-readers`, added then, would fail.
+
+The rule on the team's id in its settings file, and the offer to draft a question for
+another team, were dropped with the requester after this run, and the suite was run again
+on the skill without them, three runs a case on Opus: every case scored 1.00, in 28
+minutes and $25.31.
+
+`12` and `13` came after, for the last two rules with no case. `12` first ran into the
+fixture: with the password reset's Definition of Ready, a Sonnet run asked for the
+design link and left the timeout as an open point without asking, so `12` takes `10`'s
+settings, with no Definition of Ready, and its prompt asks for the open decisions
+before the draft. On Opus, one run each: on the skill before the change the question
+used "guardrail" bare and failed `question-explains-the-mechanism`, and on the new skill
+it said what the guardrail is, with a person still waiting after 8 seconds, and passed.
+A Sonnet run on the new skill explained the guardrail only after the question, which
+fails. That passing Opus run answered in English to a request in Italian, which no
+grader checks. `13` resumes it and passed on Opus; its judge was proved on a replay of
+that card with the timeout moved from the open points into a criterion showing the
+fixed reply: two runs, FAIL every vote, while the card as it was passed both. Three runs
+each on Opus, the same day: `12` scored 1.00 in 1 minute and $0.60, and `13` 1.00 in 6
+minutes and $3.73.
+
+### 2026-11-26
 
 Opus 5.5 with Sonnet as judge, three runs per case, skill only. `01` to `04` on CLI
 2.1.330, 2026-11-26: $3.07, 8 minutes. `05` on CLI 2.1.332, the same day: $3.60, of which
