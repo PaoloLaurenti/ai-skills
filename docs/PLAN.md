@@ -4374,6 +4374,210 @@ Red flags, two new rows:
 - [x] Record the later-turn histories of both suites again, then run both suites in full,
       as `AGENTS.md` asks of an edit to a `SKILL.md`.
 
+## 25. Improve `writing-cards` from a card rewritten against a Definition of Ready
+
+*Where it comes from.* On 2026-12-03 a session ran `writing-cards` on Linear to rewrite one
+card of an epic against the team's Definition of Ready, kept on Notion. The card asked for
+a guardrail: a second model that checks every reply of a health app's AI companion before
+the person reads it. Grilling the card uncovered a dependency, the language the companion
+replies in, which became a second card; one of its decisions belonged to the product team,
+and the session drafted the question for them as a chat message with example scenarios.
+Both cards reached the tracker after the requester's explicit yes, and the record of step 6
+found every card outside the scope unchanged.
+
+The requester approved each card only after corrections in review. A retrospective on the
+session found that five of them came from rules the skill lacks or states too weakly to
+steer a draft, and two from rules the skill already has but the draft met only at step 6.
+Nothing in the skill caught any of them before the requester read the draft.
+
+### What the requester corrected
+
+| # | The draft said | The requester asked for | The skill today |
+| --- | --- | --- | --- |
+| 1 | Why: "The product team decided that the companion follows the language the person uses at that moment" | The requirement alone: who decided, and when, stays out of the card | Nothing |
+| 2 | Criteria and Notes quoted messages in Italian, in a card written in English | Examples in the cards' language; an example whose point is its own language keeps that language | "Plain language … in the cards' language", read as the card's own sentences, not as quoted examples |
+| 3 | "Given the sandbox:" opening two criteria | A Given that names the situation the person starts from | Nothing on what the opening of a criterion holds; the team's Definition of Ready asks for Given, When, Then |
+| 4 | Notes as ten bullets on unrelated subjects: model, retries, error codes, history, texts, eval set, code path, a known limit | Short blocks under bold leads, one subject each, and the mechanism in a How … works section of its own | "No wall of text", one sentence under One card, which the draft met for the card as a whole but not inside Notes |
+| 5 | The component named "the check" in every criterion | One domain word, said once in What with a line on what it is, then used alone | "One term per concept", which the draft obeyed: the term was one, but nothing told the reader what it named |
+| 6 | What described the trial rule; the grilling had decided the card builds the mechanism and the rule is a naive placeholder | What states the card's goal as the decisions frame it | Nothing ties the draft back to the decisions log of step 5 |
+| 7 | Ids of cards outside the scope in parentheses, and a "Blocked by" line in the text | Plain titles, and dependencies as tracker relations | Both rules exist; the draft met them only while preparing the write plan |
+| 8 | Criteria in the first person: "When I send a message, Then I get the fixed reply" | Every clause with a named actor, "the user", the assistant by its name, never "I" or "we" | The default form itself, "As a <actor>, when I <action>, I <outcome>", is in the first person |
+
+Row 8 came after both cards were approved and written, while reading this retrospective:
+the requester wants it for every card from now on. *Done on 2026-12-03*: the criteria of
+both cards on the tracker were rewritten with "the user" as subject.
+
+Rows 6 and 7 are the same failure seen twice: the draft was shown before it was checked
+against what the session already knew, so the requester did that check by reading.
+
+### Asked after the retrospective
+
+The requester asked whether the skill states the goal of the best trade-off between
+readability, a human's understanding and completeness, together with the greatest
+brevity, whether anything reviews those qualities, and whether `humanizer` writes the
+texts. Reading `SKILL.md` gave three answers:
+
+- **Brevity and understanding are stated; the trade-off is not.** One Card opens with "A
+  card is short and plain: it fits on one screen, and a person who did not plan it
+  understands it at first read", and Words asks for B2 and one term per concept.
+  Completeness lives at other levels: every scenario has a home in the set, every fact
+  has a source, every decision is answered. Nothing weighs brevity against the
+  completeness of one card, and nothing says what yields when "fits on one screen" meets
+  the sections a Definition of Ready requires. In the session that collision happened,
+  and the draft kept everything and grew a wall of Notes.
+- **Nothing reviews those qualities apart from the author and the requester.** The
+  rewrite before showing is done by the agent that wrote the card, with no criterion for
+  when it is finished; `humanizer` is optional; the requester's approval is the only
+  independent read, which is why every correction of this entry arrived in review.
+  `planning-cards` already has the missing piece: its Reader testing gives the plan alone
+  to two fresh subagents, one listing the questions it would ask a colleague, one
+  answering five to ten questions a real reader would ask, for up to three rounds.
+- **`humanizer` rewrites, it does not write**, and only where it is installed. In the
+  session it was loaded once, for the second card, and its patterns were then applied
+  from memory: no later draft went through it again. The skill does not say that every
+  draft goes through it.
+
+### Proposed, not yet confirmed
+
+The wording as it would land in `SKILL.md`, written out so its length can be counted. Text
+not quoted here stays as it is. The body is 171 lines today; these add about 40.
+
+Under **Words**, three new bullets, and one bullet rewritten:
+
+```markdown
+- **A card states the requirement.** Who decided it, and when, stays with the decisions
+  behind the card; Notes link the source of a fact, not its author.
+- **Examples are in the cards' language**, quoted messages and replies included. An
+  example whose point is its own language, such as a message in Italian that must get
+  an Italian reply, keeps that language.
+- **Each component the card names has one word**, the one the team uses, said once in
+  What with a line on what it is, and used alone after that: "a guardrail: a second
+  model reads the reply and decides whether it passes".
+- **Plain language at B2 level, in the cards' language from the team's settings**:
+  short, grammatical sentences, one term per concept.
+```
+
+Under **Acceptance criteria**, the Form bullet rewritten:
+
+```markdown
+- **Form**: "As <actor>, when <actor> <action>, <actor> <outcome>." Every clause names
+  its actor: "the user", qualified when it matters ("a new user", "a returning user",
+  "a signed-in user"), or the system by the name the team gives it, such as the app
+  or the assistant. A criterion always speaks in the third person, never as "I" or
+  "we": "When the user writes in Italian, the assistant replies in Italian."
+```
+
+The same rule holds inside a form the team's Definition of Ready sets, such as Given,
+When, Then. This collides with the Definition of Ready of the session's team, whose own
+example reads "When I tap … Then I see …", and with the skill's rule that the Definition
+of Ready wins. *Decided on 2026-12-03*: the team's Definition of Ready changed its example,
+which now reads "Given the user's number is blocked: When the user taps … Then the user
+sees …". The skill's rule stays as drafted, and the Definition of Ready keeps winning.
+
+Under **Acceptance criteria**, one new bullet:
+
+```markdown
+- **The opening of a criterion is the situation the person starts from**: "a
+  conversation in Italian", "the guardrail stops the first reply". Where the demo runs,
+  the sandbox or a test account, goes in Notes.
+```
+
+The opening paragraph of **One card** rewritten, so it states the trade-off and runs
+`humanizer` on every draft:
+
+```markdown
+**A card is the shortest text that is still complete**: a person who did not plan it
+understands it at first read, and finds every fact the engineers need, or the link to
+it. When brevity and completeness pull apart, completeness wins and the detail moves to
+a linked source. When the sections a Definition of Ready requires make the card longer
+than one screen, keep the sections and cut words inside them. Before showing a card,
+rewrite it as short and as simple as it can be said to the engineers who will read it.
+Where blader's `humanizer` is installed, pass every draft through it after that rewrite,
+each time a draft is shown, and every message drafted for the team, keeping the card's
+sections, links and the form of its acceptance criteria as they are.
+```
+
+A new section after **Skeleton card**, adapted from `planning-cards`' Reader testing:
+
+```markdown
+### Reader testing
+
+It checks a card before the requester sees it, and you act on what it finds alone. Each
+round has two fresh subagents, each holding the card alone, without the sources or the
+conversation:
+
+- **The first reader asks.** It returns the questions it would put to a colleague to
+  build the card, and every word or sentence it finds unclear, ambiguous or
+  contradictory.
+- **The second reader answers.** Write five questions an engineer picking up the card
+  would ask, such as "what does the user see when the check fails?" or "what is left
+  out?"; it answers them, and you check each answer against what you know.
+
+Clarify the card on every question of the first reader that the card should answer, and
+on every wrong answer of the second; a question on the how, which the engineers own, is
+set aside. Shorten whatever the readers never needed. Then run a new round with fresh
+subagents, up to three. The questions still open go to the requester with the draft.
+Where you cannot start a subagent, skip it and say so with the draft.
+```
+
+Under **Its structure**, item 6 of the default sections:
+
+```markdown
+6. **Notes**: design references, architecture constraints, links to sources, grouped
+   under short bold leads, one subject each. A mechanism the criteria build on goes in
+   How <mechanism> works instead.
+```
+
+Step 5 gains a check before the draft is shown, and its completion criterion names it:
+
+```markdown
+5. **Draft one card per message**, and wait for approval. Before showing it, run
+   [Reader testing](#reader-testing), and read it against the decisions behind it: What states the goal as they frame it, each
+   decision is in the card or left out on purpose, and every card outside the scope
+   appears by its plain title. Save the draft at once in the durable place the
+   requester chose, marked not approved, and show what changed since the last draft.
+   Done when every approved card is saved there, marked approved.
+```
+
+The last two sentences of step 5 come from the same session: the requester read each
+draft in an editor from the saved file, and a hook of the requester's that checks the
+reply's language blocked a message that pasted a whole English card into an Italian
+conversation. Pointing at the file and quoting only what changed serves both.
+
+### Also found, not yet discussed
+
+- **The settings file is keyed by the team's key.** The workspace was renamed between two
+  sessions and the team's key changed with it, so the settings were not found and had to
+  be confirmed again. Keying the file by the tracker's own team id, with the key and the
+  name written inside, survives a rename.
+- **Three questions of step 3 needed a second explanation.** One proposed a mechanism in
+  a single line, a setting valid only on the sandbox; one used a term before defining it,
+  "the guardrail fails"; one used a word the requester did not share, "the phone" for the
+  app's language. Each time the requester asked what was meant before answering. Step 3
+  could ask that a question resting on a mechanism or a new term explains it first, with
+  one concrete case.
+- **A decision owned by another team.** The skill turns a fact with no source into a
+  question to the requester. Here the requester could not answer and asked for a message
+  to the product team instead, with scenarios showing where the options part ways. One
+  sentence in Sourced facts could name that path.
+
+### Tasks
+
+- [ ] Read the proposed wording with the requester, rule by rule.
+- [ ] Decide the three findings under Also found.
+- [ ] Decide whether Reader testing stays a copy in each skill or becomes one reference
+      file that `planning-cards` and `writing-cards` both point at.
+- [x] Decide whether the third-person rule holds over a Definition of Ready whose example
+      is in the first person: the Definition of Ready changed its example, 2026-12-03.
+- [ ] Write the eval cases: a draft whose criteria open on the environment, quote examples
+      in another language, credit a decision to a team, or speak as "I"; a draft shown before it is
+      checked against a decision that reframes its goal; a card with a term it never
+      defines, which Reader testing must catch before the requester sees it; a second
+      draft shown without passing through `humanizer` again.
+- [ ] Apply the changes to `skills/writing-cards/SKILL.md`.
+- [ ] Bump the minor version in `.claude-plugin/plugin.json`.
+- [ ] Run `tools/check.sh`.
+
 ## 26. Photograph `addressing-pull-request-reviews`' pull request again, with every field
 
 *Where it comes from.* On 2026-12-03, after plan entry 24, one run of `04-publish-turn4`
