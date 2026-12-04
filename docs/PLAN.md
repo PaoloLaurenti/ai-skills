@@ -4803,7 +4803,7 @@ on Sonnet copied it into a Goal that the next section explained.
       and `11` gained `06`'s `humanizer-after-readers`. `11` then passed on Opus; on
       Sonnet it loaded `humanizer` again, but before the readers rather than after.
 - [x] Apply the changes to `skills/writing-cards/SKILL.md`, 2026-12-04.
-- [x] Bump the minor version in `.claude-plugin/plugin.json`: 1.8.0.
+- [x] Bump the minor version in `.claude-plugin/plugin.json`: 1.8.0, released as `v1.8.0` on 2026-12-04.
 - [x] Run `tools/check.sh`: it passes.
 - [x] Run the suite of `writing-cards` on Opus, as `AGENTS.md` asks after an edit to a
       `SKILL.md`, once `11`'s history is recorded again on the new skill, and record the
