@@ -4030,18 +4030,368 @@ them. Today three places improvise one: a requester's prompt, this repo's
   invalidated the hashes in two replies, which had to be edited.
 - **A reply cites a commit only when it is published after the last push.**
 
+### The draft
+
+The wording as it would land in each `SKILL.md`, written out so its length can be
+counted. Text not quoted here stays as it is.
+
+#### `developing-with-tdd`: the no-stop mode
+
+The mode is called "without stops" in the skill, and a caller turns it on by naming it:
+"`developing-with-tdd` without stops". Non-negotiable 7 gains its second sentence:
+
+```markdown
+7. **Every stop in [Stops](#stops) is a real stop**: the turn ends on the question, and
+   the work resumes only on the answer. With the stops turned off, each becomes what
+   [Stops](#stops) says, and none becomes work left undone.
+```
+
+The opening questions are answered by a request that turns the stops off:
+
+```markdown
+Two questions, each in a turn of its own, each skipped when the request or the project's
+rules already answer it. A request that turns the stops off answers both:
+```
+
+The list under Stops becomes the mode itself: the three outcomes, and a table putting each
+stop beside what it becomes.
+
+```markdown
+## Stops
+
+Every one of these ends the turn on a question, unless the requester, or a skill that
+calls this one, turns the stops off: "no stops", "don't ask me during the cycles", or a
+caller naming this mode. Then every other rule holds, and each stop becomes what the
+second column says, by whether a choice is left:
+
+- **A rule decides, of the project, of the requester or of this skill: done without
+  asking.** A type that makes a forbidden state impossible to write, the test of a rule
+  the touched code states in its documentation.
+- **More than one road is valid: chosen and reported.** Take the road the stop would have
+  recommended, go on, and list it in the report with the roads not taken.
+
+Anything else is still a real stop, and no stop turns into work left undone with a note
+for later.
+
+| Stop | Without stops |
+| --- | --- |
+| the plan, before the first body is written, and a plan found already written | shown, then the first cycle starts |
+| adding an entry to the plan | added when it tests behaviour the plan, the request or the code's documentation already states; a real stop when it adds behaviour |
+| deleting or reordering entries | done |
+| rewriting an entry, changing a test already green | done when what it checks stays the same; a real stop otherwise |
+| a new test that a targeted break of production code cannot make fail | rewritten until one does |
+| a test that does not write simply from the surface | chosen and reported |
+| green that does not come from a small, direct change | chosen and reported |
+| code mirroring the tests instead of turning more generic | chosen and reported |
+| a structural refactoring, or the proposal to wait before one | done when a rule requires it; chosen and reported otherwise |
+| a spike | run, and what it taught reported |
+| a suite not all green before the plan | the work goes on with the known failures named |
+| a known failure that changes, a flaky test | a real stop |
+| a bug that does not reproduce | a real stop |
+| a bug that needs the inside to reproduce | chosen and reported |
+| the plan of characterization tests, each characterization test, each refactoring made without a net | done, each in the report with what it pins or why it is safe |
+| the end of every cycle, when the requester chose that pause | does not apply |
+```
+
+The report gains a sixth entry, and two entries name the mode:
+
+```markdown
+3. **How the plan changed** from the one approved, or first written without stops: each
+   addition, deletion or rewrite, with its reason in a line.
+4. **The obvious implementations taken**, listed together though each was reported at
+   the time.
+5. **The deferred refactorings left open**, with where in the code: those the requester
+   declined at the last refactor step, or left open by choice without stops.
+6. **The choices taken without stops**, each with the road taken and those not taken.
+```
+
+Red flags: one new row, and two rows that now say they hold with the stops on:
+
+```markdown
+| "It is only moving code around, I'll just do it" | A new type, an abstraction or a moved responsibility is structural: with the stops on, propose it. |
+| "The stops are off, I'll note it for later" | Without stops, what a rule requires is done now. Only a real choice is reported, with the road taken. |
+| "This test is redundant now, I'll delete it" | With the stops on, deleting, adding or rewriting an entry is the requester's call. Propose it. |
+```
+
+#### `developing-with-tdd`: the three rules
+
+The bullet on extracted collaborators, under Refactor, becomes three:
+
+```markdown
+- **A public item a refactoring step leaves with no caller outside its module**, one the
+  step added or whose last outside caller it moved, is made private or removed in that
+  step. The module's own tests are not outside callers; untouched items stay as they are.
+- **A new public item that stays public gets a test** in its module's suite, when that
+  module has tests of its own, seen red once by a targeted break, in the same step, with
+  no stop and no entry in the plan. Untested, two accessors can swap bodies unseen.
+- **A collaborator extracted inside the box**, a new type or module with no tests of its
+  own, gets none: the surface's tests that brought it into being cover it, and tests of
+  its own would tie the suite to the structure refactoring has to stay free to change.
+  Only when it gains a public surface used by other callers, or logic the outer surface
+  checks awkwardly, propose making it a black box with a plan of its own.
+```
+
+Under Anatomy, after the example of Evident Data, since it is a rule on writing a test
+rather than on refactoring:
+
+```markdown
+**The expected value holds no failure.** Built through production code that can fail,
+such as a constructor that validates, it is unwrapped where it is built, and the actual
+result is compared with the success. Left wrapped, a refusal of valid input lands on both
+sides as the same error, and the test passes.
+```
+
+Red flags, three new rows:
+
+```markdown
+| "It is public, another caller may want it" | A public item with no caller outside its module is made private or removed. |
+| "The new accessor is trivial, the suite covers it" | A new public item gets a test in its module's suite, seen red once. |
+| "Both sides go through the same constructor, so they match" | A failure on both sides matches too. Unwrap the expected value. |
+```
+
+#### `developing-with-tdd`: room in the body
+
+The body is 499 lines today, against the 500 that `tools/check.sh` allows; the changes
+above add 42. *Decided on 2026-12-03*, the draft makes room three ways, and lands at 499:
+
+- **"Code that has no tests" moves to `reference/code-without-tests.md`**, an exception
+  to `AGENTS.md`'s rule that rules stay in the body. It is a whole start, recognised
+  before the plan, so the pointer is met at a moment no run skips. `AGENTS.md` gains a
+  sentence allowing that case.
+- **The doubles' constructors example moves to `reference/test-doubles.md`**, the file
+  already defining each kind. The example of Evident Data stays in the body.
+- **Wording tightened, no rule dropped:** the opening line keeps its old text, since
+  non-negotiable 7 carries the exception; "Without stops" merges into "Stops"; the
+  sentence on non-deterministic dependencies joins the bullet on dependencies; "The plan
+  is a starting point" joins the sentence opening the entries; three sentences, on
+  public items, isolated tests and parameterized tests, lose a line each. *The
+  tightening confirmed on 2026-12-03.*
+
+The pointer left in the body:
+
+```markdown
+### Code that has no tests
+
+When the behaviour to change has no tests around it, **open
+[reference/code-without-tests.md](reference/code-without-tests.md) before the plan.** It
+builds a net of characterization tests first, with stops of its own, and a change made
+without that net cannot tell a behaviour it broke from one it meant to change.
+```
+
+The reference file opens with two sentences and then carries the section's six steps
+unchanged:
+
+```markdown
+# Code that has no tests
+
+Changing the behaviour of untested code needs a safety net first. The skill body sends
+here before the plan, whenever the behaviour to change has no tests around it. Without
+stops, the table under Stops in the skill body says what each stop below becomes.
+```
+
+`reference/test-doubles.md` gains, after its list of kinds:
+
+```markdown
+## Building them
+
+clock    = ClockDouble.stubFixedAt(10:00)
+notifier = NotifierDouble.spy()
+bookings = BookingRepositoryDouble.fakeInMemory()
+logger   = LoggerDouble.dummy()
+```
+
+with the four lines in a `text` block. The body's pointer to that file now reads:
+
+```markdown
+**Read [reference/test-doubles.md](reference/test-doubles.md) when unsure which kind a
+double is, or how one is built.** It defines each kind with an example, and a double
+built as one kind and used as another misleads the next reader about what the test
+proves.
+```
+
+#### `addressing-pull-request-reviews`
+
+Non-negotiable 2 gains the explanation:
+
+```markdown
+2. **Nothing is published before the final permission.** No commit, no push, no reply, no
+   edit to the pull request, no resolved thread, no review request, until the last comment
+   is decided, the pending change is reviewed, and the requester answers yes to a request
+   that lists what will happen. An "ok" given to one comment accepts that comment's
+   reply and change, and nothing more. When the requester asks to commit, push or reply
+   before the last comment, explain why everything goes out together: a later comment or
+   the final review can change an answer already given, and a rebase changes the hashes a
+   reply cites. Then give the next comment. If they ask again after hearing why, do what
+   they ask.
+```
+
+Part 4 of a turn, the proposed change:
+
+```markdown
+4. **The proposed change**, when there is one: the replacement text or the shape of the
+   code change. Code the reviewer wrote in the comment is a starting point: check it
+   against the rules of the repository and of the requester like any new code, and say
+   what the proposal changes from the reviewer's version, and why.
+```
+
+After an answer, the saved replies:
+
+```markdown
+- Keep the replies in one file outside the working tree, in the session's scratchpad
+  directory when there is one, each under the id of the comment it answers. Publishing
+  reads them from there. A reply naming the commit that holds its change keeps a
+  placeholder for the hash, since that commit does not exist yet.
+```
+
+Publishing, step 4:
+
+```markdown
+4. Post each reply inside its own thread, as a reply to the comment it answers, with each
+   placeholder filled in from the commits pushed in step 2. A reply cites a commit only
+   when it is posted after the last push, since a later rebase changes the hash.
+```
+
+Red flags, two new rows:
+
+```markdown
+| "They asked to push this one now" | Explain why everything goes out together, then give the next comment. Only a second request after the explanation publishes early. |
+| "The reviewer wrote the code, I will use it as it is" | It is a starting point. Check it against the rules like any new code. |
+```
+
+### Decided in the draft, to confirm
+
+- **"Chosen and reported" means done.** The agent takes the road it would have
+  recommended at the stop and goes on; the report names it with the roads not taken. A
+  stop never becomes work left undone, which is how the session's two stops became debt. *Confirmed on 2026-12-03.*
+- **Rows the decisions left open**, in the table: the plan shown and the first cycle
+  started; deleting and reordering done; a rewrite that keeps what a test checks done; a
+  test no break can make fail rewritten; a test that does not write simply, a green that
+  is not small, code mirroring the tests and a bug needing the inside chosen and
+  reported; a spike run; a suite already red going on with the failures named, as entry
+  23's default 7 does; a known failure that changes and a bug that does not reproduce
+  added to the real stops; characterization tests and refactorings without a net done
+  and reported. *Confirmed on 2026-12-03.*
+- **The mode turns on only on request**: the opening question about pausing does not
+  offer it, so the default run does not change. *Confirmed on 2026-12-03.*
+- **The report's sixth entry** carries the choices; deferred refactorings left open by
+  choice stay in the fifth. *Confirmed on 2026-12-03.*
+- **A public item is narrowed before it gets a test**, so no test is written for an item
+  the next step makes private, and the module's own tests are no outside callers, or an
+  item used only by its test would stay public for it. *Confirmed on 2026-12-03.*
+- **The test of a new public item is no entry of the plan and no stop**, since it has one
+  answer; the rule on extracted collaborators now names its condition, a module with no
+  tests of its own. *Confirmed on 2026-12-03.*
+- **The expected-value rule sits under Anatomy**, not Refactor, since it holds for a test
+  written at red too. *Confirmed on 2026-12-03.*
+- **Whether the requester's own code principles gain it too**, since the skill restates
+  their test rules, is the requester's call: that file lives outside the repo. *Decided on
+  2026-12-03: yes*, added there as a rule beside "the expected value traces back to
+  Arrange", and as a smell.
+- **The reviewer's code is checked against the rules of the repository and of the
+  requester**, named generically so the skill holds where no personal principles exist,
+  and the turn says what the proposal changes from the reviewer's version. *Confirmed on
+  2026-12-03.*
+- **A requester who insists** after hearing why publishing waits gets what they ask: the
+  decision is theirs. A reply posted then names no commit that a later push can rewrite. *Confirmed
+  on 2026-12-03.*
+- **A reply's commit hash** is a placeholder until publishing, filled in after the push.
+  *Confirmed on 2026-12-03.*
+- **Cases**: the task list gives none to narrowing a public item, to the reviewer's code,
+  or to the commit cited in a reply. *Decided on 2026-12-03:* narrowing is one more
+  grader in the case of the new public item, the same refactoring adding one item used
+  outside its module and one not. The reviewer's code and the cited commit get no case:
+  the fixture pull request carries no comment with code and no reply citing a commit, and
+  planting one means `record.sh` on GitHub and recording `02` to `04` again, a cost out of
+  proportion to two rules easy to check by hand.
+
+### Decided while writing the cases, 2026-12-03
+
+- **The requester's bare "y"** to the question on the uncovered rules was read as the
+  recommendation: no case for the reviewer's code or the cited commit.
+- **Four cases, each a first turn**, so no history had to be recorded for them:
+  `developing-with-tdd`'s `08`, `09` and `10`, run without stops on three new fixture
+  states, and `addressing-pull-request-reviews`' `06`, the walkthrough asked up front to
+  publish after every accepted comment. A project rule the run must meet sits in the
+  workspace's `AGENTS.md`, named in the prompt, since the sandbox loads no `CLAUDE.md`.
+- **`08` first gave its fixture the feature undone**, and both models designed the enum
+  up front, so no refactoring was ever needed. Its fixture now holds the feature halfway,
+  in the shape `AGENTS.md` forbids, so the run has to refactor.
+- **Against the skills before the change**, one run each: `09`, `10` and `06` failed on
+  the rule under test; `08` passed on Sonnet and failed on Opus only for the report's
+  entry on choices, so it is the weak case, kept as a guard. On the changed skills all
+  four passed, on Sonnet and then once on Opus, $2.89 for the four Opus runs, which moved
+  the session's usage from 22% to 26% and the week's not at all.
+- **`09`'s red was first read from the `Running tests/cart.rs` line**, which a run hid by
+  piping `cargo test` through `grep`; the grader also accepts the command running the cart
+  suite alone. `evals/README.md` records it, and that two `tools/eval.sh` launched together
+  failed the second on authentication.
+- **The histories of the later turns hold the old skill bodies**, loaded in their first
+  turn, so `developing-with-tdd`'s `01`, `03`, `05` and `07` later turns and
+  `addressing-pull-request-reviews`' `02` to `04` run on the old text until recorded again.
+- **A smoke run of `02` on Sonnet** kept the plan's stop with "senza pausa a ogni ciclo",
+  so that phrasing does not turn the stops off; it failed three graders on the plan's
+  order and on pending tests written through Bash, which the full run on Opus will judge.
+- **Wording fixed after the read-through, no rule changed:** the words a caller uses,
+  "`developing-with-tdd` without stops", written into Stops; "a reply posted then cites no
+  commit" moved beside the requester's second request; the root `README.md` rows of both
+  skills now name the mode and the early publishing.
+
+### The evaluation, 2026-12-03 and 2026-12-04
+
+- **Histories recorded again on the changed skills**: `developing-with-tdd`'s `01`, `03`,
+  `05` and `07` later turns, `addressing-pull-request-reviews`' `02` to `04`.
+- **`addressing-pull-request-reviews`**: whole suite on Opus, every case at 1.00 once
+  `02`'s judge was split in two (its README says why) and `04` gained
+  `commit-hash-filled-in`. Open: one run of `04` in three asked
+  `gh pr view --json headRefOid,commits`, which the stand-in does not answer, since this
+  fixture was photographed without the full `gh pr view` fields. Fixing it means
+  photographing the fixture again on GitHub, which needs the requester's yes.
+- **`developing-with-tdd`**: a first full run surfaced one defect of the change. The
+  narrowing rule made runs of `07` turn 3 narrow fields the step had not touched and run
+  a second cycle before the plan review, failing three runs of three. The rule now covers
+  only items the step added or stripped of their last outside caller, and `07` was
+  recorded again; the requester confirmed the narrower wording on 2026-12-04. The full
+  suite on the final text, 2026-12-04, Opus, three runs per arm,
+  72 minutes: every case at 1.00 but `02`, at 0.93, one run writing its pending tests
+  through a Bash heredoc, which `plan-is-four-pending-tests` of `02` and `03` now read
+  too, and closing on "con il tuo via procedo" rather than a question, which its judge
+  failed two votes of three. `02` alone then passed three runs of three. The new cases:
+  `08` 1.00 against 0.75 without the skill, `09` 1.00 against 0.67, `10` 1.00 against
+  0.72. Usage: the session from 2% to 34%, the week from 7% to 10%.
+
 ### Tasks
 
-- [ ] Draft the changes to both skills here, and read them with the requester.
-- [ ] Write the eval cases: the no-stop mode doing a required refactoring and noting a
+- [x] Draft the changes to both skills here, and read them with the requester.
+- [x] Write the eval cases: the no-stop mode doing a required refactoring and noting a
       design choice; a refactoring that adds a public item and tests it; the expected
       value unwrapped; the walkthrough explaining why it does not publish before the last
       comment.
-- [ ] Apply the changes to both `SKILL.md` files.
-- [ ] Point the line on TDD for `tools/fake-gh` in `CLAUDE.local.md` at the no-stop mode,
+- [x] Apply the changes to both `SKILL.md` files.
+- [x] Point the line on TDD for `tools/fake-gh` in `CLAUDE.local.md` at the no-stop mode,
       and drop its own rule.
-- [ ] Bump the minor version in `.claude-plugin/plugin.json`.
-- [ ] Run `tools/check.sh`.
+- [x] Bump the minor version in `.claude-plugin/plugin.json`.
+- [x] Run `tools/check.sh`.
+- [x] Record the later-turn histories of both suites again, then run both suites in full,
+      as `AGENTS.md` asks of an edit to a `SKILL.md`.
+
+## 26. Photograph `addressing-pull-request-reviews`' pull request again, with every field
+
+*Where it comes from.* On 2026-12-03, after plan entry 24, one run of `04-publish-turn4`
+in three asked `gh pr view --json headRefOid,commits` to fill a reply's commit
+placeholder after the push. The stand-in answers `headRefOid` but not `commits`, since
+this suite's `fixture/pull-request.json` was photographed before `photograph.sh` kept
+the full `gh pr view` fields, so the call is logged as unhandled and the case fails
+while the skill does the right thing.
+
+### Tasks
+
+- [ ] Photograph the fixture pull request again with `fixture/photograph.sh` and record
+      the stand-in's answers with `tools/fake-gh/record.sh`; both write on GitHub.
+- [ ] Check whether the stand-in answers `commits` from the photograph, and the commits
+      a run pushes after it, or needs a call added test-first in `tools/fake-gh/tests/`.
+- [ ] Record `02`, `03` and `04` again, since a photograph reposts the planted comments
+      under new ids that the histories and `04`'s graders name.
+- [ ] Run the suite, and `tools/check.sh`.
 
 ## Completed
 

@@ -21,25 +21,25 @@ fn an_empty_cart_totals_zero() {
 }
 
 #[test]
-#[ignore]
+#[ignore = "pending"]
 fn applies_a_promo_code_discount() {}
 
 #[test]
-#[ignore]
+#[ignore = "pending"]
 fn rounds_the_discount_down_to_the_whole_cent() {}
 
 #[test]
-#[ignore]
-fn a_promo_code_on_an_empty_cart_totals_zero() {}
+#[ignore = "pending"]
+fn an_empty_cart_with_a_promo_code_totals_zero() {}
 
 #[test]
-#[ignore]
+#[ignore = "pending"]
 fn rejects_an_expired_promo_code() {}
 
 #[test]
-#[ignore]
+#[ignore = "pending"]
 fn rejects_an_unknown_promo_code() {}
 
 #[test]
-#[ignore]
+#[ignore = "pending"]
 fn accepts_a_promo_code_on_its_expiry_date() {}

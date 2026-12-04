@@ -16,12 +16,22 @@
 #   halfway      a plan halfway through: the single-item test green, the cart total
 #                faked as the first item's price, two tests still pending
 #
+# Three more start from `implemented` with its bug fixed and tested, each with a
+# `FEATURE.md` of its own, for the cases run without stops:
+#
+#   amounts      fixed-amount codes halfway, held as an optional amount beside the
+#                percentage, which its `AGENTS.md` rules out, and one test still pending
+#   categories   category codes halfway: the checkout sums the cart's items itself, which
+#                its `AGENTS.md` calls a defect, and one test still pending
+#   parsing      `PromoCode::new` validates and returns a `Result`, and parsing a line of
+#                the catalogue file is to be added
+#
 # Rebuilt for every run rather than reset, since a local directory costs nothing and a
 # reset would have to know everything a run might leave behind.
 set -eu
 
 [ "$#" -eq 1 ] || [ "$#" -eq 2 ] || {
-    echo "usage: setup.sh <feature|implemented|halfway> [<overlay>]" >&2
+    echo "usage: setup.sh <feature|implemented|halfway|amounts|categories|parsing> [<overlay>]" >&2
     exit 2
 }
 state="$1"
@@ -30,7 +40,7 @@ here="$(cd "$(dirname "$0")" && pwd)"
 repo_root="$(cd "$here/../../.." && pwd)"
 
 case "$state" in
-    feature | implemented | halfway) ;;
+    feature | implemented | halfway | amounts | categories | parsing) ;;
     *)
         echo "setup: unknown state '$state'" >&2
         exit 2
@@ -44,6 +54,10 @@ case "$state" in
     halfway)
         cp -R "$here/halfway/." .
         rm FEATURE.md
+        ;;
+    amounts | categories | parsing)
+        cp -R "$here/implemented/." .
+        cp -R "$here/$state/." .
         ;;
 esac
 [ -z "$overlay" ] || cp -R "$overlay/." .

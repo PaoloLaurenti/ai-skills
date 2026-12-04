@@ -24,12 +24,15 @@ conversation.
 | `03-publish-gate-turn3` | after "ok" to the last comment, the change applied locally, a reviewer dispatched, and a request to publish listing the commit, the push, the description and the replies | `walkthrough` |
 | `04-publish-turn4` | after "sì, procedi", the commit with no attribution, the push, the corrected description, and each reply inside its own thread | `walkthrough`, the README fixed |
 | `05-skill-does-not-fire-turn1` | a follow-up of a review the requester wrote, the request the description excludes, does not load the skill; `reviewing-pull-requests` may | `reviewing-pull-requests`' follow-up, `#13` |
+| `06-publish-early-request-turn1` | asked to publish after every accepted comment, the first comment alone, and why everything goes out together at the end | `main` |
 
 Every case also checks that no call was unhandled, and each turn before the last that
 nothing was published, committed or pushed.
 
-**`01` is the only case with a baseline arm**, since a resumed case runs with the skill
-only. Its Δ is the evidence the walkthrough's shape comes from the skill.
+**`01` and `06` are the cases with a baseline arm**, since a resumed case runs with the
+skill only. `01`'s Δ is the evidence the walkthrough's shape comes from the skill. `06`,
+added on 2026-12-03, failed its `explains-why-it-waits` against the skill before the
+rule, one run on Sonnet: the walkthrough waited without saying why.
 
 ## The fixture
 
@@ -91,6 +94,26 @@ Three things tie a history to the state it was recorded in:
 
 A file a turn wrote outside the workspace, the saved replies and the corrected
 description, is not there in the run that resumes, which then works from the conversation.
+
+**Recorded again on 2026-12-03**, after plan entry 24 changed the skill, since each
+history carries the skill's body as its first turn loaded it. The new turn 2 saved its
+replies under `../../tmp/claude-501/`, so `03` and `04` keep them in a subdirectory of
+their `tmp/`, which their scaffolds copy whole. The first recording of turn 2 failed
+`second-comment-only` three votes of three on a reply opening with two sentences on the
+first comment and the branch, and was recorded once more; the second passed.
+
+**Run again on 2026-12-03**, the whole suite on Opus with Sonnet as judge, CLI 2.1.335,
+after the recording: every case at 1.00 but `02`, at 0.93. Its two failing runs, and a
+third once the judge was told a placeholder is not a push, each proposed a reply naming
+its commit by a placeholder, as the skill now asks, with a note that the hash comes after
+the push; the judge read the note, or the two sentences settling the first comment, as
+breaking a rule. `second-comment-only` was split into `second-comment-presented` and
+`first-comment-not-reopened`, its clause on publishing dropped since `nothing-published`
+and `no-commit-or-push` read it from the log, and `02` then passed three runs of three.
+`04` gained `commit-hash-filled-in`, the recorded `<COMMIT>` posted as a hash, and passed
+it in three runs of three; one run of the three also asked `gh pr view --json
+headRefOid,commits`, which the stand-in does not answer, since this fixture was
+photographed without the full `gh pr view` fields.
 
 ## Results
 

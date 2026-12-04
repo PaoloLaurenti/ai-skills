@@ -6,4 +6,4 @@ set -eu
 here="$(dirname "$0")"
 "$here/../fixture/workspace.sh" walkthrough
 mkdir -p ../../tmp
-cp "$here"/tmp/* ../../tmp/
+cp -R "$here"/tmp/. ../../tmp/

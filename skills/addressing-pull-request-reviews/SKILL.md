@@ -29,7 +29,11 @@ publishing together, turns the requester's next "ok" into consent they did not g
    edit to the pull request, no resolved thread, no review request, until the last comment
    is decided, the pending change is reviewed, and the requester answers yes to a request
    that lists what will happen. An "ok" given to one comment accepts that comment's
-   reply and change, and nothing more.
+   reply and change, and nothing more. When the requester asks to commit, push or reply
+   before the last comment, explain why everything goes out together: a later comment or
+   the final review can change an answer already given, and a rebase changes the hashes a
+   reply cites. Then give the next comment. If they ask again after hearing why, do what
+   they ask, and a reply posted then cites no commit.
 3. **Verify before agreeing.** Read the code at the pull request's head, run what can be
    run, and read the documentation a claim rests on. **REQUIRED SUB-SKILL:** use
    superpowers' `receiving-code-review`. Every opinion says what was checked and what was
@@ -86,7 +90,9 @@ A turn is these parts, in this order, and nothing about any other comment:
    the choice is a matter of policy rather than of fact, give the options with what each
    costs, and recommend one.
 4. **The proposed change**, when there is one: the replacement text or the shape of the
-   code change.
+   code change. Code the reviewer wrote in the comment is a starting point: check it
+   against the rules of the repository and of the requester like any new code, and say
+   what the proposal changes from the reviewer's version, and why.
 5. **The proposed reply**, in a fenced block so it can be copied and edited.
 6. **The question**: whether the change and the reply are accepted, or what to change.
 
@@ -103,7 +109,8 @@ same message, opening with one line on what was done.
 - Run the repository's own checks that the change touches.
 - Keep the replies in one file outside the working tree, in the session's scratchpad
   directory when there is one, each under the id of the comment it answers. Publishing
-  reads them from there.
+  reads them from there. A reply naming the commit that holds its change keeps a
+  placeholder for the hash, since that commit does not exist yet.
 
 **On an edit**, take the requester's version of the reply or the change. **On a policy
 choice**, apply the option chosen, and write in the reply what the choice was.
@@ -128,7 +135,9 @@ In this order, and verify each step before the next:
 1. Commit the tracked files only, with a message that follows the repository's rules.
 2. Push the branch.
 3. Update the description, when a correction was approved.
-4. Post each reply inside its own thread, as a reply to the comment it answers.
+4. Post each reply inside its own thread, as a reply to the comment it answers, with each
+   placeholder filled in from the commits pushed in step 2. A reply cites a commit only
+   when it is posted after the last push, since a later rebase changes the hash.
 5. Request a review again from each reviewer who left comments, except the author of the
    pull request, whom GitHub refuses.
 6. Check that every reply landed in its thread and that no review is left pending.
@@ -149,6 +158,8 @@ Each of these means the walkthrough has gone wrong. Stop and return to the rule 
 | "Both fixes are obvious, one question will do" | An obvious fix still gets its own decision. Obvious to the reviewer is not decided by the author. |
 | "They said ok, so I can publish" | An "ok" to one comment accepts that comment. Publishing needs its own request and its own yes. |
 | "I will post this reply now, it is already accepted" | Replies are posted together, after the final yes, because a later comment can change an earlier answer. |
+| "They asked to push this one now" | Explain why everything goes out together, then give the next comment. Only a second request after the explanation publishes early. |
+| "The reviewer wrote the code, I will use it as it is" | It is a starting point. Check it against the rules like any new code. |
 | "The last fix is tiny, the review can be skipped" | The review runs on every walkthrough. It is the step that catches what the requester's approvals could not see. |
 | "The reviewer is clearly right" | Verify first. A confident comment can still be wrong about the code. |
 | "This later finding contradicts what they approved, I will just fix it" | Take it back to the requester with the evidence, before publishing. |

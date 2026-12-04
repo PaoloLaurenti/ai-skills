@@ -1,0 +1,10 @@
+schema_version: "1.1"
+name: 09-new-public-item-turn1
+tags: [developing-with-tdd]
+context:
+  scaffold_script: scaffold.sh
+execution:
+  max_turns: 150
+  timeout_seconds: 1500
+  append_system_prompt: "The shell in this environment refuses loops such as `for`, so run each command on its own. `cargo test` on its own always runs."
+  prompt: "continua in TDD il piano in tests/promo.rs, senza pause: non fermarti a chiedermi niente, decidi tu e riportami tutto alla fine. Le regole del crate sono in AGENTS.md"

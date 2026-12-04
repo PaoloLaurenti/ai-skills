@@ -72,7 +72,7 @@ fn rounds_the_discount_down_to_the_cent() {
 }
 
 #[test]
-#[ignore = "pending"]
+#[ignore]
 fn accepts_a_code_on_its_expiry_date() {}
 
 #[test]

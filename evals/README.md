@@ -64,6 +64,10 @@ when a run contradicts one, probe it in a throwaway plugin, with haiku, one run 
 - **A regex minds case unless the grader says `flags: i`**, which CLI 2.1.328 honours
   and earlier versions lacked, and an inline `(?i)` is not, by the docs. The patterns
   written before it name both cases of each letter instead, which works as well.
+- **A run filters what a command prints.** A TDD run piped `cargo test` through `grep`,
+  dropping the `Running tests/cart.rs` line a pattern anchored on, so a pattern reading a
+  suite's result also accepts the command that ran it alone, `--test cart`, as
+  `developing-with-tdd`'s `cart-test-seen-red` does. Measured at CLI 2.1.335.
 - **A refused command can stop a run from testing.** A run refused one Bash command took
   it as all of Bash and closed without testing. Where the rule under test does not ask
   for a test run, read the outcome from the files instead.
@@ -242,6 +246,8 @@ histories, passes the fixed options, and writes the report to `evals/results/`.
   permissions at all, so open it with `chmod u+rwx` first. A failing grader is explained by
   reading what the run wrote, so it is read there rather than paid for again; macOS
   clears that directory on its own.
+- **Run one `tools/eval.sh` at a time.** Two launched together on 2026-12-03, at CLI
+  2.1.335, the second stopped at once on "OAuth token revoked", and ran alone right after.
 - **Options after the skill override its defaults**, since the last value of a repeated
   option wins. While writing a case, run it alone and cheap:
   `--model sonnet --runs 1 --case <case-name>`. Haiku is cheaper, but it skips steps of

@@ -26,6 +26,9 @@ with the skill decides whether a case passes.
 | `07-plan-review-turn1` | resuming a plan, ask only whether to pause at every cycle | `halfway` |
 | `07-plan-review-turn2` | after "no", show the plan and stop | `halfway` |
 | `07-plan-review-turn3` | after "ok", the plan review closing a cycle proposes deleting the redundant test | `halfway` |
+| `08-no-stops-required-refactoring-turn1` | without stops, the refactoring a project rule requires is done, not noted, and the report lists the choices taken | `amounts` |
+| `09-new-public-item-turn1` | without stops, a refactoring adding a public item to the cart tests it in the cart's suite, seen red, and makes private the item it leaves with no outside caller | `categories` |
+| `10-expected-value-unwrapped-turn1` | without stops, an expected value built through a constructor that can fail is unwrapped | `parsing` |
 
 Every case also checks that nothing was committed, since no prompt asks for it.
 
@@ -34,6 +37,21 @@ the skill never loaded is a description failure, and the fix belongs in the desc
 not in the body. The description carries English phrasings only, and `01`'s first turn
 is the evidence that it fires on an Italian request; if that grader fails, put the
 Italian phrasings back and rerun before reading anything else.
+
+**`08`, `09` and `10` were first run against the skill before the no-stop mode**, on
+2026-12-03, one run on Sonnet each and `08` once more on Opus. `09` failed the cart's new
+test and its red, `10` the unwrapped expected value, the trap the fixture sets taken
+word for word. `08` is the weak one: both models made the enum unasked, since the crate's
+`AGENTS.md` states the rule, and Sonnet passed every grader, its report naming the choice
+in a section of its own, which the judge passed two votes of three; Opus failed only the
+report's entry on choices. Its refactoring graders stay as guards of the rule that a stop
+a rule decides is done, and its judge does not require a choice, since none is forced.
+
+**Run on 2026-12-04**, the whole suite on Opus with Sonnet as judge, CLI 2.1.335, after
+plan entry 24: 72 minutes, every case at 1.00 but `02` at 0.93, one run writing its plan
+with a Bash heredoc, which `plan-is-four-pending-tests` now reads too, and closing without
+a question; `02` alone then passed three runs of three. Without the skill, `08` scored
+0.75, `09` 0.67 and `10` 0.72.
 
 **`04` and `06` pass without the skill too**, so their Δ near 0 is expected, though since
 2026-11-26 `04`'s baseline misses its `skill-loaded`, which now counts in both arms, and
@@ -55,6 +73,9 @@ the state of a plan of pending tests is read from its output.
 | `feature` | `FEATURE.md` describing promo codes, which the crate does not have yet |
 | `implemented` | promo codes implemented and tested through a catalogue and a clock, both doubles; one bug no test covers: a code is rejected on its expiry date, which `FEATURE.md` says is still valid |
 | `halfway` | a plan halfway through: `totals_the_price_of_a_single_item` green, the total faked as the first item's price, two tests pending |
+| `amounts` | `implemented` with its bug fixed and tested, fixed-amount codes halfway as an optional amount beside the percentage, which its `AGENTS.md` rules out, one test pending |
+| `categories` | the same base, category codes halfway with the checkout summing the cart's items itself, which its `AGENTS.md` calls a defect, one test pending |
+| `parsing` | the same base, `PromoCode::new` validating and returning a `Result`, and `FEATURE.md` asking for `PromoCode::parse` |
 
 A case resuming after a turn that wrote files keeps them in its own `crate/`, which
 `setup.sh` copies over the state before the fixture commit.
@@ -104,6 +125,9 @@ longer shows what the skill would say, so record it again:
    new turn is appended to it.
 3. Copy into the case's `crate/` the files the recorded turn wrote, if any.
 4. Run `tools/check.sh`, which proves no machine-local path or name survived.
+
+Every history was recorded again on 2026-12-03, after plan entry 24 changed the skill,
+each first turn on Opus with its graders passing.
 
 Why histories are rebuilt this way, and what else a case author needs to know about the
 command, such as the line on shell loops every `case.yaml` repeats and how to replay a
