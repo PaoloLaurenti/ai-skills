@@ -4561,9 +4561,53 @@ conversation. Pointing at the file and quoting only what changed serves both.
   to the product team instead, with scenarios showing where the options part ways. One
   sentence in Sourced facts could name that path.
 
+### A teammate's feedback on the two cards, 2026-12-04
+
+Asked in the team's chat whether the two cards were clear and ready to work on, a
+teammate answered with a preference, asking for no change to them:
+
+- **A short title.** The titles were outcomes written as sentences, "A guardrail checks
+  the replies before they reach the person". In a daily, or when the team refers to a
+  card, a title is a reference, and a sentence holding the outcome grows tedious as the
+  features grow. The examples given were noun phrases: "Guardrail checks", "Reply in the
+  proper language".
+- **A Goal section first in the description**, carrying the outcome the title no longer
+  holds: "The goal of this card is to have a guardrail that checks the replies before
+  they reach the person."
+
+The requester agreed. The skill already says "Titles carry only the name of the slice", and both drafts still
+came out as sentences: the rule names no form, and gives no example.
+
+*Proposed, not yet confirmed.* Under **A set of cards**, the bullet on order rewritten,
+and a bullet on titles added:
+
+```markdown
+- **Order lives in the tracker's own tools**: "blocked by" relations, and the
+  position in the list, most important at the top.
+- **A title is a short name the team can say aloud**: a noun phrase of two to five
+  words naming the slice, such as "Reply language" or "Guardrail on replies", never
+  the outcome as a sentence, which goes in the card's Goal.
+```
+
+Under **Its structure**, a first default section, so the outcome has a place when no
+Definition of Ready sets one:
+
+```markdown
+1. **Goal**: one sentence, "The goal of this card is to …", stating the outcome the
+   title names.
+```
+
+What follows it, unchanged, and the check of step 5 proposed above reads "Goal states
+the card's aim as the decisions frame it" instead of "What states the goal". *Decided on
+2026-12-04*: Goal and What both stay in the default structure, since Goal states the
+outcome for the team and What what the person sees, even where a small card makes them
+close.
+
 ### Tasks
 
 - [ ] Read the proposed wording with the requester, rule by rule.
+- [ ] Read the wording of the short title and the Goal section with the requester; that
+      Goal and What both stay is decided.
 - [ ] Decide the three findings under Also found.
 - [ ] Decide whether Reader testing stays a copy in each skill or becomes one reference
       file that `planning-cards` and `writing-cards` both point at.
@@ -4573,7 +4617,8 @@ conversation. Pointing at the file and quoting only what changed serves both.
       in another language, credit a decision to a team, or speak as "I"; a draft shown before it is
       checked against a decision that reframes its goal; a card with a term it never
       defines, which Reader testing must catch before the requester sees it; a second
-      draft shown without passing through `humanizer` again.
+      draft shown without passing through `humanizer` again; a title written as a
+      sentence, and a card with no Goal where no Definition of Ready sets the sections.
 - [ ] Apply the changes to `skills/writing-cards/SKILL.md`.
 - [ ] Bump the minor version in `.claude-plugin/plugin.json`.
 - [ ] Run `tools/check.sh`.
