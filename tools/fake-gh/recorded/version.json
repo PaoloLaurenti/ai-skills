@@ -6,7 +6,7 @@
         "--version"
       ],
       "exit": 0,
-      "stdout": "gh version 2.105.0 (2026-11-17)\nhttps://github.com/cli/cli/releases/tag/v2.105.0\n",
+      "stdout": "gh version 2.106.1 (2026-12-03)\nhttps://github.com/cli/cli/releases/tag/v2.106.1\n",
       "stderr": ""
     }
   ]

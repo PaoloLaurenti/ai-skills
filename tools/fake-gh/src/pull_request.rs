@@ -2,6 +2,7 @@
 
 use std::fs;
 use std::path::Path;
+use std::process::Command;
 
 use serde::{Deserialize, Serialize};
 use serde_json::{Map, Value, json};
@@ -37,6 +38,8 @@ pub struct PullRequest {
     /// What `gh pr view` printed as text when the pull request was photographed.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     viewed_as_text: Option<String>,
+    #[serde(skip)]
+    pushed_commits: Option<Value>,
 }
 
 /// A comment on a line of the diff. A reply names the comment that opened its thread.
@@ -149,8 +152,9 @@ impl Rejection {
 }
 
 impl PullRequest {
-    /// The pull request the workspace describes, its head following the branch pushed to
-    /// `origin.git` in the workspace, the bare repo standing for GitHub, when there is one.
+    /// The pull request the workspace describes, its head and its commits following the
+    /// branch pushed to `origin.git` in the workspace, the bare repo standing for GitHub,
+    /// when there is one.
     pub fn load(described: &Path) -> Self {
         let text = fs::read_to_string(described).expect("the pull request");
         let mut pull_request: Self = serde_json::from_str(&text).expect("the pull request as JSON");
@@ -159,7 +163,12 @@ impl PullRequest {
             && let Ok(pushed) =
                 fs::read_to_string(workspace.join("origin.git/refs/heads").join(branch))
         {
-            pull_request.head_sha = Some(pushed.trim().to_string());
+            let pushed = pushed.trim();
+            pull_request.head_sha = Some(pushed.to_string());
+            pull_request.pushed_commits = pull_request
+                .base_ref
+                .as_deref()
+                .and_then(|base| commits_pushed(&workspace.join("origin.git"), base, pushed));
         }
         pull_request
     }
@@ -245,6 +254,7 @@ impl PullRequest {
             ),
             "author" => Some(json!({"login": self.author})),
             "url" => Some(json!(self.url())),
+            "commits" if self.pushed_commits.is_some() => self.pushed_commits.clone(),
             _ => self.viewed.as_ref()?.get(field).cloned(),
         })
     }
@@ -625,6 +635,49 @@ fn as_text(user: &User, rest: &Map<String, Value>, status: &str, body: &str) -> 
         user.login,
         association.to_lowercase()
     )
+}
+
+/// The commits the head adds to the base branch in `origin`, the bare repo standing for
+/// GitHub, oldest first, as `gh pr view --json commits` gives them: none when git cannot
+/// read them.
+fn commits_pushed(origin: &Path, base: &str, head: &str) -> Option<Value> {
+    let output = Command::new("git")
+        .args([
+            "log",
+            "--reverse",
+            "--date=format-local:%Y-%m-%dT%H:%M:%SZ",
+            "--format=%H%x00%an%x00%ae%x00%ad%x00%cd%x00%s%x00%b%x1e",
+            &format!("refs/heads/{base}..{head}"),
+        ])
+        .env("TZ", "UTC")
+        .current_dir(origin)
+        .output()
+        .expect("git runs");
+    if !output.status.success() {
+        return None;
+    }
+    let text = String::from_utf8(output.stdout).expect("git prints UTF-8");
+    let commits = text
+        .trim_end()
+        .split_terminator('\x1e')
+        .map(|record| {
+            let fields: Vec<&str> = record.trim_start().split('\0').collect();
+            let [oid, author, email, authored, committed, headline, body] = fields[..] else {
+                panic!("git printed a commit in another format: {record:?}");
+            };
+            // A commit made in the workspace belongs to no GitHub account, and `gh` reads
+            // the id and the login from that account, so it gives both empty.
+            json!({
+                "authoredDate": authored,
+                "authors": [{"email": email, "id": "", "login": "", "name": author}],
+                "committedDate": committed,
+                "messageBody": body.trim_end(),
+                "messageHeadline": headline,
+                "oid": oid
+            })
+        })
+        .collect();
+    Some(commits)
 }
 
 /// The object `--json` prints, one key per field named, or nothing when one is unknown.

@@ -4832,13 +4832,27 @@ while the skill does the right thing.
 
 ### Tasks
 
-- [ ] Photograph the fixture pull request again with `fixture/photograph.sh` and record
+- [x] Photograph the fixture pull request again with `fixture/photograph.sh` and record
       the stand-in's answers with `tools/fake-gh/record.sh`; both write on GitHub.
-- [ ] Check whether the stand-in answers `commits` from the photograph, and the commits
+      *Done on 2026-12-05* with `record.sh` alone, which photographs too, on `gh`
+      2.106.1: the photograph now carries `viewed`, and the planted comments came back
+      as 4810479454 and 4810479510.
+- [x] Check whether the stand-in answers `commits` from the photograph, and the commits
       a run pushes after it, or needs a call added test-first in `tools/fake-gh/tests/`.
-- [ ] Record `02`, `03` and `04` again, since a photograph reposts the planted comments
-      under new ids that the histories and `04`'s graders name.
-- [ ] Run the suite, and `tools/check.sh`.
+      *Done on 2026-12-05*: from the photograph it named GitHub's commit, which the
+      workspace never holds, since `workspace.sh` builds its commits with fixed dates. The
+      stand-in now reads `commits` from the workspace's `origin.git`, what the head branch
+      adds to the base, oldest first, as `headRefOid` already did, and falls back to the
+      photograph only where there is no origin. The shape of an author with no GitHub
+      account, `id` and `login` empty, comes from `gh`'s `api/export_pr.go`.
+- [x] Record `02`, `03` and `04` again, since a photograph reposts the planted comments
+      under new ids that the histories and `04`'s graders name. *Done on 2026-12-05*,
+      one Opus run per turn, each at 1.00; turn 1 now switches to `walkthrough` itself,
+      so `02` starts there too.
+- [x] Run the suite, and `tools/check.sh`. *Done on 2026-12-05*: every case at 1.00 on
+      Opus once `06`'s `explains-why-it-waits` read an offer to comply on a second request
+      as the skill prescribes, as the suite's README records. `skills/` is untouched, so
+      no version and no release.
 
 ## 27. Add a skill for reviewing a development plan
 

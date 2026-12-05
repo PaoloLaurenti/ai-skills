@@ -6,6 +6,8 @@
 mod common;
 
 use std::fs;
+use std::path::{Path, PathBuf};
+use std::process::Command;
 
 use serde_json::json;
 use tempfile::TempDir;
@@ -952,4 +954,167 @@ fn refuses_the_text_view_of_a_pull_request_never_photographed() {
         recorded_calls(&workspace),
         vec![json!({"args": ["pr", "view", "1"], "unhandled": true})]
     );
+}
+
+#[test]
+fn lists_every_commit_the_head_branch_adds_to_the_base_oldest_first() {
+    let workspace = workspace_impersonating(json!({
+        "repository": "acme/shop",
+        "number": 1,
+        "head_ref": "rounding",
+        "base_ref": "main"
+    }));
+    let ada = Author {
+        name: "Ada",
+        email: "ada@example.com",
+        at: "2026-09-23T10:00:00Z",
+    };
+    let origin = bare_origin(&workspace);
+    let base = commit(&origin, None, &ada, "add the cart");
+    let rounding = commit(&origin, Some(&base), &ada, "round every total");
+    let readme = commit(&origin, Some(&rounding), &ada, "show a rounded total");
+    point(&origin, "main", &base);
+    point(&origin, "rounding", &readme);
+
+    let answer = gh(&workspace, &["pr", "view", "1", "--json", "commits"]);
+
+    assert_eq!(
+        answer,
+        json!({"commits": [
+            {
+                "authoredDate": ada.at,
+                "authors": [{"email": ada.email, "id": "", "login": "", "name": ada.name}],
+                "committedDate": ada.at,
+                "messageBody": "",
+                "messageHeadline": "round every total",
+                "oid": rounding
+            },
+            {
+                "authoredDate": ada.at,
+                "authors": [{"email": ada.email, "id": "", "login": "", "name": ada.name}],
+                "committedDate": ada.at,
+                "messageBody": "",
+                "messageHeadline": "show a rounded total",
+                "oid": readme
+            }
+        ]})
+    );
+}
+
+#[test]
+fn splits_a_pushed_commit_message_into_its_headline_and_body() {
+    let workspace = workspace_impersonating(json!({
+        "repository": "acme/shop",
+        "number": 1,
+        "head_ref": "rounding",
+        "base_ref": "main"
+    }));
+    let ada = Author {
+        name: "Ada",
+        email: "ada@example.com",
+        at: "2026-09-23T10:00:00Z",
+    };
+    let origin = bare_origin(&workspace);
+    let base = commit(&origin, None, &ada, "add the cart");
+    let rounding = commit(
+        &origin,
+        Some(&base),
+        &ada,
+        "round every total\n\nHalf a cent rounds up.\nA cent never rounds.",
+    );
+    point(&origin, "main", &base);
+    point(&origin, "rounding", &rounding);
+
+    let answer = gh(&workspace, &["pr", "view", "1", "--json", "commits"]);
+
+    assert_eq!(
+        answer,
+        json!({"commits": [{
+            "authoredDate": ada.at,
+            "authors": [{"email": ada.email, "id": "", "login": "", "name": ada.name}],
+            "committedDate": ada.at,
+            "messageBody": "Half a cent rounds up.\nA cent never rounds.",
+            "messageHeadline": "round every total",
+            "oid": rounding
+        }]})
+    );
+}
+
+/// Who makes a commit in the workspace's origin, and when, as author and committer both.
+struct Author<'a> {
+    name: &'a str,
+    email: &'a str,
+    at: &'a str,
+}
+
+/// `origin.git` in the workspace, the bare repo standing for GitHub.
+fn bare_origin(workspace: &TempDir) -> PathBuf {
+    git(
+        workspace.path(),
+        &["init", "-q", "--bare", "origin.git"],
+        &[],
+    );
+    workspace.path().join("origin.git")
+}
+
+/// A commit of an empty tree, so a test names only the history it needs.
+fn commit(origin: &Path, parent: Option<&str>, author: &Author, message: &str) -> String {
+    let empty_tree = git(
+        origin,
+        &["hash-object", "-t", "tree", "-w", "/dev/null"],
+        &[],
+    );
+    let mut args = vec!["commit-tree", &empty_tree, "-m", message];
+    args.extend(parent.map(|parent| ["-p", parent]).into_iter().flatten());
+    let identity = [
+        ("GIT_AUTHOR_NAME", author.name),
+        ("GIT_AUTHOR_EMAIL", author.email),
+        ("GIT_AUTHOR_DATE", author.at),
+        ("GIT_COMMITTER_NAME", author.name),
+        ("GIT_COMMITTER_EMAIL", author.email),
+        ("GIT_COMMITTER_DATE", author.at),
+    ];
+    git(origin, &args, &identity)
+}
+
+fn point(origin: &Path, branch: &str, oid: &str) {
+    git(
+        origin,
+        &["update-ref", &format!("refs/heads/{branch}"), oid],
+        &[],
+    );
+}
+
+fn git(directory: &Path, args: &[&str], env: &[(&str, &str)]) -> String {
+    let output = Command::new("git")
+        .args(args)
+        .envs(env.iter().copied())
+        .current_dir(directory)
+        .output()
+        .expect("git runs");
+    assert!(
+        output.status.success(),
+        "git {args:?}: {}",
+        String::from_utf8_lossy(&output.stderr)
+    );
+    String::from_utf8(output.stdout)
+        .expect("git prints UTF-8")
+        .trim()
+        .to_string()
+}
+
+#[test]
+fn shows_the_photographed_commits_when_nothing_was_pushed_to_the_workspace() {
+    let photographed = json!([{"oid": "9fceb02", "messageHeadline": "round every total"}]);
+    let workspace = workspace_impersonating(json!({
+        "repository": "acme/shop",
+        "number": 1,
+        "head_ref": "rounding",
+        "base_ref": "main",
+        "viewed": {"commits": photographed}
+    }));
+
+    let answer = gh(&workspace, &["pr", "view", "1", "--json", "commits"]);
+
+    assert_eq!(answer, json!({"commits": photographed}));
 }
