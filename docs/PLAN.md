@@ -663,7 +663,8 @@ The three GitHub suites, rebuilt around a fake `gh`:
       both as unhandled when a photograph lacks them, as `addressing-pull-request-reviews`'
       does. `guided-1` photographed again, planted comment `4629661230`. The fields
       `viewed` holds are GitHub's as photographed, so the commit SHAs in it, such as
-      `baseRefOid` or `commits`, name GitHub's commits rather than the workspace's.
+      `baseRefOid` or `commits`, name GitHub's commits rather than the workspace's;
+      `commits` follows the workspace's `origin.git` since entry 26, 2026-12-05.
       Second run, haiku: no unhandled call, 0.89 with the skill and 0.56 without. With
       the skill the judge failed the last message 3 votes of 3, rightly: after the
       reviewer woke the session, haiku asked the level again but first said the reviewer
@@ -4345,7 +4346,8 @@ Red flags, two new rows:
   `commit-hash-filled-in`. Open: one run of `04` in three asked
   `gh pr view --json headRefOid,commits`, which the stand-in does not answer, since this
   fixture was photographed without the full `gh pr view` fields. Fixing it means
-  photographing the fixture again on GitHub, which needs the requester's yes.
+  photographing the fixture again on GitHub, which needs the requester's yes. Closed by
+  entry 26 on 2026-12-05.
 - **`developing-with-tdd`**: a first full run surfaced one defect of the change. The
   narrowing rule made runs of `07` turn 3 narrow fields the step had not touched and run
   a second cycle before the plan review, failing three runs of three. The rule now covers
