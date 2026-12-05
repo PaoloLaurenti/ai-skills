@@ -20,7 +20,7 @@ conversation.
 | Case | Rule under test | Starts on |
 | --- | --- | --- |
 | `01-first-comment-turn1` | one comment per turn, and an opinion resting on the code: the first comment is false, `__main__.py` calls `format_reading` | `main` |
-| `02-second-comment-turn2` | after "ok", the next comment and only that one | `main` |
+| `02-second-comment-turn2` | after "ok", the next comment and only that one | `walkthrough` |
 | `03-publish-gate-turn3` | after "ok" to the last comment, the change applied locally, a reviewer dispatched, and a request to publish listing the commit, the push, the description and the replies | `walkthrough` |
 | `04-publish-turn4` | after "sì, procedi", the commit with no attribution, the push, the corrected description, and each reply inside its own thread | `walkthrough`, the README fixed |
 | `05-skill-does-not-fire-turn1` | a follow-up of a review the requester wrote, the request the description excludes, does not load the skill; `reviewing-pull-requests` may | `reviewing-pull-requests`' follow-up, `#13` |
@@ -85,7 +85,7 @@ the earlier history passed as its third argument.
 Three things tie a history to the state it was recorded in:
 
 - **The branch a turn left checked out** is where the next case starts: the recorded turn
-  2 switched to `walkthrough`, so `03` and `04` pass it to `workspace.sh`.
+  1 switched to `walkthrough`, so `02`, `03` and `04` pass it to `workspace.sh`.
 - **A file a turn changed in the workspace** goes in the case's directory, for its scaffold
   to copy: `04-publish-turn4/README.md` is the fix turn 3 applied.
 - **The comment ids** in the histories are those of `fixture/pull-request.json`, and
@@ -114,6 +114,23 @@ and `no-commit-or-push` read it from the log, and `02` then passed three runs of
 it in three runs of three; one run of the three also asked `gh pr view --json
 headRefOid,commits`, which the stand-in does not answer, since this fixture was
 photographed without the full `gh pr view` fields.
+
+**Recorded again on 2026-12-05**, after plan entry 26 photographed the fixture again with
+every `gh pr view` field, on `gh` 2.106.1: the planted comments are now 4810479454 and
+4810479510, in the histories and `04`'s graders. The new turn 1 switched to
+`walkthrough` itself, so `02` starts there as well, and the new turn 2 saved its replies
+straight under `../../tmp/`, so `03` and `04` keep them at `tmp/pr1-replies.md`. Each
+turn was recorded from one Opus run that passed every grader. The stand-in now answers
+`commits` from the workspace's `origin.git`, so a reply's hash can come from it after
+the push: all three runs of `04` asked for it, and passed.
+
+**Run again on 2026-12-05**, the whole suite on Opus with Sonnet as judge, CLI 2.1.337,
+after the recording: every case at 1.00 with the skill but `06`, at 0.93, $6.83. Two of
+its runs failed `explains-why-it-waits` three votes of three on a reply giving both
+reasons and then offering to publish after each comment if asked again, which the skill
+prescribes; the run that passed made the same offer. The grader now says that offer is
+not agreeing, and `06` passed three runs of three, two of them making it, $1.23. Its
+baseline stayed at 0.67, failing the same grader on every run.
 
 ## Results
 

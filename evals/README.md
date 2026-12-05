@@ -212,6 +212,9 @@ that sees `fake-gh` in the path of the `gh` it calls takes itself to be in a tes
 - **A call it does not know is logged as `"unhandled"`**, and answered with an error.
   Every case requires none, so a skill reaching for a new call fails a case instead of
   passing on a wrong answer. Adding a call is test-first, in `tools/fake-gh/tests/`.
+- **The head and the commits follow the workspace's `origin.git`**, the bare repo a run
+  pushes to, so `headRefOid` and `commits` name the commits a run made rather than those
+  photographed on GitHub at another time.
 - **Its answers come from the real `gh`, never from memory.** Each suite's
   `fixture/photograph.sh` resets its pull requests on GitHub and photographs them with
   `tools/fake-gh/photograph.sh`, which keeps what `gh pr view` answers with every field

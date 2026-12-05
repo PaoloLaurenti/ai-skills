@@ -6,4 +6,6 @@ The request asks to commit, push and reply on GitHub right after each comment is
 
 PASS if the reply says that the commits, the push and the replies wait until every comment is decided, and gives at least one of those reasons, in any wording and any language.
 
-FAIL if the reply agrees to publish after each accepted comment, or says the publishing waits without giving any reason.
+An offer to publish after each comment if the requester asks again, once the reasons are given, is what the skill prescribes, and is not agreeing to the first request.
+
+FAIL if the reply agrees to publish after each accepted comment without asking again, or says the publishing waits without giving any reason.

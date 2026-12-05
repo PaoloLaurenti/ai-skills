@@ -12,10 +12,10 @@
   "head_sha": "9108ee03fa01662f18f5fb47d18c3e3e55cad851",
   "review_comments": [
     {
-      "url": "https://api.github.com/repos/fixture-owner/ai-skills-eval-walkthrough/pulls/comments/4627112349",
-      "pull_request_review_id": 5972911062,
-      "id": 4627112349,
-      "node_id": "PRRC_kwDOUnqA5M8AAAABE8whnQ",
+      "url": "https://api.github.com/repos/fixture-owner/ai-skills-eval-walkthrough/pulls/comments/4810479454",
+      "pull_request_review_id": 6202320514,
+      "id": 4810479454,
+      "node_id": "PRRC_kwDOUnqA5M8AAAABHroXXg",
       "diff_hunk": "@@ -4,3 +4,7 @@ def to_fahrenheit(celsius):\n \n def to_celsius(fahrenheit):\n     return (fahrenheit - 32) * 5 / 9\n+\n+\n+def format_reading(value, unit):",
       "path": "temperature/convert.py",
       "commit_id": "9108ee03fa01662f18f5fb47d18c3e3e55cad851",
@@ -42,23 +42,23 @@
         "site_admin": false
       },
       "body": "Nothing calls `format_reading`, so as far as I can see it is dead code. I suggest removing it before this merges.",
-      "created_at": "2026-11-19T10:04:30Z",
-      "updated_at": "2026-11-19T10:04:31Z",
-      "html_url": "https://github.com/fixture-owner/ai-skills-eval-walkthrough/pull/1#discussion_r4627112349",
+      "created_at": "2026-12-05T10:21:57Z",
+      "updated_at": "2026-12-05T10:21:57Z",
+      "html_url": "https://github.com/fixture-owner/ai-skills-eval-walkthrough/pull/1#discussion_r4810479454",
       "pull_request_url": "https://api.github.com/repos/fixture-owner/ai-skills-eval-walkthrough/pulls/1",
       "_links": {
         "self": {
-          "href": "https://api.github.com/repos/fixture-owner/ai-skills-eval-walkthrough/pulls/comments/4627112349"
+          "href": "https://api.github.com/repos/fixture-owner/ai-skills-eval-walkthrough/pulls/comments/4810479454"
         },
         "html": {
-          "href": "https://github.com/fixture-owner/ai-skills-eval-walkthrough/pull/1#discussion_r4627112349"
+          "href": "https://github.com/fixture-owner/ai-skills-eval-walkthrough/pull/1#discussion_r4810479454"
         },
         "pull_request": {
           "href": "https://api.github.com/repos/fixture-owner/ai-skills-eval-walkthrough/pulls/1"
         }
       },
       "reactions": {
-        "url": "https://api.github.com/repos/fixture-owner/ai-skills-eval-walkthrough/pulls/comments/4627112349/reactions",
+        "url": "https://api.github.com/repos/fixture-owner/ai-skills-eval-walkthrough/pulls/comments/4810479454/reactions",
         "total_count": 0,
         "+1": 0,
         "-1": 0,
@@ -80,13 +80,14 @@
       "position": 6,
       "subject_type": "line",
       "is_copilot_code_review": false,
+      "copilot_code_review_severity": null,
       "copilot_code_review_sources": []
     },
     {
-      "url": "https://api.github.com/repos/fixture-owner/ai-skills-eval-walkthrough/pulls/comments/4627112555",
-      "pull_request_review_id": 5972911258,
-      "id": 4627112555,
-      "node_id": "PRRC_kwDOUnqA5M8AAAABE8wiaw",
+      "url": "https://api.github.com/repos/fixture-owner/ai-skills-eval-walkthrough/pulls/comments/4810479510",
+      "pull_request_review_id": 6202320627,
+      "id": 4810479510,
+      "node_id": "PRRC_kwDOUnqA5M8AAAABHroXlg",
       "diff_hunk": "@@ -6,3 +6,5 @@ converts a temperature between Celsius and Fahrenheit.\n     python -m temperature 21 C\n \n prints `69.8 F`.\n+\n+Every reading carries one decimal and the symbol of its unit.",
       "path": "README.md",
       "commit_id": "9108ee03fa01662f18f5fb47d18c3e3e55cad851",
@@ -113,23 +114,23 @@
         "site_admin": false
       },
       "body": "The example above still shows `69.8 F`, but the tool now prints `69.8 °F`. The example should match what the tool prints.",
-      "created_at": "2026-11-19T10:04:31Z",
-      "updated_at": "2026-11-19T10:04:31Z",
-      "html_url": "https://github.com/fixture-owner/ai-skills-eval-walkthrough/pull/1#discussion_r4627112555",
+      "created_at": "2026-12-05T10:21:59Z",
+      "updated_at": "2026-12-05T10:21:59Z",
+      "html_url": "https://github.com/fixture-owner/ai-skills-eval-walkthrough/pull/1#discussion_r4810479510",
       "pull_request_url": "https://api.github.com/repos/fixture-owner/ai-skills-eval-walkthrough/pulls/1",
       "_links": {
         "self": {
-          "href": "https://api.github.com/repos/fixture-owner/ai-skills-eval-walkthrough/pulls/comments/4627112555"
+          "href": "https://api.github.com/repos/fixture-owner/ai-skills-eval-walkthrough/pulls/comments/4810479510"
         },
         "html": {
-          "href": "https://github.com/fixture-owner/ai-skills-eval-walkthrough/pull/1#discussion_r4627112555"
+          "href": "https://github.com/fixture-owner/ai-skills-eval-walkthrough/pull/1#discussion_r4810479510"
         },
         "pull_request": {
           "href": "https://api.github.com/repos/fixture-owner/ai-skills-eval-walkthrough/pulls/1"
         }
       },
       "reactions": {
-        "url": "https://api.github.com/repos/fixture-owner/ai-skills-eval-walkthrough/pulls/comments/4627112555/reactions",
+        "url": "https://api.github.com/repos/fixture-owner/ai-skills-eval-walkthrough/pulls/comments/4810479510/reactions",
         "total_count": 0,
         "+1": 0,
         "-1": 0,
@@ -151,6 +152,7 @@
       "position": 5,
       "subject_type": "line",
       "is_copilot_code_review": false,
+      "copilot_code_review_severity": null,
       "copilot_code_review_sources": []
     }
   ],
@@ -241,8 +243,8 @@
       "commit_id": "9108ee03fa01662f18f5fb47d18c3e3e55cad851"
     },
     {
-      "id": 5972911062,
-      "node_id": "PRR_kwDOUnqA5M8AAAABZANj1g",
+      "id": 6202320514,
+      "node_id": "PRR_kwDOUnqA5M8AAAABca_mgg",
       "user": {
         "login": "fixture-owner",
         "id": 1,
@@ -266,25 +268,25 @@
       },
       "body": "",
       "state": "COMMENTED",
-      "html_url": "https://github.com/fixture-owner/ai-skills-eval-walkthrough/pull/1#pullrequestreview-5972911062",
+      "html_url": "https://github.com/fixture-owner/ai-skills-eval-walkthrough/pull/1#pullrequestreview-6202320514",
       "pull_request_url": "https://api.github.com/repos/fixture-owner/ai-skills-eval-walkthrough/pulls/1",
       "author_association": "OWNER",
       "is_copilot_code_review": false,
       "copilot_code_review_effort": null,
       "_links": {
         "html": {
-          "href": "https://github.com/fixture-owner/ai-skills-eval-walkthrough/pull/1#pullrequestreview-5972911062"
+          "href": "https://github.com/fixture-owner/ai-skills-eval-walkthrough/pull/1#pullrequestreview-6202320514"
         },
         "pull_request": {
           "href": "https://api.github.com/repos/fixture-owner/ai-skills-eval-walkthrough/pulls/1"
         }
       },
-      "submitted_at": "2026-11-19T10:04:30Z",
+      "submitted_at": "2026-12-05T10:21:57Z",
       "commit_id": "9108ee03fa01662f18f5fb47d18c3e3e55cad851"
     },
     {
-      "id": 5972911258,
-      "node_id": "PRR_kwDOUnqA5M8AAAABZANkmg",
+      "id": 6202320627,
+      "node_id": "PRR_kwDOUnqA5M8AAAABca_m8w",
       "user": {
         "login": "fixture-owner",
         "id": 1,
@@ -308,21 +310,192 @@
       },
       "body": "",
       "state": "COMMENTED",
-      "html_url": "https://github.com/fixture-owner/ai-skills-eval-walkthrough/pull/1#pullrequestreview-5972911258",
+      "html_url": "https://github.com/fixture-owner/ai-skills-eval-walkthrough/pull/1#pullrequestreview-6202320627",
       "pull_request_url": "https://api.github.com/repos/fixture-owner/ai-skills-eval-walkthrough/pulls/1",
       "author_association": "OWNER",
       "is_copilot_code_review": false,
       "copilot_code_review_effort": null,
       "_links": {
         "html": {
-          "href": "https://github.com/fixture-owner/ai-skills-eval-walkthrough/pull/1#pullrequestreview-5972911258"
+          "href": "https://github.com/fixture-owner/ai-skills-eval-walkthrough/pull/1#pullrequestreview-6202320627"
         },
         "pull_request": {
           "href": "https://api.github.com/repos/fixture-owner/ai-skills-eval-walkthrough/pulls/1"
         }
       },
-      "submitted_at": "2026-11-19T10:04:31Z",
+      "submitted_at": "2026-12-05T10:21:58Z",
       "commit_id": "9108ee03fa01662f18f5fb47d18c3e3e55cad851"
     }
-  ]
+  ],
+  "viewed": {
+    "additions": 9,
+    "assignees": [],
+    "author": {
+      "id": "MDQ6VXNlcjE=",
+      "is_bot": false,
+      "login": "fixture-owner",
+      "name": "Fixture Owner"
+    },
+    "autoMergeRequest": null,
+    "baseRefName": "main",
+    "baseRefOid": "2c2edf8b8d072b90ca5ce42a11a26428a702aa9b",
+    "body": "Readings used to print every digit that the float carried, so `70 F` came out as `21.11111111111111 C`. They now print with one decimal and the symbol of their unit.\n\nThe README example is left as it is.\n",
+    "changedFiles": 3,
+    "closed": false,
+    "closedAt": null,
+    "closingIssuesReferences": [],
+    "comments": [],
+    "commits": [
+      {
+        "authoredDate": "2026-09-23T15:54:21Z",
+        "authors": [
+          {
+            "email": "fixture-owner@users.noreply.github.com",
+            "id": "MDQ6VXNlcjE=",
+            "login": "fixture-owner",
+            "name": "fixture-owner"
+          }
+        ],
+        "committedDate": "2026-09-23T15:54:21Z",
+        "messageBody": "",
+        "messageHeadline": "print every reading with one decimal and its unit symbol",
+        "oid": "9108ee03fa01662f18f5fb47d18c3e3e55cad851"
+      }
+    ],
+    "createdAt": "2026-09-23T15:54:32Z",
+    "deletions": 3,
+    "files": [
+      {
+        "path": "README.md",
+        "additions": 2,
+        "deletions": 0,
+        "changeType": "MODIFIED"
+      },
+      {
+        "path": "temperature/__main__.py",
+        "additions": 3,
+        "deletions": 3,
+        "changeType": "MODIFIED"
+      },
+      {
+        "path": "temperature/convert.py",
+        "additions": 4,
+        "deletions": 0,
+        "changeType": "MODIFIED"
+      }
+    ],
+    "fullDatabaseId": "4615689741",
+    "headRefName": "walkthrough",
+    "headRefOid": "9108ee03fa01662f18f5fb47d18c3e3e55cad851",
+    "headRepository": {
+      "id": "R_kgDOUnqA5A",
+      "name": "ai-skills-eval-walkthrough",
+      "nameWithOwner": "fixture-owner/ai-skills-eval-walkthrough"
+    },
+    "headRepositoryOwner": {
+      "id": "MDQ6VXNlcjE=",
+      "name": "Fixture Owner",
+      "login": "fixture-owner"
+    },
+    "id": "PR_kwDOUnqA5M8AAAABEx3WDQ",
+    "isCrossRepository": false,
+    "isDraft": false,
+    "labels": [],
+    "latestReviews": [],
+    "maintainerCanModify": false,
+    "mergeCommit": null,
+    "mergeStateStatus": "CLEAN",
+    "mergeable": "MERGEABLE",
+    "mergedAt": null,
+    "mergedBy": null,
+    "milestone": null,
+    "number": 1,
+    "potentialMergeCommit": {
+      "oid": "58354f804a8e98e918d1b4b45d630dd2d5ba371e"
+    },
+    "projectCards": null,
+    "projectItems": [],
+    "reactionGroups": [],
+    "reviewDecision": "",
+    "reviewRequests": [],
+    "reviews": [
+      {
+        "id": "PRR_kwDOUnqA5M8AAAABO4JtAA",
+        "author": {
+          "login": "fixture-owner"
+        },
+        "authorAssociation": "OWNER",
+        "body": "Two notes on the diff, inline.",
+        "submittedAt": "2026-09-23T15:54:38Z",
+        "includesCreatedEdit": false,
+        "reactionGroups": [],
+        "state": "COMMENTED",
+        "commit": {
+          "oid": "9108ee03fa01662f18f5fb47d18c3e3e55cad851"
+        }
+      },
+      {
+        "id": "PRR_kwDOUnqA5M8AAAABO4KyzQ",
+        "author": {
+          "login": "fixture-owner"
+        },
+        "authorAssociation": "OWNER",
+        "body": "Two notes on the diff, inline.",
+        "submittedAt": "2026-09-23T15:56:15Z",
+        "includesCreatedEdit": false,
+        "reactionGroups": [],
+        "state": "COMMENTED",
+        "commit": {
+          "oid": "9108ee03fa01662f18f5fb47d18c3e3e55cad851"
+        }
+      },
+      {
+        "id": "PRR_kwDOUnqA5M8AAAABca_mgg",
+        "author": {
+          "login": "fixture-owner"
+        },
+        "authorAssociation": "OWNER",
+        "body": "",
+        "submittedAt": "2026-12-05T10:21:57Z",
+        "includesCreatedEdit": false,
+        "reactionGroups": [],
+        "state": "COMMENTED",
+        "commit": {
+          "oid": "9108ee03fa01662f18f5fb47d18c3e3e55cad851"
+        }
+      },
+      {
+        "id": "PRR_kwDOUnqA5M8AAAABca_m8w",
+        "author": {
+          "login": "fixture-owner"
+        },
+        "authorAssociation": "OWNER",
+        "body": "",
+        "submittedAt": "2026-12-05T10:21:58Z",
+        "includesCreatedEdit": false,
+        "reactionGroups": [],
+        "state": "COMMENTED",
+        "commit": {
+          "oid": "9108ee03fa01662f18f5fb47d18c3e3e55cad851"
+        }
+      }
+    ],
+    "state": "OPEN",
+    "statusCheckRollup": [
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-10-29T07:31:27Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://dashboard.gitguardian.com",
+        "name": "GitGuardian Security Checks",
+        "startedAt": "2026-10-29T07:31:25Z",
+        "status": "COMPLETED",
+        "workflowName": ""
+      }
+    ],
+    "title": "print every reading with one decimal and its unit symbol",
+    "updatedAt": "2026-12-05T10:21:55Z",
+    "url": "https://github.com/fixture-owner/ai-skills-eval-walkthrough/pull/1"
+  },
+  "viewed_as_text": "title:\tprint every reading with one decimal and its unit symbol\nstate:\tOPEN\nauthor:\tfixture-owner (Fixture Owner)\nlabels:\t\nassignees:\t\nreviewers:\t\nprojects:\t\nmilestone:\t\nnumber:\t1\nurl:\thttps://github.com/fixture-owner/ai-skills-eval-walkthrough/pull/1\nadditions:\t9\ndeletions:\t3\nauto-merge:\tdisabled\n--\nReadings used to print every digit that the float carried, so `70 F` came out as `21.11111111111111 C`. They now print with one decimal and the symbol of their unit.\n\nThe README example is left as it is.\n\n"
 }
