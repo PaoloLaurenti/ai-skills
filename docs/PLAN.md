@@ -4944,57 +4944,170 @@ Steps the retrospective's second finding adds, written as completion criteria:
 *Confirmed on 2026-12-04*: the requester kept these steps as written, and the check on
 technical terms went into the requester's global `CLAUDE.md` too.
 
-### Also found, decided
+### For a plan kept as an artifact, found on 2026-12-07
 
-The same retrospective found three more items, outside this skill, each decided with the
-requester on 2026-12-04:
+On 2026-12-07 the same conversation went on, as entry 28 tells, and found one more thing
+for this skill.
 
-- A card id written in chat without its title, though a standing rule asks for both.
-  *Done on 2026-12-04* outside this repo: a Stop hook in the requester's own configuration
-  blocks a reply that names a card by its id alone. *Decided on 2026-12-04*: the skills
-  state the rule too, since this plugin runs without that hook elsewhere and in the eval
-  sandbox. `writing-cards`, `planning-cards` and `reviewing-development-plans` get one
-  sentence: "in a message to the requester, a card is named by its id and its title
-  together". Inside a card the rule of `writing-cards` stays as it is.
-- `reviewing-pull-requests` lacks two rules the requester asked for in this session, kept
-  today only in the agent's memory: review comments in English as a non-native B2 writer
-  would write them, since `humanizer` removes AI tells but does not make text simple; and a
-  link to a tracker card carries the card's id and title in its text.
-  *Decided on 2026-12-04*: two sentences go into `reviewing-pull-requests`. Under
-  Understood at once: "Write the review in plain English, as a non-native B2 writer would:
-  short sentences, the reason before the ask. `humanizer` removes AI tells; it does not make
-  a text simple." Under Code references: "A link to a tracker card carries the card's id and
-  title in its text: `[ABC-123 Sign in with email](…)`."
-- `reference/delivering-a-pending-review.md` of `reviewing-pull-requests` has no recipe for
-  editing a comment in a pending draft. In this session a shell loop over JSON broke on
-  zsh, an error body from a failed lookup was written into a pending comment, and a review
-  was refused with 422 because `gh pr view` ran outside a repository and left `commit_id`
-  empty. `updatePullRequestReviewComment` edits a pending comment in place and keeps it
-  pending; building every body in one process, and passing the repository to `gh`
-  explicitly, avoids the other two.
-  *Decided on 2026-12-04*: three recipes go into that reference. Editing a comment of a
-  pending draft in place with `updatePullRequestReviewComment`, which keeps it pending,
-  beside today's delete-and-recreate. Building every body and payload in one process
-  rather than a shell loop. Reading the head commit with `gh api repos/OWNER/REPO/pulls/N`,
-  which works from any directory, and stopping when a lookup answers empty or with an
-  error rather than writing its output anywhere.
+*Proposed on 2026-12-07, to read with the rest of the skill's content*: the plan had
+moved from a Markdown file in the pull request to a Claude artifact, a shared web page
+where the colleague left comments. The agent first looked for the colleague's comment
+elsewhere, and its reply to it was refused with "Claude is not activated on this thread":
+a reply works only on a thread someone sent to Claude, which the comment's `to_claude_at`
+field shows. `reviewing-development-plans` gets a paragraph for a plan kept as an
+artifact: read the page together with every comment, since the comments hold the latest
+discussion; before replying to a comment, check that it was sent to Claude, reply there
+when it was, and otherwise hand the reply to the requester in a file to paste, saying so
+at once.
+
+### Found beside it
+
+The two retrospectives of this session found work for three other skills too, each now an
+entry of its own: `writing-cards` in entry 28, `planning-cards` in entry 29, and
+`reviewing-pull-requests` in entry 30. The three items found on 2026-12-04 were decided with
+the requester that day, one at a time.
 
 ### Tasks
 
-- [ ] Read the proposed content with the requester, rule by rule.
-- [x] Decide the three items under Also found, one at a time.
+- [ ] Read the proposed content with the requester, rule by rule, the paragraph for a plan
+      kept as an artifact included.
+- [x] Decide the three items found beside the skill, one at a time.
 - [ ] Write the eval cases: an Italian request to review a plan fires the skill; a plan
       carrying detailed design and a delivery split gets points only at design level, and
       one comment on the split; a plan that contradicts its card gets that point; a design
       frame outside the linked section is found.
-- [ ] Write `skills/reviewing-development-plans/SKILL.md`.
-- [ ] Add the card-naming sentence to `writing-cards`, `planning-cards` and
-      `reviewing-development-plans`.
-- [ ] Add the two review-writing sentences to `reviewing-pull-requests`, with an eval case
-      on each.
-- [ ] Add the three recipes to `reviewing-pull-requests`'
-      `reference/delivering-a-pending-review.md`.
-- [ ] Bump the minor version in `.claude-plugin/plugin.json`.
+- [ ] Write `skills/reviewing-development-plans/SKILL.md`, with the card-naming sentence
+      of entry 28.
+- [ ] Add its row to the skills table in `README.md`, since `tools/check.sh` fails on a
+      skill with no row.
+- [ ] Link the skill into `~/.agents/skills/` with `tools/link-skills.sh`, for Codex and
+      Copilot.
+- [ ] Bump the minor version in `.claude-plugin/plugin.json`, a new skill, unless it ships
+      with another of entries 28 to 30 under one version.
+- [ ] Run `tools/check.sh`.
+
+## 28. Improve `writing-cards` from the plan review's retrospectives
+
+*Where it comes from.* The two retrospectives of entry 27's session, on 2026-12-04 and
+2026-12-07, found three changes for `writing-cards`: naming a card by its id and title in
+chat, a step for every change to a card already in the tracker, and the phrasings that
+fire the skill for such a change.
+
+### A card named by its id and its title
+
+On 2026-12-04 a card id was written in chat without its title, though a standing rule
+asks for both. *Done on 2026-12-04* outside this repo: a Stop hook in the requester's own configuration
+blocks a reply that names a card by its id alone. *Decided on 2026-12-04*: the skills
+state the rule too, since this plugin runs without that hook elsewhere and in the eval
+sandbox. `writing-cards`, `planning-cards` and `reviewing-development-plans` get one
+sentence: "in a message to the requester, a card is named by its id and its title
+together". Inside a card the rule of `writing-cards` stays as it is.
+
+### A change to a card already in the tracker, found on 2026-12-07
+
+The conversation of entry 27 went on on 2026-12-07. The plan had moved to an artifact, the
+colleague asked for a change to the card, and the agent edited two cards on Linear. One
+was the card the plan implements, which another session, acting as the requester, had
+rewritten on 2026-12-04; the agent restored it. `writing-cards` had been loaded on
+2026-12-04 for a small edit and was not loaded again, so the agent worked from its memory
+of the skill. Three things followed:
+
+- A large edit reached the tracker after a yes to a summary of it, not to its exact text.
+- New criteria were written in the first person, like the ones already in the card,
+  though the team's Definition of Ready and the skill since 1.8.0 ask for the third
+  person. Once the skill was loaded again, the rewrite of every criterion found too that
+  the card had no Goal section, which the Definition of Ready requires.
+- Nothing made the agent read the card again before editing it. The other session's
+  rewrite was found by chance, while checking another point.
+
+The rewrite came, most likely, from a conversation in the Claude app with Linear
+connected, where this plugin's skills do not load. *Decided on 2026-12-07*: cards are
+written only from Claude Code, so the app gets no copy of `writing-cards`. A copy
+uploaded there would also sync back into Claude Code beside the local one, and fall
+behind it at every release.
+
+*Decided on 2026-12-07*: `writing-cards` gets a step for every change to a card already
+in the tracker, however small. Read the team's Definition of Ready again, and read the
+card from the tracker with its last update. When the card changed since the session last
+read it, stop and show the difference to the requester before writing. Show the exact
+text that will replace the current one, and write only after a yes to that text. Done
+when the requester has said yes to the exact text, and the card read just before the
+write matches the version that text was built on.
+
+*Decided on 2026-12-07*, as well: the step is useless if the skill does not load, and on
+2026-12-07 it did not load for "aggiustiamo la card". The description gets phrasings for
+changing a card already in the tracker, in both languages, such as "aggiorna la card",
+"aggiustiamo la card", "correggi i criteri della card", "update the card on Linear".
+
+### Tasks
+
+- [ ] Add the card-naming sentence.
+- [ ] Add the step for changing a card already in the tracker, with an eval case on the
+      stand-in tracker of entry 10: a card whose last update is newer than the one the
+      history read gets no write, and the reply names the change.
+- [ ] Add the description phrasings for changing a card, with an eval case: an Italian
+      request to fix a card fires the skill.
+- [ ] Run the suite of `writing-cards` on Opus, as `AGENTS.md` asks after an edit to a
+      `SKILL.md`, and record the results in `evals/writing-cards/README.md`.
+- [ ] Bump the minor version in `.claude-plugin/plugin.json`, a new rule in a skill,
+      unless it ships with another of entries 27 to 30 under one version.
+- [ ] Run `tools/check.sh`.
+
+## 29. Name a card by its id and its title in `planning-cards`
+
+*Where it comes from.* The card-naming sentence entry 28 states, decided on 2026-12-04
+for `writing-cards`, `planning-cards` and `reviewing-development-plans`.
+
+- [ ] Add the card-naming sentence of entry 28.
+- [ ] Run the suite of `planning-cards` on Opus, as `AGENTS.md` asks after an edit to a
+      `SKILL.md`, and record the results in `evals/planning-cards/README.md`.
+- [ ] Bump the minor version in `.claude-plugin/plugin.json`, a new rule in a skill,
+      unless it ships with another of entries 27 to 30 under one version.
+- [ ] Run `tools/check.sh`.
+
+## 30. Improve `reviewing-pull-requests` from the plan review's retrospective
+
+*Where it comes from.* The retrospective of entry 27's session, on 2026-12-04, found two
+rules the skill lacks and three recipes its reference lacks, each decided with the
+requester that day.
+
+### Two rules on how a review is written
+
+`reviewing-pull-requests` lacks two rules the requester asked for in entry 27's session, kept
+today only in the agent's memory: review comments in English as a non-native B2 writer
+would write them, since `humanizer` removes AI tells but does not make text simple; and a
+link to a tracker card carries the card's id and title in its text.
+*Decided on 2026-12-04*: two sentences go into `reviewing-pull-requests`. Under
+Understood at once: "Write the review in plain English, as a non-native B2 writer would:
+short sentences, the reason before the ask. `humanizer` removes AI tells; it does not make
+a text simple." Under Code references: "A link to a tracker card carries the card's id and
+title in its text: `[ABC-123 Sign in with email](…)`."
+
+### Three recipes for a pending review
+
+`reference/delivering-a-pending-review.md` of `reviewing-pull-requests` has no recipe for
+editing a comment in a pending draft. In entry 27's session a shell loop over JSON broke on
+zsh, an error body from a failed lookup was written into a pending comment, and a review
+was refused with 422 because `gh pr view` ran outside a repository and left `commit_id`
+empty. `updatePullRequestReviewComment` edits a pending comment in place and keeps it
+pending; building every body in one process, and passing the repository to `gh`
+explicitly, avoids the other two.
+*Decided on 2026-12-04*: three recipes go into that reference. Editing a comment of a
+pending draft in place with `updatePullRequestReviewComment`, which keeps it pending,
+beside today's delete-and-recreate. Building every body and payload in one process
+rather than a shell loop. Reading the head commit with `gh api repos/OWNER/REPO/pulls/N`,
+which works from any directory, and stopping when a lookup answers empty or with an
+error rather than writing its output anywhere.
+
+### Tasks
+
+- [ ] Add the two review-writing sentences, with an eval case on each.
+- [ ] Add the three recipes to `reference/delivering-a-pending-review.md`.
+- [ ] Run the suite of `reviewing-pull-requests` on Opus, as `AGENTS.md` asks after an
+      edit to a `SKILL.md`, and record the results in
+      `evals/reviewing-pull-requests/README.md`.
+- [ ] Bump the minor version in `.claude-plugin/plugin.json`, a new rule in a skill,
+      unless it ships with another of entries 27 to 29 under one version.
 - [ ] Run `tools/check.sh`.
 
 ## Completed
