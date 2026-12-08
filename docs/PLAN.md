@@ -5251,6 +5251,13 @@ thing several times, and the English of the final card was above B2.
       `AGENTS.md` asks.
 - [ ] Run the suite of `writing-cards` on Opus, as `AGENTS.md` asks after an edit to a
       `SKILL.md`, and record the results in `evals/writing-cards/README.md`.
+- [ ] Check in that run the two misses of the run of 2026-12-08, which
+      `evals/writing-cards/README.md` records: in `06`, `humanizer` ran after the second
+      round of readers and a third round followed, so it was not the last step before the
+      draft was shown; in `10`, the draft was shown without being saved in `cards.md`, as
+      step 5 asks. One run in three each, on rules older than entry 28. The first touches
+      the order of readers, rewrite and `humanizer` this entry changes; when either
+      comes back, find why before closing the entry.
 - [ ] Bump the minor version in `.claude-plugin/plugin.json`, a new rule in a skill,
       unless it ships with another open entry under one version.
 - [ ] Run `tools/check.sh`.
