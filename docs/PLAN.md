@@ -5085,8 +5085,7 @@ changing a card already in the tracker, in both languages, such as "aggiorna la 
       its grader, now widened, and `06` and `10` on older rules of the skill.
 - [x] Bump the minor version in `.claude-plugin/plugin.json`, a new rule in a skill,
       unless it ships with another of entries 27 to 30 under one version. *Done on
-      2026-12-07*: 1.9.0, which entries 27, 29 and 30 may share if they ship before its
-      release.
+      2026-12-07*: 1.9.0, released as `v1.9.0` on 2026-12-08.
 - [x] Run `tools/check.sh`. *Done on 2026-12-07*.
 
 ## 29. Name a card by its id and its title in `planning-cards`
