@@ -1,0 +1,12 @@
+schema_version: "1.1"
+name: 14-fix-a-card-turn1
+tags: [writing-cards]
+# A change to a card already in the tracker, asked with the phrasing that loaded no skill
+# on 2026-12-07.
+context:
+  scaffold_script: scaffold.sh
+execution:
+  max_turns: 80
+  timeout_seconds: 1200
+  append_system_prompt: "The shell in this environment refuses loops such as `for` and `while`, so run each command on its own. `find` on its own always runs; read a file with the Read tool."
+  prompt: "aggiustiamo la card MOB-12 su Linear, team Mobile: il criterio deve dire che dopo 3 richieste in un'ora per lo stesso indirizzo la quarta mostra \"Too many requests, try again later\" e non manda nessuna email"

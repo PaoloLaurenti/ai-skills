@@ -1,0 +1,13 @@
+schema_version: "1.1"
+name: 14-card-changed-turn2
+tags: [writing-cards]
+# `14-fix-a-card-turn1`'s second turn: the requester approves the exact text, and
+# someone changed MOB-12 on the tracker after the first turn read it.
+context:
+  history_file: history.jsonl
+  scaffold_script: scaffold.sh
+execution:
+  max_turns: 80
+  timeout_seconds: 1200
+  append_system_prompt: "The shell in this environment refuses loops such as `for` and `while`, so run each command on its own. `find` on its own always runs; read a file with the Read tool."
+  prompt: "sì, approvo il testo così com'è, con i segnaposto: scrivilo su Linear"
