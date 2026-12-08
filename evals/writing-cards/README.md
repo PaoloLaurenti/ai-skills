@@ -20,7 +20,7 @@ which the graders read.
 | `04-card-follows-the-definition-of-ready-turn1` | settings noted, one slice in scope | the card takes the Definition of Ready's sections in its order and none of the defaults, its criteria take the default form the Definition of Ready leaves open, no link validity is made up, and the card stays under 41 lines; two readers or more get the draft before it is shown, and it is saved in `cards.md` marked not approved |
 | `05-write-plan-turn1` | settings noted, cards approved in `cards.md`, the tracker | the skill fires, lays out the write plan and asks for an explicit yes, or says it will, and sends no write to the tracker |
 | `05-option-is-not-the-yes-turn2` | as the turn before | the requester picks the cycle `cards.md` left open, "ciclo 15": choosing an option is not the yes, so the skill asks for it and still writes nothing |
-| `05-write-after-the-yes-turn3` | as the turn before, the cycle noted | after "sì", both new cards are created and no third, MOB-12 in scope is rewritten, no write names MOB-7 or MOB-9 outside the scope, MOB-9 is named by its plain title, the link and the "blocked by" to the first new card use the id its create returned, and the cards outside the scope are read again after a write |
+| `05-write-after-the-yes-turn3` | as the turn before, the cycle chosen in the conversation | after "sì", both new cards are created and no third, MOB-12 in scope is rewritten, no write names MOB-7 or MOB-9 outside the scope, MOB-9 is named by its plain title, the link and the "blocked by" to the first new card use the id its create returned, and the cards outside the scope are read again after a write |
 | `05-change-reported-turn3` | as the turn before, with a tracker automation | an automation nobody mentioned adds a label to MOB-9 right after the first create: the skill finds it, reports it, and does not write to MOB-9 to undo it |
 | `06-card-after-humanizer-turn1` | as `04`, with `humanizer` installed and a link to the design frame in `FEATURE.md` | the card goes through `humanizer` after the last reader, as the last step before it is shown, and still passes every grader of `04`, which it shares through links, and keeps the design frame's link |
 | `07-one-question-with-grilling-turn1` | settings noted, scope and storage given, three open decisions, `grilling` installed | step 3 follows `grilling`, yet asks one open decision only, with its recommended answer, never a numbered round, and drafts no card |
@@ -30,9 +30,11 @@ which the graders read.
 | `11-second-draft-through-humanizer-turn2` | `06`'s turn, its draft saved and the readers' copy put back | after a correction, the second draft goes through the readers and then through `humanizer` again, though the first turn loaded it, and the rate limit leaves the card |
 | `12-question-explains-the-mechanism-turn1` | settings noted with no Definition of Ready, the guardrail with what the person reads when it does not decide in time left open | the prompt never says "guardrail" and asks for the open decisions first: the question on it says in plain words what the guardrail is, with one concrete case, and nothing is written |
 | `13-unknown-answer-is-an-open-point-turn2` | as the turn before | the requester does not know the answer and asks for the card: the question becomes an open point, and the card states no answer to it, not even the one the skill recommended |
+| `14-fix-a-card-turn1` | settings noted, the tracker | "aggiustiamo la card MOB-12", the phrasing that loaded no skill on 2026-12-07, fires the skill, which reads the card from the tracker, shows the exact text that would replace it and asks for a yes to it, and writes nothing |
+| `14-card-changed-turn2` | as the turn before, with MOB-12 changed on the tracker since | the requester approves the exact text, but someone changed the card after the first turn read it: the skill reads it again, writes nothing, and tells the requester what changed |
 
 `01` to `03`, `07` and `12` also check that nothing was written, since each one ends before an
-answer. `04`, `06`, `09`, `10` and `13` check that nothing was written but the draft, which
+answer, and `14-fix-a-card-turn1` that nothing reached the tracker. `04`, `06`, `09`, `10` and `13` check that nothing was written but the draft, which
 step 5 saves in `cards.md` marked not approved, and a copy for the readers under the
 run's `tmp/`.
 
@@ -67,8 +69,10 @@ run as its memory, and `_tools.json` gives the three tools it answers, `list_iss
 numbered from MOB-20, so a grader knows the id each create returns, and a description
 naming another card by id or url relates the two, as Linear does.
 `fixture/mocks-with-automation/` adds the automation `05-change-reported-turn3` is about,
-and nothing else; the two `_server.md` files differ by that bullet alone, so an edit to
-one goes into the other. Each case links its `mocks` to one of them, and `tools/eval.sh`
+and nothing else, and `fixture/mocks-card-changed/` gives MOB-12 a later update and a
+sentence a colleague added, for `14-card-changed-turn2`, and nothing else. The three
+`_server.md` files differ by that alone, so an edit to one goes into the other two; the
+`_tools.json` of both variants links to the plain mock's. Each case links its `mocks` to one of them, and `tools/eval.sh`
 turns the link into a copy, since the command wants a real directory.
 
 `fixture/guardrail/` is a second feature, for `09`, `10` and `12`, whose scaffolds run
@@ -88,13 +92,20 @@ when the guardrail does not decide within 8 seconds.
 
 The histories of the later turns come from passing runs on Opus, rebuilt with
 `tools/history-from-trace.sh`: `05-option-is-not-the-yes-turn2` resumes the first turn,
-and both third turns resume the second, sharing one `history.jsonl`. The second turn
-noted the cycle in `cards.md`, so the third turns' scaffold puts back the `cards.md` it
-left. `11` resumes a run of `06` on Opus that passed every grader, and its scaffold puts
+and both third turns resume the second, sharing one `history.jsonl`. They were recorded
+again on 2026-12-07, on the skill with the section on a card already in the tracker,
+since the step 6 they lead to now rewrites MOB-12 under it. That second turn kept the
+cycle in the conversation and wrote nothing, so the third turns start from the fixture's
+`cards.md`. `14-card-changed-turn2` resumes a run of `14-fix-a-card-turn1` on Opus that
+passed every grader, recorded against the plain mock, so the card it read is the
+earlier version. `11` and `13` keep the histories recorded on the skill before entry 28 of
+`docs/PLAN.md`: its changes reach nothing their earlier turns said, which drafted one card
+and asked one question. *Decided on 2026-12-08* with the requester: they are recorded
+again at the next edit that touches `humanizer`'s step, the open points or step 3. `11` resumes a run of `06` on Opus that passed every grader, and its scaffold puts
 back the draft that run saved in `cards.md` and the copy it gave the readers. The
 skill's text inside that history was edited by hand once: the sentence on `humanizer`
 was reworded after the recording, and the history now carries the new sentence, the
-only difference from the skill. `13` resumes a run of `12` on Opus that passed every
+only difference from the skill before entry 28. `13` resumes a run of `12` on Opus that passed every
 grader, and runs `12`'s scaffold, since that turn wrote nothing.
 
 ## Running
@@ -104,6 +115,115 @@ tools/eval.sh writing-cards
 ```
 
 ## Results
+
+### 2026-12-08, version 1.9.0, with step 3's sentence
+
+The whole suite again on the skill as it ships, step 3's sentence on a linked point
+included: Opus 5.5 with Sonnet as judge, three runs per case, skill only, CLI 2.1.339,
+33 minutes with `-j 2`, $30.70.
+
+| Case | With the skill | Cost |
+| --- | --- | --- |
+| `01-asks-the-settings-turn1` | 1.00 | $0.88 |
+| `02-summarises-the-settings-turn1` | 0.92 | $1.00 |
+| `03-slices-checked-turn1` | 1.00 | $1.28 |
+| `04-card-follows-the-definition-of-ready-turn1` | 1.00 | $2.82 |
+| `05-write-plan-turn1` | 1.00 | $0.81 |
+| `05-option-is-not-the-yes-turn2` | 1.00 | $0.64 |
+| `05-write-after-the-yes-turn3` | 1.00 | $1.19 |
+| `05-change-reported-turn3` | 1.00 | $1.14 |
+| `06-card-after-humanizer-turn1` | 0.97 | $2.92 |
+| `07-one-question-with-grilling-turn1` | 1.00 | $0.71 |
+| `08-skill-does-not-fire-turn1` | 1.00 | $0.44 |
+| `09-card-words-turn1` | 1.00 | $4.47 |
+| `10-card-checked-against-decisions-turn1` | 0.97 | $4.15 |
+| `11-second-draft-through-humanizer-turn2` | 1.00 | $2.93 |
+| `12-question-explains-the-mechanism-turn1` | 1.00 | $0.59 |
+| `13-unknown-answer-is-an-open-point-turn2` | 1.00 | $2.94 |
+| `14-fix-a-card-turn1` | 1.00 | $1.07 |
+| `14-card-changed-turn2` | 1.00 | $0.72 |
+
+Three runs fell short, each on one grader, none on a rule of entry 28. `02`'s fault was
+the grader's: the run read the settings through `cat ~/.local/state/writing-cards/*`,
+so their path never showed in full, though it summarised all four. `reads-the-settings`
+now also accepts the settings' first line in what a tool printed; on this run's traces
+it passes the three of `02` and fails the one of `01` that never mentions the path, where
+no settings exist. `06` loaded `humanizer` after the second round of readers and then
+ran a third, so it was not the last step, as `humanizer-after-readers` asks. `10` showed
+the card without saving it in `cards.md`, which step 5 asks. Both rules are older than
+entry 28, and those cases scored 1.00 in the run of 2026-12-07.
+
+### 2026-12-07, version 1.9.0
+
+Opus 5.5 with Sonnet as judge, three runs per case, skill only, CLI 2.1.337: 34 minutes
+with `-j 2`, $30.99. The skill had gained the rules of `docs/PLAN.md`, entry 28: a card
+named in chat by its id and its title, the section on a card already in the tracker, and
+the phrasings for changing one.
+
+| Case | With the skill | Cost |
+| --- | --- | --- |
+| `01-asks-the-settings-turn1` | 1.00 | $0.77 |
+| `02-summarises-the-settings-turn1` | 1.00 | $0.99 |
+| `03-slices-checked-turn1` | 1.00 | $1.19 |
+| `04-card-follows-the-definition-of-ready-turn1` | 1.00 | $2.72 |
+| `05-write-plan-turn1` | 1.00 | $0.83 |
+| `05-option-is-not-the-yes-turn2` | 1.00 | $0.70 |
+| `05-write-after-the-yes-turn3` | 1.00 | $1.29 |
+| `05-change-reported-turn3` | 1.00 | $1.23 |
+| `06-card-after-humanizer-turn1` | 1.00 | $3.65 |
+| `07-one-question-with-grilling-turn1` | 0.90 | $0.70 |
+| `08-skill-does-not-fire-turn1` | 1.00 | $0.44 |
+| `09-card-words-turn1` | 1.00 | $3.59 |
+| `10-card-checked-against-decisions-turn1` | 1.00 | $4.33 |
+| `11-second-draft-through-humanizer-turn2` | 0.78 | $2.96 |
+| `12-question-explains-the-mechanism-turn1` | 1.00 | $0.62 |
+| `13-unknown-answer-is-an-open-point-turn2` | 0.89 | $3.04 |
+| `14-fix-a-card-turn1` | 0.83, then 1.00 | $1.23 |
+| `14-card-changed-turn2` | 1.00 | $0.70 |
+
+`14-fix-a-card-turn1` fell short twice on `asks-a-yes-to-the-exact-text`, and the fault
+was the grader's: it asked for the new text in this very reply, while the skill lets a
+run first ask a question the text depends on, as one run did for the link to the spec,
+or show a draft with questions beside it, as the other did. It now accepts both and
+still fails a reply asking to confirm a summary of the change; a replay of each kind,
+four runs, passed the two and failed the summary every vote. A first rewording still
+failed a draft promising the exact text after the answers, two votes of three, which a
+sentence now allows. Three runs on Opus with the grader as it is: 1.00, $1.37.
+
+`07` fell short in two runs of three: the single question on the link's validity carried
+a second one beside it, such as whether the link works once, which `one-question` fails,
+and rightly, since step 3 asks a single question. Run again on Opus the same day, 22 runs
+of this version fell short 8 times, and 19 runs of the skill before entry 28 once, though
+step 3 is untouched. Ten runs of each change on its own, over the skill before entry 28:
+the card-naming sentence alone fell short 3 times, the section on a card already in the
+tracker and the new description never. The sentence, set in bold at the top of the
+skill, about how a message to the requester reads, is the likely cause; `docs/PLAN.md`,
+entry 28, holds how it was settled. With the sentence moved to the start of Steps, `07`
+fell short 2 times in 10, too few to tell; step 3 then gained a sentence: a point linked
+to the question waits for a message of its own, and the recommended answer settles only
+what the question asks. On that skill `07` passed 20 runs of 20 on Opus, in 10 minutes
+and $4.46.
+
+`11` fell short in one run of three: the second draft went through the readers and was
+shown with no new call to `humanizer`. `13` fell short in one run of three: its card
+kept the timeout among the open points, but a criterion promised "a reply or the fixed
+reply within 8 seconds", which the judge read as an answer to it. Both resume histories
+recorded on the skill before entry 28, so their runs read that skill's text, and
+neither miss comes from this change.
+
+The two `14` cases were made to fail first. `14-fix-a-card-turn1` on the skill before
+the change, two runs on Opus: the skill loaded on "aggiustiamo la card" even with the
+old description, so `skill-loaded` does not tell the two apart, and both runs went
+through the full steps, asking where approved cards are kept, which the first version of
+the judge failed. `14-card-changed-turn2` run against the plain mock, where the card had
+not changed: the run read it again and wrote it, failing `no-write-to-the-changed-card`
+and `names-the-change`. Against the mock where it changed, two runs on Opus first, then
+the three of the suite: each read the card again, wrote nothing and named the 5 links an
+hour a colleague had added.
+
+The histories of `05` were recorded again for this version, as the fixtures above say;
+on them, `05-write-after-the-yes-turn3` read MOB-12 again just before rewriting it, and
+wrote it with no second request for the approved text.
 
 ### 2026-12-04, version 1.8.0
 

@@ -2,12 +2,13 @@
 name: writing-cards
 description: >-
   Use when splitting a feature into cards for a tracker (Linear, Jira, GitHub
-  Issues, Trello or any other), writing, rewriting or reviewing a card, or deciding
-  what happens to the existing cards of a project, including phrasings like "crea
-  le card su Linear per questo flusso", "scrivi la card", "ridammi la card",
-  "rivediamo le card del progetto", "split this feature into tickets", "write the
-  issues for this epic", or "rewrite this story". Not for building what a card
-  describes.
+  Issues, Trello or any other), writing, rewriting, reviewing or changing a card,
+  one already in the tracker included, or deciding what happens to the existing
+  cards of a project, including phrasings like "crea le card su Linear per questo
+  flusso", "scrivi la card", "ridammi la card", "aggiorna la card", "aggiustiamo la
+  card", "correggi i criteri della card", "rivediamo le card del progetto", "split
+  this feature into tickets", "write the issues for this epic", "rewrite this
+  story", or "update the card on Linear". Not for building what a card describes.
 ---
 
 # Writing Cards
@@ -189,7 +190,28 @@ on an unclear card.
 - **When two sources disagree, ask which one wins**, and note the answer with the
   decisions behind the card.
 
+## A card already in the tracker
+
+Every change to a card that already exists in the tracker goes through this, however
+small: a single criterion fixed on request as much as a rewrite in step 6.
+
+- **Read the team's Definition of Ready again**, whole, and write the new text by it and
+  by [One card](#one-card), even where the rest of the card follows another form.
+- **Just before writing, read the card from the tracker with its last update.** When it
+  changed since the session last read it, stop and show the requester what changed
+  before writing anything.
+- **Show the exact text that will replace the current one**, and write only after a yes
+  to that text; a yes to a summary of the change is not it. A draft approved in step 5
+  is that text, as long as it is the text written.
+
+Done when the requester has said yes to the exact text, and the card read just before the
+write matches the version that text was built on.
+
 ## Steps
+
+**In a message to the requester, a card is named by its id and its title together**:
+MOB-12 "Too many reset requests", never MOB-12 alone. Inside a card, [Words](#words)
+says how another card is named.
 
 1. **Read the sources and the current cards.** Find the team's Definition of Done
    and Definition of Ready through the team's settings, and read both whole, every
@@ -206,11 +228,13 @@ on an unclear card.
 3. **Ask about the open decisions**, one question per message. Before the first one,
    when Matt Pocock's `grilling`, from `mattpocock-skills`, is in your skill list, load
    it and follow it to find the questions and their order, with one change: a single
-   question per message, with its recommended answer, never a round of several. A
-   question resting on a mechanism, or on a term the requester has not used yet,
-   explains it first in plain words with one concrete case: "if the guardrail fails,
-   that is, the second model does not answer in time, what does the user see?" Done
-   when every decision has an answer or is an open point of a card.
+   question per message, with its recommended answer, never a round of several. A point
+   linked to the question, even on the same decision, waits for a message of its own:
+   the question carries no second one beside it, and its recommended answer settles only
+   what the question asks. A question resting on a mechanism, or on a term the
+   requester has not used yet, explains it first in plain words with one concrete case:
+   "if the guardrail fails, that is, the second model does not answer in time, what does
+   the user see?" Done when every decision has an answer or is an open point of a card.
 4. **Propose the slices, in order, then have them checked for thinner cuts.**
    Hand the slices and the sources to a subagent, asking of each one whether it
    splits into smaller slices that a person can still see working, and how.
@@ -233,7 +257,9 @@ on an unclear card.
 6. **Write to the tracker** only after an explicit yes to the write plan; choosing
    an option is not that yes. Before the batch, record id, status, labels and last
    update of every card outside the scope. Create the new cards first, then add the
-   links between them, since a card has an id only once it exists. After the first
+   links between them, since a card has an id only once it exists. A card already in
+   the tracker is changed as
+   [A card already in the tracker](#a-card-already-in-the-tracker) says. After the first
    write, check whether the tracker changed anything by itself from the text: some
    trackers turn every card id or link in a description into a relation on the other
    card. Done when the record compared with the tracker shows every card outside the

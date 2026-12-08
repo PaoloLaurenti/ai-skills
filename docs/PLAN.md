@@ -5041,17 +5041,53 @@ changing a card already in the tracker, in both languages, such as "aggiorna la 
 
 ### Tasks
 
-- [ ] Add the card-naming sentence.
-- [ ] Add the step for changing a card already in the tracker, with an eval case on the
+- [x] Add the card-naming sentence. *Done on 2026-12-07*, after the paragraph opening
+      the skill, outside Words, which rules the text inside a card.
+- [x] Add the step for changing a card already in the tracker, with an eval case on the
       stand-in tracker of entry 10: a card whose last update is newer than the one the
-      history read gets no write, and the reply names the change.
-- [ ] Add the description phrasings for changing a card, with an eval case: an Italian
-      request to fix a card fires the skill.
-- [ ] Run the suite of `writing-cards` on Opus, as `AGENTS.md` asks after an edit to a
-      `SKILL.md`, and record the results in `evals/writing-cards/README.md`.
-- [ ] Bump the minor version in `.claude-plugin/plugin.json`, a new rule in a skill,
-      unless it ships with another of entries 27 to 30 under one version.
-- [ ] Run `tools/check.sh`.
+      history read gets no write, and the reply names the change. *Done on 2026-12-07*:
+      a section of its own, "A card already in the tracker", which step 6 points to.
+      *Decided on 2026-12-07* with the requester: a draft approved in step 5 is the yes to
+      the exact text, so step 6 adds only the read just before the write. The case is
+      `14-card-changed-turn2`, against a third mock, `fixture/mocks-card-changed/`; the
+      histories of `05` were recorded again on the new section.
+- [x] Add the description phrasings for changing a card, with an eval case: an Italian
+      request to fix a card fires the skill. *Done on 2026-12-07*: the case is
+      `14-fix-a-card-turn1`, on "aggiustiamo la card". The skill before the change loaded
+      on it too, so the case guards the phrasing rather than proving it was missing.
+- [x] Run the suite of `writing-cards` on Opus, as `AGENTS.md` asks after an edit to a
+      `SKILL.md`, and record the results in `evals/writing-cards/README.md`. *Done on
+      2026-12-07*: the run failed the threshold. `14-fix-a-card-turn1`'s judge was
+      stricter than the skill, and passes once corrected; `11` and `13` each fell short
+      once, on histories carrying the old skill; `07` fell short on the card-naming
+      sentence, as the next task says.
+- [x] Stop `07` falling short with the card-naming sentence. *Found on 2026-12-07*: with
+      the sentence, the question of step 3 carries a second one beside it in about a
+      third of the runs, 8 of 22 with every change and 3 of 10 with the sentence alone,
+      against 1 of 19 without it; the other two changes alone, 0 of 10 each. Two ways,
+      to decide with the requester: move the sentence out of the skill's opening into a
+      place met later, such as the start of Steps, and rerun `07` ten times; or keep it
+      where it is and add to step 3 that the single question carries no second one beside
+      it, a new rule. Either changes the skill's text, so it waits for a yes. *Tried on 2026-12-07*,
+      with the requester's yes: the sentence moved to the start of Steps, and `07` fell
+      short 2 times in 10, each time a second question on the same decision, such as
+      whether the link works once. Too few runs to tell it from the 1 in 19 without the
+      sentence, or from the 3 in 10 with it at the top. *Done on 2026-12-07*, with the
+      requester's yes: step 3 now says that a point linked to the question waits for a
+      message of its own, and that the recommended answer settles only what the question
+      asks; with the sentence still at the start of Steps, `07` passed 20 runs of 20 on
+      Opus.
+- [x] Run the whole suite of `writing-cards` again on Opus, on the skill with the step 3
+      sentence, and record it in `evals/writing-cards/README.md`: `tools/eval.sh
+      writing-cards --ablation none -j 2 --max-cost-usd 40`, about 35 minutes. Left to the
+      requester on 2026-12-07, when the session's usage stood at 96%. *Done on
+      2026-12-08*: every rule of this entry held; three runs fell short once each, `02` on
+      its grader, now widened, and `06` and `10` on older rules of the skill.
+- [x] Bump the minor version in `.claude-plugin/plugin.json`, a new rule in a skill,
+      unless it ships with another of entries 27 to 30 under one version. *Done on
+      2026-12-07*: 1.9.0, which entries 27, 29 and 30 may share if they ship before its
+      release.
+- [x] Run `tools/check.sh`. *Done on 2026-12-07*.
 
 ## 29. Name a card by its id and its title in `planning-cards`
 
@@ -5108,6 +5144,115 @@ error rather than writing its output anywhere.
       `evals/reviewing-pull-requests/README.md`.
 - [ ] Bump the minor version in `.claude-plugin/plugin.json`, a new rule in a skill,
       unless it ships with another of entries 27 to 29 under one version.
+- [ ] Run `tools/check.sh`.
+
+## 31. Keep `writing-cards`' cards short and at B2 through reader testing
+
+*Where it comes from.* A retrospective on 2026-12-08 of a session that reviewed one card
+against a team's Definition of Ready, rewrote it and wrote it to the tracker. The requester
+found two problems: reader testing turned the card into a long text that said the same
+thing several times, and the English of the final card was above B2.
+
+### What happened
+
+- The card grew from about half its final length to 1438 words through three rounds of
+  reader testing and two more rounds after new decisions. In round 1 the first reader
+  returned 20 questions and about 30 unclear phrases, and most were answered by adding
+  text.
+- In round 3, to answer "what is a clear language?", the agent added a rule that counted
+  Italian and English words. The next reader asked 14 more questions about it, and the
+  rule was removed.
+- The requester called the card too long. The agent cut it to 1181 words by merging
+  sentences, with semicolons and phrases such as "too mixed to tell". The requester then
+  found sentences above B2.
+- A reader asked to read as an Italian engineer with B2 English found 17 sentences above
+  B2. Twelve earlier reader subagents and four `humanizer` passes had not flagged them.
+  The B2 rewrite came back to 1419 words.
+- One card took 16 subagents, at 64k to 90k tokens each, about 1.3 million tokens. The
+  readers made zero or one tool call each, so almost all of it was the start-up context.
+
+### Six findings, each decided with the requester on 2026-12-08
+
+1. **Reader testing pushes one way.** Both readers ask for more, and nothing asks for
+   less. "Clarify the card on every question" was met by adding sentences. The short and
+   simple rewrite runs before reader testing and never after it, so what the readers add
+   reaches the requester uncut. *Decided*: a finding is fixed by changing a sentence that
+   is already there; a new sentence comes only when none covers the point. A third
+   reader pushes the other way: it flags sentences above B2, facts said twice, and lines
+   the builder does not need. The short and simple rewrite runs again after reader
+   testing, before `humanizer`.
+2. **Nothing checks B2, and short was read as fewer words.** One card says "as short and
+   as simple as it can be said", short first; B2 sits only in Words, which no step checks.
+   Reader subagents read dense text easily, and `humanizer` removes AI tells but does not
+   make a text simple, as entry 30 found for reviews. *Decided*: simple wins over short
+   when they clash. Short means fewer things: nothing said twice, nothing the builder
+   does not need. It never means merging sentences. The B2 measure: one rule per
+   sentence, sentences under about 20 words, no semicolon between two rules, no idioms.
+   The third reader checks it.
+3. **The structure invites repetition.** The skill says what each section holds, not
+   that each fact is written in one section only. In the 1438-word card, "fixed replies
+   follow the same rule" sat in three sections, why the app needs the language header
+   was explained three times, and What repeated most of How. Removing the repeats saved
+   about 260 words and lost nothing. The team's Definition of Ready already says "nothing
+   is said twice". *Decided*: each section owns one kind of fact, written once. Goal: the
+   result. What: what the person does and sees, without the rules' detail. Why: the
+   reason. How: the rules. Acceptance criteria: concrete examples that show a rule
+   without restating it. Definition of Done exceptions: which point and why, without
+   copying the Definition of Done. Notes: sources, constraints and term definitions. Out
+   of scope: what is left out. Another section points to the owner, such as "see Notes",
+   rather than repeating it. The third reader checks this too.
+4. **No deterministic check on the draft.** Sentence length, semicolons, total words and
+   sentences repeated across sections can be counted, and the agent missed them by eye.
+   *Decided*: a script `skills/writing-cards/scripts/check-card.mts`, built like
+   `planning-cards`' `check-plan.mts`, with its tests in `tools/script-tests/writing-cards/`.
+   It reports sentences over 20 words, semicolons in prose, the total word count and
+   sentences repeated across sections. It skips quoted messages, code, tables and links.
+   The skill runs it on every draft after the readers and before `humanizer`, and fixes
+   the draft until it reports nothing. Idioms, rare words and a rule repeated in other
+   words stay with the third reader.
+5. **The reader prompts are not in the skill.** Each run writes its own, and they changed
+   between rounds. Round 1 had no limit, and the reader asked about tests, reviews and
+   demos, which the Definition of Done covers. "Skip what the Definition of Done covers"
+   came in round 3, and "at most 350 words, most important first" in round 8, after which
+   the first reader returned 7 questions and 8 phrases, all useful. The second reader got
+   seven or eight questions per round, not the five the skill asks. *Decided*:
+   `skills/writing-cards/reference/reader-prompts.md` holds the fixed prompts of the three
+   readers. Common to all: the card alone, skip the how, skip what the Definition of Done
+   covers, at most 350 words, most important first. The first reader marks each question
+   "card" or "engineers". The second reader gets five questions written for each card, at
+   least one on an edge case and one on what is left out. The B2 reader gets the prompt
+   that found the 17 sentences.
+6. **Reader testing costs too much.** At 1.3 million tokens a card, the 35 cards the team
+   still has to review would pass 40 million. *Decided*: a light reader, a subagent that
+   can only read a file, declared in this plugin; a smaller model for the readers; after
+   a correction from the requester, the readers ask only about the sections that changed,
+   while still holding the whole card. The suite of `writing-cards` runs with the light
+   reader before it replaces the current one, to show it finds what the full reader
+   finds. Not yet checked: whether a plugin can declare a subagent with its own tools and
+   model in the way this repo installs.
+
+### Tasks
+
+- [ ] Rewrite Reader testing of `writing-cards` with findings 1, 2 and 5: the fix by
+      change before addition, the third reader, the prompts in
+      `reference/reader-prompts.md`, and the short and simple rewrite after the readers.
+- [ ] Rewrite the opening of One card with finding 2, simple before short, and the B2
+      measure.
+- [ ] Add finding 3, the section that owns each fact, to Its structure.
+- [ ] Write `scripts/check-card.mts` and its tests, and add it to step 5 after the
+      readers and before `humanizer`.
+- [ ] Check whether a plugin can declare a read-only subagent with its own model. If it
+      can, add the light reader of finding 6; if not, record why here and use the model
+      choice alone.
+- [ ] Add eval cases: a draft with a fact in two sections gets it in one; a draft with a
+      sentence over 20 words or a semicolon between rules gets it split; a reader's
+      question answered by a sentence already in the card changes that sentence.
+- [ ] Weigh each change for Reader testing of `planning-cards`, its second copy, as
+      `AGENTS.md` asks.
+- [ ] Run the suite of `writing-cards` on Opus, as `AGENTS.md` asks after an edit to a
+      `SKILL.md`, and record the results in `evals/writing-cards/README.md`.
+- [ ] Bump the minor version in `.claude-plugin/plugin.json`, a new rule in a skill,
+      unless it ships with another open entry under one version.
 - [ ] Run `tools/check.sh`.
 
 ## Completed
