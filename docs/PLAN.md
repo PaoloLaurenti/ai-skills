@@ -5041,8 +5041,9 @@ changing a card already in the tracker, in both languages, such as "aggiorna la 
 
 ### Tasks
 
-- [x] Add the card-naming sentence. *Done on 2026-12-07*, after the paragraph opening
-      the skill, outside Words, which rules the text inside a card.
+- [x] Add the card-naming sentence. *Done on 2026-12-07*, first after the paragraph
+      opening the skill, outside Words, which rules the text inside a card; moved the
+      same day to the start of Steps, as the task on `07` below tells.
 - [x] Add the step for changing a card already in the tracker, with an eval case on the
       stand-in tracker of entry 10: a card whose last update is newer than the one the
       history read gets no write, and the reply names the change. *Done on 2026-12-07*:
