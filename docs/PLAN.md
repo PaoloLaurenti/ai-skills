@@ -5231,6 +5231,47 @@ thing several times, and the English of the final card was above B2.
    finds. Not yet checked: whether a plugin can declare a subagent with its own tools and
    model in the way this repo installs.
 
+### Six more findings, from a second session on 2026-12-08
+
+A second session the same day reviewed another card with the interim prompt that applies
+findings 1 to 6 by hand. The requester rejected the first draft, 1049 words after three
+reader rounds: it dwelt on the example rule instead of the card's goal, held details the
+developer decides, and repeated the criteria in Notes. The rewrite was 700 words. Each
+point below was decided with the requester.
+
+7. **Nothing tests a finding against the card's goal.** The card's goal was a mechanism,
+   with one simple rule as its example. The review checked every finding against sources
+   and readers, never against the Goal, and detailed the example rule: 50 labelled cases
+   per language, a pass bar, a definition of a borderline case. The requester accepted
+   each one alone and cut them all from the draft. *Decided*: before a finding becomes a
+   proposal, test it against the Goal. A finding that deepens a part the card uses only
+   as an example is proposed for Out of scope, and the message says so.
+8. **Nothing checks the how.** The skill says the engineers own the how, but no step
+   checks it. The card kept an answer format, an internal retry count, a trace span, a
+   client and a code folder. The first reader marked questions on internal mechanics as
+   "card", and the agent answered them with new sentences. *Decided*: the third reader
+   also lists every line that decides how to build. A reader's question on internal
+   mechanics counts as "engineers", whatever the reader marked. Such a line is removed,
+   not clarified, unless it is a binding constraint with a source.
+9. **Finding 3 looks inside one section set only.** It missed a Notes line that repeated
+   a criterion's Given, and a criterion that showed a rule another card owns. The third
+   reader flagged the first, and the agent kept it. *Decided*: Notes add only what the
+   criteria cannot say. A rule another card owns is linked, never shown again with a
+   criterion. A "said twice" finding of the third reader is always fixed, unless the
+   requester decided otherwise.
+10. **Readers polish content the requester has not seen whole.** Three rounds, nine
+    subagents, polished sentences the requester then cut. Until the draft, the requester
+    had seen only single decisions. *Decided*: before reader testing, show an outline:
+    per section, the facts it will hold, one per line, no polished sentences. Readers
+    start only after a yes.
+11. **The model is not the lever on cost.** Readers on `model: sonnet` still used about
+    78k tokens each, with one tool call: nearly all start-up context. The session took 14
+    subagents, about 1.2 million tokens. *Decided*: the light reader of finding 6 comes
+    first. Check first whether a plugin can declare a subagent with a small context.
+12. **`check_card.py`, the stand-in for `check-card.mts`, read a bold heading as a
+    sentence**, and matched it with a line that quoted the same name. *Decided*: a line
+    made only of bold text is a heading. It counts neither for length nor for repetition.
+
 ### Tasks
 
 - [ ] Rewrite Reader testing of `writing-cards` with findings 1, 2 and 5: the fix by
@@ -5239,9 +5280,17 @@ thing several times, and the English of the final card was above B2.
 - [ ] Rewrite the opening of One card with finding 2, simple before short, and the B2
       measure.
 - [ ] Add finding 3, the section that owns each fact, to Its structure.
+- [ ] Add finding 7, the test against the Goal, to step 3 and to A card already in the
+      tracker.
+- [ ] Add findings 8 and 9 to the third reader's prompt in `reference/reader-prompts.md`,
+      and to Its structure and Words: the how removed, Notes beside criteria, a rule
+      another card owns.
+- [ ] Add finding 10, the outline before reader testing, to step 5.
 - [ ] Write `scripts/check-card.mts` and its tests, and add it to step 5 after the
-      readers and before `humanizer`.
-- [ ] Check whether a plugin can declare a read-only subagent with its own model. If it
+      readers and before `humanizer`, with a test that a bold-only line is a heading
+      (finding 12).
+- [ ] Check first, by finding 11, whether a plugin can declare a read-only subagent with
+      a small context and its own model. If it
       can, add the light reader of finding 6; if not, record why here and use the model
       choice alone.
 - [ ] Add eval cases: a draft with a fact in two sections gets it in one; a draft with a
