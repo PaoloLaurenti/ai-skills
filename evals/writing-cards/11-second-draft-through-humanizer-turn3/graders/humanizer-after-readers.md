@@ -1,0 +1,1 @@
+../../06-card-after-humanizer-turn2/graders/humanizer-after-readers.md

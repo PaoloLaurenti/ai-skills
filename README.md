@@ -43,7 +43,10 @@ the agent and your tracker's connection to it. Where they are installed, `writin
 also uses [humanizer](https://github.com/blader/humanizer) to make a card read as a
 person wrote it, and the `grilling` skill of
 [Matt Pocock's skills](https://github.com/mattpocock/skills) to find the questions to
-ask you; without them it does both on its own.
+ask you; without them it does both on its own. Its readers, the fresh agents that check
+each card before you see it, run as a light reader the `myai` plugin declares, which
+starts from about a sixth of the context of a plain agent; where the repo is not loaded
+as that plugin, as with `npx skills`, they run as plain agents and cost more.
 
 ### Installing
 

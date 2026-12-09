@@ -5095,6 +5095,11 @@ changing a card already in the tracker, in both languages, such as "aggiorna la 
 for `writing-cards`, `planning-cards` and `reviewing-development-plans`.
 
 - [ ] Add the card-naming sentence of entry 28.
+- [ ] Add to Reader testing of `planning-cards` the fix by change before addition, as
+      entry 31 decided for its second copy: clarify by changing a sentence already
+      there, and add one only when none covers the point, since answering every reader
+      with new text is how a draft doubles in length. Moved here on 2026-12-08, with the
+      requester, so that this entry's suite run tests it and entry 31 ships without it.
 - [ ] Run the suite of `planning-cards` on Opus, as `AGENTS.md` asks after an edit to a
       `SKILL.md`, and record the results in `evals/planning-cards/README.md`.
 - [ ] Bump the minor version in `.claude-plugin/plugin.json`, a new rule in a skill,
@@ -5272,44 +5277,172 @@ point below was decided with the requester.
     sentence**, and matched it with a line that quoted the same name. *Decided*: a line
     made only of bold text is a heading. It counts neither for length nor for repetition.
 
+### How the findings are built, decided with the requester on 2026-12-08
+
+The findings left these details open. Each was put to the requester with a recommended
+answer, and every recommendation was accepted.
+
+1. **The third reader runs in every round**, beside the other two. The test ends when
+   none of the three finds anything, or after three rounds. Run only at the end, it
+   would get every sentence the earlier rounds added at once, the problem of finding 1.
+2. **The third reader's prompt names no language.** It reads as an engineer who reads
+   the cards' language, from the team's settings, as a second language at B2 level.
+3. **The check runs again after `humanizer`**, which can lengthen a sentence. The order
+   is: readers, the short and simple rewrite, the check until clean, `humanizer`, the
+   check again. A fix after `humanizer` is mechanical, a sentence split or a semicolon
+   removed, and gets no second `humanizer` pass. The check, not `humanizer`, is the last
+   step before a draft is shown.
+4. **Every draft is shown with its word count**, from the check, with no fixed limit,
+   so the requester sees whether the card grows from one round to the next.
+5. **The 20-word limit is strict**, acceptance criteria included: a criterion over 20
+   words usually holds two rules.
+6. **The outline of finding 10 comes before a card's first draft only.** After a
+   correction there is none, and the readers ask about the sections that changed.
+7. **After a correction, each reader still holds the whole card.** The first asks only
+   about the sections that changed, the second's five questions are only on them, and
+   the third checks the level only there but looks for facts said twice in the whole
+   card, since a correction can repeat something said elsewhere.
+8. **Under a team's Definition of Ready, ownership follows the kind of fact.** A section
+   matching a default one owns the same facts; a section it adds owns only what its
+   instructions say, such as the Definition of Done exceptions.
+9. **A term's short line stays where the card first uses it**, as Words says. Notes hold
+   only the technical term behind a word of the screen, so no definition sits in two
+   places.
+10. **`planning-cards` takes finding 1's fix by change before addition only.** The third
+    reader, the outline and the check stay out: a plan has its own rules, such as its
+    1,000-word ceiling and its diagrams, and its own check. The change itself moved to
+    entry 29, whose suite run tests it, so this entry ships `writing-cards` alone.
+11. **The entry ships alone, as 1.10.0**, without waiting for entries 29 and 30.
+12. **`writing-cards-interim-prompt.md` and `check_card.py` are deleted** from the
+    requester's notes once the entry is closed, after a yes.
+13. **The readers run on Sonnet**, with or without the light reader. Haiku is left out:
+    a reader that misses a hard sentence wastes its round.
+14. **The light reader is measured before it is written.** What was found by reading the
+    docs of Claude Code 2.1.339 on 2026-12-08, `sub-agents.md` and
+    `plugins/components.md`: a plugin may declare a subagent under `agents/`, a
+    skills-directory plugin included, with `tools`, `model` and `omitClaudeMd`; it
+    ignores `mcpServers`, and nothing lets it drop the MCP servers, the skill listing or
+    the base prompt it inherits, which make most of a reader's start-up context. Codex,
+    Copilot and an `npx skills` install receive skills only. So the same reader reads
+    the same card twice, as a plain subagent and as a plugin reader with `tools: Read`
+    and `omitClaudeMd: true`, and the two start-up sizes are compared. When the plugin
+    reader saves at least a third, it is added, with a plain subagent and the same prompt
+    where it is missing, and the suite runs once with each to show it finds what the
+    plain one finds. Otherwise the reason is recorded here, and the model choice stays
+    alone.
+
+    *Measured on 2026-12-08*, Claude Code 2.1.339, both arms headless from the same
+    folder, the same prompt asking three questions on a 660-word card, read from each
+    Agent result's `totalTokens`: the plain `general-purpose` subagent on Sonnet took
+    66,777 tokens, a plugin reader with `tools: Read`, `model: sonnet` and
+    `omitClaudeMd: true` took 11,740, 82% less. CLAUDE.md alone is far smaller than the
+    gap, so restricting the tools most likely drops their schemas, the MCP servers'
+    included, which the docs left open; the two levers were not measured apart. The reader is
+    `agents/card-reader.md`, and it loads from the skills-directory install as
+    `myai:card-reader`, checked the same day with no `--plugin-dir`.
+
+### Decided while building, 2026-12-08
+
+- **`check-card.mts` ends a sentence at `.`, `!` and `?` only**, and reads a link by its
+  text. `check_card.py` also ended one at a colon, so the two disagree on the drafts of
+  2026-12-08: the new check flags, on POE-232, a 21-word Notes line ending on a linked
+  card title, and on POE-354 two sentences of 23 and 28 words joined by a colon, which
+  the stand-in let pass. A colon joining two rules is the merge finding 2 forbids, so
+  the stricter reading stays, pinned by a test.
+- **The outline comes before the first draft of a card written or rewritten whole**, a
+  card already in the tracker included, since finding 10 came from rewriting one. A
+  change to part of a card, such as one criterion fixed on request, needs none, so
+  `14-fix-a-card-turn1` keeps its shape.
+- **The card's file holds each paragraph and list item on one line**, as the tracker
+  shows it: the check measures each line on its own, so that a criterion's When and Then
+  lines, which end without a full stop, are not read as one sentence, and a sentence
+  wrapped over two lines would pass unmeasured.
+- **The outline is written as notes in the language of the conversation**, decided with
+  the requester on 2026-12-09: in two runs of twenty-four, the agent wrote the card's
+  finished English text and called it an outline, the polishing the outline exists to
+  avoid, and the judge rightly failed both.
+- **The outline splits every case that drafts a card from a first request into two
+  turns.** A prompt cannot approve an outline nobody has seen, so `04`, `06`, `09` and
+  `10` now check the outline at their first turn, and the draft at a second turn that
+  resumes a recorded first one with a yes. `11` becomes a third turn of `06`, and `13`,
+  whose answer now brings an outline rather than a draft, checks the open point there.
+
 ### Tasks
 
-- [ ] Rewrite Reader testing of `writing-cards` with findings 1, 2 and 5: the fix by
+- [x] Rewrite Reader testing of `writing-cards` with findings 1, 2 and 5: the fix by
       change before addition, the third reader, the prompts in
       `reference/reader-prompts.md`, and the short and simple rewrite after the readers.
-- [ ] Rewrite the opening of One card with finding 2, simple before short, and the B2
+- [x] Rewrite the opening of One card with finding 2, simple before short, and the B2
       measure.
-- [ ] Add finding 3, the section that owns each fact, to Its structure.
-- [ ] Add finding 7, the test against the Goal, to step 3 and to A card already in the
+- [x] Add finding 3, the section that owns each fact, to Its structure.
+- [x] Add finding 7, the test against the Goal, to step 3 and to A card already in the
       tracker.
-- [ ] Add findings 8 and 9 to the third reader's prompt in `reference/reader-prompts.md`,
+- [x] Add findings 8 and 9 to the third reader's prompt in `reference/reader-prompts.md`,
       and to Its structure and Words: the how removed, Notes beside criteria, a rule
       another card owns.
-- [ ] Add finding 10, the outline before reader testing, to step 5.
-- [ ] Write `scripts/check-card.mts` and its tests, and add it to step 5 after the
+- [x] Add finding 10, the outline before reader testing, to step 5.
+- [x] Write `scripts/check-card.mts` and its tests, and add it to step 5 after the
       readers and before `humanizer`, with a test that a bold-only line is a heading
       (finding 12).
-- [ ] Check first, by finding 11, whether a plugin can declare a read-only subagent with
+- [x] Check first, by finding 11, whether a plugin can declare a read-only subagent with
       a small context and its own model. If it
       can, add the light reader of finding 6; if not, record why here and use the model
       choice alone.
-- [ ] Add eval cases: a draft with a fact in two sections gets it in one; a draft with a
+- [x] Add eval cases: a draft with a fact in two sections gets it in one; a draft with a
       sentence over 20 words or a semicolon between rules gets it split; a reader's
       question answered by a sentence already in the card changes that sentence.
-- [ ] Weigh each change for Reader testing of `planning-cards`, its second copy, as
+- [x] Weigh each change for Reader testing of `planning-cards`, its second copy, as
       `AGENTS.md` asks.
-- [ ] Run the suite of `writing-cards` on Opus, as `AGENTS.md` asks after an edit to a
+- [x] Run the suite of `writing-cards` on Opus, as `AGENTS.md` asks after an edit to a
       `SKILL.md`, and record the results in `evals/writing-cards/README.md`.
-- [ ] Check in that run the two misses of the run of 2026-12-08, which
+- [x] Check in that run the two misses of the run of 2026-12-08, which
       `evals/writing-cards/README.md` records: in `06`, `humanizer` ran after the second
       round of readers and a third round followed, so it was not the last step before the
       draft was shown; in `10`, the draft was shown without being saved in `cards.md`, as
       step 5 asks. One run in three each, on rules older than entry 28. The first touches
       the order of readers, rewrite and `humanizer` this entry changes; when either
       comes back, find why before closing the entry.
-- [ ] Bump the minor version in `.claude-plugin/plugin.json`, a new rule in a skill,
+- [x] Bump the minor version in `.claude-plugin/plugin.json`, a new rule in a skill,
       unless it ships with another open entry under one version.
-- [ ] Run `tools/check.sh`.
+- [x] Run `tools/check.sh`.
+
+## 32. Keep the team's process out of `writing-cards`' cards
+
+*Where it comes from.* A session on 2026-12-08 wrote one card that waits for a decision of
+the team. Its Why opened the list of gains and risks with "The team decides in refinement
+whether to remove this limit", and its open point read "Turn the option on, with the gain
+and the risks in Why?", decided by "the Engineering team, in refinement". The requester
+asked to remove both: how the team discusses and approves a card is its process, which the
+Definition of Ready already describes, so the card does not repeat it. An open point must
+explain itself instead.
+
+*Decided on 2026-12-08*:
+
+- **A card holds no text about the team's process**: no refinement session, no "the team
+  decides", no step of the Definition of Ready. Who decides an open point is a role or a
+  person, without the meeting where it happens.
+- **An open point explains itself.** Its question says what would change and what it
+  would cost, so a reader understands it from the table alone, without pointing to another
+  section. In that session the question became: turn the option on, so that an older
+  server starts on a database with a newer migration, followed by the two risks in one
+  sentence each.
+- **Skeleton card's "Its Notes say what moves it to ready" goes**, since it asks for the
+  same kind of text: the open points already say what is missing.
+
+### Tasks
+
+- [x] Add the two rules to Skeleton card, and the first to Words, and remove the sentence
+      on Notes.
+- [x] Add an eval case: a card with a decision left to the team gets an open point that
+      names the change and its cost, and no sentence about refinement or the team's
+      discussion. It is `16-open-point-explains-itself-turn1`, graded on the outline,
+      which holds the open points already, so it needs no second turn.
+- [x] Run the suite of `writing-cards` on Opus, as `AGENTS.md` asks after an edit to a
+      `SKILL.md`, and record the results in `evals/writing-cards/README.md`.
+- [x] Bump the minor version in `.claude-plugin/plugin.json`, a new rule in a skill,
+      unless it ships with another open entry under one version. It ships with entry 31
+      as 1.10.0, decided with the requester on 2026-12-08, so one suite run covers both.
+- [x] Run `tools/check.sh`.
 
 ## Completed
 

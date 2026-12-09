@@ -1,0 +1,1 @@
+../../04-card-follows-the-definition-of-ready-turn2/graders/no-default-sections.md

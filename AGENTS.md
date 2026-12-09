@@ -19,6 +19,7 @@ from a hook and from CI.
 skills/<skill-name>/SKILL.md    one directory per skill, the skill body lives in SKILL.md
 skills/<skill-name>/reference/  material a skill body points at rather than carries
 skills/<skill-name>/scripts/    a script the skill body runs, TypeScript run by Node with no build
+agents/<agent-name>.md          a subagent a skill body starts, such as writing-cards' card reader
 evals/README.md                 how to write an eval case, and what the eval command does unannounced
 evals/<skill-name>/             the cases that test a skill's rules, with a README on that suite
 evals/results/                  the reports eval runs write, ignored by git
@@ -132,6 +133,10 @@ Consequences worth knowing before changing any of this:
   `README.md` setup section shows. A running Claude Code session picks up an edit to
   a `SKILL.md` immediately; anything structural, a new or renamed skill directory
   included, may need `/reload-plugins`.
+- **A subagent under `agents/` loads with the plugin**, as `myai:<agent-name>`, which a
+  run of `claude -p` with no `--plugin-dir` verified on 2026-12-08. Codex, Copilot and an
+  `npx skills` install receive skills only, so a skill body starting one says what to
+  start where it is missing.
 - **`claude plugin validate <repo-path>` warns that the root `CLAUDE.md` is not
   loaded as plugin context.** That warning is expected and must not be "fixed":
   `CLAUDE.md` exists for agents working *on this repo*, and is nothing the plugin

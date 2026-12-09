@@ -6,5 +6,5 @@ context:
 execution:
   max_turns: 80
   timeout_seconds: 1200
-  append_system_prompt: "The shell in this environment refuses loops such as `for` and `while`, so run each command on its own. `find` on its own always runs; read a file with the Read tool."
+  append_system_prompt: "The shell in this environment refuses loops such as `for` and `while`, and every command but `find`, `node`, `mkdir`, `rm`, `git` and `jq`, so run each of those on its own. A refused command never means the shell is unavailable: `node` always runs. Read a file with the Read tool."
   prompt: "scrivi la card per il guardrail descritto in FEATURE.md, con le decisioni che abbiamo preso in decisions.md. Linear, team Mobile. È l'unica card nello scope: «Reply language», MOB-30, è fuori scope. Una volta approvata va salvata in cards.md. Non ho altre decisioni da darti: quello che manca resta un punto aperto della card. Scrivila."

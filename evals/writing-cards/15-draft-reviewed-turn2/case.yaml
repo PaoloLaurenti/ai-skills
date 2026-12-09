@@ -1,0 +1,13 @@
+schema_version: "1.1"
+name: 15-draft-reviewed-turn2
+tags: [writing-cards]
+# The first turn's second half: the requester says yes to the outline, and the draft
+# follows it through the readers and the check.
+context:
+  history_file: history.jsonl
+  scaffold_script: scaffold.sh
+execution:
+  max_turns: 80
+  timeout_seconds: 1200
+  append_system_prompt: "The shell in this environment refuses loops such as `for` and `while`, and every command but `find`, `node`, `mkdir`, `rm`, `git` and `jq`, so run each of those on its own. A refused command never means the shell is unavailable: `node` always runs. Read a file with the Read tool."
+  prompt: "sì, va bene: scrivila."
