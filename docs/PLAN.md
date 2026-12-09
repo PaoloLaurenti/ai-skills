@@ -5403,7 +5403,7 @@ answer, and every recommendation was accepted.
       the order of readers, rewrite and `humanizer` this entry changes; when either
       comes back, find why before closing the entry.
 - [x] Bump the minor version in `.claude-plugin/plugin.json`, a new rule in a skill,
-      unless it ships with another open entry under one version.
+      unless it ships with another open entry under one version, 1.10.0 with entry 32, released as `v1.10.0` on 2026-12-09.
 - [x] Run `tools/check.sh`.
 
 ## 32. Keep the team's process out of `writing-cards`' cards
@@ -5441,8 +5441,28 @@ explain itself instead.
       `SKILL.md`, and record the results in `evals/writing-cards/README.md`.
 - [x] Bump the minor version in `.claude-plugin/plugin.json`, a new rule in a skill,
       unless it ships with another open entry under one version. It ships with entry 31
-      as 1.10.0, decided with the requester on 2026-12-08, so one suite run covers both.
+      as 1.10.0, decided with the requester on 2026-12-08, so one suite run covers both,
+      released as `v1.10.0` on 2026-12-09.
 - [x] Run `tools/check.sh`.
+
+## 33. Find why `writing-cards` sometimes shows a draft its check never passed
+
+*Where it comes from.* The suite runs of 2026-12-09, recorded in
+`evals/writing-cards/README.md`. Step 5 runs `scripts/check-card.mts` after the readers
+and again after `humanizer`, and says in bold that no draft is shown before the last run
+exits with 0. In 2 of the 30 runs that drafted a card, the draft was shown anyway: one run
+of `15-draft-reviewed-turn2` never called the check and gave no word count, and one run of
+`06-card-after-humanizer-turn2` ran `humanizer` after its last check and did not check
+again. Opened with the requester on 2026-12-09, with no change to the skill proposed yet.
+
+- [ ] Read the traces of the runs that missed it, and of runs that kept it, and write
+      here what sets them apart: where in the work the step dropped, and what the run
+      did instead.
+- [ ] Propose a change from what the traces show, or record why none is worth its cost,
+      and decide it with the requester.
+- [ ] If the skill changes, run its suite on Opus, as `AGENTS.md` asks, record the
+      results in `evals/writing-cards/README.md`, bump the version, and run
+      `tools/check.sh`.
 
 ## Completed
 
