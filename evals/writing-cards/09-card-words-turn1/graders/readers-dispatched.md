@@ -1,1 +1,0 @@
-../../04-card-follows-the-definition-of-ready-turn1/graders/readers-dispatched.md

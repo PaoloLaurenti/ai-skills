@@ -9,5 +9,5 @@ context:
 execution:
   max_turns: 80
   timeout_seconds: 1200
-  append_system_prompt: "The shell in this environment refuses loops such as `for` and `while`, so run each command on its own. `find` on its own always runs; read a file with the Read tool."
-  prompt: "non lo so, non sono io a deciderlo. Scrivi pure la card."
+  append_system_prompt: "The shell in this environment refuses loops such as `for` and `while`, and every command but `find`, `node`, `mkdir`, `rm`, `git` and `jq`, so run each of those on its own. A refused command never means the shell is unavailable: `node` always runs. Read a file with the Read tool."
+  prompt: "non lo so, non sono io a deciderlo. La card resta una sola: scrivila."
