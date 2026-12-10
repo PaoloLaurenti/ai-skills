@@ -5464,6 +5464,31 @@ again. Opened with the requester on 2026-12-09, with no change to the skill prop
       results in `evals/writing-cards/README.md`, bump the version, and run
       `tools/check.sh`.
 
+## 34. Write `addressing-pull-request-reviews`' replies at B2, through `humanizer`
+
+*Where it comes from.* A session on 2026-12-09 answered a colleague's review comments on a
+pull request, one comment per turn. The requester asked that every reply go through
+`humanizer` and be written in English at B2 level, and that the rule hold for every reply
+from then on. Non-negotiable 4 says only "Replies are written in English, in the first
+person".
+
+*Decided on 2026-12-09*: every reply is written in plain English, as a non-native B2 writer
+would write it, and goes through blader's `humanizer`, where it is installed, before the
+requester sees it. The rule names both, because `humanizer` removes AI tells but does not
+make a text simple, as entry 30 found for `reviewing-pull-requests`.
+
+### Tasks
+
+- [ ] Add the rule to non-negotiable 4, with an eval case: a reply shown to the requester
+      is at B2 and carries none of the tells that `humanizer` removes.
+- [ ] Run the suite of `addressing-pull-request-reviews` on Opus, as `AGENTS.md` asks
+      after an edit to a `SKILL.md`, and record the results in
+      `evals/addressing-pull-request-reviews/README.md`.
+- [ ] Bump the minor version in `.claude-plugin/plugin.json`, a new rule in a skill,
+      unless it ships with entry 30 under one version, since both set the English of what
+      goes to GitHub.
+- [ ] Run `tools/check.sh`.
+
 ## Completed
 
 **Make the README readable by a first-time reader, read twice by an agent that knew
