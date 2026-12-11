@@ -5767,6 +5767,293 @@ again and one suite run after them.
       take it: the suite of entry 33 took 55 points of it, and about 6 of the week, in 45
       minutes, with the recordings.
 - [ ] Record the results in `evals/writing-cards/README.md`, bump the version, and run
+      `tools/check.sh`. *Decided on 2026-12-11*: it ships with entry 38, as 2.0.0, after
+      one run of the suite for both.
+
+## 37. Add a skill for making a team document readable
+
+*Where it comes from.* On 2026-12-10 and 2026-12-11 a session wrote a proposal document
+for an engineering team, kept as a Notion page, and then spent most of its time making it
+readable. On the first day it wrote an account-level skill outside this repo,
+`simplify-english-text`, which is now deleted. A retrospective on the session found that
+most of the rules that made the page readable came later, one correction at a time, and
+were never in the skill. This entry moves the skill into this repo with those rules. The
+two sections below keep what the deleted skill held, its directives and its text, so that
+nothing of it is lost.
+
+### The directives that shaped the skill
+
+The requester's directives, in order, all on 2026-12-10:
+
+- **The three instructions that created it.** On the page: (1) check whether text can be
+  replaced, or made easier for colleagues to understand, with schemas, diagrams, tables
+  or any representation other than text; (2) rewrite all that remains as English that
+  reads as written by a non-native speaker at B2 level; (3) pass the whole page through
+  `humanizer`. Save the three as a skill to apply to English text on a request to
+  simplify a text.
+- **On duplication**: check whether the page has redundant parts, and remove the ones
+  that are useless.
+- **On which duplicate to remove**: where a duplicate was a text and a schema, diagram or
+  table, and the visual was the one removed, review the choice, giving priority to
+  representations other than text.
+- **Save the directives on duplication in the skill**, as a step before `humanizer`.
+
+Two things the agent added and the requester let stand: the English stays correct, with
+no mistakes added on purpose; in the duplication step, a short reference replaces a
+repeated text, a repetition with a purpose stays, and a disagreement between two places is
+asked about.
+
+### The skill's text when it was deleted
+
+Word for word, except for the person's name, removed from the description.
+
+```markdown
+---
+name: simplify-english-text
+description: Use when asked to simplify English text (a page, document or message): turn text into visuals where possible, rewrite the rest in plain B2 non-native English, remove useless duplication, then run humanizer.
+---
+
+# Simplify English text
+
+Apply these four steps, in this order, to the English text the user points to. The goal is a text that his colleagues understand quickly.
+
+Keep every fact, number, name, code reference and link. Do not add content and do not drop content.
+
+## Step 1: replace text with visuals where it helps
+
+Go through the text block by block. For each block, check whether a schema, a diagram, a table or another visual form can replace it or make it easier to understand. Where it can, replace the text with the visual.
+
+- A process, a flow or a decision with branches becomes a flow diagram.
+- An exchange between several parts becomes a sequence diagram.
+- A comparison, a list of items with the same attributes, or a "what, why, how" block becomes a table.
+- Use the formats that the destination supports. In Notion, use tables and Mermaid code blocks.
+- Leave as text what a visual would not make clearer.
+
+## Step 2: rewrite the remaining text in B2 non-native English
+
+Rewrite all the text that remains, also inside tables and diagrams, so that it reads as written by a non-native English speaker with a B2 level.
+
+- Short sentences, one idea each.
+- Common words. No idioms, no rare phrasal verbs, no figurative expressions.
+- Simple connectors: and, but, so, because, also, then.
+- Keep technical terms, product names and code as they are.
+- The English stays correct. Do not add mistakes on purpose.
+
+## Step 3: remove useless duplication
+
+Check whether the same information appears more than once. Remove the repetitions that add nothing, so that each fact is said in one place.
+
+- When the same information is in a text and in a visual (schema, diagram or table), keep the visual and remove the text. Non-textual forms have priority.
+- Where a part still needs the information, replace the repeated text with a short reference to the place that has it, for example "D2, D4".
+- Keep a repetition that has a purpose, for example a short summary at the top, or a plan that people must be able to read alone.
+- If two places say different things about the same point, do not choose alone. Tell the user and ask.
+
+## Step 4: pass everything through humanizer
+
+Load the `humanizer` skill and apply it to the whole result of steps 1 to 3. Fix every pattern it finds, then check that no fact was lost or added.
+
+## When the text is in a file or a page
+
+Read the current content first, apply the four steps, then write the result back to the same place. Tell the user briefly what changed: which parts became visuals, what you rewrote, which duplicates you removed and which you left on purpose.
+```
+
+### What the requester corrected
+
+Rows 1 to 11 are corrections the requester made after the skill existed; rows 12 to 14
+are what the retrospective found beside them.
+
+| # | The session did | The requester asked for, or the retrospective found | Where it comes from |
+| --- | --- | --- | --- |
+| 1 | Applied step 1 to every block and kept every fact: about 30 tables and 6 diagrams, over half an hour to read | The main ideas readable in ten minutes | No length bound, and "keep every fact" is the wrong goal |
+| 2 | Moved details into collapsed sections | Two documents by purpose: what and why for the discussion, how for whoever implements, since nobody opens collapsed sections | Not in the skill |
+| 3 | Wrote sentences with "we", sentences that describe the document, and sentences that announce what follows | Impersonal form, and none of those sentences | Not in the skill |
+| 4 | Gave time estimates, thresholds and counts not agreed yet | Principles only | Not in the skill |
+| 5 | Named file paths, type names, a commit hash, test names | None of them, since they go stale; a diagram of the current state is labelled as today's example | Not in the skill |
+| 6 | Gave items codes: D1, P1, "Level 1" | Short readable names | The skill's own example, "D2, D4", suggests codes |
+| 7 | Added a glossary after a simulated read | Removed by the requester | Not in the skill |
+| 8 | Wrote open points as noun phrases with terse notes, in a collapsed section | Visible open points, each one a question that is understood alone, with what is known and the next step | Not in the skill |
+| 9 | Wrote one table with twelve rows of prose, left tables at default width, put items as columns | Small grouped tables with short text, at full page width, one item per row | Not in the skill |
+| 10 | Drew an overview diagram with rule boxes placed under the flow | One diagram for the whole proposal, every box part of the flow | Not in the skill |
+| 11 | Made detailed statements about later phases | Generic wording on what is decided later | Not in the skill |
+| 12 | Fired the skill once | Later requests said "make it usable by my colleagues", and did not match "simplify English text" | The description names only simplifying English text |
+| 13 | Read two pages whole to find the last uses of a removed word | A mechanical check would do it | No script |
+| 14 | On Notion: an edit failed when a comment was anchored on the text, since the stored text carries the comment marker; fetched the whole page about ten times; expected a custom label on a page mention, which shows the page's title; looked for a link to a heading, which is not possible; rewrote text that held a comment, which detaches the comment | Facts to know before editing a page | The skill says of Notion only "use tables and Mermaid code blocks" |
+
+### What worked, to keep
+
+- B2 English, and then `humanizer`.
+- Removing duplication with priority to visuals.
+- Showing two versions side by side and letting the requester choose: a table in both
+  orientations, a new diagram added before the old one is removed.
+- Asking when two places disagree.
+- Handling the comments left on the page one by one, and reporting each.
+- A simulated first read by a colleague, which found one concept under three names and one
+  word with two meanings.
+
+### Proposed, not yet confirmed
+
+A model-invoked skill, its name to decide in the repo's gerund form, fired by a request to
+simplify, shorten or make a document readable for colleagues, with phrasings in English and
+Italian: "make it usable by my colleagues" from row 12 among them. Its content:
+
+- **The four steps of the deleted skill**, in their order: visuals, B2 English, duplication
+  with priority to visuals, `humanizer`.
+- **A reading time replaces "keep every fact"** as the completion criterion (row 1), and
+  is checked as a word count. "Do not drop content" goes with it: what the discussion does
+  not need moves to the second document.
+- **Details go to a second document** (row 2): one document for the discussion, with what
+  and why; one for whoever implements, with how. No collapsed sections.
+- **Rows 2 to 11 as positive targets**:
+  - every sentence is impersonal and speaks about the subject, never about the document
+    or what comes next in it (row 3);
+  - principles, and a number only once it is agreed (row 4);
+  - only names that stay true: no file paths, type names, commit hashes or test names,
+    and a diagram of the current state says it is today's example (row 5);
+  - every item has a short readable name, and step 3's example of a short reference
+    changes from "D2, D4" to one that uses names (row 6);
+  - one name per concept and one meaning per word, as the simulated read found, with no
+    glossary (row 7): a finding of the read is fixed by changing the text where the term
+    is used, the rule of entry 31's finding 1, a change before an addition;
+  - open points visible, each one a question that is understood alone, with what is known
+    and the next step (row 8);
+  - small grouped tables, short text in each cell, full page width, one item per row
+    (row 9);
+  - one diagram for the whole proposal, every box part of the flow (row 10);
+  - later phases in generic words, saying what is decided later (row 11).
+- **What worked**, as steps: two versions side by side for the requester to choose, a
+  question when two places disagree, the page's comments handled one by one and each
+  reported, and a simulated first read by a colleague.
+- **A script under the skill's `scripts/`**, as `AGENTS.md` asks of a mechanical rule. It
+  checks the word count, long dashes, the first person plural, item codes and time
+  estimates.
+- **The Notion facts of row 14 in a reference file**, its pointer written as an
+  instruction with its reason, as `AGENTS.md` asks.
+
+*What it shares with entries 30, 31 and 34, and what it can reuse.* Read on 2026-12-11.
+
+- **Entries 30 and 34** set the English of a review and of a reply: plain English as a
+  non-native B2 writer would write it, then blader's `humanizer`. Both name the two
+  because `humanizer` removes AI tells but does not make a text simple, the reason this
+  skill keeps steps 2 and 4 apart. Entry 30 caps a sentence at 40 words; this skill has
+  no number yet.
+- **Entry 31** shares more. Simple wins over short, and short means fewer things, never
+  sentences merged (finding 2); each fact has one place (finding 3), as step 3 here; a
+  reader's finding changes a sentence before it adds one (finding 1), which row 7 breaks.
+  Its B2 measure caps a sentence at 20 words, with no semicolon between two rules, against
+  entry 30's 40: which one this skill takes is part of deciding what the script checks.
+- **`skills/writing-cards/reference/reader-prompts.md`** holds the B2 reader's prompt, the
+  nearest start for the simulated first read. `agents/card-reader.md`, the light reader,
+  says it serves `writing-cards` only, so the read needs either a second agent or that
+  description widened, one more thing to decide.
+- **`skills/planning-cards/scripts/plan-rules.mts`** already holds two of the five checks:
+  a dash used as an aside, and a word ceiling of 1,000, which its comment gives as "about
+  ten minutes of reading for a teammate whose first language is not the plan's", the
+  reading time row 1 asks for. It counts table lines and skips diagrams.
+- **`skills/writing-cards/scripts/card-rules.mts`** holds the word count, sentences over
+  20 words, semicolons, sentences repeated across sections, and the three exit statuses
+  of `check-card.mts`. It skips table lines, and this skill's documents are mostly
+  tables, so its reading of a document cannot be taken as it is.
+- **Reuse means copying.** `AGENTS.md` lets a script import only Node's own modules and
+  the files of its own `scripts/`, so each skill installs alone; the two existing scripts
+  already carry their own copies of the same small functions. First person plural, item
+  codes and time estimates are new.
+
+### Tasks
+
+- [ ] Read the proposed content with the requester, rule by rule.
+- [ ] Decide the name, in the repo's gerund form.
+- [ ] Decide what the script checks: the word count that stands for the reading time, the
+      sentence limit, whether tables count, and how an item code and a time estimate are
+      recognised.
+- [ ] Decide how the simulated first read runs: a second light reader beside
+      `card-reader`, or its description widened.
+- [ ] Write the eval cases, one with an Italian request that fires the skill.
+- [ ] Write `skills/<name>/SKILL.md`, the script under `scripts/` with its tests in
+      `tools/script-tests/<name>/`, and the reference file with the Notion facts.
+- [ ] Run the skill's cases on Opus, as `AGENTS.md` asks after an edit to a `SKILL.md`,
+      and record the results in `evals/<name>/README.md`.
+- [ ] Add its row to the skills table in `README.md`, since `tools/check.sh` fails on a
+      skill with no row.
+- [ ] Link the skill into `~/.agents/skills/` with `tools/link-skills.sh`, for Codex and
+      Copilot.
+- [ ] Bump the minor version in `.claude-plugin/plugin.json`, a new skill.
+- [ ] Run `tools/check.sh`.
+
+## 38. Take `writing-cards`' card structure from the Definition of Ready, never from the skill
+
+*Where it comes from.* On 2026-12-11 the requester found that `writing-cards` carries a
+card template of its own, and that this is wrong. *Decided by the requester on
+2026-12-11*: the skill holds no card template. Every time, it takes the template from the
+team's current Definition of Ready, read again from its source.
+
+### What the skill does today
+
+Read on 2026-12-11, on 1.12.0.
+
+- **Reading from the source is already there.** The team's settings keep only where the
+  Definition of Ready lives, never its text. Step 1 reads it whole every time, and so
+  does A card already in the tracker. What is wrong is the template the skill falls back
+  on.
+- **Its structure holds the template.** The Definition of Ready decides the sections
+  when it sets them. A section matching a default one is filled by the Definition of
+  Ready's instructions, "and by the default ones where it gives none". With no Definition
+  of Ready, or one that says nothing on how a card is built, the skill uses its own eight
+  sections in a fixed order: Goal, What, Why, How <mechanism> works, Acceptance criteria,
+  Open points, Notes, Out of scope.
+- **Acceptance criteria have a form of the skill's own**: "As a <actor>, when I
+  <action>, I <outcome>", replaced only where the Definition of Ready sets another.
+- **Rules across the body name the default sections**, on 20 lines: the title's outcome
+  goes "in Goal by default", each fact is owned by a section named by its default name, a
+  finding is tested against the card's Goal in step 3 and in A card already in the
+  tracker, Notes hold the sources and the technical terms, a skeleton card has Open
+  points. `reference/reader-prompts.md` names none of them; the check script names Notes
+  only in two comments.
+- **Three cases rely on the template.** `10`, both turns, and `12` run with settings
+  saying the team has no Definition of Ready, `fixture/guardrail/settings-without-dor.md`,
+  so their cards take the default structure. `04-card-follows-the-definition-of-ready-turn2`
+  grades `no-default-sections` and `criteria-in-the-default-form`.
+
+### Decided with the requester on 2026-12-11
+
+Each point was put with a recommended answer; the requester set the first half of point
+1, and accepted every other recommendation.
+
+1. **Where the template lives**: in the Definition of Ready, with no place of its own.
+   The team's settings keep only where the Definition of Ready lives, never its text, and
+   the skill reads it again from there every time. The skill does so today, but says it
+   nowhere: the sentence goes into The team's settings. A team with no Definition of
+   Ready, or one that sets no sections, gets its sections from the requester before the
+   first outline; they are kept nowhere, and the skill never uses sections of its own.
+2. **The rules that name a default section** speak of the role a section plays, such as
+   "the section that states the outcome" rather than Goal, and apply where the
+   Definition of Ready has a section in that role. The outline says which section took
+   each role, so the requester can correct it. The rules on content stay as they are:
+   each fact written once, a criterion as a concrete example a demo shows, B2.
+3. **The form of the acceptance criteria** comes from the Definition of Ready too. The
+   skill keeps only what a criterion says: its actor named, a concrete example, a demo,
+   nothing the Definition of Done already asks for.
+4. **The version is a major, 2.0.0.** `AGENTS.md` asks for a major when a user has to
+   change something, and a team with no Definition of Ready now has to give its sections.
+5. **It ships with entry 36.** Both record the same first turns again and end with a run
+   of the whole suite, so one run covers both, and both reach a user in one release.
+
+### Tasks
+
+- [x] Decide the five points above with the requester. *Done on 2026-12-11.*
+- [ ] Say in The team's settings that they keep where the Definition of Ready lives,
+      never its text, which is read again from there every time.
+- [ ] Rewrite Its structure, Acceptance criteria and every rule that names a default
+      section in `skills/writing-cards/SKILL.md`, and the two comments of
+      `scripts/card-rules.mts` that name Notes.
+- [ ] Change the cases: `10` and `12` get a Definition of Ready that sets the sections, in
+      place of `settings-without-dor.md`; `04`'s `no-default-sections` and
+      `criteria-in-the-default-form` are rewritten or dropped; a new case gives settings
+      with no Definition of Ready, and grades that the skill asks for the sections before
+      the outline and drafts none of its own.
+- [ ] Record again every turn whose history carries the default structure.
+- [ ] Run the suite on Opus, as `AGENTS.md` asks after an edit to a `SKILL.md`, and record
+      the results in `evals/writing-cards/README.md`.
+- [ ] Bump the version in `.claude-plugin/plugin.json` to 2.0.0, with entry 36, and run
       `tools/check.sh`.
 
 ## Completed
