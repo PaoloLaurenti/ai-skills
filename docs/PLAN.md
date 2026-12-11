@@ -5094,17 +5094,23 @@ changing a card already in the tracker, in both languages, such as "aggiorna la 
 *Where it comes from.* The card-naming sentence entry 28 states, decided on 2026-12-04
 for `writing-cards`, `planning-cards` and `reviewing-development-plans`.
 
-- [ ] Add the card-naming sentence of entry 28.
-- [ ] Add to Reader testing of `planning-cards` the fix by change before addition, as
+- [x] Add the card-naming sentence of entry 28. *Done on 2026-12-11*, at the start of
+      Steps as in `writing-cards`, with a red flag after `04` once named PAY-12 alone, and
+      `card-named-with-its-title` in `04`.
+- [x] Add to Reader testing of `planning-cards` the fix by change before addition, as
       entry 31 decided for its second copy: clarify by changing a sentence already
       there, and add one only when none covers the point, since answering every reader
       with new text is how a draft doubles in length. Moved here on 2026-12-08, with the
       requester, so that this entry's suite run tests it and entry 31 ships without it.
-- [ ] Run the suite of `planning-cards` on Opus, as `AGENTS.md` asks after an edit to a
-      `SKILL.md`, and record the results in `evals/planning-cards/README.md`.
-- [ ] Bump the minor version in `.claude-plugin/plugin.json`, a new rule in a skill,
-      unless it ships with another of entries 27 to 30 under one version.
-- [ ] Run `tools/check.sh`.
+- [x] Run the suite of `planning-cards` on Opus, as `AGENTS.md` asks after an edit to a
+      `SKILL.md`, and record the results in `evals/planning-cards/README.md`. *Done on
+      2026-12-11*. `06`'s two misses on its diagrams come from a history recorded before
+      either change, and are left to entry 20's kind of trigger: record `06` again at the
+      next change to the plan's diagrams or its review turn.
+- [x] Bump the minor version in `.claude-plugin/plugin.json`, a new rule in a skill,
+      unless it ships with another of entries 27 to 30 under one version. *Ships in
+      1.11.0 with entries 30 and 34.*
+- [x] Run `tools/check.sh`. *Passed on 2026-12-11.*
 
 ## 30. Improve `reviewing-pull-requests` from the plan review's retrospective
 
