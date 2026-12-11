@@ -5731,6 +5731,7 @@ both scored 1.00 on 2026-12-09.
       whether to tell `13` and `16` apart from a sound question asked before the outline.
       *Decided on 2026-12-11*: a rule, which entry 36 carries; the sound questions before
       the outline are left as they are, `16`'s prompt now closing the one it asked.
+      *Shipped with entry 33 as 1.12.0, 2026-12-11.*
 
 ## 36. Keep `writing-cards`' readers in the foreground, and its outline free of the answer it recommended
 
