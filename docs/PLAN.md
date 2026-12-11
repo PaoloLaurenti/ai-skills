@@ -5557,6 +5557,13 @@ of `15-draft-reviewed-turn2` never called the check and gave no word count, and 
 `06-card-after-humanizer-turn2` ran `humanizer` after its last check and did not check
 again. Opened with the requester on 2026-12-09, with no change to the skill proposed yet.
 
+*Checked on 2026-12-11*: the traces of those runs are gone. Every kept run under
+`/private/tmp/e-*` dates from 2026-12-11, and the reports in `evals/results/2026-12-09*`
+keep only the graders' results, with `tracePath`s that no longer exist. Reading a miss
+therefore means running the two cases again, `15-draft-reviewed-turn2` and
+`06-card-after-humanizer-turn2`, with every run kept, until a miss shows up, at about $0.75
+a run on Opus; the runs that keep the check are those same runs' passes.
+
 - [ ] Read the traces of the runs that missed it, and of runs that kept it, and write
       here what sets them apart: where in the work the step dropped, and what the run
       did instead.
