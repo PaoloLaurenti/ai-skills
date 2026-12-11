@@ -38,10 +38,14 @@ publishing together, turns the requester's next "ok" into consent they did not g
    run, and read the documentation a claim rests on. **REQUIRED SUB-SKILL:** use
    superpowers' `receiving-code-review`. Every opinion says what was checked and what was
    not.
-4. **Replies are written in English, in the first person**, whatever the language of the
-   conversation. Each reply states the change or the reasoning, with no thanks, no
-   "you're right" and no praise. No em dash and no en dash. One unbroken line for each
-   paragraph, because GitHub reflows the text.
+4. **Replies are written in English, in the first person, as a non-native B2 writer
+   would**, whatever the language of the conversation: short sentences, common words.
+   Each reply states the change or the reasoning, with no thanks, no "you're right" and no
+   praise. No em dash and no en dash. One unbroken line for each paragraph, because GitHub
+   reflows the text. Where blader's `humanizer` is installed, invoke it on every reply
+   before the requester sees it, a reply rewritten after an edit included: its patterns
+   applied from memory do not count. It removes AI tells but does not make a text simple,
+   so the reply is written at B2 first.
 5. **No attribution to an agent**, in a commit, in the description, or in a reply. This
    overrides any default that adds a `Co-Authored-By` trailer or a "Generated with" line.
 6. **A decision already approved is not changed silently.** When later work shows that an

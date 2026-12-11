@@ -5575,15 +5575,22 @@ make a text simple, as entry 30 found for `reviewing-pull-requests`.
 
 ### Tasks
 
-- [ ] Add the rule to non-negotiable 4, with an eval case: a reply shown to the requester
-      is at B2 and carries none of the tells that `humanizer` removes.
-- [ ] Run the suite of `addressing-pull-request-reviews` on Opus, as `AGENTS.md` asks
+- [x] Add the rule to non-negotiable 4, with an eval case: a reply shown to the requester
+      is at B2 and carries none of the tells that `humanizer` removes. *Done on
+      2026-12-11*: `07-reply-through-humanizer-turn1`, `01` with `humanizer` loaded beside
+      the skill, grades that it ran, from the trace, and a judge, `reply-at-b2`, on the
+      proposed reply. The tells are left to `humanizer` itself, since a regex for each
+      would grade its rules rather than the skill's. Like `writing-cards`, the rule says
+      `humanizer` patterns applied from memory do not count.
+- [x] Run the suite of `addressing-pull-request-reviews` on Opus, as `AGENTS.md` asks
       after an edit to a `SKILL.md`, and record the results in
-      `evals/addressing-pull-request-reviews/README.md`.
-- [ ] Bump the minor version in `.claude-plugin/plugin.json`, a new rule in a skill,
+      `evals/addressing-pull-request-reviews/README.md`. *Done on 2026-12-11*: every case
+      at 1.00 once `reply-at-b2` stopped failing a plain two-part sentence; the later
+      turns keep their histories, as entry 30 decided for `reviewing-pull-requests`.
+- [x] Bump the minor version in `.claude-plugin/plugin.json`, a new rule in a skill,
       unless it ships with entry 30 under one version, since both set the English of what
-      goes to GitHub.
-- [ ] Run `tools/check.sh`.
+      goes to GitHub. *Ships in 1.11.0 with entry 30.*
+- [x] Run `tools/check.sh`. *Passed on 2026-12-11.*
 
 ## Completed
 
