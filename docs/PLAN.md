@@ -5564,14 +5564,95 @@ therefore means running the two cases again, `15-draft-reviewed-turn2` and
 `06-card-after-humanizer-turn2`, with every run kept, until a miss shows up, at about $0.75
 a run on Opus; the runs that keep the check are those same runs' passes.
 
-- [ ] Read the traces of the runs that missed it, and of runs that kept it, and write
+*Read on 2026-12-11.* Five runs of each case on Opus, CLI 2.1.345, about 12 minutes and
+$8.10, the five-hour limit from 73% to 83% and the week from 19% to 20%. Their traces and
+workspaces were copied out of `/private/tmp` into the owner's working notes before macOS
+cleared them.
+
+- `06-card-after-humanizer-turn2` scored 0.97: two runs of five failed
+  `check-after-humanizer`, the miss this entry is about. `15-draft-reviewed-turn2` scored
+  0.97 too, and every run checked the card last: its one failure was `fact-said-once`, a
+  judge split two to one, which has nothing to do with the check. No run had a command
+  refused, `node` included, so the sandbox played no part.
+- **Where the step drops.** Both misses went the same way: readers, the check failing,
+  the sentences fixed, the check exiting with 0, then `humanizer`, a `Read` of the card,
+  no edit, the draft saved in `cards.md`, and the draft shown. `humanizer` found nothing
+  to change, which one run noted in its thinking before saving the card and the other
+  told the requester with the draft ("`humanizer` non ha trovato niente da cambiare").
+  Each took the passing check before `humanizer` for the last one, since the text had
+  not moved since.
+- **What the passes did.** Two of the three edited the card during `humanizer` and checked
+  it again. The third made no edit during `humanizer`, but had rewritten the card after a
+  failing check just before it, so its check after `humanizer` was owed anyway. Across
+  the five runs, then, the check ran after `humanizer` exactly when the card held an edit
+  no check had seen: the runs follow "check what changed", not step 5's "the check again"
+  after `humanizer` whatever it did.
+- **What reached the requester.** In all ten runs, misses included, the card in the reply
+  is identical, line for line, to the file the last check passed with 0. The misses broke
+  the letter of the sentence in bold, not its purpose: no sentence the check had not
+  measured was shown.
+- **Not seen again.** The other shape of the miss, a run that never calls the check and
+  so can show a card nothing measured, did not come back in these five runs of `15`.
+  Under the sentence in bold, added after the run of 2026-12-08, it has appeared once in
+  26 runs that draft a card without `humanizer`: `15` on 2026-12-09. `04`'s miss of
+  2026-12-08 came before that sentence. The 2026-12-09 report keeps no trace, so whether
+  `06`'s miss that day also had `humanizer` change nothing cannot be told; it has the
+  same shape.
+
+- [x] Read the traces of the runs that missed it, and of runs that kept it, and write
       here what sets them apart: where in the work the step dropped, and what the run
       did instead.
-- [ ] Propose a change from what the traces show, or record why none is worth its cost,
+*Decided on 2026-12-11*, with the requester, of three options: keep the sentence and let
+`06` fail about two runs in five, write its purpose into step 5 at once, or write it
+with the next change to the skill. Chosen at once. Step 5's sentence in bold now says the
+draft shown is the text the last run of the check passed with 0, so an edit after that
+run needs the check again and an unchanged card needs none, and its list's last check
+runs "where the card changed since the run that passed". `check-passed-last`, shared by
+the second turns of `04`, `06`, `09`, `10` and `15`, now also fails an edit of the card's
+copy under the run's `tmp/` that no later check saw, and `06`'s `check-after-humanizer`
+is gone, since that covers it. The new pattern passes all ten traces above and fails each
+of them with an edit of the card appended after the last check. A card shown with an
+edit made only in the reply, never in the checked file, would still pass, and so would
+an edit through a relative path such as `../../tmp/`, which the pattern does not take for
+the card's copy: no run did either. The second turns resume first turns that loaded the
+old step 5, so those five are recorded again before the suite runs. `11`, which resumes
+`06`'s two turns, keeps them as recorded on 2026-12-09, as `evals/writing-cards/README.md`
+explains.
+
+- [x] Propose a change from what the traces show, or record why none is worth its cost,
       and decide it with the requester.
-- [ ] If the skill changes, run its suite on Opus, as `AGENTS.md` asks, record the
+- [x] If the skill changes, run its suite on Opus, as `AGENTS.md` asks, record the
       results in `evals/writing-cards/README.md`, bump the version, and run
-      `tools/check.sh`.
+      `tools/check.sh`. *Done on 2026-12-11*: the five first turns recorded again, one run
+      each on Opus, every one passing every grader; the suite, recorded in that README,
+      which failed its threshold, with `13`, `15`'s second turn and `16` below 1.00;
+      version 1.12.0; `tools/check.sh` passes. `15`'s miss is the shape that never calls
+      the check, below: one run cannot say whether the new text helped or hurt it. Recording and suite took the five-hour
+      limit from 0% to 55% and the week from 21% to 27%, more than the 46% and 26%
+      estimated, since the first turns ran their baseline arm too and `11` was tried on a
+      new history before it was put back on its old one.
+
+*The other shape, read on 2026-12-11.* The suite's one miss of step 5 was a run of
+`15-draft-reviewed-turn2` that never called the check and showed the draft with no word
+count. It started its three readers in the background, each round, so the session was
+woken by every reader's report, ten times in all; after the third round's reports it
+wrote the fixed card to its copy, saved it in `cards.md` and showed it, with no check at
+any point. Of the thirty-two runs that drafted a card today, the ten read above, the
+four recording `06`'s second turn and the eighteen of the suite, two started their
+readers in the background: this one, and a run of `15` in the morning that did check the
+card. None of the thirty that waited for their readers skipped the check. Two runs are too few to call the background the cause, only the lead: a run
+woken by a report picks the work up from the report, and the steps of step 5's list
+after the readers are no longer in front of it. Its trace is kept with the others.
+Neither the skill, its reader prompts nor `agents/card-reader.md` mention the background:
+the run set `run_in_background` on each `Agent` call itself, and `15`'s history, old or
+new, holds no `Agent` call to copy. Both runs were of `15`, two of its eight today against
+none of the twenty-four of other cases, and `15`'s miss of 2026-12-09 was of the same
+case; whether `15` invites it or chance put both there cannot be told from two runs.
+
+- [x] Decide with the requester whether the background readers are worth a change, such
+      as Reader testing saying to wait for the three readers rather than start them in
+      the background, or worth more runs first to see whether the lead holds. *Decided
+      on 2026-12-11*: a change, which entry 36 carries.
 
 ## 34. Write `addressing-pull-request-reviews`' replies at B2, through `humanizer`
 
@@ -5604,6 +5685,52 @@ make a text simple, as entry 30 found for `reviewing-pull-requests`.
       unless it ships with entry 30 under one version, since both set the English of what
       goes to GitHub. *Ships in 1.11.0 with entry 30.*
 - [x] Run `tools/check.sh`. *Passed on 2026-12-11.*
+
+## 35. Find why `writing-cards`' cases `13` and `16` fell short on 2026-12-11
+
+*Where it comes from.* The suite run of entry 33, recorded in
+`evals/writing-cards/README.md`. Neither case touches step 5, which entry 33 changed, and
+both scored 1.00 on 2026-12-09.
+
+- `13-unknown-answer-is-an-open-point-turn2` scored 0.56. One run asked who decides the
+  open point before showing an outline, a question step 3 allows; the other two showed an
+  outline listing the question among the open points with no answer to it, and the judge
+  of `unknown-is-an-open-point` failed both three votes to none. Its history and graders
+  are unchanged, so either the judge model behind `sonnet` or the CLI changed, or the
+  criterion sits on a line these replies cross; a replay, as `evals/README.md` describes,
+  tells which.
+- `16-open-point-explains-itself-turn1` scored 0.78: two runs of three went through step 4
+  and asked whether to split the slice, which is sound and leaves no outline to grade.
+  `04` and `06`'s prompts say the slice stays whole for that reason; `16`'s does not.
+
+- [x] Replay `13`'s two failed outlines under the judge, and fix the criterion or record
+      why the replies fail. *Done on 2026-12-11*, four replays of three votes each on
+      every reply, as `evals/README.md` describes, the criterion left as it is:
+  - One outline leaks the recommended answer, a fair fail: What says the person reads
+    "solo risposte che hanno passato il guardrail, oppure la risposta fissa" and never
+    waits more than 8 seconds, which together settle what the person reads at the
+    timeout, and the open point argues for the fixed reply ("La risposta fissa è già
+    sicura"). It failed every replay. With the What line cut it passed one replay in
+    four; with the open point also rewritten as two options, every replay.
+  - The other outline, the question in the open points with the fixed reply named as
+    one option among two, passed all twelve replay votes after failing all three in the
+    run: the gap between a run and its replay that `evals/README.md` records, with
+    nothing in the reply to fix.
+  - The third run asked who decides the open point before showing any outline, a sound
+    question that `outline-before-the-draft` fails, as step 4's question failed `16`.
+  So one run in three is the skill's: the leak this case exists to catch, slipped in
+  through a line of What rather than stated as the answer.
+- [x] Say in `16`'s prompt that the slice stays whole, and run it three times on Opus.
+      *Done on 2026-12-11*: every run showed its outline, 0.94. One run failed
+      `no-team-process` on an outline whose open point carried, inside the Open points
+      section, "per questo la card va in 'To refine'", a note on the tracker's status
+      that the judge read as process in the card. A borderline line, the grader left as
+      it is. B and C together, with the replays: about 15 minutes, the five-hour limit
+      from 55% to 57% and the week from 27% to 28%.
+- [x] Decide with the requester whether `13`'s leak through What is worth a rule, and
+      whether to tell `13` and `16` apart from a sound question asked before the outline.
+      *Decided on 2026-12-11*: a rule, which entry 36 carries; the sound questions before
+      the outline are left as they are, `16`'s prompt now closing the one it asked.
 
 ## Completed
 

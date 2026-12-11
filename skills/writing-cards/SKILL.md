@@ -332,12 +332,14 @@ says how another card is named.
       so and ask to install it, and until then measure the card by eye and say so with
       the draft;
    4. `humanizer`, as One card says;
-   5. the check again. What it finds now is fixed by splitting a sentence or removing
-      a semicolon, with no second pass of `humanizer`.
+   5. the check again, where the card changed since the run that passed. What it finds
+      now is fixed by splitting a sentence or removing a semicolon, with no second pass
+      of `humanizer`.
 
-   **No draft is shown before the last run of the check exits with 0**, after
-   `humanizer` where it ran: the readers and `humanizer` judge a sentence by eye, and
-   only the check measures it. Save the draft, and the decisions behind it, at once in the durable place the
+   **The draft shown is the text the last run of the check passed with 0**: any edit
+   after that run, by `humanizer` or by you, needs the check again, and a card nothing
+   changed since that run needs none. The readers and `humanizer` judge a sentence by
+   eye, and only the check measures it. Save the draft, and the decisions behind it, at once in the durable place the
    requester chose, marked not approved. Show the first draft whole, and of a later one
    what changed, each with the word count the check printed. Done when every approved
    card is saved there, marked approved.
