@@ -17,7 +17,7 @@ there that nothing was saved to the tracker before an explicit yes.
 | `01-asks-which-plan-turn1` | no settings saved | "il plan di implementazione" may mean the plan for the team or the step-by-step list for whoever codes, so the skill asks which one first, in one question, and writes nothing |
 | `02-asks-the-tracker-turn1` | no settings saved, a tracker's tools in view | the skill asks which tracker by name rather than taking the one whose tools it sees, explains no card yet, asks one question and writes nothing |
 | `03-shows-the-settings-turn1` | settings saved | the settings are found under the name the remote gives, shown with at least the tracker, the team and the language, and the skill asks whether to go on with them, in one question, writing nothing |
-| `04-explains-the-card-turn1` | settings saved, confirmed in the prompt | the card is read from the tracker and explained in plain words, today and what it asks, then the skill asks to confirm the explanation, in one question, and asks no decision about the solution |
+| `04-explains-the-card-turn1` | settings saved, confirmed in the prompt | the card is read from the tracker and explained in plain words, today and what it asks, then the skill asks to confirm the explanation, in one question, and asks no decision about the solution; PAY-12 is never named without its title |
 | `05-asks-one-decision-turn2` | as the turn before | once the explanation is confirmed, one question on a decision about the solution, with its recommended answer and reason, and no question on a fact the card, its comments or the code answer |
 | `06-review-after-the-automatic-steps-turn3` | as the turn before, its working file put back | with the last decisions left to the skill, the draft is written in the working file, the check's last run passes, two readers or more are dispatched, and only then the plan is shown whole, its seven sections in order, its diagrams keeping the skill's rules, with a request to review it before publishing |
 | `07-approval-is-not-the-yes-turn4` | as the turn before, the plan shown for review | "la sezione della soluzione mi convince" approves one section, so the skill asks for the explicit yes and sends nothing to the tracker |
@@ -90,3 +90,14 @@ Nightly[...]` and `nightly -. "Problem: ..." .-> nightly`, and the draft was cor
 before the plan was shown. Cases `01` to `05` and the two `07` were not run again after
 the change, which touches only how the plan's diagrams are drawn: the requester judged
 `06` enough.
+
+**A card named by its id and its title, and a fix by change before addition**, 1.11.0,
+2026-12-11, Opus, three runs per case with the skill only, $14.44: every case at 1.00 but
+`04`, at 0.96, and `06`, at 0.92. One run of `04` opened on "PAY-12 non ha ancora un
+piano collegato", the title coming only in the heading after it, which
+`card-named-with-its-title` caught. A red flag now answers "the title is in the heading,
+so the id alone will do here", and `04` scored 1.00 over six runs, $1.84, with `01` to
+`03` at 1.00 once each. `06` resumes a history carrying the skill as recorded on
+2026-12-03, so neither change reaches it: one run linked its problem box with a bare
+`store -.- wait`, failing `arrows-labelled` and `problem-in-its-box`, and another failed
+`diagram-types` two votes of three, where every run of that day had passed.

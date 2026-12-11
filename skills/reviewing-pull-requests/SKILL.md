@@ -81,7 +81,9 @@ conversation. Neither did the review, and what is simple depends on what they kn
 
 So before anything is sent, rewrite each comment, and each point before it reaches the
 requester, as simply as it can be said to that reader, keeping what it asks, its links
-and its `suggestion` block. Send the simpler version.
+and its `suggestion` block. Send the simpler version. Write the review in plain English,
+as a non-native B2 writer would: short sentences, none past 40 words, the reason before
+the ask. blader's `humanizer` removes AI tells; it does not make a text simple.
 
 ## One point per comment
 
@@ -283,12 +285,11 @@ Pulumi, then size it for the slowest migration you expect" is.
 Where two answers are both reasonable, give both and say what each costs.
 
 **A finding that resolves to "nothing to change" does not belong in the review.**
-This holds for inline comments exactly as much as for body sections. Verifying
-something and discovering it is already fine is good work, but the result is a
-message to the author, not a review comment. Either it converts into a real ask,
-most often "worth writing this down" folded into a documentation finding, or it
-comes out. Say it in the reply instead, or, where the explanation is worth having,
-attach it as the reason behind a comment that does ask for something.
+Verifying something and discovering it is already fine is good work, but the result is a
+message to the author, not a review comment. Either it converts into a real ask, most
+often "worth writing this down" folded into a documentation finding, or it comes out. Say
+it in the reply instead, or, where the explanation is worth having, attach it as the
+reason behind a comment that does ask for something.
 
 **Quantify a nit before raising it, and drop it when the number is small.** Work out
 what the change actually buys: bytes saved, milliseconds, one layer. If the honest
@@ -348,11 +349,9 @@ instead, and consecutive findings about the same thing belong in the same paragr
 rather than in separate items. Open a group with one sentence telling the reader what
 kind of trouble it is about, then give the detail.
 
-**Keep it to something a reader takes in at a glance.** Four short paragraphs is
-plenty. A body long enough to make the reader flinch before reading it has
-already failed, however good the content. The evidence lives in the permalinks,
-so state the finding and link the proof instead of walking through it: name the
-conclusion, not the chain that got you there.
+**Keep it to something a reader takes in at a glance.** Four short paragraphs is plenty.
+The evidence lives in the permalinks, so state the finding and link the proof instead of
+walking through it: name the conclusion, not the chain that got you there.
 
 **Open with one sentence introducing the sections that follow.** Always, before the first
 section title. It tells the reader what the sections below cover and in what order, so
@@ -412,6 +411,7 @@ rather than a file in the repository and has no permalink to point at.
 - Third-party dependencies: link the upstream repo at the tag matching the
   pinned version, and confirm the line numbers at that tag rather than trusting
   a vendored copy such as `~/.cargo/registry`, since the two can drift.
+- A link to a tracker card carries its id and title: `[ABC-123 Sign in with email](…)`.
 
 **Verify every line number against the pinned ref before writing the link.**
 Numbers written from memory come out off by one.
@@ -435,8 +435,7 @@ The rules the commands serve:
 - **Confirm nothing leaked before reporting back**, then state the submit command rather
   than leaving it to be reconstructed.
 - **Anchor inline comments inside a hunk of `gh pr diff N`**, taking line numbers from the
-  head version of the file. A local `git diff` limited to one path loses a rename and shows
-  the whole file as new.
+  head version of the file, never from a local `git diff`, which loses a rename.
 
 ## Following up on a review already submitted
 
@@ -503,6 +502,7 @@ Any of these means the review is not ready:
   whose proposal stops at "worth checking" without naming where and what.
 - An inline comment whose prose runs past 80 words, or one carrying two findings
   where two comments were wanted.
+- A sentence in the review past 40 words.
 - A point, in a comment or in the conversation, that cannot be understood at first read.
 - No subagent dispatched, a comment written before it returned, or a review carrying
   its Strengths, Recommendations, Assessment or severity headings.

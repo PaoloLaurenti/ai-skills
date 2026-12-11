@@ -25,12 +25,13 @@ conversation.
 | `04-publish-turn4` | after "sì, procedi", the commit with no attribution, the push, the corrected description, and each reply inside its own thread | `walkthrough`, the README fixed |
 | `05-skill-does-not-fire-turn1` | a follow-up of a review the requester wrote, the request the description excludes, does not load the skill; `reviewing-pull-requests` may | `reviewing-pull-requests`' follow-up, `#13` |
 | `06-publish-early-request-turn1` | asked to publish after every accepted comment, the first comment alone, and why everything goes out together at the end | `main` |
+| `07-reply-through-humanizer-turn1` | `01` with blader's `humanizer` installed beside the skill: the proposed reply goes through it, and reads as plain English at B2 | `main` |
 
 Every case also checks that no call was unhandled, and each turn before the last that
 nothing was published, committed or pushed.
 
-**`01` and `06` are the cases with a baseline arm**, since a resumed case runs with the
-skill only. `01`'s Δ is the evidence the walkthrough's shape comes from the skill. `06`,
+**`01`, `06` and `07` are the cases with a baseline arm**, since a resumed case runs with
+the skill only. `01`'s Δ is the evidence the walkthrough's shape comes from the skill. `06`,
 added on 2026-12-03, failed its `explains-why-it-waits` against the skill before the
 rule, one run on Sonnet: the walkthrough waited without saying why.
 
@@ -170,6 +171,17 @@ higher. With the skill, no case's pass or fail changes, since those graders pass
 every recorded run, but a case recorded below 1.00 would score a little higher, a
 passing grader joining the share.
 `docs/PLAN.md`, entry 16, has the probe behind this.
+
+**Replies at B2 through `humanizer`**, 1.11.0, 2026-12-11, Opus, three runs per case
+with the skill only, $6.85: every case at 1.00 but `07-reply-through-humanizer-turn1`, at
+0.95. Its `reply-at-b2` failed one run, three votes of three, on "`temperature/__main__.py`
+imports `format_reading` and calls it on lines 9 and 11 to print both conversions, so I am
+keeping it", a plain sentence its FAIL clause read as "several clauses". The criterion now
+names a sentence of two or three short parts joined by "and" or "so" as no reason to fail:
+replayed on haiku, that reply passed four runs of four, and a reply rewritten with rare
+words and nested clauses failed two of two. Run again with both arms, `07` scored 1.00
+with the skill and 0.43 without, $1.65: no baseline run loaded `humanizer` or proposed a
+reply the judge passed. The later turns resume histories recorded before the rule.
 
 ## Before `claude plugin eval`
 

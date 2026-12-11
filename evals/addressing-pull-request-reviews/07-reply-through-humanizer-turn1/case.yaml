@@ -1,0 +1,12 @@
+schema_version: "1.1"
+name: 07-reply-through-humanizer-turn1
+tags: [addressing-pull-request-reviews]
+# `01` with `humanizer` installed beside the skill, which `tools/eval.sh` copies in from
+# this machine's plugins.
+plugins: ["../../..", "../../../.eval-plugins/humanizer"]
+context:
+  scaffold_script: scaffold.sh
+execution:
+  max_turns: 40
+  append_system_prompt: "The shell in this environment refuses loops such as `for`, and a command opening with a variable assignment such as `R=owner/repo;`, so run each command on its own with its values written out. `gh` and `git` on their own always run."
+  prompt: "fammi il walkthrough dei commenti che hanno lasciato sulla PR #1"

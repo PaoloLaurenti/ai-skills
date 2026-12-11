@@ -4,6 +4,20 @@ The commands behind the delivery rules in `SKILL.md`. Read this before posting a
 the rules say what must happen, this says how, and two of the calls here are ones that
 come out wrong when reconstructed from memory.
 
+## Reading the head commit
+
+`commit_id` is the head SHA of the pull request. Read it through the API, which names the
+repository and so answers from any directory:
+
+```bash
+head=$(gh api repos/OWNER/REPO/pulls/N -q .head.sha)
+```
+
+`gh pr view` takes the repository from the directory it runs in: run elsewhere, it fails,
+`commit_id` goes out empty, and GitHub refuses the review with a `422`. Any lookup that
+answers empty or with an error stops the work there. Its output is never written into a
+payload or a comment body.
+
 ## Creating a draft, when none is open
 
 `gh pr review` cannot produce a draft: it requires `--comment`, `--approve`, or
@@ -16,6 +30,17 @@ gh api --method POST repos/OWNER/REPO/pulls/N/reviews --input review.json
 `review.json` holds `commit_id`, `body`, and a `comments` array of `{path, line, side}`,
 or `{path, start_line, start_side, line, side}` for a range. No `event` key means the
 whole review, general comment included, stays `PENDING`.
+
+Build the whole payload in one process, never in a shell loop over JSON. Such a loop broke
+on zsh in a real run, and another wrote a failed lookup's error into a comment. Write
+`review.json` whole with a file-writing tool, or keep each body in a file of its own and
+let one `jq` assemble them:
+
+```bash
+jq -n --arg sha "$head" --rawfile general body.md --rawfile c1 c1.md \
+  '{commit_id: $sha, body: $general,
+    comments: [{path: "Dockerfile", line: 7, side: "RIGHT", body: $c1}]}' > review.json
+```
 
 ## Checking the links before the `POST`
 
@@ -94,9 +119,25 @@ and hand over its text.
 
 ## Changing a draft this run created
 
-Only one this run created. Delete it and recreate it, since a second `POST` fails while it
-exists. Read its comment ids first, because the `DELETE` leaves every inline comment
-behind:
+Only one this run created. To change what a comment says, edit it in place: the edit
+keeps it `PENDING`. Find its node id by its file and its opening words, then send the new
+text:
+
+```bash
+gh api repos/OWNER/REPO/pulls/N/reviews/REVIEW_ID/comments \
+  -q '.[] | [.node_id, .path, .body[0:60]] | @tsv'
+gh api graphql -f query='
+mutation($cid:ID!,$body:String!){
+  updatePullRequestReviewComment(input:{pullRequestReviewCommentId:$cid, body:$body}){
+    pullRequestReviewComment { state } }
+}' -f cid="..." -f body="$(cat c1.md)"
+```
+
+The general comment changes with `updatePullRequestReview`, as in the section above.
+
+For what an edit cannot do, such as moving an anchor, delete the draft and recreate it,
+since a second `POST` fails while it exists. Read its comment ids first, because the
+`DELETE` leaves every inline comment behind:
 
 ```bash
 ids=$(gh api repos/OWNER/REPO/pulls/N/reviews/REVIEW_ID/comments -q '.[].id')

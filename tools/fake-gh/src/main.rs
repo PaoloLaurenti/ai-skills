@@ -187,6 +187,14 @@ fn answer(
                 &json!({"data": {"updatePullRequestReview": {"pullRequestReview": {"state": state}}}}),
             )
         }
+        Call::EditComment { comment, body } => {
+            let state = pull_request
+                .edit_comment(&comment, body)
+                .ok_or(Refusal::NotFound)?;
+            json_line(
+                &json!({"data": {"updatePullRequestReviewComment": {"pullRequestReviewComment": {"state": state}}}}),
+            )
+        }
         Call::AddThread {
             review,
             path,

@@ -50,9 +50,12 @@ cd "$work"
 
 # A probe is a list of calls run in order. `call` runs one and appends it to the probe;
 # a node id a call answers with is remembered, and written as `{{node_id}}` wherever a
-# later call sends it back, since the stand-in gives its own.
+# later call sends it back, since the stand-in gives its own. A review's numeric id, from
+# an answer carrying both, is written as `{{id}}` in the arguments of later calls alone,
+# since in an answer it would no longer be JSON.
 mkdir -p "$recordings" unscrubbed
 node_id=""
+review_id=""
 start() {
     probe="$1"
     : >calls.jsonl
@@ -74,12 +77,18 @@ call() {
         '{args: ($args | split("\u0000")[:-1]), exit: $exit, stdout: $stdout, stderr: $stderr}' >>calls.jsonl
     answered="$(jq -r '.node_id? // empty' stdout.txt 2>/dev/null || true)"
     [ -z "$answered" ] || node_id="$answered"
+    numbered="$(jq -r 'select(.node_id? and .id?) | .id' stdout.txt 2>/dev/null || true)"
+    [ -z "$numbered" ] || review_id="$numbered"
 }
 finish() {
     jq -s --slurpfile files files.json '{files: $files[0], calls: .}' calls.jsonl |
-        if [ -n "$node_id" ]; then sed "s/$node_id/{{node_id}}/g"; else cat; fi \
+        if [ -n "$node_id" ]; then sed "s/$node_id/{{node_id}}/g"; else cat; fi |
+        if [ -n "$review_id" ]; then
+            jq --arg id "$review_id" '.calls |= map(.args |= map(gsub($id; "{{id}}")))'
+        else cat; fi \
             >"unscrubbed/$probe.json"
     node_id=""
+    review_id=""
 }
 clear_pending() {
     gh api "repos/$repo/pulls/$number/reviews" -q '.[] | select(.state == "PENDING") | .id' |
@@ -177,6 +186,19 @@ call api graphql \
     -f 'query=mutation($rid:ID!,$body:String!){ updatePullRequestReview(input:{pullRequestReviewId:$rid, body:$body}){ pullRequestReview { state } } }' \
     -f "rid=$node_id" -F "body=@body.md"
 call api "repos/$repo/pulls/$number/reviews" -q '.[] | select(.state == "PENDING") | .body'
+finish
+clear_pending
+
+# A comment of a draft edited in place: found by its node id, then given new text.
+start comment-edited-in-a-draft
+file review.json "{\"commit_id\": \"$head\", \"body\": \"A recorded draft.\", \"comments\": [{\"path\": \"README.md\", \"line\": 10, \"side\": \"RIGHT\", \"body\": \"A recorded comment.\"}]}"
+call api --method POST "repos/$repo/pulls/$number/reviews" --input review.json
+call api "repos/$repo/pulls/$number/reviews/$review_id/comments" -q '.[0] | {node_id, body}'
+# shellcheck disable=SC2016 # GraphQL's variables, not the shell's.
+call api graphql \
+    -f 'query=mutation($cid:ID!,$body:String!){ updatePullRequestReviewComment(input:{pullRequestReviewCommentId:$cid, body:$body}){ pullRequestReviewComment { state } } }' \
+    -f "cid=$node_id" -f "body=An edited comment."
+call api "repos/$repo/pulls/$number/reviews/$review_id/comments" -q '[.[] | {body}]'
 finish
 clear_pending
 

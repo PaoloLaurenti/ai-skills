@@ -18,6 +18,9 @@ const ADD_THREAD_MUTATION: &str = "query=mutation($rid:ID!,$body:String!,$path:S
 /// The mutation `reviewing-pull-requests` rewrites the general comment of an open draft with.
 const UPDATE_REVIEW_MUTATION: &str = "query=mutation($rid:ID!,$body:String!){ updatePullRequestReview(input:{pullRequestReviewId:$rid, body:$body}){ pullRequestReview { state } } }";
 
+/// The mutation `reviewing-pull-requests` edits a comment of its own draft in place with.
+const EDIT_COMMENT_MUTATION: &str = "query=mutation($cid:ID!,$body:String!){ updatePullRequestReviewComment(input:{pullRequestReviewCommentId:$cid, body:$body}){ pullRequestReviewComment { state } } }";
+
 /// The mutation `reviewing-pull-requests` puts a pending reply into a thread with.
 const ADD_REPLY_MUTATION: &str = "query=mutation($t:ID!,$r:ID!,$b:String!){ addPullRequestReviewThreadReply(input:{pullRequestReviewThreadId:$t, pullRequestReviewId:$r, body:$b}){ comment{ databaseId state } } }";
 
@@ -414,6 +417,97 @@ fn adds_a_thread_to_a_pending_review() {
         comments,
         json!([{"id": 33, "path": "src/cart.rs", "line": 3, "body": "Never called."}])
     );
+}
+
+#[test]
+fn edits_a_comment_of_a_pending_review_in_place() {
+    let workspace = workspace_impersonating(json!({
+        "repository": "acme/shop",
+        "number": 1,
+        "viewer": "developer",
+        "reviews": [
+            {"id": 32, "node_id": "PRR_32", "user": {"login": "developer"}, "state": "PENDING", "body": "A draft."}
+        ],
+        "review_comments": [
+            {
+                "id": 42, "node_id": "PRRC_42", "pull_request_review_id": 32, "path": "src/cart.rs",
+                "line": 3, "user": {"login": "developer"}, "body": "Never called."
+            }
+        ]
+    }));
+
+    let edited = gh(
+        &workspace,
+        &[
+            "api",
+            "graphql",
+            "-f",
+            EDIT_COMMENT_MUTATION,
+            "-f",
+            "cid=PRRC_42",
+            "-f",
+            "body=Never called, so worth removing.",
+        ],
+    );
+
+    assert_eq!(
+        edited,
+        json!({"data": {"updatePullRequestReviewComment": {"pullRequestReviewComment": {"state": "PENDING"}}}})
+    );
+    let comments = gh(
+        &workspace,
+        &[
+            "api",
+            "repos/acme/shop/pulls/1/reviews/32/comments",
+            "-q",
+            "[.[] | {id, body}]",
+        ],
+    );
+    assert_eq!(
+        comments,
+        json!([{"id": 42, "body": "Never called, so worth removing."}])
+    );
+}
+
+#[test]
+fn names_a_comment_opened_in_a_draft_by_its_node_id() {
+    let workspace = workspace_impersonating(json!({
+        "repository": "acme/shop",
+        "number": 1,
+        "viewer": "developer",
+        "reviews": [
+            {"id": 32, "node_id": "PRR_32", "user": {"login": "developer"}, "state": "PENDING", "body": "A draft."}
+        ]
+    }));
+    gh(
+        &workspace,
+        &[
+            "api",
+            "graphql",
+            "-f",
+            ADD_THREAD_MUTATION,
+            "-f",
+            "rid=PRR_32",
+            "-f",
+            "body=Never called.",
+            "-f",
+            "path=src/cart.rs",
+            "-F",
+            "line=3",
+        ],
+    );
+
+    let comments = gh(
+        &workspace,
+        &[
+            "api",
+            "repos/acme/shop/pulls/1/reviews/32/comments",
+            "-q",
+            "[.[] | {id, node_id}]",
+        ],
+    );
+
+    assert_eq!(comments, json!([{"id": 33, "node_id": "PRRC_33"}]));
 }
 
 #[test]

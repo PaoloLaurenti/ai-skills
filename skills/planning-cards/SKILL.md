@@ -151,6 +151,9 @@ it.
 
 ## Steps
 
+**In a message to the requester, a card is named by its id and its title together**:
+MOB-12 "Too many reset requests", never MOB-12 alone.
+
 1. **Make sure which plan is asked for.** A request such as "the implementation plan of
    the card" may mean this plan, for the team, or the step-by-step list of files,
    signatures and tests for whoever writes the code. When the request leaves it open,
@@ -260,7 +263,9 @@ conversation:
 
 Clarify the plan on every question of the first reader that the plan should answer, and
 on every wrong answer of the second; a question on detail the plan leaves out, such as
-the code, is set aside. Then run a new round with fresh subagents. The test ends when
+the code, is set aside. Clarify by changing a sentence already there, and add one only
+when none covers the point: answering every reader with new text is how a draft doubles
+in length. Then run a new round with fresh subagents. The test ends when
 the first reader asks nothing the plan should answer and the second answers everything
 right, or after three rounds. Then the questions still open go to the requester at the
 review; and when no more than 80% of the last round's answers were right, the plan
@@ -282,6 +287,7 @@ would answer right on an unclear plan.
 | "The plan is under 1,000 words, so its length is fine." | The limit is a ceiling: cut what the reader can do without. |
 | "I'll ask what this term means." | Facts are looked up. Only decisions are asked. |
 | "Two short questions fit in one message." | One question per message. |
+| "The title is in the heading, so the id alone will do here." | Every mention of a card to the requester carries its id and its title. |
 | "The agent notes say how the code works." | Notes are a proposal: check them against the code and its base. |
 | "The requester picked an option, so I can publish." | Only an explicit yes publishes. |
 | "No subagent here, so I'll answer the reader's questions myself." | Skip reader testing and say so. |

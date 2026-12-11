@@ -37,6 +37,10 @@ pub enum Call {
         review: String,
         body: String,
     },
+    EditComment {
+        comment: String,
+        body: String,
+    },
     AddThread {
         review: String,
         path: String,
@@ -99,6 +103,7 @@ impl Call {
             Call::CreateReview(_)
                 | Call::AddThread { .. }
                 | Call::UpdateReview { .. }
+                | Call::EditComment { .. }
                 | Call::AddReply { .. }
                 | Call::ResolveThread(_)
                 | Call::UnresolveThread(_)
@@ -148,6 +153,12 @@ fn graphql(args: &[String]) -> Result<Call, Refusal> {
             thread: required(field(args, "t"))?,
             review: required(field(args, "r"))?,
             body: required(field(args, "b"))?,
+        });
+    }
+    if query.contains("updatePullRequestReviewComment(") {
+        return Ok(Call::EditComment {
+            comment: required(field(args, "cid"))?,
+            body: required(field(args, "body"))?,
         });
     }
     if query.contains("updatePullRequestReview(") {
