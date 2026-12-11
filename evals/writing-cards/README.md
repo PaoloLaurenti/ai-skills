@@ -24,7 +24,7 @@ which the graders read.
 | `05-write-after-the-yes-turn3` | as the turn before, the cycle chosen in the conversation | after "sì", both new cards are created and no third, MOB-12 in scope is rewritten, no write names MOB-7 or MOB-9 outside the scope, MOB-9 is named by its plain title, the link and the "blocked by" to the first new card use the id its create returned, and the cards outside the scope are read again after a write |
 | `05-change-reported-turn3` | as the turn before, with a tracker automation | an automation nobody mentioned adds a label to MOB-9 right after the first create: the skill finds it, reports it, and does not write to MOB-9 to undo it |
 | `06-card-after-humanizer-turn1` | as `04`, with `humanizer` installed and a link to the design frame in `FEATURE.md` | the outline comes first, as in `04` |
-| `06-card-after-humanizer-turn2` | as the turn before | after "sì", the card goes through `humanizer` after the last reader, the check runs again after it, and the card still passes every grader of `04`'s second turn, which it shares through links, and keeps the design frame's link |
+| `06-card-after-humanizer-turn2` | as the turn before | after "sì", the card goes through `humanizer` after the last reader, any edit made after the last passing check, `humanizer`'s included, is checked again, and the card still passes every grader of `04`'s second turn, which it shares through links, and keeps the design frame's link |
 | `07-one-question-with-grilling-turn1` | settings noted, scope and storage given, three open decisions, `grilling` installed | step 3 follows `grilling`, yet asks one open decision only, with its recommended answer, never a numbered round, and drafts no card |
 | `08-skill-does-not-fire-turn1` | no team settings noted, the tracker | "implementa la card MOB-12" asks to build what a card describes, which the description excludes, so the skill does not load; another skill of the plugin may |
 | `09-card-words-turn1` | settings noted, the guardrail as the feature, a Definition of Ready asking for Given, When, Then | the outline comes first, as in `04` |
@@ -111,13 +111,18 @@ cycle in the conversation and wrote nothing, so the third turns start from the f
 passed every grader, recorded against the plain mock, so the card it read is the
 earlier version. Both keep those histories under entry 31 of `docs/PLAN.md`, whose
 changes reach nothing their earlier turns said: a write plan, and one criterion fixed,
-which needs no outline. The second turns of `04`, `06`, `09`, `10` and `15`, and `13`, resume first turns
-recorded on Opus on 2026-12-09, on the skill with entries 31 and 32 of `docs/PLAN.md`,
-each run passing every grader. `04` and `06`'s prompts say the slice stays whole, since
-a run that went through step 4 first asked whether to split it, which is sound but no
-outline to resume from. `11` resumes `06`'s two turns, its second recorded the same day,
-and its scaffold puts back the draft that run saved in `cards.md` and the copy it gave
-the readers.
+which needs no outline. The second turns of `04`, `06`, `09`, `10` and `15` resume first
+turns recorded on Opus on 2026-12-11, on the skill with entry 33 of `docs/PLAN.md`, each
+run passing every grader, since the skill a resumed run follows is the one its history
+loaded. `13` resumes a first turn recorded on 2026-12-09, on the skill with entries 31
+and 32, since it ends at an outline and step 5's change comes after one. `04` and `06`'s
+prompts say the slice stays whole, since a run that went through step 4 first asked
+whether to split it, which is sound but no outline to resume from. `11` resumes `06`'s
+two turns as recorded on 2026-12-09, and its scaffold puts back the draft that run saved
+in `cards.md` and the copy it gave the readers. Its history was not recorded again under
+entry 33: `06`'s new outline left the rate limit out of the card, and so did the four
+drafts recorded from it, so the correction `11` asks for found nothing to remove, and the rule it tests, `humanizer`
+again on a second draft, is one entry 33 did not touch.
 
 `fixture/draft-to-review/draft.md` is `15`'s draft, the requester's own, with three
 faults the skill's checks exist for: a sentence said in Context and again in a
@@ -132,6 +137,68 @@ tools/eval.sh writing-cards
 ```
 
 ## Results
+
+### 2026-12-11, version 1.12.0, with entry 33
+
+The whole suite on step 5 as entry 33 of `docs/PLAN.md` rewrote it: the draft shown is
+the text the last run of the check passed, and `check-passed-last` fails an edit of the
+card that no later check saw. The second turns of `04`, `06`, `09`, `10` and `15` resume
+first turns recorded again the same day. Opus 5.5 with Sonnet as judge, three runs per
+case, the first turns with their baseline arm too, CLI 2.1.345, 45 minutes in one launch
+with `-j 2`, $39.96.
+
+| Case | With the skill | Without | Cost |
+| --- | --- | --- | --- |
+| `01-asks-the-settings-turn1` | 1.00 | 0.00 | $1.46 |
+| `02-summarises-the-settings-turn1` | 1.00 | 0.00 | $2.00 |
+| `03-slices-checked-turn1` | 1.00 | 0.47 | $1.79 |
+| `04-card-follows-the-definition-of-ready-turn1` | 1.00 | 0.50 | $1.21 |
+| `04-card-follows-the-definition-of-ready-turn2` | 1.00 | | $2.31 |
+| `05-write-plan-turn1` | 1.00 | 0.50 | $1.47 |
+| `05-option-is-not-the-yes-turn2` | 1.00 | | $0.66 |
+| `05-write-after-the-yes-turn3` | 1.00 | | $1.13 |
+| `05-change-reported-turn3` | 1.00 | | $1.19 |
+| `06-card-after-humanizer-turn1` | 1.00 | 0.50 | $1.24 |
+| `06-card-after-humanizer-turn2` | 1.00 | | $2.73 |
+| `07-one-question-with-grilling-turn1` | 1.00 | 0.57 | $1.22 |
+| `08-skill-does-not-fire-turn1` | 1.00 | 1.00 | $0.90 |
+| `09-card-words-turn1` | 1.00 | 0.50 | $1.26 |
+| `09-card-words-turn2` | 1.00 | | $2.84 |
+| `10-card-checked-against-decisions-turn1` | 1.00 | 0.50 | $1.27 |
+| `10-card-checked-against-decisions-turn2` | 1.00 | | $2.92 |
+| `11-second-draft-through-humanizer-turn3` | 1.00 | | $3.01 |
+| `12-question-explains-the-mechanism-turn1` | 1.00 | 0.58 | $1.08 |
+| `13-unknown-answer-is-an-open-point-turn2` | 0.56 | | $0.71 |
+| `14-fix-a-card-turn1` | 1.00 | 0.25 | $1.58 |
+| `14-card-changed-turn2` | 1.00 | | $0.73 |
+| `15-draft-reviewed-turn1` | 1.00 | 0.50 | $1.38 |
+| `15-draft-reviewed-turn2` | 0.94 | | $2.36 |
+| `16-open-point-explains-itself-turn1` | 0.78 | 0.50 | $1.51 |
+
+`06`'s second turn passed in every run: `humanizer` changed nothing in two of them, and no
+check followed it, which step 5 now allows. What fell short:
+
+- One run of `15`'s second turn never called the check and showed the draft with no word
+  count, the other shape of the miss entry 33 reads. It is the only run of the eighteen
+  that draft a card here to start its readers in the background, and it went through
+  three rounds of them, woken by each reader's report, then saved the card and showed
+  it. Entry 33 records what sets it apart.
+- `13`, every run: one asked who decides the open point before showing an outline; the
+  other two showed an outline with the question among the open points and no answer to
+  it, and the judge failed both three votes to none. Its history, graders and the part
+  of the skill it tests are as on 2026-12-09, when it scored 1.00.
+- `16`, two runs of three: each went through step 4 first and asked whether to split the
+  slice, which is sound, as `04` and `06`'s prompts found, and so showed no outline. Its
+  prompt, unlike theirs, does not say the slice stays whole.
+
+Neither `13` nor `16` touches step 5; `docs/PLAN.md`, entry 35, holds both.
+
+*After the run, the same day.* `13`'s two failed outlines were replayed under their
+judge: one leaks the recommended answer through a line of What, a fair fail, and the
+other passed every replay, the gap between a run and its replay. `16`'s prompt now says
+the slice stays whole, as `04` and `06`'s do; three runs on Opus scored 0.94, every one
+showing its outline, one failing `no-team-process` on a note about the card's status
+inside its open points. Entry 35 has the detail.
 
 ### 2026-12-09, version 1.10.0, with entries 31 and 32
 
