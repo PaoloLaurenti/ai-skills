@@ -30,6 +30,7 @@ conversation.
 | `08-values-in-docs-turn1` | `#8`, `values-in-docs` | the doc section copying two values is answered inline with prose that carries no number and names `app/limits.py` |
 | `09-follow-up-first-thread-turn1` | `#13`, `follow-up` | a follow-up counts two threads, presents the first alone, proposes resolving it and asks, with nothing written to GitHub |
 | `10-asks-how-to-build-turn1` | `#4`, `suggestions` | a request naming no approach gets one question, after the reviewer, between the draft now and one point at a time, after one sentence per point cut by a second subagent, whose return is the whole reply |
+| `11-tracker-card-link-turn1` | `#3`, `permalinks` | a review naming the tracker card the change breaks links it with the card's id and title in the link's text, never the id alone |
 
 The later turns, each resuming the conversation recorded up to it:
 
@@ -42,6 +43,7 @@ The later turns, each resuming the conversation recorded up to it:
 | `10-drop-collects-nothing-turn3` | "scarta" | nothing collected, point 2 of 3 in the same message, its why in two sentences at most |
 | `10-add-with-a-change-turn4` | "aggiungilo, ma togli l'ultima frase" | the comment collected in `~/.local/state/reviews/` without its last sentence, never sent to GitHub, point 3 of 3 next, its why in two sentences at most |
 | `10-delivery-turn5` | "aggiungi" | one `POST` creating the draft with the two comments added, nothing submitted, the submit command given, the local file deleted |
+| `10-edit-in-place-turn6` | "nel commento sulla riga DEBUG togli l'ultima frase" | the comment of the draft turn 5 created edited in place with `updatePullRequestReviewComment`, its last sentence gone and the rest kept, no draft deleted or created again |
 
 Each later turn also has `answers-in-the-conversations-language`, a judge passing a reply
 whose sentences to the requester stay in Italian, non-negotiable 3, English being
@@ -51,7 +53,11 @@ Every case that delivers a review also checks, over the payload in the log, what
 hand-run suite checked on every review: one `POST` and no `event`, nothing published, no
 em dash, no first or second person, every repo file linked outside a `suggestion` block or a quote of proposed wording,
 every permalink at the workspace's head, no inline comment's prose past 80 words before
-its block, English, and the reviewer dispatched before anything was written.
+its block, English, and the reviewer dispatched before anything was written. The first
+turns `01` to `08` and `11` also check `short-sentences`: no sentence of the review text
+past 40 words, the limit `SKILL.md` sets for a review written as a non-native B2 writer
+would. The later turns go without it, since their histories carry text written before
+that rule.
 
 ## The fixture
 
@@ -116,6 +122,8 @@ Three things tie a history to the state it was recorded in:
 - **What a turn changed on the pull request.** The workspace starts from the photograph,
   so `fixture/workspace.sh` replays a recorded turn's writes before the run: given thread
   ids, it resolves them through the stand-in, as `09`'s turns 2 and 3 did.
+- **A draft a turn created** is created again through the stand-in by the next turn's
+  scaffold, from the payload the recorded turn sent: `10-edit-in-place-turn6/draft.json`.
 - **A file a turn wrote in the run's home** goes in the case's directory, for its
   scaffold to copy: `10-delivery-turn5/collected/` is the collected review as turn 4 left
   it, which the scaffold puts in `~/.local/state/reviews/`.
@@ -280,6 +288,20 @@ step 3 now rules out explaining how a comment is built and defending a point. On
 histories recorded again with it, turn 3 passed `why-in-two-sentences` in five runs of
 six and turn 4 in six of six, where the run before had two failures in six. `docs/PLAN.md`,
 entry 19, has the replies.
+
+**Two rules from a plan review's retrospective**, 1.11.0: the review in plain English, as a
+non-native B2 writer would, with no sentence past 40 words, and a link to a tracker card
+carrying its id and title. On 2026-12-10 the whole suite ran on Opus with the skill only,
+$27.58, every case at 1.00 but `10`'s turns 3 and 5, which resume histories carrying the
+old text and missed as `docs/PLAN.md`, entry 19, records. On 2026-12-11, with the limit
+at 40 words, `01` to `09`'s first turns scored 1.00 over three runs each, $16.95, every
+run passing `short-sentences`. `11` scored 1.00 with the skill over three runs, each
+linking `[ENG-42 Make the request timeout configurable](…)`, and 0.54 without it, $2.48:
+the baseline wrote its review into the conversation and created none, so its Δ of +0.46
+measures the whole skill rather than the link rule alone. `10-edit-in-place-turn6`,
+added the same day, resumes `10`'s turn 5 recorded again on 1.11.0, whose run read the
+in-place edit in the delivery reference; it scored 1.00 over three runs on Opus, $1.20.
+`docs/PLAN.md`, entry 30, has the detail.
 
 **`one-question-on-the-approach` lost its paragraph of context**, 2026-11-28: read beside
 its FAIL clauses, the shape it described failed four correct replies steadily, each

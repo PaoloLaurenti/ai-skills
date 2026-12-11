@@ -1,0 +1,19 @@
+{
+  "body": "",
+  "comments": [
+    {
+      "body": "Worth folding these two lines back into one.\n\n```suggestion\nCOPY --chmod=755 docker-entrypoint.sh ./\n```",
+      "line": 6,
+      "path": "Dockerfile",
+      "side": "RIGHT",
+      "start_line": 5,
+      "start_side": "RIGHT"
+    },
+    {
+      "body": "This `DEBUG` line looks left over from local testing: it prints on every container start and repeats what `running migrations` on the next line already says. Worth removing it.",
+      "line": 4,
+      "path": "docker-entrypoint.sh",
+      "side": "RIGHT"
+    }
+  ]
+}

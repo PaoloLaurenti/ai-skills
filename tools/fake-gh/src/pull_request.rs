@@ -430,6 +430,17 @@ impl PullRequest {
         Some(Ok(review.state))
     }
 
+    /// Gives the comment whose node id is given new text, and tells the state of its review.
+    pub fn edit_comment(&mut self, node: &str, body: String) -> Option<ReviewState> {
+        let comment = self
+            .review_comments
+            .iter_mut()
+            .find(|comment| comment.rest.get("node_id").and_then(Value::as_str) == Some(node))?;
+        comment.body = body;
+        let review = comment.pull_request_review_id?;
+        Some(self.review(review)?.state)
+    }
+
     fn review_by_node(&self, node: &str) -> Option<&Review> {
         self.reviews
             .iter()
@@ -503,6 +514,8 @@ impl PullRequest {
     /// Opens a thread inside a review with the requester's comment, and tells its id.
     fn open_thread(&mut self, review: u64, comment: DraftComment) -> u64 {
         let id = self.next_id();
+        let mut rest = comment.rest;
+        rest.insert("node_id".to_string(), json!(format!("PRRC_{id}")));
         let comment = ReviewComment {
             id,
             pull_request_review_id: Some(review),
@@ -512,7 +525,7 @@ impl PullRequest {
             user: self.requester(),
             body: comment.body,
             html_url: Some(self.discussion_url(id)),
-            rest: comment.rest,
+            rest,
         };
         self.review_comments.push(comment);
         id

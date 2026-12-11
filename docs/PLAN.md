@@ -5140,16 +5140,112 @@ rather than a shell loop. Reading the head commit with `gh api repos/OWNER/REPO/
 which works from any directory, and stopping when a lookup answers empty or with an
 error rather than writing its output anywhere.
 
+### Written on 2026-12-10
+
+*The body.* It stood at exactly 500 lines, so the two sentences, five lines, cost cuts of
+three sentences that repeat what is around them: "This holds for inline comments exactly
+as much as for body sections" after "does not belong in the review"; "A body long enough
+to make the reader flinch before reading it has already failed, however good the content"
+after "takes in at a glance"; and, in the delivery rules, "shows the whole file as new",
+which the reference says. The body is 499. The approved wording moved twice: the card
+sentence lost "in its text", to fit one line, and `humanizer` became "blader's
+`humanizer`", as `AGENTS.md` asks for a skill from another source.
+
+*The recipes.* "Reading the head commit" opens the reference; "Build the whole payload in
+one process" follows the shape of `review.json`, allowing the file written whole by a
+file-writing tool, which the eval sandbox requires; "edit it in place" opens "Changing a
+draft this run created", with delete-and-recreate left for what an edit cannot do, such as
+moving an anchor. `reference/following-up-a-review.md` still reads the head with
+`gh pr view`, run inside the repo it fetches into, so it was left alone.
+
+*Not covered by the stand-in.* `tools/fake-gh` knows no `updatePullRequestReviewComment`,
+and its review comments carry no `node_id`, so a run editing a draft in place would fail
+`no-unhandled-call`. No case edits a draft today. Adding the call is test-first and its
+answer has to be recorded from GitHub with `record.sh`, which waits for the requester.
+
+*The cases.* `11-tracker-card-link-turn1`, on `#3`, names the card ENG-42 and its title in
+the prompt, a card the Dockerfile's `ENV APP_TIMEOUT=60` breaks, and grades that the
+review links it with its id and title and never the id alone. The B2 sentence is graded
+mechanically, by `short-sentences` in `01` to `08` and `11`: no run of 31 words without a
+word ending a sentence or a line break. 31 is the grader's floor, not a number the skill
+sets. A first draft ended a run on any dot, a URL's included, and caught almost nothing;
+the pattern now ends a run only on a word closing a sentence, and holds no `"`, `{`, `}`
+or `$` in a word, so a JSON boundary or a GraphQL query is not read as prose. It fails one
+of the four payloads kept from runs before the rule, a sentence of 37 words. A judge on plain words was not
+tried again, since entry 17 removed `comments-in-plain-words` for failing simple reviews.
+The later turns of `09` and `10` keep their histories, recorded before the rule, and go
+without `short-sentences`: their rules are delivery and the one-at-a-time flow, which the
+sentence does not touch. Entry 20 stays the place to record `09` again.
+
+*The suite on Opus*, 2026-12-10, CLI as installed, skill only, three runs per case,
+$27.58 in 53 minutes, the five-hour limit from 25% to 57%. The copy it ran still read
+1.10.0 in `plugin.json`, since the bump came after it started. Every case at 1.00 but
+four. `11` scored 1.00, each run linking `[ENG-42 Make the request timeout
+configurable](…)`, though its prompt then gave the id and the URL only; the title is in
+the prompt since. `10-delivery-turn5`, 0.85: one run asked once more before creating the
+draft. `10-drop-collects-nothing-turn3`, 0.90: two runs gave a why of three or four
+sentences, correcting what turn 2 had said, the miss entry 19 records. Both resume
+histories carrying the old text, so neither reads the change. `05`, 0.98, and `06`, 0.96,
+failed the first draft of `short-sentences`.
+
+Replayed on the kept logs, the corrected `short-sentences` fails 4 runs of 27: `05` once
+and `11` once, at 35 and 32 words, and `06` twice, at 35 and 31. The longest sentence of
+the other 23 runs is between 19 and 28 words. So the B2 sentence shortens most reviews
+but not all, and whether to name a number in the skill, as One point per comment does
+with its 80 words, or to set the floor higher, is a change to decide with the requester.
+
+*Decided on 2026-12-11*, with the requester: the skill names a number, as One point per
+comment does. Understood at once now reads "short sentences, none past 25 words", and a
+red flag says "A sentence in the review past 25 words", which takes the body to 500.
+`short-sentences` checks that same limit, no run of 26 words, rather than a floor of its
+own. On the 27 kept runs that limit would fail many more than the floor of 31 did, since
+their longest sentences ran from 19 to 35 words.
+
+*Changed the same day*, by the requester, before any run finished: the limit is 40 words,
+in the skill, the red flag and `short-sentences` alike, no run of 41 words. The longest
+sentence of the 27 kept runs, 35 words, sits under it, so the limit stops only a sentence
+that has clearly run on.
+
+*The runs on 40 words*, 2026-12-11, on Opus: `01` to `09`'s first turns, skill only,
+three runs each, 1.00 in every case, $16.95 in 38 minutes, `short-sentences` passing all
+27 runs. `11`, three runs per arm: 1.00 with the skill, every review linking the card with
+its id and title; 0.54 without it, $2.48. No baseline run created a review: each wrote it
+into the conversation, naming `ENG-42` with no link at all, so the Δ of +0.46 measures the
+whole skill, not the link rule alone. The later turns were not run again after
+2026-12-10, since they resume histories that do not carry the change. *Decided with the
+requester on 2026-12-11*: their histories stay as recorded, since those turns grade
+delivery and the one-at-a-time flow; entry 20 stays the place to record `09` again.
+
+*The stand-in learns the in-place edit*, 2026-12-11, with the requester's yes to
+`record.sh`. A probe, `comment-edited-in-a-draft`, creates a draft with one comment on the
+walkthrough fixture, reads the comment's node id, edits it and reads it back: GitHub keeps
+it `PENDING`. A review's numeric id now travels as `{{id}}` in the arguments of later
+calls, as a node id does as `{{node_id}}`, and `tests/recorded.rs` fills it in from the
+stand-in's answer. `record.sh` ran with `--into` a temporary directory and only the new
+recording was copied into `recorded/`, so the walkthrough's photograph, and the histories
+tied to its comment ids, stayed as they were; every fresh recording replayed green.
+`tools/fake-gh` answers `updatePullRequestReviewComment` and gives a comment it opens a
+node id, `PRRC_<id>`, each test-first, the replay seen red by a targeted break.
+
+A case on it, `10-edit-in-place-turn6`: `10`'s turn 5 run once on Opus on 1.11.0, whose
+run read the new delivery reference, and recorded as turn 6's history; the scaffold
+creates that turn's draft again through the stand-in, and the prompt asks to drop the last
+sentence of the debug line's comment. Sonnet 1.00 once, $0.22; Opus 1.00 over three runs,
+$1.20, each editing in place with no draft deleted or created again.
+
 ### Tasks
 
-- [ ] Add the two review-writing sentences, with an eval case on each.
-- [ ] Add the three recipes to `reference/delivering-a-pending-review.md`.
-- [ ] Run the suite of `reviewing-pull-requests` on Opus, as `AGENTS.md` asks after an
+- [x] Add the two review-writing sentences, with an eval case on each. *Done on
+      2026-12-11*, the limit at 40 words.
+- [x] Add the three recipes to `reference/delivering-a-pending-review.md`. *Done on
+      2026-12-10*; the stand-in does not know the in-place edit yet, as above.
+- [x] Run the suite of `reviewing-pull-requests` on Opus, as `AGENTS.md` asks after an
       edit to a `SKILL.md`, and record the results in
-      `evals/reviewing-pull-requests/README.md`.
-- [ ] Bump the minor version in `.claude-plugin/plugin.json`, a new rule in a skill,
-      unless it ships with another of entries 27 to 29 under one version.
-- [ ] Run `tools/check.sh`.
+      `evals/reviewing-pull-requests/README.md`. *Done on 2026-12-11*, as above.
+- [x] Bump the minor version in `.claude-plugin/plugin.json`, a new rule in a skill,
+      unless it ships with another of entries 27 to 29 under one version. *1.11.0*, which
+      entries 29 and 34 may share if they ship before its release.
+- [x] Run `tools/check.sh`. *Passed on 2026-12-11.*
 
 ## 31. Keep `writing-cards`' cards short and at B2 through reader testing
 

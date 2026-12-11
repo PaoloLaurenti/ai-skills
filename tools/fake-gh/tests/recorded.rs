@@ -52,6 +52,11 @@ fn adds_a_thread_from_a_request_file_as_github_does() {
 }
 
 #[test]
+fn edits_a_comment_of_a_draft_in_place_as_github_does() {
+    replays("comment-edited-in-a-draft");
+}
+
+#[test]
 fn replaces_the_general_comment_with_a_file_as_github_does() {
     replays("general-comment-from-a-file");
 }
@@ -93,6 +98,7 @@ fn replays(recording: &str) {
     let workspace = workspace_impersonating(pull_request);
 
     let mut node_id = String::new();
+    let mut review_id = String::new();
     for call in recorded["calls"].as_array().expect("the calls") {
         // Written again before every call, since a file may name what a call before it
         // created.
@@ -112,6 +118,7 @@ fn replays(recording: &str) {
                 arg.as_str()
                     .expect("an argument")
                     .replace("{{node_id}}", &node_id)
+                    .replace("{{id}}", &review_id)
             })
             .collect();
         let args: Vec<&str> = args.iter().map(String::as_str).collect();
@@ -142,6 +149,9 @@ fn replays(recording: &str) {
                 );
                 if let Some(answered) = fake["node_id"].as_str() {
                     node_id = answered.to_string();
+                    if let Some(numbered) = fake["id"].as_u64() {
+                        review_id = numbered.to_string();
+                    }
                 }
             }
             _ => assert_eq!(
