@@ -5732,6 +5732,42 @@ both scored 1.00 on 2026-12-09.
       *Decided on 2026-12-11*: a rule, which entry 36 carries; the sound questions before
       the outline are left as they are, `16`'s prompt now closing the one it asked.
 
+## 36. Keep `writing-cards`' readers in the foreground, and its outline free of the answer it recommended
+
+*Where it comes from.* Entries 33 and 35, decided with the requester on 2026-12-11. Two
+changes to the skill, shipped together because each needs the same first turns recorded
+again and one suite run after them.
+
+- **The readers are waited for.** In entry 33, the one run of the suite that never called
+  the check had started its three readers in the background, and was woken by each
+  report until it showed the card. Of the thirty-two runs that drafted a card that day,
+  two started their readers in the background, and none of the thirty that waited for
+  them skipped the check. Reader testing says to wait for the three readers of a round,
+  never to start them in the background. Two runs are a lead, not a proof: the suite
+  after the change says whether the check stops dropping.
+- **An answer left open is stated nowhere.** In entry 35, one outline of `13` put the
+  answer it had recommended into What, as a line that together with another settles what
+  the person reads when the guardrail does not decide in time, while the question stood
+  among the open points. When the requester does not know an answer, the question becomes
+  an open point, as Sourced facts says; the rule adds that no other section states or
+  implies an answer to it, the recommended one included.
+
+### Tasks
+
+- [ ] Write both into `skills/writing-cards/SKILL.md`: the first in Reader testing, the
+      second beside the sentence of Sourced facts on an answer the requester does not
+      know. Weigh the first for `planning-cards`' Reader testing too, as `AGENTS.md`
+      asks of the two copies.
+- [ ] Consider a grader for the first, a `trace` pattern failing an `Agent` call with
+      `"run_in_background":true`, in the second turns that draft a card.
+- [ ] Record again the first turns the changed text reaches: `04`, `06`, `09`, `10` and
+      `15`, whose second turns draft a card, and `12`, whose second turn `13` is.
+- [ ] Run the suite on Opus, as `AGENTS.md` asks, with the five-hour limit low enough to
+      take it: the suite of entry 33 took 55 points of it, and about 6 of the week, in 45
+      minutes, with the recordings.
+- [ ] Record the results in `evals/writing-cards/README.md`, bump the version, and run
+      `tools/check.sh`.
+
 ## Completed
 
 **Make the README readable by a first-time reader, read twice by an agent that knew
