@@ -20,7 +20,7 @@ alone: a number says nothing to a reader who does not know the plan by heart.
 
 1. `36 cards-readers-foreground`, `38 cards-structure-from-dor` and `39
    cards-short-not-overdetailed`, together, as 2.0.0, with one run of the suite. *Done
-   on 2026-12-13*, waiting for its commit and release. `39` was
+   on 2026-12-13*, released as `v2.0.0` the same day. `39` was
    first set after `37`; the trace of its two cards moved it forward on 2026-12-13, since
    its levers sit inside `writing-cards`.
 2. `37 readable-team-docs`, the skill written with a core on plain, short text that other
@@ -6247,7 +6247,7 @@ Each point was put with its recommended answer, and every one was accepted.
       108 to 269 words, and `18` scored 0.94, one run keeping a prompt file's version
       among the notes as a source.
 - [x] Bump the version to 2.0.0, with `36` and `38`, and run `tools/check.sh`. *Done on
-      2026-12-13*; `tools/check.sh` passes.
+      2026-12-13*; `tools/check.sh` passes. Released as `v2.0.0` the same day.
 
 ## Completed
 
