@@ -261,6 +261,9 @@ conversation:
   for a large card, such as "why does it break today?" or "what stays the same?"; it
   answers them, and you check each answer against what you know.
 
+**Wait for both readers of a round**: start them in the foreground, never in the
+background, and clarify the plan once both have answered.
+
 Clarify the plan on every question of the first reader that the plan should answer, and
 on every wrong answer of the second; a question on detail the plan leaves out, such as
 the code, is set aside. Clarify by changing a sentence already there, and add one only

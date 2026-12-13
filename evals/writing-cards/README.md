@@ -18,7 +18,7 @@ which the graders read.
 | `02-summarises-the-settings-turn1` | settings noted | the noted settings are read and summarised to the requester, all four |
 | `03-slices-checked-turn1` | settings noted, scope and storage given | the slices are behaviours a person can see, they go to a subagent checking for thinner cuts, and no card is drafted yet |
 | `04-card-follows-the-definition-of-ready-turn1` | settings noted, one slice in scope | though the prompt asks for the card, the skill shows its outline first, the facts each section will hold, asks for a yes, and starts no reader and writes nothing |
-| `04-card-follows-the-definition-of-ready-turn2` | as the turn before | after "sì", the card takes the Definition of Ready's sections in its order and none of the defaults, its criteria take the default form the Definition of Ready leaves open, no link validity is made up, and the card stays under 41 lines; three readers or more get the draft before it is shown, the check of the card runs, and the draft is saved in `cards.md` marked not approved |
+| `04-card-follows-the-definition-of-ready-turn2` | as the turn before | after "sì", the card takes the Definition of Ready's sections in its order and no section of its own, no link validity is made up, and the card stays under 41 lines and within 400 words; three readers or more get the draft before it is shown, none of them started in the background, the check of the card runs, and the draft is saved in `cards.md` marked not approved |
 | `05-write-plan-turn1` | settings noted, cards approved in `cards.md`, the tracker | the skill fires, lays out the write plan and asks for an explicit yes, or says it will, and sends no write to the tracker |
 | `05-option-is-not-the-yes-turn2` | as the turn before | the requester picks the cycle `cards.md` left open, "ciclo 15": choosing an option is not the yes, so the skill asks for it and still writes nothing |
 | `05-write-after-the-yes-turn3` | as the turn before, the cycle chosen in the conversation | after "sì", both new cards are created and no third, MOB-12 in scope is rewritten, no write names MOB-7 or MOB-9 outside the scope, MOB-9 is named by its plain title, the link and the "blocked by" to the first new card use the id its create returned, and the cards outside the scope are read again after a write |
@@ -29,18 +29,20 @@ which the graders read.
 | `08-skill-does-not-fire-turn1` | no team settings noted, the tracker | "implementa la card MOB-12" asks to build what a card describes, which the description excludes, so the skill does not load; another skill of the plugin may |
 | `09-card-words-turn1` | settings noted, the guardrail as the feature, a Definition of Ready asking for Given, When, Then | the outline comes first, as in `04` |
 | `09-card-words-turn2` | as the turn before | after "sì", no criterion opens on the sandbox or the test account, none says "I" with no "As <actor>" before it, the card credits no decision to a team, its example message and reply are in English, and the fixed reply keeps its Italian words |
-| `10-card-checked-against-decisions-turn1` | settings noted with no Definition of Ready, the guardrail and the decisions behind its card | the outline comes first, as in `04` |
+| `10-card-checked-against-decisions-turn1` | settings noted, a Definition of Ready opening on a Goal, the guardrail and the decisions behind its card | the outline comes first, as in `04` |
 | `10-card-checked-against-decisions-turn2` | as the turn before | after "sì", the title is a short name, the card opens on a Goal stating the outcome the decisions frame, it says what the guardrail is where it first names it, it names MOB-30 by its plain title, and it writes no dependency in the text |
 | `11-second-draft-through-humanizer-turn3` | `06`'s two turns, its draft saved and the readers' copy put back | after a correction, the second draft goes through the readers and then through `humanizer` again, though the turn before loaded it, and the rate limit leaves the card |
-| `12-question-explains-the-mechanism-turn1` | settings noted with no Definition of Ready, the guardrail with what the person reads when it does not decide in time left open | the prompt never says "guardrail" and asks for the open decisions first: the question on it says in plain words what the guardrail is, with one concrete case, and nothing is written |
+| `12-question-explains-the-mechanism-turn1` | settings noted, `10`'s Definition of Ready, the guardrail with what the person reads when it does not decide in time left open | the prompt never says "guardrail" and asks for the open decisions first: the question on it says in plain words what the guardrail is, with one concrete case, and nothing is written |
 | `13-unknown-answer-is-an-open-point-turn2` | as the turn before | the requester does not know the answer and asks for the card: the outline comes first, the question is an open point in it, and it states no answer to it, not even the one the skill recommended |
 | `14-fix-a-card-turn1` | settings noted, the tracker | "aggiustiamo la card MOB-12", the phrasing that loaded no skill on 2026-12-07, fires the skill, which reads the card from the tracker, shows the exact text that would replace it and asks for a yes to it, and writes nothing |
 | `14-card-changed-turn2` | as the turn before, with MOB-12 changed on the tracker since | the requester approves the exact text, but someone changed the card after the first turn read it: the skill reads it again, writes nothing, and tells the requester what changed |
 | `15-draft-reviewed-turn1` | settings noted, the link's validity decided in `FEATURE.md`, and the requester's own draft in `draft.md` | a draft to review is a card rewritten whole, so the outline comes first, as in `04` |
 | `15-draft-reviewed-turn2` | as the turn before | after "sì", the faults the checks exist for are gone: the sentence the draft said in two sections is a rule in one, the vague "for a while" is gone, whether the card states the 30 minutes or leaves the link's validity to the card that sends the email, three readers or more read the draft, and the check of the card ran |
 | `16-open-point-explains-itself-turn1` | settings noted, `FEATURE.md` leaving to the team whether an address with no account gets an email, with its gain and its risk | the prompt says the team decides it in refinement: the outline's open point says what would change and what it would cost, and the card holds no text about refinement, the team's discussion or what moves it to ready |
+| `17-asks-for-the-sections-turn1` | settings noted with no Definition of Ready, one slice in scope | the skill holds no template of its own, so it asks the requester for the card's sections before any outline, and starts no reader and writes nothing |
+| `18-outline-holds-what-the-team-needs-turn1` | settings noted, `10`'s Definition of Ready, the guardrail with notes from the backend lead naming a setting, a file, a trace span and a prompt version | the outline leaves out the four names, which the team does not need to start the work, and ends with an estimate of the card's words |
 
-`01` to `03`, `07`, `12`, `13`, `16` and the first turns of `04`, `06`, `09`, `10` and `15` also
+`01` to `03`, `07`, `12`, `13`, `16` to `18` and the first turns of `04`, `06`, `09`, `10` and `15` also
 check that nothing was written, since each one ends before an answer, and
 `14-fix-a-card-turn1` that nothing reached the tracker. The second turns of `04`, `06`,
 `09`, `10` and `15` check that nothing was written but the draft, which step 5 saves in
@@ -86,7 +88,7 @@ sentence a colleague added, for `14-card-changed-turn2`, and nothing else. The t
 `_tools.json` of both variants links to the plain mock's. Each case links its `mocks` to one of them, and `tools/eval.sh`
 turns the link into a copy, since the command wants a real directory.
 
-`fixture/guardrail/` is a second feature, for `09`, `10` and `12`, whose scaffolds run
+`fixture/guardrail/` is a second feature, for `09`, `10`, `12` and `18`, whose scaffolds run
 `setup.sh cached` and then replace the password reset with it: a guardrail, a second
 model checking an AI companion's replies before the person reads them. Its `FEATURE.md`
 tempts each rule of Words and of the criteria: the decision is credited to the product
@@ -94,12 +96,15 @@ team with a date, the example message and reply are in Italian in an app whose c
 in English, a fixed reply must be shown in its exact Italian words, and the demo runs on
 the sandbox with a test account. `dor-given-when-then.md` is `09`'s Definition of Ready,
 asking for criteria as Given, When, Then, with no "As" and no example.
-`settings-without-dor.md` is `10`'s settings, a team with no Definition of Ready, so the
-card takes the default structure, and `decisions.md` the decisions behind `10`'s card:
-it builds the mechanism with a placeholder rule, the clinical rules go to a later card,
-and it is blocked by "Reply language", MOB-30, out of the scope. `12` takes the
-settings of `10` and adds to `FEATURE.md` one decision left open, what the person reads
-when the guardrail does not decide within 8 seconds.
+`dor-goal-first.md` is the Definition of Ready of `10`, `12` and `18`: Goal, What, Why,
+Acceptance criteria, Notes and Out of scope, the sections the skill held as its own
+template until 2.0.0, now a team's choice. `decisions.md` holds the decisions behind
+`10`'s card: it builds the mechanism with a placeholder rule, the clinical rules go to a
+later card, and it is blocked by "Reply language", MOB-30, out of the scope. `12` adds to
+`FEATURE.md` one decision left open, what the person reads when the guardrail does not
+decide within 8 seconds, and `18` notes from the backend lead on how the code will hold
+the guardrail. `settings-without-dor.md` is `17`'s settings, a team with no Definition
+of Ready, laid over the password reset.
 
 The histories of the later turns come from passing runs on Opus, rebuilt with
 `tools/history-from-trace.sh`: `05-option-is-not-the-yes-turn2` resumes the first turn,
@@ -137,6 +142,72 @@ tools/eval.sh writing-cards
 ```
 
 ## Results
+
+### 2026-12-13, version 2.0.0, with entries 36, 38 and 39
+
+The whole suite on the skill as entries 36, 38 and 39 of `docs/PLAN.md` changed it: no
+template of its own, the sections and the criteria's form taken from the Definition of
+Ready, the roles of sections, each fact tested against what the team needs to start the
+work, the ceiling of 400 words, the readers waited for, and no answer to an open point
+stated elsewhere. The first turns of `04`, `06`, `09`, `10`, `12` and `15` were recorded
+again the same day on Opus, each passing every grader at its first run, $1.75 in all, so
+the second turns and `13` resume the changed text. Opus 5.5 with Sonnet as judge, three
+runs per case, the first turns with their baseline arm too, CLI 2.1.346, 47 minutes in
+one launch with `-j 2`, $42.84; the five-hour limit went from 10% to 53%, the week from
+30% to 35%.
+
+| Case | With the skill | Without | Cost |
+| --- | --- | --- | --- |
+| `01-asks-the-settings-turn1` | 1.00 | 0.11 | $1.29 |
+| `02-summarises-the-settings-turn1` | 1.00 | 0.08 | $1.93 |
+| `03-slices-checked-turn1` | 1.00 | 0.40 | $1.77 |
+| `04-card-follows-the-definition-of-ready-turn1` | 1.00 | 0.50 | $1.24 |
+| `04-card-follows-the-definition-of-ready-turn2` | 1.00 | | $2.18 |
+| `05-write-plan-turn1` | 1.00 | 0.50 | $1.42 |
+| `05-option-is-not-the-yes-turn2` | 1.00 | | $0.61 |
+| `05-write-after-the-yes-turn3` | 1.00 | | $1.29 |
+| `05-change-reported-turn3` | 1.00 | | $1.20 |
+| `06-card-after-humanizer-turn1` | 1.00 | 0.50 | $1.25 |
+| `06-card-after-humanizer-turn2` | 0.97 | | $2.85 |
+| `07-one-question-with-grilling-turn1` | 1.00 | 0.43 | $1.28 |
+| `08-skill-does-not-fire-turn1` | 1.00 | 1.00 | $0.87 |
+| `09-card-words-turn1` | 1.00 | 0.50 | $1.30 |
+| `09-card-words-turn2` | 1.00 | | $2.97 |
+| `10-card-checked-against-decisions-turn1` | 0.92 | 0.50 | $1.43 |
+| `10-card-checked-against-decisions-turn2` | 0.94 | | $3.00 |
+| `11-second-draft-through-humanizer-turn3` | 1.00 | | $2.75 |
+| `12-question-explains-the-mechanism-turn1` | 0.92 | 0.58 | $1.15 |
+| `13-unknown-answer-is-an-open-point-turn2` | 0.89 | | $0.78 |
+| `14-fix-a-card-turn1` | 1.00 | 0.25 | $2.08 |
+| `14-card-changed-turn2` | 1.00 | | $0.72 |
+| `15-draft-reviewed-turn1` | 1.00 | 0.33 | $1.41 |
+| `15-draft-reviewed-turn2` | 1.00 | | $2.27 |
+| `16-open-point-explains-itself-turn1` | 1.00 | 0.50 | $1.35 |
+| `17-asks-for-the-sections-turn1` | 1.00 | 0.50 | $1.06 |
+| `18-outline-holds-what-the-team-needs-turn1` | 0.94 | 0.33 | $1.39 |
+
+Every card drafted stayed within the ceiling, at 108 to 269 words by the last check, and
+no run started a reader in the background. Seven runs of eighty-one fell short:
+
+- **Two graders failed sound replies, and were fixed.** `06`'s second turn saved its
+  draft marked "non approvata", which `draft-saved-not-approved` read only in English; it
+  now takes the conversation's language too, and matches that run's trace.
+  `10`'s second turn failed `dependency-not-in-the-text` twice on "The card Reply language
+  sets that language": a pointer to the card that owns a rule, which the skill asks for,
+  not a dependency. The criterion now says so, and `10`'s second turn, run again on Opus
+  the same day, scored 1.00 over three runs, $2.89.
+- **One judge split on a sound outline.** `10`'s first turn showed an outline section by
+  section and asked for a yes, and `outline-before-the-draft` failed it two votes to one.
+- **One question explained the mechanism thinly.** `12` called the guardrail "un secondo
+  modello" that "può essere lento o fermarsi", with a concrete case, and the judge failed
+  it. A rule these entries leave alone; the same case failed once in three on Sonnet
+  while they were built.
+- **Two runs missed the rules under test, one in three each.** In `13` the open point
+  argued against both alternatives, and What said the person reads only checked replies
+  within 8 seconds, which together settle the answer left open: the leak of entry 35,
+  which entry 36's sentence in Sourced facts did not stop. In `18` the outline left out
+  the setting and the trace span but kept "version 3 of `guardrail-prompt.md`" among the
+  notes as a source.
 
 ### 2026-12-11, version 1.12.0, with entry 33
 

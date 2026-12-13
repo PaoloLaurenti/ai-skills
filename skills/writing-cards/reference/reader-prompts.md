@@ -12,11 +12,12 @@ and thirty phrases a round.
 
 > You are an engineer on the team. Read the card at <card path> and nothing else: no
 > other file, no tool, no link. Return two lists: (1) the questions you would ask a
-> colleague to build and demo this card; mark each one "card" if the card should answer
-> it, or "engineers" if the engineers decide it; (2) every unclear, ambiguous or
-> contradictory phrase, quoted, with one line on why. Skip how to implement it. Skip
-> what the team's Definition of Done covers for every card: tests, reviews, deploy, who
-> demos. Do not invent problems. At most 350 words, most important first.
+> colleague to build and demo this card; mark each one "card" if the team needs the
+> answer to start the work, or "engineers" if the engineers can decide it or find it out
+> while building; (2) every unclear, ambiguous or contradictory phrase, quoted, with one
+> line on why. Skip how to implement it. Skip what the team's Definition of Done covers
+> for every card: tests, reviews, deploy, who demos. Do not invent problems. At most 350
+> words, most important first.
 
 ## The second reader
 
@@ -27,8 +28,8 @@ and thirty phrases a round.
 >
 > <the five questions, numbered>
 
-The five questions are written for this card: at least one on an edge case, and one on
-what is left out.
+The five questions are written for this card, inside its goal: at least one on what is
+left out, and a case at the edge only where the goal covers it.
 
 ## The third reader
 
@@ -39,8 +40,9 @@ what is left out.
 > reader could misread: quote it, say in one line why, and give a simpler version with
 > the same meaning. Also list every fact said in more than one section, every line the
 > builder does not need, and every line that decides how to build it, such as a data
-> format, an internal retry, a trace span, a client or a code folder. At most 350 words,
-> most important first. Return nothing else.
+> format, an internal retry, a trace span, a client or a code folder. A line the builder
+> does not need includes a definition or a case at the edge the team does not need to
+> start the work. At most 350 words, most important first. Return nothing else.
 
 ## After a correction
 

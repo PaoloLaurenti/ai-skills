@@ -1,1 +1,0 @@
-../../04-card-follows-the-definition-of-ready-turn2/graders/criteria-in-the-default-form.md

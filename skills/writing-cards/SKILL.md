@@ -29,7 +29,9 @@ Four things are asked once per team, and kept in
 - the status a card goes in while it is not ready.
 
 When the file exists, the first message summarises it, so the requester can
-correct what changed. Whatever it lacks is asked, and the answer added to it.
+correct what changed. Whatever it lacks is asked, and the answer added to it. It keeps
+where each Definition lives, never its text: step 1 reads both again from there for
+every card.
 
 ## A set of cards
 
@@ -45,7 +47,7 @@ correct what changed. Whatever it lacks is asked, and the answer added to it.
 - **A title is a short name the team can say aloud**: a noun phrase of two to five
   words naming the slice, such as "Reply language" or "Guardrail on replies", and
   nothing else, no order number or status. The outcome, as a sentence, goes in the
-  card's body, in Goal by default.
+  card's body, in the section that states it.
 - **Every scenario has a home** somewhere in the set: happy path, errors,
   exceptions, validations and edge cases.
 
@@ -61,9 +63,14 @@ to it. When simple and short clash, simple wins.
   engineers do not need, no detail a linked source already holds. Never shorten by
   merging sentences: that is how a card loses B2. A fact with no source to link stays in
   the card.
+- **A fact earns its place by one test: the team needs it to start the work.** Whatever
+  its source, an answer in this conversation, the card before, or your own reading of
+  the code, a fact that fails stays out, left to the team's refinement or to whoever
+  builds the card. A decision being taken is no reason to write it in the card.
+- **At most 400 words, about one screen**, as the check counts them. Over it, first take
+  out what fails the test above; a card still over goes to the requester with its word
+  count, and the requester decides whether it stays longer.
 
-One screen is the aim, not a limit: when the sections a Definition of Ready requires, or
-the facts themselves, take more, the card takes more.
 Where blader's `humanizer` is installed, invoke it for every draft, again for a draft
 rewritten after a correction, even when it was loaded earlier in the conversation, and
 for every message drafted for the team: its patterns applied from memory do not count.
@@ -72,63 +79,62 @@ Step 5 sets its place among the checks of a draft.
 
 ### Its structure
 
-- **The team's Definition of Ready decides it, when it sets one**: its sections,
-  in its order. A section matching one of the defaults below is filled by the
-  Definition of Ready's instructions, and by the default ones where it gives none.
-  A section with no default and no instructions is a question to the requester.
-  A default section the Definition of Ready leaves out stays out.
-- **Otherwise, the default structure below**: when the team has no Definition of
-  Ready, or one that says nothing on how a card is built.
+**The team's Definition of Ready sets the sections**, in its order, and how each one is
+filled: this skill holds no template of its own. Step 1 reads it again from its source
+for every card. A section with no instructions is a question to the requester.
 
-The default sections, in this order:
+Where the team has no Definition of Ready, or one that sets no sections, ask the
+requester for the sections before the first outline. Use them for the cards of this
+request, keep them in no file, and never fill the gap with sections of your own.
 
-1. **Goal**: one sentence stating the outcome the title names, such as "A guardrail, a
-   second model that reads each reply, stops an unsafe one before it reaches the
-   person."
-2. **What**: what a person can do once the card is done, told as they experience it,
-   without the detail of the rules.
-3. **Why**: the reason for the slice.
-4. **How <mechanism> works**: the rules of the mechanism the card rests on, only when
-   the engineers need it explained, such as how a session stays alive: a link to the
-   document that explains it, rather than a copy, or plain words where none does.
-   Placed before the criteria because they build on it.
-5. **Acceptance criteria**.
-6. **Open points**: only on a skeleton card, see below.
-7. **Notes**: design references, architecture constraints, links to sources, and the
-   technical term behind a word of the screen, grouped under short bold leads, one
-   subject each. Notes add only what the criteria cannot say: the demo a criterion's
-   Given already sets up is not described again. A mechanism the criteria build on goes
-   in How <mechanism> works where the card has that section, and under a lead of its own
-   in Notes where it has not.
-8. **Out of scope**: last. Each item names the card that takes it, when one exists.
+The rules of this skill speak of the role a section plays, never of its name. The
+outline names the section that takes each role, so the requester can correct it. A role
+the Definition of Ready gives no section stays out of the card, unless the requester
+gives it one:
 
-**Each fact is written once, in the section that owns it**, and another section points
-to it, such as "see Notes", rather than repeat it: Goal owns the outcome, What what the
-person does and sees, Why the reason, How <mechanism> works the rules, the acceptance
-criteria the examples, Notes the sources, constraints and technical terms, Out of scope
-what is left out. Under a Definition of Ready, a section matching a default one owns the
-same facts, and a section it adds owns only what its instructions say: a section of
-Definition of Done exceptions names the point skipped and why, never a copy of the
-Definition of Done.
+- **the outcome**: one sentence stating what the title names, such as "A guardrail, a
+  second model that reads each reply, stops an unsafe one before it reaches the
+  person."
+- **what a person does and sees** once the card is done, told as they experience it,
+  without the detail of the rules;
+- **the reason** for the slice;
+- **the rules of the mechanism** the card rests on, only when the engineers need it
+  explained, such as how a session stays alive: a link to the document that explains
+  it, rather than a copy, or plain words where none does. They come before the criteria,
+  which build on them, and sit in the notes under a lead of their own where no section
+  takes this role;
+- **the acceptance criteria**;
+- **the open points**, on a skeleton card only, see below;
+- **the notes**: design references, architecture constraints, links to sources, and the
+  technical term behind a word of the screen, grouped under short bold leads, one
+  subject each. They add only what the criteria cannot say: the demo a criterion's
+  Given already sets up is not described again;
+- **what is left out**: each item names the card that takes it, when one exists.
+
+**Each fact is written once, in the section that holds its role**, and another section
+points to it, such as "see Notes", rather than repeat it. A section the Definition of
+Ready adds owns only what its instructions say: a section of Definition of Done
+exceptions names the point skipped and why, never a copy of the Definition of Done.
 
 ### Acceptance criteria
 
-- **Form**: "As a <actor>, when I <action>, I <outcome>." The actor is "a user",
-  qualified when it matters: "a new user", "a returning user", "a signed-in user". "I"
-  always has its "As <actor>" before it, and a criterion never opens on "When I". Where
-  the team's Definition of Ready sets a form with no "As", such as Given, When, Then,
-  every clause names its actor in the third person: "When the user taps …, Then the
-  user sees …". The system is named as the team names it, such as the app or the
-  assistant: "As a user, when I write in Italian, the assistant replies in Italian."
+- **Form**: the one the Definition of Ready sets. Whatever the form, each criterion
+  names its actor, "a user", qualified when it matters: "a new user", "a returning
+  user", "a signed-in user". "I" always has its actor before it, as in "As a user, when
+  I …", and a criterion never opens on "When I". In a form with no actor of its own,
+  such as Given, When, Then, every clause names its actor in the third person: "When the
+  user taps …, Then the user sees …". Where the Definition of Ready sets no form, each
+  criterion is one sentence naming the actor, the action and what the actor sees. The
+  system is named as the team names it, such as the app or the assistant.
 - **A criterion starts from the situation of its actor**, whoever it is, in its Given or
   in the actor's qualifier: "Given a conversation in Italian", "Given the assistant has
   replied twice in English", "As a user whose first reply the guardrail stopped". Where
-  the demo runs, the sandbox or a test account, goes in Notes.
+  the demo runs, the sandbox or a test account, goes in the notes.
 - **A criterion is a concrete example that shows a rule**, without restating it. A rule
   another card owns is linked, never shown again with a criterion.
 - **They are the demo.** Each one describes what a person does on the product and
   what they see, never the internals. A check that nobody can show in a demo, such
-  as data staying out of a phone backup, moves to Notes as something the code
+  as data staying out of a phone backup, moves to the notes as something the code
   review verifies.
 - **Leave out what the team's Definition of Done already asks for**, such as
   automated tests and reviews. A non-functional requirement appears only when
@@ -137,9 +143,9 @@ Definition of Done.
 
 ### Words
 
-- **What and the acceptance criteria use the words of the screen**: "the sign-in
-  page that opens over the app", rather than the component that shows it. The
-  technical term goes in Notes.
+- **What a person does and sees, and the acceptance criteria, use the words of the
+  screen**: "the sign-in page that opens over the app", rather than the component that
+  shows it. The technical term goes in the notes.
 - **Use the team's own names** for environments, systems and roles, as the
   requester uses them.
 - **State the what and the why; the engineers own the how.** Name a constraint when
@@ -148,7 +154,7 @@ Definition of Done.
   answer format, an internal retry count, a trace span, a client or a code folder, is
   removed rather than clarified, unless it is a binding constraint with a source.
 - **A card states the requirement.** Who decided it, and when, stays with the decisions
-  behind the card; Notes link the source of a fact, not its author.
+  behind the card; the notes link the source of a fact, not its author.
 - **A card holds no text about the team's process**: no refinement session, no "the team
   decides", no step of the Definition of Ready. How the team discusses and approves a
   card is the process the Definition of Ready already describes.
@@ -171,8 +177,9 @@ Definition of Done.
 ### Skeleton card
 
 When decisions are missing, write a skeleton: the sections of the card's structure
-that can be filled so far, and an Open points table with the columns `#`,
-`Question`, `Who decides`. It goes in the not-ready status from the team's settings.
+that can be filled so far, and its open points, a table with the columns `#`,
+`Question`, `Who decides`, in the section the Definition of Ready gives them, or last
+where it gives none. It goes in the not-ready status from the team's settings.
 
 - **An open point explains itself.** Its question says what would change and what it
   would cost, so a reader understands it from the table alone, without another section:
@@ -195,7 +202,7 @@ no limit asks about the tests and reviews the Definition of Done already covers.
   marked "card" or "engineers", and every phrase it finds unclear, ambiguous or
   contradictory.
 - **The second reader answers.** Write five questions an engineer picking up the card
-  would ask, at least one on an edge case and one on what is left out, such as "what
+  would ask, inside the card's goal, at least one on what is left out, such as "what
   does the user see when the guardrail stops a reply?"; it answers them, and you check
   each answer against what you know.
 - **The third reader pushes the other way.** Both other readers ask for more, and this
@@ -206,19 +213,24 @@ no limit asks about the tests and reviews the Definition of Done already covers.
 Start each reader as the `card-reader` subagent, `myai:card-reader` in Claude Code: it
 reads one file and starts from a fraction of the context of a plain subagent. Where it
 is missing, start a plain subagent with the same prompt, on a smaller model such as
-Sonnet where you can choose one.
+Sonnet where you can choose one. **Wait for the three readers of a round**: start them in
+the foreground, never in the background, and fix the card once all three have answered.
 
 Then fix the card:
 
 - **Change a sentence already there before adding one.** A new sentence comes only when
   no sentence covers the point: answering every reader with new text is how a card
   doubles in length.
-- **A question marked "engineers" is set aside**, and so is a question on internal
-  mechanics, whatever the reader marked.
-- **A line that decides how to build is removed**, as [Words](#words) says.
-- **A fact said twice is always fixed**, unless the requester decided otherwise, and a
-  sentence above B2 is rewritten by [One card](#one-card)'s measure.
-- **Every wrong answer of the second reader is fixed.**
+- **A question reaches the card only when the team needs its answer to start the
+  work**, by [One card](#one-card)'s test. A question marked "engineers", one on internal
+  mechanics, and a definition or a case at the edge the team does not need are set
+  aside, whatever the reader marked.
+- **Every finding of the third reader is followed**, unless the requester decided
+  otherwise: a fact said twice is written once, a sentence above B2 is rewritten by One
+  card's measure, and a line the engineers do not need, or one that decides how to
+  build, as [Words](#words) says, is removed.
+- **A wrong answer of the second reader is fixed when its question sits inside the
+  card's goal**; outside it, the question is set aside.
 
 Then run a new round with fresh readers. The test ends when none of the three finds
 anything to fix, or after three rounds. The questions still open go to the requester
@@ -244,7 +256,8 @@ on an unclear card.
   made in the conversation. A fact with no source becomes a question to the
   requester. An open gap is always better than a guess. When the requester does not
   know the answer, the question becomes an open point of the card, to settle in
-  refinement.
+  refinement. No other section states or implies an answer to it, the one you
+  recommended included.
 - **When two sources disagree, ask which one wins**, and note the answer with the
   decisions behind the card.
 
@@ -253,7 +266,7 @@ on an unclear card.
 Every change to a card that already exists in the tracker goes through this, however
 small: a single criterion fixed on request as much as a rewrite in step 6.
 
-- **Test each finding against the card's Goal** before proposing it, as step 3 says.
+- **Test each finding against the card's goal** before proposing it, as step 3 says.
 - **Read the team's Definition of Ready again**, whole, and write the new text by it and
   by [One card](#one-card), even where the rest of the card follows another form.
 - **Just before writing, read the card from the tracker with its last update.** When it
@@ -288,9 +301,9 @@ says how another card is named.
    when Matt Pocock's `grilling`, from `mattpocock-skills`, is in your skill list, load
    it and follow it to find the questions and their order, with one change: a single
    question per message, with its recommended answer, never a round of several. Before a
-   finding becomes a question or a proposal, test it against the card's Goal: one that
+   finding becomes a question or a proposal, test it against the card's goal: one that
    deepens a part the card uses only as an example, such as the single rule a new
-   mechanism starts with, is proposed for Out of scope, and the message says so. A point
+   mechanism starts with, is proposed for what the card leaves out, and the message says so. A point
    linked to the question, even on the same decision, waits for a message of its own:
    the question carries no second one beside it, and its recommended answer settles only
    what the question asks. A question resting on a mechanism, or on a term the
@@ -310,9 +323,11 @@ says how another card is named.
 5. **Show the outline first, then draft one card per message**, and wait for approval.
    Before the first draft of a card written or rewritten whole, a card already in the
    tracker and a draft the requester brings to be reviewed included, the message to the
-   requester is its outline: per section, the facts it will hold, one per line, as
-   notes in the language of the conversation rather than the card's own sentences,
-   such as "criteria: tapping 'Forgot password?' opens the email page". **A request to
+   requester is its outline: per section, the role it takes and the facts it will hold,
+   one per line, as notes in the language of the conversation rather than the card's own
+   sentences, such as "criteria: tapping 'Forgot password?' opens the email page". Every
+   fact on it has passed [One card](#one-card)'s test, and the outline ends with an
+   estimate of the card's words against its 400. **A request to
    write the card is not a yes to the outline**, however it is worded, even "write it"
    with no decision left: write the draft only after a yes to the outline itself, since
    readers polishing sentences the requester then cuts is effort lost. A change to part
@@ -326,9 +341,9 @@ says how another card is named.
    2. the rewrite by [One card](#one-card)'s two rules, simple first, since what the
       readers asked for came in as new text;
    3. the check, `node <this skill's folder>/scripts/check-card.mts <card file>`, fixed
-      and run again until it exits with 0. It prints the word count, then one line per
-      sentence over 20 words, semicolon, or sentence repeated across sections; status
-      2 means the check could not run. Where Node is missing or older than 22.18, say
+      and run again until it exits with 0. It prints the word count, marked when it is
+      over 400, then one line per sentence over 20 words, semicolon, or sentence
+      repeated across sections; status 2 means the check could not run. Where Node is missing or older than 22.18, say
       so and ask to install it, and until then measure the card by eye and say so with
       the draft;
    4. `humanizer`, as One card says;

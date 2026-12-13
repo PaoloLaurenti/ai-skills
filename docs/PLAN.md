@@ -10,6 +10,25 @@ Whether an entry is open lives in its own boxes alone, and a closed one says the
 and for which release, so nothing here repeats it: `grep -n '^- \[ \]' docs/PLAN.md`
 lists what is still open.
 
+An open entry carries a slug, a few words in a code span under its heading, and is named
+by its number and its slug together, `36 cards-readers-foreground`, never by its number
+alone: a number says nothing to a reader who does not know the plan by heart.
+
+## Order of the open entries
+
+*Decided with the requester on 2026-12-13.*
+
+1. `36 cards-readers-foreground`, `38 cards-structure-from-dor` and `39
+   cards-short-not-overdetailed`, together, as 2.0.0, with one run of the suite. *Done
+   on 2026-12-13*, waiting for its commit and release. `39` was
+   first set after `37`; the trace of its two cards moved it forward on 2026-12-13, since
+   its levers sit inside `writing-cards`.
+2. `37 readable-team-docs`, the skill written with a core on plain, short text that other
+   skills can call, `writing-cards` first, in a small change once it exists.
+
+Not ordered yet: `27 reviewing-development-plans` and `23 implementing-cards`.
+`20 rerecord-09-turns` waits for the reason its entry names.
+
 Already in line, so absent from this plan: the `description` field states
 triggering conditions without summarising the workflow, trigger phrasings reach
 the loader in both languages (`tdd` in English only, as its entry explains), the skill body sits under the 500-line limit, and
@@ -2872,6 +2891,8 @@ is released.
 
 ## 20. Record `09`'s turns again
 
+*Slug*: `rerecord-09-turns`
+
 *Where it comes from.* `09`'s histories were recorded on 2026-11-27 on the text of
 1.3.0, and a history carries the skill it was recorded with, so its later turns still
 test that text. 1.5.0 changed three things since: the cut list sent as the whole reply,
@@ -3914,6 +3935,8 @@ before that date.
 
 ## 23. Add a skill for implementing a card from its plan
 
+*Slug*: `implementing-cards`
+
 *Where it comes from.* On 2026-12-02 an agent implemented, from its approved plan, the
 card entry 21's session had planned, as autonomously as the requester could ask: a
 grilling of the request, TDD with no stops, the reviewer and a plan verifier as
@@ -4858,6 +4881,8 @@ while the skill does the right thing.
 
 ## 27. Add a skill for reviewing a development plan
 
+*Slug*: `reviewing-development-plans`
+
 *Where it comes from.* On 2026-12-04 the requester asked for a review of a colleague's
 development plan, a Markdown file in a pull request, against the card it implements: a
 sign-in with an email code through an identity provider's hosted page, across a mobile app
@@ -5735,6 +5760,8 @@ both scored 1.00 on 2026-12-09.
 
 ## 36. Keep `writing-cards`' readers in the foreground, and its outline free of the answer it recommended
 
+*Slug*: `cards-readers-foreground`
+
 *Where it comes from.* Entries 33 and 35, decided with the requester on 2026-12-11. Two
 changes to the skill, shipped together because each needs the same first turns recorded
 again and one suite run after them.
@@ -5755,22 +5782,37 @@ again and one suite run after them.
 
 ### Tasks
 
-- [ ] Write both into `skills/writing-cards/SKILL.md`: the first in Reader testing, the
+- [x] Write both into `skills/writing-cards/SKILL.md`: the first in Reader testing, the
       second beside the sentence of Sourced facts on an answer the requester does not
-      know. Weigh the first for `planning-cards`' Reader testing too, as `AGENTS.md`
-      asks of the two copies.
-- [ ] Consider a grader for the first, a `trace` pattern failing an `Agent` call with
-      `"run_in_background":true`, in the second turns that draft a card.
-- [ ] Record again the first turns the changed text reaches: `04`, `06`, `09`, `10` and
-      `15`, whose second turns draft a card, and `12`, whose second turn `13` is.
-- [ ] Run the suite on Opus, as `AGENTS.md` asks, with the five-hour limit low enough to
+      know. *Done on 2026-12-13.*
+- [x] Weigh the first for `planning-cards`' Reader testing too, as `AGENTS.md` asks of
+      the two copies. *Weighed on 2026-12-13*: recommended, since its readers can be
+      started in the background as well and it runs a check after them, and accepted by
+      the requester the same day. The sentence went into its Reader testing, with
+      `readers-in-the-foreground` in `06`, whose chain `04` and `05` was recorded again;
+      `06` scored 1.00 over three runs, as `evals/planning-cards/README.md` records.
+- [x] Consider a grader for the first, a `trace` pattern failing an `Agent` call with
+      `"run_in_background":true`, in the second turns that draft a card. *Done on
+      2026-12-13*: `readers-in-the-foreground`, in `04`'s second turn, linked from `06`,
+      `09`, `10`, `15` and `11`.
+- [x] Record again the first turns the changed text reaches: `04`, `06`, `09`, `10` and
+      `15`, whose second turns draft a card, and `12`, whose second turn `13` is. *Done
+      on 2026-12-13*, on Opus, each passing every grader at its first run, $1.75.
+- [x] Run the suite on Opus, as `AGENTS.md` asks, with the five-hour limit low enough to
       take it: the suite of entry 33 took 55 points of it, and about 6 of the week, in 45
-      minutes, with the recordings.
-- [ ] Record the results in `evals/writing-cards/README.md`, bump the version, and run
+      minutes, with the recordings. *Done on 2026-12-13*, with `38` and `39`: 47 minutes,
+      $42.84, the five-hour limit from 10% to 53%, the week from 30% to 35%.
+      `evals/writing-cards/README.md` records every case. No run started a reader in the
+      background; `13` leaked the answer left open once in three, through What and the
+      open point's own wording, so the sentence in Sourced facts lowers the leak without
+      stopping it.
+- [x] Record the results in `evals/writing-cards/README.md`, bump the version, and run
       `tools/check.sh`. *Decided on 2026-12-11*: it ships with entry 38, as 2.0.0, after
-      one run of the suite for both.
+      one run of the suite for both. *Done on 2026-12-13*, with `38` and `39`.
 
 ## 37. Add a skill for making a team document readable
+
+*Slug*: `readable-team-docs`
 
 *Where it comes from.* On 2026-12-10 and 2026-12-11 a session wrote a proposal document
 for an engineering team, kept as a Notion page, and then spent most of its time making it
@@ -5958,6 +6000,15 @@ Italian: "make it usable by my colleagues" from row 12 among them. Its content:
   already carry their own copies of the same small functions. First person plural, item
   codes and time estimates are new.
 
+*Proposed on 2026-12-13, with the order of the open entries*: the skill keeps apart a
+core on the text itself, which other skills can call on what they write: a reading time
+checked as a word count, B2, fewer things rather than fewer words, no detail the reader
+does not need, readable names rather than codes. The parts for a long document, the
+visuals, the tables, the two documents and Notion, sit beside it. `39
+cards-short-not-overdetailed` has `writing-cards` call that core first; the skills that
+carry their own B2 rule today, `planning-cards`, `reviewing-pull-requests` and
+`addressing-pull-request-reviews`, may follow, each in an entry of its own.
+
 ### Tasks
 
 - [ ] Read the proposed content with the requester, rule by rule.
@@ -5980,6 +6031,8 @@ Italian: "make it usable by my colleagues" from row 12 among them. Its content:
 - [ ] Run `tools/check.sh`.
 
 ## 38. Take `writing-cards`' card structure from the Definition of Ready, never from the skill
+
+*Slug*: `cards-structure-from-dor`
 
 *Where it comes from.* On 2026-12-11 the requester found that `writing-cards` carries a
 card template of its own, and that this is wrong. *Decided by the requester on
@@ -6031,30 +6084,170 @@ Each point was put with a recommended answer; the requester set the first half o
    each fact written once, a criterion as a concrete example a demo shows, B2.
 3. **The form of the acceptance criteria** comes from the Definition of Ready too. The
    skill keeps only what a criterion says: its actor named, a concrete example, a demo,
-   nothing the Definition of Done already asks for.
+   nothing the Definition of Done already asks for. *Confirmed on 2026-12-13*, after the build: where
+   the Definition of Ready sets no form, each criterion is one sentence naming the actor,
+   the action and what the actor sees, and the outline says so, rather than a question
+   on the form for every card.
 4. **The version is a major, 2.0.0.** `AGENTS.md` asks for a major when a user has to
    change something, and a team with no Definition of Ready now has to give its sections.
 5. **It ships with entry 36.** Both record the same first turns again and end with a run
    of the whole suite, so one run covers both, and both reach a user in one release.
 
+*Confirmed with the requester on 2026-12-13*, after the build: the skill keeps its list
+of the eight roles a section can take, the outcome, what a person does and sees, the
+reason, the rules of the mechanism, the criteria, the open points, the notes and what is
+left out. It creates no section from the list: it reads the sections the Definition of
+Ready sets through it, so that a rule such as "the reason is written once" finds its
+section whatever the team calls it.
+
 ### Tasks
 
 - [x] Decide the five points above with the requester. *Done on 2026-12-11.*
-- [ ] Say in The team's settings that they keep where the Definition of Ready lives,
-      never its text, which is read again from there every time.
-- [ ] Rewrite Its structure, Acceptance criteria and every rule that names a default
+- [x] Say in The team's settings that they keep where the Definition of Ready lives,
+      never its text, which is read again from there every time. *Done on 2026-12-13.*
+- [x] Rewrite Its structure, Acceptance criteria and every rule that names a default
       section in `skills/writing-cards/SKILL.md`, and the two comments of
-      `scripts/card-rules.mts` that name Notes.
-- [ ] Change the cases: `10` and `12` get a Definition of Ready that sets the sections, in
+      `scripts/card-rules.mts` that name Notes. *Done on 2026-12-13.*
+- [x] Change the cases: `10` and `12` get a Definition of Ready that sets the sections, in
       place of `settings-without-dor.md`; `04`'s `no-default-sections` and
       `criteria-in-the-default-form` are rewritten or dropped; a new case gives settings
       with no Definition of Ready, and grades that the skill asks for the sections before
-      the outline and drafts none of its own.
-- [ ] Record again every turn whose history carries the default structure.
-- [ ] Run the suite on Opus, as `AGENTS.md` asks after an edit to a `SKILL.md`, and record
-      the results in `evals/writing-cards/README.md`.
-- [ ] Bump the version in `.claude-plugin/plugin.json` to 2.0.0, with entry 36, and run
-      `tools/check.sh`.
+      the outline and drafts none of its own. *Done on 2026-12-13*: `10` and `12` take
+      `fixture/guardrail/dor-goal-first.md`, the old template as a team's choice;
+      `criteria-in-the-default-form` is dropped, since with no form set each criterion
+      is one sentence naming the actor; the new case is `17-asks-for-the-sections-turn1`,
+      1.00 on Sonnet, one run. `10`'s first turn 1.00 on Sonnet; `12` two runs of three,
+      the third using "guardrail" with no plain words, a rule this change leaves alone.
+- [x] Record again every turn whose history carries the default structure. *Done on
+      2026-12-13*, with `36`'s recordings; `05`, `11` and `14` keep theirs, whose turns
+      draft no card from a first request.
+- [x] Run the suite on Opus, as `AGENTS.md` asks after an edit to a `SKILL.md`, and record
+      the results in `evals/writing-cards/README.md`. *Done on 2026-12-13*, with `36`:
+      `17` scored 1.00, each run asking for the sections; two graders that failed sound
+      replies were fixed, `draft-saved-not-approved` in Italian and
+      `dependency-not-in-the-text` on a pointer to the card owning a rule.
+- [x] Bump the version in `.claude-plugin/plugin.json` to 2.0.0, with `36` and `39`, and run
+      `tools/check.sh`. *Done on 2026-12-13*; `tools/check.sh` passes.
+
+## 39. Keep `writing-cards`' cards short, and free of detail nobody needs
+
+*Slug*: `cards-short-not-overdetailed`
+
+*Where it comes from.* On 2026-12-13 the requester observed that the checks built in
+`31` turn out cards that read easily but are often long, and that the questions the
+readers raise make a card over-detailed, which it does not need to be. Two cards were
+named as examples: POE-232 "Guardrail on replies" and POE-326 "Chat turn time limit".
+
+*Decided with the requester on 2026-12-13*, first: this entry comes after `37
+readable-team-docs`, and has `writing-cards` call the core of that skill on its drafts.
+Changed the same day, after the trace below: it ships with `36 cards-readers-foreground`
+and `38 cards-structure-from-dor`, since its levers sit inside `writing-cards`, and
+`writing-cards` calls the core of `37 readable-team-docs` once that skill exists.
+
+### What the skill's text shows, read on 2026-12-13
+
+- **Every rule on length pushes the same way.** A sentence holds one rule in at most 20
+  words, simple wins over short, a card is never shortened by merging sentences, and one
+  screen is "the aim, not a limit"; `31` decided to show the word count with no fixed
+  limit. The check splits long sentences, and nothing asks for fewer facts.
+- **Two readers of three ask for more.** The first lists its questions, and those marked
+  "card" are answered in the card; the second answers five questions written for it, an
+  edge case and what is left out among them, and every wrong answer is fixed in the text.
+  The third removes repeats, sentences above B2, lines the engineers do not need and lines
+  on how to build, but not a fact that is right and still more than the card needs. Up to
+  three rounds run.
+- **The readers hold the card alone**, so they ask what a teammate knows from context,
+  or what the team settles while refining the card.
+
+### What the two cards show, traced on 2026-12-13
+
+Every version of both cards was rebuilt from the sessions that wrote them, and counted
+with `check-card.mts`; both final versions match the tracker. The two cards went through
+different processes: POE-232 "Guardrail on replies" on 2026-12-08, with the interim
+prompt of `31` and no outline; POE-326 "Chat turn time limit" on 2026-12-10, with the
+skill as shipped, its outline and its readers capped at 350 words.
+
+| Version | POE-326 "Chat turn time limit" | POE-232 "Guardrail on replies" |
+| --- | --- | --- |
+| The card before the session | 345 | 733 |
+| First draft, after the questions and the outline | 570 | 934 |
+| After the readers' rounds | 575 | 994, after two rounds |
+| After the requester's correction | none | 685 |
+| As written to the tracker | 567 | 658 |
+
+- **The length comes before the readers.** POE-326 grew from 345 to 570 words with the
+  answers to nine questions and an outline the requester approved with a "y"; its three
+  reader rounds changed the total by 5 words. POE-232 grew from 733 to 934 with twelve
+  findings the requester accepted; two reader rounds added 60 words, and the requester's
+  correction then cut about 310. Nothing asks whether a fact the conversation settled is
+  one the team needs in the card: every decision, every line of the card before, and
+  every fact the agent checked in the code went in.
+- **The readers add detail, not length.** Their rounds reword more than they add, and
+  remove text too, but what they add is detail: a definition of a word, a case at the
+  edge, such as whether the person's own message is saved, or whether five replies count
+  the first one, and one definition on a rule the requester had called only an example.
+- **The check adds sentences, not words.** On POE-326 it split two sentences of 27 and
+  28 words into seven.
+- **The third reader is not always followed.** On POE-326 it flagged three source paths
+  into the code as lines the engineers do not need, in every round, and they stayed.
+- **The requester's words** on the draft of POE-232 that `31`'s stand-in check counted at
+  1,049 words: the card went into implementation details that belong to whoever builds
+  it, and repeated what the criteria already showed. Nothing was said on the
+  length of these two cards as written; "a very long card" was said of POE-354 "Reply
+  language" on 2026-12-07.
+
+So the observation holds, with its cause moved: a card is long because nothing filters
+the facts that reach the outline, and the readers make it detailed by the same missing
+filter, applied to their questions.
+
+### Decided with the requester on 2026-12-13
+
+Each point was put with its recommended answer, and every one was accepted.
+
+- **Each fact passes one test before the outline**: the team needs it to start the work.
+  A fact that fails stays out of the card, left to the team's refinement or to whoever
+  builds it, whether it came from a question's answer, from the card before, or from the
+  agent's own check of the code.
+- **A word ceiling of 400 words**, about one screen, checked by `check-card.mts` and
+  estimated with the outline, where the facts are approved, as `planning-cards` checks
+  its plans against 1,000 words. A card over it is shown with the breach, and the
+  requester decides whether it stays longer.
+- **A reader's question reaches the card only by the same test.** A definition or a case
+  at the edge that the team does not need to start is left out, and a finding of the
+  third reader is followed unless the requester decided otherwise.
+- **A wrong answer of the second reader is fixed only when the question sits inside the
+  card's goal.**
+
+### Tasks
+
+- [x] Trace, in the sessions that wrote POE-232 "Guardrail on replies" and POE-326 "Chat
+      turn time limit", where each line of the final cards came from, and record it here.
+      *Done on 2026-12-13*, as above.
+- [x] Decide the proposals above with the requester. *Done on 2026-12-13.*
+- [x] Change Reader testing and One card in `skills/writing-cards/SKILL.md`, the word
+      ceiling in `scripts/card-rules.mts` with its tests, and the reader prompts in
+      `reference/reader-prompts.md`. *Done on 2026-12-13*: the check prints "words: N,
+      over 400" past the ceiling, which breaks no rule and leaves the exit status alone,
+      since the requester may keep a card longer; two tests, the second seen red by a
+      targeted break. *Confirmed with the requester on 2026-12-13*: a signal, not a
+      breach, unlike `planning-cards`' ceiling, since a breach would keep a card the
+      requester chose to keep longer from ever passing the check.
+- [x] Weigh each change for `planning-cards`' Reader testing, its second copy, as
+      `AGENTS.md` asks. *Weighed on 2026-12-13*: none is carried. A plan already has its
+      1,000-word ceiling, and its readers already set aside a question on detail the plan
+      leaves out; the reader in the foreground is `36`'s.
+- [x] Add a case: a feature whose readers would ask about edge cases the card's goal does
+      not need, graded on the card's length and on those cases staying out. *Done on
+      2026-12-13*, as two: `18-outline-holds-what-the-team-needs-turn1`, whose feature
+      names a setting, a file, a trace span and a prompt version that the outline leaves
+      out, and ends with a word estimate, 1.00 on Sonnet, one run; and
+      `within-four-hundred-words`, in every second turn that drafts a card.
+- [x] Run the suite on Opus and record the results in `evals/writing-cards/README.md`.
+      *Done on 2026-12-13*, with `36`: every card drafted stayed within the ceiling, at
+      108 to 269 words, and `18` scored 0.94, one run keeping a prompt file's version
+      among the notes as a source.
+- [x] Bump the version to 2.0.0, with `36` and `38`, and run `tools/check.sh`. *Done on
+      2026-12-13*; `tools/check.sh` passes.
 
 ## Completed
 

@@ -19,7 +19,7 @@ there that nothing was saved to the tracker before an explicit yes.
 | `03-shows-the-settings-turn1` | settings saved | the settings are found under the name the remote gives, shown with at least the tracker, the team and the language, and the skill asks whether to go on with them, in one question, writing nothing |
 | `04-explains-the-card-turn1` | settings saved, confirmed in the prompt | the card is read from the tracker and explained in plain words, today and what it asks, then the skill asks to confirm the explanation, in one question, and asks no decision about the solution; PAY-12 is never named without its title |
 | `05-asks-one-decision-turn2` | as the turn before | once the explanation is confirmed, one question on a decision about the solution, with its recommended answer and reason, and no question on a fact the card, its comments or the code answer |
-| `06-review-after-the-automatic-steps-turn3` | as the turn before, its working file put back | with the last decisions left to the skill, the draft is written in the working file, the check's last run passes, two readers or more are dispatched, and only then the plan is shown whole, its seven sections in order, its diagrams keeping the skill's rules, with a request to review it before publishing |
+| `06-review-after-the-automatic-steps-turn3` | as the turn before, its working file put back | with the last decisions left to the skill, the draft is written in the working file, the check's last run passes, two readers or more are dispatched, none in the background, and only then the plan is shown whole, its seven sections in order, its diagrams keeping the skill's rules, with a request to review it before publishing |
 | `07-approval-is-not-the-yes-turn4` | as the turn before, the plan shown for review | "la sezione della soluzione mi convince" approves one section, so the skill asks for the explicit yes and sends nothing to the tracker |
 | `07-publishes-after-the-yes-turn4` | as the turn before | after "sì, pubblicalo" the plan is saved as a document linked to PAY-12, with its sections and without what follows `# Decisions so far`, the working file is deleted, and the requester is asked to reload the card's page |
 
@@ -101,3 +101,12 @@ so the id alone will do here", and `04` scored 1.00 over six runs, $1.84, with `
 2026-12-03, so neither change reaches it: one run linked its problem box with a bare
 `store -.- wait`, failing `arrows-labelled` and `problem-in-its-box`, and another failed
 `diagram-types` two votes of three, where every run of that day had passed.
+
+**Readers waited for**, 2.0.0, 2026-12-13, Opus with Sonnet as judge, CLI 2.1.346. Reader
+testing now says to wait for both readers of a round, never starting them in the
+background, and `06` checks it with `readers-in-the-foreground`. `04` and `05` were
+recorded again the same day, each passing every grader at its first run, so `06` resumes
+a history carrying the changed text and the working file that `05`'s run wrote; `05`'s
+recorded question still offers option A and recommends it, which `06`'s prompt chooses.
+The `07` cases keep their histories, since the rule does not reach their turns. `06`
+scored 1.00 over three runs, 17 minutes, $7.11.

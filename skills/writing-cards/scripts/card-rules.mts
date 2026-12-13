@@ -5,7 +5,11 @@ export type CardCheck = { words: number; breaches: Breach[] };
 // About the longest sentence a reader with B2 level in the cards' language takes in at once.
 const mostWordsInASentence = 20;
 
-// A line of bold text alone heads the lines below it, as Notes' short leads do.
+// About one screen. A card over it is shown with its count, and the requester decides
+// whether it stays longer, so passing it breaks no rule.
+export const mostWordsInACard = 400;
+
+// A line of bold text alone heads the lines below it, as the short leads of the notes do.
 const boldLead = /^\*\*[^*]+\*\*:?$/;
 
 type CardLine = { number: number; text: string; section: string };
@@ -93,7 +97,7 @@ function semicolonBreaches(cardLines: CardLine[]): Breach[] {
     }));
 }
 
-// A shorter sentence, such as "See Notes.", is a pointer each section may carry.
+// A shorter sentence, such as "See the notes.", is a pointer each section may carry.
 const fewestWordsOfARepeat = 4;
 
 function repeatBreaches(sentences: Sentence[]): Breach[] {
