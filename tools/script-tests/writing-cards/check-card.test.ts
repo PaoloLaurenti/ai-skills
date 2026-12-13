@@ -230,6 +230,24 @@ test('prints the word count alone and exits with success on a card that keeps ev
 
   assert.deepEqual(run, { status: 0, stdout: 'words: 9\n', stderr: '' });
 });
+test('marks the word count of a card over four hundred words, and still exits with success', () => {
+  const sentenceOfFiveWords = 'The assistant replies in time.';
+  const card = lines('## Goal', '', Array(81).fill(sentenceOfFiveWords).join(' '));
+
+  const run = runCheckCard(card);
+
+  assert.deepEqual(run, { status: 0, stdout: 'words: 405, over 400\n', stderr: '' });
+});
+
+test('leaves the word count of a card of four hundred words unmarked', () => {
+  const sentenceOfFiveWords = 'The assistant replies in time.';
+  const card = lines('## Goal', '', Array(80).fill(sentenceOfFiveWords).join(' '));
+
+  const run = runCheckCard(card);
+
+  assert.deepEqual(run, { status: 0, stdout: 'words: 400\n', stderr: '' });
+});
+
 test('says it cannot read the card and exits apart from a card that breaks a rule', () => {
   const missingCard = join(mkdtempSync(join(tmpdir(), 'check-card-')), 'missing.md');
 

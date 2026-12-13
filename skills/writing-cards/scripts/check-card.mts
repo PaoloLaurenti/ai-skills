@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 
-import { checkCard } from './card-rules.mts';
+import { checkCard, mostWordsInACard } from './card-rules.mts';
 
 // Exit statuses: a card that keeps every rule, one that breaks some, and a check that
 // could not run, so the agent tells a card to fix from a run to repair.
@@ -14,7 +14,8 @@ try {
     throw new Error('usage: node check-card.mts <card file>');
   }
   const { words, breaches } = checkCard(readFileSync(cardPath, 'utf8'));
-  console.log(`words: ${words}`);
+  const overTheCeiling = words > mostWordsInACard ? `, over ${mostWordsInACard}` : '';
+  console.log(`words: ${words}${overTheCeiling}`);
   for (const { line, message } of breaches) {
     console.log(`line ${line}: ${message}`);
   }

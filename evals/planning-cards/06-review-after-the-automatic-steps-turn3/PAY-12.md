@@ -1,20 +1,15 @@
 ## The problem
 
-A support agent approves a refund. It stays "approved" until the nightly settlement run at 02:00, which sends the day's sales and all approved refunds to the bank in one batch. So a refund approved at 10:00 reaches the card the next morning, and support gets about forty calls a week from customers who think it got lost.
+A support agent approves a refund, and it waits. At 02:00 the nightly run sends the day's sales and every approved refund to the bank in one batch; then the refunds are settled. A refund approved at 10:00 reaches the customer's card the next morning. Support takes about forty calls a week from customers who think their refund got lost.
 
 +++ Context
-
-- **Settlement**: sending the money to the bank, so it reaches the card.
-- **Batch**: one call to the bank that carries many items.
-- **Bank limit**: at most 500 calls an hour; a batch counts as one. Today we use one a night.
-- **Approved / settled**: the two states of a refund.
-
+- **Nightly run**: the job at 02:00 (`src/settlement.ts`) that sends sales and approved refunds to the bank.
+- **Batch**: one call to the bank carrying many items.
+- **Settled**: the bank has taken the refund in charge.
+- **Bank cap**: at most 500 calls an hour from us; a batch counts as one call.
 +++
 
 # Decisions so far
 
-- Plan for the team (not the step-by-step coding plan): asked for directly.
-- Settings: kept as saved (Linear, Payments, linked document, English, mermaid-cli declined).
-- No working file to resume; no plan on the card yet.
-- Explanation of the card confirmed by the requester (2026-12-02).
-- Facts found: the nightly run takes *all* approved refunds, so refunds must leave it or be sent twice. PR #41 (open) renames the nightly run to `settleDay` in the same file: open point on the order the two changes land.
+- The explanation of the card is confirmed by the requester (2026-12-13): refunds wait for the nightly run at 02:00; the card asks for (1) the refund on the card within an hour, (2) the support agent sees when an approved refund will settle. Bank cap: 500 calls an hour, a batch counts as one.
+- Agent notes checked: on `main` the nightly run is `settleNightly`; the rename to `settleDay` comes with PR #41, still open. Goes among the open points, with the landing order.
