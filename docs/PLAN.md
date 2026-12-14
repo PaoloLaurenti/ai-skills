@@ -31,7 +31,7 @@ alone: a number says nothing to a reader who does not know the plan by heart.
 Not ordered yet: `27 reviewing-development-plans`, `23 implementing-cards` and `42
 skills-reuse-readable-text`.
 `40 cards-settings-unconfirmed` was done and released as `v2.2.0` on 2026-12-14, and `41
-readable-text-chat-reader` done on 2026-12-14 for `v2.2.1`.
+readable-text-chat-reader` as `v2.2.1` the same day.
 `20 rerecord-09-turns` waits for the reason its entry names.
 
 Already in line, so absent from this plan: the `description` field states
@@ -6640,8 +6640,8 @@ change to the skill; this entry carries it so it is not lost.
       out, the miss the previous run recorded.
 - [x] Bump the patch version in `.claude-plugin/plugin.json`, a wording fix that leaves
       behaviour as it was, unless it ships with another change under one version, and
-      run `tools/check.sh`. *Done on 2026-12-14*: 2.2.1, for `v2.2.1`, and
-      `tools/check.sh` passes.
+      run `tools/check.sh`. *Done on 2026-12-14*: 2.2.1, and `tools/check.sh` passes;
+      released as `v2.2.1` the same day.
 
 ## 42. Have the skills reuse `writing-readable-text` rather than restate its rules
 
