@@ -23,8 +23,9 @@ alone: a number says nothing to a reader who does not know the plan by heart.
    on 2026-12-13*, released as `v2.0.0` the same day. `39` was
    first set after `37`; the trace of its two cards moved it forward on 2026-12-13, since
    its levers sit inside `writing-cards`.
-2. `37 readable-team-docs`, the skill written with a core on plain, short text that other
-   skills can call, `writing-cards` first, in a small change once it exists.
+2. `37 readable-team-docs`, the skill `writing-readable-text`, designed with the
+   requester on 2026-12-14 for any text and reusable by other skills; each skill that
+   moves to reuse it does so in an entry of its own.
 
 Not ordered yet: `27 reviewing-development-plans` and `23 implementing-cards`.
 `20 rerecord-09-turns` waits for the reason its entry names.
@@ -5817,7 +5818,11 @@ again and one suite run after them.
 *Where it comes from.* On 2026-12-10 and 2026-12-11 a session wrote a proposal document
 for an engineering team, kept as a Notion page, and then spent most of its time making it
 readable. On the first day it wrote an account-level skill outside this repo,
-`simplify-english-text`, which is now deleted. A retrospective on the session found that
+`simplify-english-text`. Its local copy was deleted on 2026-12-11, but not the copy
+uploaded to the account: checked on 2026-12-14, Claude Code still syncs it from the
+account's uploaded skills and lists it in every session, its text the one kept below but
+for the person's name in its description. Removing it is the requester's, from the
+account, once this skill replaces it. A retrospective on the session found that
 most of the rules that made the page readable came later, one correction at a time, and
 were never in the skill. This entry moves the skill into this repo with those rules. The
 two sections below keep what the deleted skill held, its directives and its text, so that
@@ -6009,26 +6014,169 @@ cards-short-not-overdetailed` has `writing-cards` call that core first; the skil
 carry their own B2 rule today, `planning-cards`, `reviewing-pull-requests` and
 `addressing-pull-request-reviews`, may follow, each in an entry of its own.
 
+*Decided with the requester on 2026-12-14*: the skill is designed again from scratch, in
+a grilling session with the requester. The deleted skill's text and the notes above serve
+as inspiration only, and the proposals above, the one of 2026-12-13 included, bind
+nothing. Each decision of that session is recorded below as it is taken.
+
+*Round 1, decided with the requester on 2026-12-14:*
+
+- **It writes and rewrites.** The skill guides the writing of a new text as much as the
+  rewrite of one that exists, the requester's, a colleague's or the agent's own, so its
+  rules hold from the first draft rather than after it.
+- **Any text the requester asks for**, a long document as much as a message. That other
+  skills carry rules of their own on B2 and length today is set aside in this design:
+  they are to reuse this skill later.
+- **Other skills can reuse it.** The skill is written to be called by another skill on
+  the text that skill writes, as well as on a request.
+- **Any language**: B2 in the text's own language, for a reader who reads it as a second
+  language.
+- **The reader** is a teammate who took no part in the discussion, reads the text's
+  language at B2, and has about ten minutes for the main ideas of a document.
+- **Any destination.** The skill uses only what the destination supports. What is
+  particular to one, such as Notion's comments that come off text rewritten under them,
+  sits in a reference file of its own; a destination is added when one is met.
+
+*Round 2, decided with the requester on 2026-12-14:*
+
+- **One set of rules, no thresholds.** Every rule holds for every text and says when it
+  has nothing to do: a three-line message holds no flow, so the rule turning a flow into
+  a diagram changes nothing in it. A threshold would have to be chosen and defended, and
+  a text just over or under it would be handled badly.
+- **Whoever calls the skill gives it three things**: the reader, the purpose, what the
+  reader must be able to do once they have read the text, such as deciding on a proposal
+  or starting the work on a card, and the reading time. Without them, the reader is the
+  one above, the purpose is asked of the requester, and the reading time is the default
+  below.
+- **The reading time is counted as words, 100 a minute**, the measure behind
+  `planning-cards`' 1,000 words for ten minutes. A document's default is ten minutes,
+  1,000 words; a message's time comes from the caller or the request. Going over it is a
+  signal, as in `writing-cards`, never a breach: the text is shown with its count, and
+  the requester decides whether it stays longer.
+- **Each fact passes one test: the reader needs it for the purpose**, whatever its
+  source, an answer in the conversation, the text before, or the agent's own reading of
+  the code. The test runs on the list of facts, before any sentence is written, since
+  cutting afterwards means rewriting. A fact that fails leaves the text, never silently;
+  where it goes is decided next.
+- **A sentence holds at most 30 words**, a middle point the requester chose between
+  `writing-cards`' 20 and `reviewing-pull-requests`' 40, and no idioms. *Changed in round
+  3*: "one rule per sentence" and "no semicolon between two rules" are dropped as too
+  strict; a sentence may join two ideas as long as it stays simple.
+- **The name is `writing-readable-text`**: it says what the skill does, for any text.
+  `writing-for-teammates` narrowed the reader, and `writing-plain-text` named the style
+  rather than the aim.
+
+*Round 3, decided with the requester on 2026-12-14:*
+
+- **A fact that fails the test leaves the text, and the requester is told** in a list
+  that is short, clear and hard to miss. A second text for another reader, such as how
+  to build it for whoever implements, is written only when the requester proposes or
+  accepts it, by the same rules with its own reader and purpose. Never collapsed
+  sections, which nobody opens.
+- **No outline is shown.** The requester has no time to read one, so it would serve
+  nobody. The agent still lists the facts and tests them before writing, for itself.
+- **A calling skill keeps its own steps with the requester.** The skill has two parts:
+  the rules and checks on the text, which any caller reuses, and the way of working with
+  the requester, which holds only when the requester calls it directly.
+- **The steps, in order**: gather the facts and test each one; place each fact once and
+  choose its form, text, table or diagram; write the sentences at B2; run the check;
+  `humanizer`; the check again, since `humanizer` can lengthen a sentence. Duplicates
+  leave at the placing, and the check finds those left.
+- **blader's `humanizer`, where it is installed**, always invoked as a skill, since its
+  patterns applied from memory do not count; where it is missing, the message showing the
+  text says so.
+- **A visual form wins over text** that says the same, where the destination supports
+  it; otherwise the text stays.
+- **Nine rules on the text**, from the requester's corrections of 2026-12-10:
+  impersonal form, with no "we", no sentence about the text itself and none announcing
+  what follows; principles, and a number only once it is agreed; a name that goes stale,
+  such as a file path, a type name, a commit or a test name, only when the purpose needs
+  it, and a diagram of the current state says it is today's example; short readable
+  names, never codes such as D1; one name per concept and one meaning per word, with no
+  glossary, a term explained in a short phrase where it first appears; open points
+  visible, each a question understood alone, with what is known and the next step;
+  small grouped tables, short text in each cell, one item per row, full width where the
+  destination allows it; one overview diagram per flow, every box part of the flow;
+  later phases in generic words, saying what is decided later.
+
+*Round 4, decided with the requester on 2026-12-14:*
+
+- **The facts left out open the message**, before the text: a bold title with their
+  count, one line each of at most 12 words saying what it is and why it is out, in the
+  conversation's language, and no list at all when nothing is left out.
+- **One simulated read by a colleague, one round**, a second only when the first changed
+  much. A fresh reader holds the text alone, as the reader given with the purpose, and
+  says where it stops, what it does not understand, a concept with two names and a
+  sentence that is not simple. A finding changes a sentence already there before adding
+  one, and a question reaches the text only by the test on facts.
+- **The reader is a new light agent, `text-reader`**, generic, shaped like
+  `card-reader`. `writing-cards` may move to it when it reuses this skill, and
+  `card-reader` then goes; widening `card-reader` now would touch `writing-cards` here.
+- **The script checks only what holds in any language**: the word count against the
+  reading time, as a signal; sentences over 30 words; sentences repeated; dashes used as
+  an aside; codes standing for names, a capital letter followed by a number such as D1.
+  Tables count towards the reading time, diagrams and code do not. The first person
+  plural, time estimates and sentences that are not simple are left to the reader and
+  `humanizer`.
+- **The description** carries phrasings in Italian and English, such as "rendilo
+  leggibile", "semplifica questo testo", "rendilo usabile dai miei colleghi", "scrivi un
+  documento per il team", "make it readable", "simplify this doc", "rewrite this for the
+  team", and writing or rewriting a text for others. It leaves out, for now, the texts
+  another skill of this repo writes: cards, plans, pull request reviews and the replies
+  to them. Each exclusion goes in the entry where that skill moves to reuse this one.
+- **What worked, kept**: two versions side by side only for a choice of form that is the
+  requester's, such as a table in two orientations, or a new diagram beside the old one;
+  a question when two places disagree, never a choice made alone; a page's comments
+  handled one by one, each reported in one line; the text written back to its place only
+  after the requester's yes, a rewrite shown as a short account of what changed.
+- **The reference file on Notion** holds the five facts of row 14: an edit fails on text
+  that carries a comment, since the stored text holds the comment's marker; rewriting
+  text under a comment detaches it; a page mention shows the page's title, never a label
+  of one's own; no link reaches a heading; a page is fetched once and then edited by
+  targeted replacements. The skill's pointer to it is an instruction with its reason.
+
+*Round 5, decided with the requester on 2026-12-14:*
+
+- **claude.ai is a second destination.** Read in its docs that day: a skill is uploaded
+  as a ZIP of its folder and needs code execution on; its scripts are copied into the
+  sandbox, whose Node version the docs read did not give; a plugin's agents are ignored
+  in chat. Seen on this machine: a skill uploaded to the account is synced back into
+  Claude Code, as `simplify-english-text` is, so an upload would list this skill twice
+  there. The skill already works without a reader or Node, saying so each time. The
+  requester uploads it by hand after each release, as `README.md` will say, and the
+  first upload checks, with the requester, the sandbox's Node, whether a reader can
+  start, and how to keep the synced copy from firing beside the plugin's. The cases run
+  in Claude Code only, since the eval command does not reach claude.ai.
+- **Eight eval cases**: an Italian request fires the skill; "scrivi la card" does not;
+  facts the purpose does not need leave the text, open the message under the left-out
+  list, and the count stays within the reading time; a flow told in words becomes a
+  diagram, and what a table and a sentence both say stays in the table; a document with
+  "we", codes such as D1 and a time estimate not agreed comes back with none of them;
+  two places that disagree bring a question, not a choice; the `humanizer` path, a case
+  loading that plugin too and proving it ran; no write without the requester's yes, the
+  source file unchanged after the first turn. Tried on Sonnet with one run each, then
+  the suite on Opus.
+
 ### Tasks
 
-- [ ] Read the proposed content with the requester, rule by rule.
-- [ ] Decide the name, in the repo's gerund form.
-- [ ] Decide what the script checks: the word count that stands for the reading time, the
-      sentence limit, whether tables count, and how an item code and a time estimate are
-      recognised.
-- [ ] Decide how the simulated first read runs: a second light reader beside
-      `card-reader`, or its description widened.
-- [ ] Write the eval cases, one with an Italian request that fires the skill.
-- [ ] Write `skills/<name>/SKILL.md`, the script under `scripts/` with its tests in
-      `tools/script-tests/<name>/`, and the reference file with the Notion facts.
+- [x] Design the skill with the requester. *Done on 2026-12-14*, in the grilling
+      session above, which replaced the rule-by-rule reading of the proposal and settled
+      the name, what the script checks, and how the simulated read runs.
+- [ ] Write the eval cases above, under `evals/writing-readable-text/`.
+- [ ] Write `skills/writing-readable-text/SKILL.md`, the script under `scripts/` with its
+      tests in `tools/script-tests/writing-readable-text/`, and the reference file with
+      the Notion facts.
+- [ ] Write `agents/text-reader.md`, shaped like `agents/card-reader.md`.
 - [ ] Run the skill's cases on Opus, as `AGENTS.md` asks after an edit to a `SKILL.md`,
-      and record the results in `evals/<name>/README.md`.
+      and record the results in `evals/writing-readable-text/README.md`.
 - [ ] Add its row to the skills table in `README.md`, since `tools/check.sh` fails on a
-      skill with no row.
+      skill with no row, and how to upload it to claude.ai.
 - [ ] Link the skill into `~/.agents/skills/` with `tools/link-skills.sh`, for Codex and
       Copilot.
 - [ ] Bump the minor version in `.claude-plugin/plugin.json`, a new skill.
 - [ ] Run `tools/check.sh`.
+- [ ] After the release, upload the skill to claude.ai with the requester and run the
+      three checks above.
 
 ## 38. Take `writing-cards`' card structure from the Definition of Ready, never from the skill
 
