@@ -150,8 +150,8 @@ Then fix the text:
   rewritten by [Words](#words).
 
 One round. A second round, with a fresh reader, only when the fixes added a fact or
-moved one. Where no subagent can be started, as most likely in a chat on claude.ai, skip
-the read and say so with the text, so the requester knows that check is theirs.
+moved one. Where no subagent can be started, skip the read and say so with the text, so
+the requester knows that check is theirs.
 
 ### The check
 
