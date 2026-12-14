@@ -28,7 +28,8 @@ alone: a number says nothing to a reader who does not know the plan by heart.
    moves to reuse it does so in an entry of its own. Released as `v2.1.0` on
    2026-12-14, and brought to claude.ai through a synced marketplace the same day.
 
-Not ordered yet: `27 reviewing-development-plans` and `23 implementing-cards`.
+Not ordered yet: `27 reviewing-development-plans`, `23 implementing-cards` and `40
+cards-settings-unconfirmed`.
 `20 rerecord-09-turns` waits for the reason its entry names.
 
 Already in line, so absent from this plan: the `description` field states
@@ -6534,6 +6535,47 @@ Each point was put with its recommended answer, and every one was accepted.
       among the notes as a source.
 - [x] Bump the version to 2.0.0, with `36` and `38`, and run `tools/check.sh`. *Done on
       2026-12-13*; `tools/check.sh` passes. Released as `v2.0.0` the same day.
+
+## 40. Have `writing-cards` say where each setting came from when none was noted
+
+*Slug*: `cards-settings-unconfirmed`
+
+*Where it comes from.* On 2026-12-14, `writing-cards` was tried in a chat on claude.ai,
+synced there as `37 readable-team-docs` records, with a feature described in the prompt
+and "scrivi la card su Linear". A chat keeps no `~/.local/state/` between conversations,
+so the team's settings were never noted. The run did not ask for them: it searched
+Notion, found the two Definitions, took the language and the not-ready status from the
+Definition of Ready, checked the status on Linear and deduced the team. Its first reply
+showed the four as settings already known, asking only for corrections, as the skill's
+summary of a noted file does. That they were found rather than noted, and that the team
+was a guess, came out only when the requester asked where they came from. Every value
+turned out right, but the requester could not tell a guess from a setting.
+
+The skill says what is lacking is asked, and every fact traces to a source. The run kept
+the second rule and broke the first, and nothing in the skill covers a setting found in a
+source rather than noted or answered.
+
+### Proposed, not yet confirmed
+
+- **When no setting is noted, each one found in a source is shown with that source and
+  marked as not confirmed**, such as "the cards' language, English: from the Definition
+  of Ready, not confirmed", and one that is only deduced is asked, never shown as found.
+  The requester confirms or corrects them before the first card.
+- **Where the settings cannot be kept between conversations**, as in a chat on
+  claude.ai, the skill says so with them, so the requester knows they will be asked
+  again.
+
+### Tasks
+
+- [ ] Decide the proposal with the requester.
+- [ ] Change The team's settings in `skills/writing-cards/SKILL.md`, with an eval case:
+      no settings noted, the Definitions findable in the tracker's mock or the
+      workspace, and the reply showing where each setting came from and that it is not
+      confirmed.
+- [ ] Run the suite of `writing-cards` on Opus, as `AGENTS.md` asks after an edit to a
+      `SKILL.md`, and record the results in `evals/writing-cards/README.md`.
+- [ ] Bump the minor version in `.claude-plugin/plugin.json`, a new rule in a skill, and
+      run `tools/check.sh`.
 
 ## Completed
 
