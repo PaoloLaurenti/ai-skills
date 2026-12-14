@@ -19,6 +19,7 @@ each one stops and asks you before any step that is yours to decide.
 | [`developing-with-tdd`](skills/developing-with-tdd/SKILL.md) | When you develop code with Test-Driven Development, the tests driving the design. The agent first proposes the list of behaviours to test and waits for your approval, then builds them one at a time: a failing test, the least code that makes it pass, a refactoring. It stops and asks whenever a decision about the design is yours, unless you ask it not to stop: then it does what the project's rules require, takes the other choices itself and lists them at the end. | "let's TDD this". Asked to add a feature or fix a bug without a word about TDD, it first asks whether you want to work in TDD, and does nothing else until you answer. |
 | [`writing-cards`](skills/writing-cards/SKILL.md) | When a feature has to become cards in a tracker such as Linear, Jira or GitHub Issues, or existing cards need rewriting or fixing. The agent cuts the feature into the smallest slices a person can see working, has a second agent check whether any can be cut thinner, and drafts one short card at a time for your approval, with the sections your team's Definition of Ready sets, or the ones you give when it has none. Nothing reaches the tracker until you say yes. | "split this feature into cards on Linear"; "rewrite this card" |
 | [`planning-cards`](skills/planning-cards/SKILL.md) | When a card needs a plan the team can read and agree on before the code is written. The agent explains the card in plain words, asks you the decisions one at a time, and writes a short plan with diagrams that a colleague reads in under ten minutes. A script and fresh readers check it before you see it, and nothing reaches the tracker until you say yes. | "plan card ENG-123 for the team"; "write the design doc for this ticket" |
+| [`writing-readable-text`](skills/writing-readable-text/SKILL.md) | When a text has to be read by other people: a document, a page, a proposal or a message, new or already written. The agent keeps only the facts the reader needs for what they must do after reading, and lists at the top of its answer the ones it left out. It turns flows and comparisons into diagrams and tables, and writes plain sentences a colleague reading a second language understands. A script and a fresh reader check the text before you see it, and an existing text is changed only after you say yes. Other skills can call it on the texts they write. | "make this doc readable for my colleagues"; "rendilo leggibile" |
 
 ## Using the skills
 
@@ -47,6 +48,10 @@ ask you; without them it does both on its own. Its readers, the fresh agents tha
 each card before you see it, run as a light reader the `myai` plugin declares, which
 starts from about a sixth of the context of a plain agent; where the repo is not loaded
 as that plugin, as with `npx skills`, they run as plain agents and cost more.
+`writing-readable-text` uses humanizer the same way, and its reader, `text-reader`, is
+declared by the plugin like those of `writing-cards`. It checks its texts with a script
+that needs Node.js 22.18 or later; without it, the text is measured by eye and the
+skill says so.
 
 ### Installing
 
@@ -66,6 +71,12 @@ loads `reviewing-pull-requests` for its rules on writing comments, so the first 
 work fully without the second. To install only some of them, name each with `--skill`,
 as in `npx skills add https://github.com/PaoloLaurenti/ai-skills --skill developing-with-tdd -g`.
 
+On claude.ai, `writing-readable-text` can be used in chat by uploading its folder as a
+ZIP, with code execution turned on. Its reader most likely does not run there, and the
+skill then says so with every text. A skill uploaded to the account also appears in
+Claude Code, beside the copy installed from here; how to keep the two from firing
+together is not checked yet.
+
 ### What they do on your behalf
 
 - **On GitHub**, the review skills only ever create draft reviews:
@@ -79,6 +90,8 @@ as in `npx skills add https://github.com/PaoloLaurenti/ai-skills --skill develop
   touches only the cards you agreed on. It remembers
   your team's settings, such as where the Definition of Ready lives, in
   `~/.local/state/writing-cards/`, outside your project.
+- **In your documents**, `writing-readable-text` writes a new version of an existing
+  text, a file or a page, only after a yes to it.
 - **Language**: ask in any language and they answer in it; what they write on GitHub,
   comments and replies, is always in English.
 - **Tested** with Claude Code. Codex, GitHub Copilot and the other agents read the same

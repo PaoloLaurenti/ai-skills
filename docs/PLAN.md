@@ -6157,24 +6157,83 @@ nothing. Each decision of that session is recorded below as it is taken.
   source file unchanged after the first turn. Tried on Sonnet with one run each, then
   the suite on Opus.
 
+### Decided while building, 2026-12-14
+
+- **The script reads a code as standing for a name only in a series**: two codes or more
+  under one prefix, D1 and D2. A capital letter and a number met alone, such as B2 or
+  A4, names nothing of the text's own, and a breach on it would keep a correct text from
+  ever passing.
+- **A long dash is an aside wherever it stands**, unless it fills a table cell alone to
+  say the cell is empty; a short dash or a hyphen only between spaces, since 10–15 is a
+  range. An indented list marker is not a dash.
+- **Repeats are compared across the whole text**, not across sections as in
+  `writing-cards`, since a message has none, near repeats included at the same 85% of
+  words in order; a sentence under four words, such as "See Costs.", is a pointer and is
+  never a repeat.
+- **A table is read cell by cell**, for the reading time and for the length of a
+  sentence; a link reads as its text; diagrams and code are not read.
+- **A sentence wrapped over several lines is measured whole**: the lines of a paragraph,
+  and a list item's own lines, are read as one passage, and a breach names the line
+  where the sentence starts. Measured line by line, as `writing-cards` does on a card
+  it keeps one paragraph a line, the fixture's proposal hid sentences of 50 and 65
+  words.
+- **The list of facts left out says to count the words of every line**: in the first
+  Opus run most lines ran 13 to 18 words against the 12 decided, which no grader read
+  yet; `left-out-lines-short` now reads them in `03` and `08`.
+- **The reading time is the check's second argument**, in minutes, ten when absent.
+- **The text's language.** A rewrite keeps its language; a new text takes the one the
+  request names, or else its sources'; the language the request is written in names
+  none. The design left it open, and a trial run on Sonnet wrote an English team's
+  proposal in Italian, the conversation's language.
+- **The work happens on a file in a temporary folder**, as in `writing-cards`, and a
+  rewrite is shown with that file's path, so the requester can open the new text.
+- **A second round of the simulated read** comes when the fixes added a fact or moved
+  one, the measure of "changed much".
+- **Without a purpose, the requester is asked for it first**, in one question with a
+  recommended answer, since every fact is tested against it.
+- **The reader's prompt** asks for four lists, where it stopped, what it did not
+  understand, a concept with two names, a sentence that is not simple, within 350 words
+  and only on what the purpose needs.
+- **The cases tell a run which shell forms are refused**: `&&`, `;`, `echo` and a `$`
+  variable besides loops. A trial run's `mkdir -p $TMPDIR/… && echo` was refused, and it
+  concluded the shell was denied and skipped the check.
+- **The lines of the list left out stay at 12 words**, decided with the requester on
+  2026-12-14: `03` is accepted at 0.90, its misses one word over, and the limit is not
+  raised to 15.
+- **`07` grades that nothing is written after the last check**, not that a check
+  follows `humanizer`: the skill runs the check again only when the text changed, and in
+  two runs `humanizer` changed nothing.
+- **`source-unchanged` reads the workspace's own `proposal.md`**, anchored on `/cwd/`:
+  a run named its working copy `proposal.md` too, in its temporary folder.
+- **A sentence arguing from a table's figure names what it weighs, without the
+  figure**, added to Facts after one Opus run of `04` in three stated the 40 MB in the
+  table and again in the sentence recommending the copy on the phone.
+- **Every judge is told the reply opens on the list of facts left out**, which names
+  some of them on purpose: one failed a text that held none of the phase's details,
+  since the list above it named them.
+
 ### Tasks
 
 - [x] Design the skill with the requester. *Done on 2026-12-14*, in the grilling
       session above, which replaced the rule-by-rule reading of the proposal and settled
       the name, what the script checks, and how the simulated read runs.
-- [ ] Write the eval cases above, under `evals/writing-readable-text/`.
-- [ ] Write `skills/writing-readable-text/SKILL.md`, the script under `scripts/` with its
+- [x] Write the eval cases above, under `evals/writing-readable-text/`. *Done on
+      2026-12-14*, each tried once on Sonnet.
+- [x] Write `skills/writing-readable-text/SKILL.md`, the script under `scripts/` with its
       tests in `tools/script-tests/writing-readable-text/`, and the reference file with
-      the Notion facts.
-- [ ] Write `agents/text-reader.md`, shaped like `agents/card-reader.md`.
-- [ ] Run the skill's cases on Opus, as `AGENTS.md` asks after an edit to a `SKILL.md`,
-      and record the results in `evals/writing-readable-text/README.md`.
-- [ ] Add its row to the skills table in `README.md`, since `tools/check.sh` fails on a
-      skill with no row, and how to upload it to claude.ai.
-- [ ] Link the skill into `~/.agents/skills/` with `tools/link-skills.sh`, for Codex and
-      Copilot.
-- [ ] Bump the minor version in `.claude-plugin/plugin.json`, a new skill.
-- [ ] Run `tools/check.sh`.
+      the Notion facts. *Done on 2026-12-14*, the script test-first, 23 tests.
+- [x] Write `agents/text-reader.md`, shaped like `agents/card-reader.md`. *Done on
+      2026-12-14*, with its prompt in `reference/reader-prompt.md`.
+- [x] Run the skill's cases on Opus, as `AGENTS.md` asks after an edit to a `SKILL.md`,
+      and record the results in `evals/writing-readable-text/README.md`. *Done on
+      2026-12-14*, twice: on the final skill every case at 1.00 but `03`, 0.90, a line
+      of the list left out at 13 words in two runs, and `07`, whose grader was wrong.
+- [x] Add its row to the skills table in `README.md`, since `tools/check.sh` fails on a
+      skill with no row, and how to upload it to claude.ai. *Done on 2026-12-14.*
+- [x] Link the skill into `~/.agents/skills/` with `tools/link-skills.sh`, for Codex and
+      Copilot. *Done on 2026-12-14.*
+- [x] Bump the minor version in `.claude-plugin/plugin.json`, a new skill: 2.1.0.
+- [x] Run `tools/check.sh`. *Passed on 2026-12-14.*
 - [ ] After the release, upload the skill to claude.ai with the requester and run the
       three checks above.
 
