@@ -73,3 +73,18 @@ run, while the skill asks for one only when the text changed since the last chec
 in two runs `humanizer` changed nothing. The grader now reads that nothing was written
 or edited after the last check, `no-edit-after-the-last-check`, and passes all three
 kept runs replayed.
+
+*On 2.2.1, 2026-12-14*, after `41 readable-text-chat-reader` dropped "as most likely in
+a chat on claude.ai" from The simulated read, CLI as installed. First on Sonnet, one run
+per case with the skill only, $1.19 in 4 minutes: every case at 1.00 but `03`, 0.86,
+whose run started no `text-reader`, skipped the read and said so with the text. Since
+that is the sentence edited, `03` ran three times more on Sonnet on the edit and three
+times on `main` before it: the reader started in all six, so the skip was one miss in
+four runs on the new wording, against none in six on the old, counting the three Sonnet
+runs of the morning. Then on Opus, both arms, three runs per case and arm, $11.47 in 28
+minutes, the five-hour limit from 19% to 40% and the week from 47% to 50%, the session
+running it counted in: every case at 1.00 with the skill but `03`, 0.90, where the
+reader started in all three runs and two of them wrote one line of the list of facts
+left out at 13 and 14 words, the miss the run before this one already recorded. Without
+the skill: 0.00 for `01` and `07`, 0.17 to 0.33 for `03` to `06` and `08`, 1.00 for
+`02`, a mean Δ of +0.69.

@@ -28,9 +28,10 @@ alone: a number says nothing to a reader who does not know the plan by heart.
    other skills to reuse it are grouped in `42 skills-reuse-readable-text`. Released as `v2.1.0` on
    2026-12-14, and brought to claude.ai through a synced marketplace the same day.
 
-Not ordered yet: `27 reviewing-development-plans`, `23 implementing-cards`, `41
-readable-text-chat-reader` and `42 skills-reuse-readable-text`.
-`40 cards-settings-unconfirmed` was done and released as `v2.2.0` on 2026-12-14.
+Not ordered yet: `27 reviewing-development-plans`, `23 implementing-cards` and `42
+skills-reuse-readable-text`.
+`40 cards-settings-unconfirmed` was done and released as `v2.2.0` on 2026-12-14, and `41
+readable-text-chat-reader` done on 2026-12-14 for `v2.2.1`.
 `20 rerecord-09-turns` waits for the reason its entry names.
 
 Already in line, so absent from this plan: the `description` field states
@@ -6283,7 +6284,8 @@ with nothing to upload, as read that day in claude.ai's docs on plugins.
   against claude.ai's docs, which say a chat ignores a plugin's agents outside "the
   unified Claude experience": `README.md` now says the readers may not run in a chat,
   and the body's "as most likely in a chat on claude.ai" waits for the next change to
-  the skill, since an edit to `skills/` costs a release: entry 41 carries it.
+  the skill, since an edit to `skills/` costs a release: `41 readable-text-chat-reader`
+  carried it, done on 2026-12-14.
 - **`writing-cards` in a chat on claude.ai, tried on 2026-12-14** with a feature
   described in the prompt and "scrivi la card su Linear". The skill loaded, summarised
   the team's settings without asking for them, the Definitions of Ready and Done on
@@ -6624,14 +6626,22 @@ change to the skill; this entry carries it so it is not lost.
 
 ### Tasks
 
-- [ ] Drop "as most likely in a chat on claude.ai" from The simulated read of
+- [x] Drop "as most likely in a chat on claude.ai" from The simulated read of
       `skills/writing-readable-text/SKILL.md`, keeping the rule: where no subagent can
-      be started, skip the read and say so.
-- [ ] Run the skill's cases, as `AGENTS.md` asks after an edit to a `SKILL.md`, and
-      record the results in `evals/writing-readable-text/README.md`.
-- [ ] Bump the patch version in `.claude-plugin/plugin.json`, a wording fix that leaves
+      be started, skip the read and say so. *Done on 2026-12-14*: the sentence now
+      reads "Where no subagent can be started, skip the read and say so with the text";
+      a search for the exact phrase found it nowhere else in `skills/` or `evals/`.
+- [x] Run the skill's cases, as `AGENTS.md` asks after an edit to a `SKILL.md`, and
+      record the results in `evals/writing-readable-text/README.md`. *Done on
+      2026-12-14*: on Sonnet, one run of `03` skipped the reader and said so, the
+      sentence edited, and six more runs of `03`, three on the edit and three on `main`,
+      all started it; on Opus every case at 1.00 but `03`, 0.90, the reader started in
+      every run and two of them wrote a line of 13 and 14 words in the list of facts left
+      out, the miss the previous run recorded.
+- [x] Bump the patch version in `.claude-plugin/plugin.json`, a wording fix that leaves
       behaviour as it was, unless it ships with another change under one version, and
-      run `tools/check.sh`.
+      run `tools/check.sh`. *Done on 2026-12-14*: 2.2.1, for `v2.2.1`, and
+      `tools/check.sh` passes.
 
 ## 42. Have the skills reuse `writing-readable-text` rather than restate its rules
 
