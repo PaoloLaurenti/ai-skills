@@ -25,7 +25,8 @@ alone: a number says nothing to a reader who does not know the plan by heart.
    its levers sit inside `writing-cards`.
 2. `37 readable-team-docs`, the skill `writing-readable-text`, designed with the
    requester on 2026-12-14 for any text and reusable by other skills; each skill that
-   moves to reuse it does so in an entry of its own.
+   moves to reuse it does so in an entry of its own. Released as `v2.1.0` on
+   2026-12-14; the upload to claude.ai is left.
 
 Not ordered yet: `27 reviewing-development-plans` and `23 implementing-cards`.
 `20 rerecord-09-turns` waits for the reason its entry names.
@@ -6233,6 +6234,7 @@ nothing. Each decision of that session is recorded below as it is taken.
 - [x] Link the skill into `~/.agents/skills/` with `tools/link-skills.sh`, for Codex and
       Copilot. *Done on 2026-12-14.*
 - [x] Bump the minor version in `.claude-plugin/plugin.json`, a new skill: 2.1.0.
+      Released as `v2.1.0` on 2026-12-14.
 - [x] Run `tools/check.sh`. *Passed on 2026-12-14.*
 - [ ] After the release, upload the skill to claude.ai with the requester and run the
       three checks above.
