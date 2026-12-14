@@ -26,7 +26,7 @@ alone: a number says nothing to a reader who does not know the plan by heart.
 2. `37 readable-team-docs`, the skill `writing-readable-text`, designed with the
    requester on 2026-12-14 for any text and reusable by other skills; each skill that
    moves to reuse it does so in an entry of its own. Released as `v2.1.0` on
-   2026-12-14; bringing it to claude.ai through a synced marketplace is left.
+   2026-12-14, and brought to claude.ai through a synced marketplace the same day.
 
 Not ordered yet: `27 reviewing-development-plans` and `23 implementing-cards`.
 `20 rerecord-09-turns` waits for the reason its entry names.
@@ -6236,8 +6236,11 @@ nothing. Each decision of that session is recorded below as it is taken.
 - [x] Bump the minor version in `.claude-plugin/plugin.json`, a new skill: 2.1.0.
       Released as `v2.1.0` on 2026-12-14.
 - [x] Run `tools/check.sh`. *Passed on 2026-12-14.*
-- [ ] Bring the skills to claude.ai through a marketplace synced from GitHub, as
-      decided below, and run the three checks with the requester.
+- [x] Bring the skills to claude.ai through a marketplace synced from GitHub, as
+      decided below, and run the three checks with the requester. *Done on
+      2026-12-14*: synced and installed; the check runs on Node 22.23.5; the reader ran
+      by the chat's own account; Claude Code skips the synced copy by itself. Each skill
+      was tried once in a chat, as recorded below.
 
 *Decided with the requester on 2026-12-14, after the release*: no ZIP uploaded by hand.
 claude.ai adds a marketplace from a GitHub repository and, for one a user added from
@@ -6255,7 +6258,51 @@ with nothing to upload, as read that day in claude.ai's docs on plugins.
 - **The copy synced back into Claude Code is disabled** on this machine with
   `claude plugin disable` after the first sync, and checked to stay off; whether that
   works on a synced plugin is not checked yet. `README.md` says the same for anyone
-  doing it.
+  doing it. *Found on 2026-12-14, at the first sync*: nothing to disable. The requester
+  added the marketplace on claude.ai, installed `myai` and turned the sync on, in the
+  personal plugin settings, code execution being on in the organization's settings.
+  The next Claude Code session synced it, and `claude plugin list` reported
+  `"myai@synced" from claude.ai not loaded — "myai@skills-dir" on this machine has the
+  same name and takes precedence`. `README.md` now says so, and keeps
+  `claude plugin disable` for a copy beside an `npx skills` install, whose skills carry
+  no plugin name.
+- **`writing-readable-text` in a chat on claude.ai, tried on 2026-12-14** with the
+  fixture's proposal pasted and "rendilo leggibile per i miei colleghi: devono decidere
+  se approvarlo". The reply opened on the facts left out, one line, named the options
+  in words, drew the flow as a Mermaid diagram, said the 40 MB once, and kept the
+  estimate of two weeks, which the pasted text did not mark as not agreed, saying to
+  remove it if it is not shared. Asked afterwards, the run said the check ran twice, on
+  Node 22.23.5, the last run exiting with 0 at 120 words, and that `myai:text-reader`
+  ran two rounds, the second because the first added a fact; the chat showed
+  `humanizer` loaded beside the skill. The reader running is the run's own account,
+  against claude.ai's docs, which say a chat ignores a plugin's agents outside "the
+  unified Claude experience": `README.md` now says the readers may not run in a chat,
+  and the body's "as most likely in a chat on claude.ai" waits for the next change to
+  the skill, since an edit to `skills/` costs a release.
+- **`writing-cards` in a chat on claude.ai, tried on 2026-12-14** with a feature
+  described in the prompt and "scrivi la card su Linear". The skill loaded, summarised
+  the team's settings without asking for them, the Definitions of Ready and Done on
+  Notion, English, the not-ready status, and asked the requester to correct them; it
+  searched the team's requirements and Linear projects, found no source for the feature,
+  and asked one question with three options and a recommended answer, writing nothing
+  to Linear. Where the settings came from in a chat, whose sandbox may not keep
+  `~/.local/state/`, is not known yet: the requester's account memory and a search of
+  Notion are both possible. *Asked in the same chat*: neither. The run found the two
+  Definitions by searching Notion, took the language and the status from the Definition
+  of Ready, checked the status on Linear, deduced the team, and wrote the four into a
+  file of its sandbox marked not confirmed. Its first reply showed them as settings
+  already known, asking only for corrections, and said they were found and unconfirmed
+  only when asked. So in a chat nothing keeps the settings between conversations, and
+  `writing-cards` filled the gap with sources it found rather than asking, as "Whatever
+  it lacks is asked" requires: a change to `writing-cards` to weigh with the requester,
+  such as saying where each setting came from when none was noted.
+- **`planning-cards` in a chat on claude.ai, tried on 2026-12-14** with a card described
+  in the prompt and no id. The skill loaded, searched Linear and Notion for the card and
+  found none, said the chat has no repository so the code cannot be read, said no
+  planning settings are saved and it would make them for this conversation, and asked
+  one question: which tracker and id, or to use the prompt as the card. It drew nothing,
+  so whether the sandbox has the Mermaid CLI is still open. A plan in a chat cannot
+  read the code it touches unless a repository is connected to the conversation.
 - **No version**: the file sits outside `skills/`, which `AGENTS.md` ties versions to.
 - **Written on 2026-12-14**: the entry is named `myai`, the plugin's own name, in a
   marketplace named `ai-skills` whose owner is the repo, so no person is named.
