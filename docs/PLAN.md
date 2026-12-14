@@ -26,7 +26,7 @@ alone: a number says nothing to a reader who does not know the plan by heart.
 2. `37 readable-team-docs`, the skill `writing-readable-text`, designed with the
    requester on 2026-12-14 for any text and reusable by other skills; each skill that
    moves to reuse it does so in an entry of its own. Released as `v2.1.0` on
-   2026-12-14; the upload to claude.ai is left.
+   2026-12-14; bringing it to claude.ai through a synced marketplace is left.
 
 Not ordered yet: `27 reviewing-development-plans` and `23 implementing-cards`.
 `20 rerecord-09-turns` waits for the reason its entry names.
@@ -6236,8 +6236,38 @@ nothing. Each decision of that session is recorded below as it is taken.
 - [x] Bump the minor version in `.claude-plugin/plugin.json`, a new skill: 2.1.0.
       Released as `v2.1.0` on 2026-12-14.
 - [x] Run `tools/check.sh`. *Passed on 2026-12-14.*
-- [ ] After the release, upload the skill to claude.ai with the requester and run the
-      three checks above.
+- [ ] Bring the skills to claude.ai through a marketplace synced from GitHub, as
+      decided below, and run the three checks with the requester.
+
+*Decided with the requester on 2026-12-14, after the release*: no ZIP uploaded by hand.
+claude.ai adds a marketplace from a GitHub repository and, for one a user added from
+github.com, can "Sync automatically", so each change reaching `main` reaches the account
+with nothing to upload, as read that day in claude.ai's docs on plugins.
+
+- **The repo becomes a marketplace too**: `.claude-plugin/marketplace.json`, one entry
+  whose source is the repo's root and which lists only the skills meant for claude.ai,
+  since an entry listing `skills` directories loads those alone, as Claude Code's
+  plugins reference says. The requester adds the repo as a marketplace once, installs
+  the plugin and turns the sync on. Claude Code's skills-directory install, Codex,
+  Copilot and `npx skills` stay as they are.
+- **Three skills go**: `writing-readable-text`, `writing-cards` and `planning-cards`.
+  The pull request skills stay out, since a chat has no `gh`.
+- **The copy synced back into Claude Code is disabled** on this machine with
+  `claude plugin disable` after the first sync, and checked to stay off; whether that
+  works on a synced plugin is not checked yet. `README.md` says the same for anyone
+  doing it.
+- **No version**: the file sits outside `skills/`, which `AGENTS.md` ties versions to.
+- **Written on 2026-12-14**: the entry is named `myai`, the plugin's own name, in a
+  marketplace named `ai-skills` whose owner is the repo, so no person is named.
+  `claude plugin validate` passes on it, and an install from a local path into a
+  throwaway home loaded the three skills and nothing else, beside the two reader agents,
+  which a chat ignores. Whether claude.ai's sync picks up a change with no new version
+  in `plugin.json` is not checked; every change to a skill bumps it anyway.
+- **Not checked yet, for the two card skills in a chat**: both keep their settings and
+  working files under `~/.local/state/`, which a chat's sandbox may not keep from one
+  conversation to the next; `planning-cards` draws its diagrams with the Mermaid CLI,
+  which the sandbox may lack; their readers, plugin agents, do not run in a chat. The
+  first use there finds out, and each skill says where a check is skipped.
 
 ## 38. Take `writing-cards`' card structure from the Definition of Ready, never from the skill
 

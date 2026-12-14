@@ -71,11 +71,14 @@ loads `reviewing-pull-requests` for its rules on writing comments, so the first 
 work fully without the second. To install only some of them, name each with `--skill`,
 as in `npx skills add https://github.com/PaoloLaurenti/ai-skills --skill developing-with-tdd -g`.
 
-On claude.ai, `writing-readable-text` can be used in chat by uploading its folder as a
-ZIP, with code execution turned on. Its reader most likely does not run there, and the
-skill then says so with every text. A skill uploaded to the account also appears in
-Claude Code, beside the copy installed from here; how to keep the two from firing
-together is not checked yet.
+On claude.ai, three skills work in a chat: `writing-readable-text`, `writing-cards` and
+`planning-cards`. In claude.ai's plugin settings, add
+`https://github.com/PaoloLaurenti/ai-skills` as a marketplace, install `myai` from it,
+and turn on "Sync automatically": each change to the repo then reaches your account by
+itself. Code execution has to be on. Their readers do not run in a chat, and each skill
+says so when it skips them. A plugin installed on your account also appears in Claude
+Code at the next start; where Claude Code already loads these skills, disable that copy
+with `claude plugin disable`.
 
 ### What they do on your behalf
 

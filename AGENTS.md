@@ -16,6 +16,7 @@ from a hook and from CI.
 
 ```
 .claude-plugin/plugin.json      the plugin manifest, naming the namespace every skill loads under
+.claude-plugin/marketplace.json the skills claude.ai syncs from GitHub, a subset of the plugin
 skills/<skill-name>/SKILL.md    one directory per skill, the skill body lives in SKILL.md
 skills/<skill-name>/reference/  material a skill body points at rather than carries
 skills/<skill-name>/scripts/    a script the skill body runs, TypeScript run by Node with no build
@@ -141,6 +142,13 @@ Consequences worth knowing before changing any of this:
   loaded as plugin context.** That warning is expected and must not be "fixed":
   `CLAUDE.md` exists for agents working *on this repo*, and is nothing the plugin
   ships to its users.
+
+**claude.ai reads the repo as a marketplace.** `.claude-plugin/marketplace.json` lists
+the plugin once, with its root as source and only the skills that work in a chat, since
+an entry listing `skills` directories loads those alone; claude.ai syncs it from GitHub,
+as `docs/PLAN.md`, entry 37, records. Claude Code's skills-directory install ignores the
+file, and a skill added to the repo reaches claude.ai only once its directory is listed
+there.
 
 **Why a plugin rather than one symlink per skill:** the namespace, and a rename
 that no longer costs an intervention on every machine. Chosen over a marketplace

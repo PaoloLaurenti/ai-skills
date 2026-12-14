@@ -1,0 +1,17 @@
+{
+  "name": "ai-skills",
+  "owner": { "name": "ai-skills" },
+  "description": "The skills of this repo that work in a chat on claude.ai, synced from GitHub.",
+  "plugins": [
+    {
+      "name": "myai",
+      "source": "./",
+      "description": "Readable texts, tracker cards and the plans that solve them.",
+      "skills": [
+        "./skills/writing-readable-text",
+        "./skills/writing-cards",
+        "./skills/planning-cards"
+      ]
+    }
+  ]
+}
