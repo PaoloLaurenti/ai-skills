@@ -24,11 +24,12 @@ alone: a number says nothing to a reader who does not know the plan by heart.
    first set after `37`; the trace of its two cards moved it forward on 2026-12-13, since
    its levers sit inside `writing-cards`.
 2. `37 readable-team-docs`, the skill `writing-readable-text`, designed with the
-   requester on 2026-12-14 for any text and reusable by other skills; each skill that
-   moves to reuse it does so in an entry of its own. Released as `v2.1.0` on
+   requester on 2026-12-14 for any text and reusable by other skills; the moves of the
+   other skills to reuse it are grouped in `42 skills-reuse-readable-text`. Released as `v2.1.0` on
    2026-12-14, and brought to claude.ai through a synced marketplace the same day.
 
-Not ordered yet: `27 reviewing-development-plans` and `23 implementing-cards`.
+Not ordered yet: `27 reviewing-development-plans`, `23 implementing-cards`, `41
+readable-text-chat-reader` and `42 skills-reuse-readable-text`.
 `40 cards-settings-unconfirmed` was done and released as `v2.2.0` on 2026-12-14.
 `20 rerecord-09-turns` waits for the reason its entry names.
 
@@ -5824,9 +5825,12 @@ readable. On the first day it wrote an account-level skill outside this repo,
 uploaded to the account: checked on 2026-12-14, Claude Code still syncs it from the
 account's uploaded skills and lists it in every session, its text the one kept below but
 for the person's name in its description. Removing it is the requester's, from the
-account, once this skill replaces it. A retrospective on the session found that
-most of the rules that made the page readable came later, one correction at a time, and
-were never in the skill. This entry moves the skill into this repo with those rules. The
+account, once this skill replaces it. *Removed on 2026-12-14* by the requester from the
+account's uploaded skills; the next Claude Code session's sync dropped it from the
+synced manifest, and `claude plugin list` no longer names it. Its synced folder stayed
+on disk, unlisted, left to Claude Code's own clean-up. A retrospective on the session
+found that most of the rules that made the page readable came later, one
+correction at a time, and were never in the skill. This entry moves the skill into this repo with those rules. The
 two sections below keep what the deleted skill held, its directives and its text, so that
 nothing of it is lost.
 
@@ -6279,7 +6283,7 @@ with nothing to upload, as read that day in claude.ai's docs on plugins.
   against claude.ai's docs, which say a chat ignores a plugin's agents outside "the
   unified Claude experience": `README.md` now says the readers may not run in a chat,
   and the body's "as most likely in a chat on claude.ai" waits for the next change to
-  the skill, since an edit to `skills/` costs a release.
+  the skill, since an edit to `skills/` costs a release: entry 41 carries it.
 - **`writing-cards` in a chat on claude.ai, tried on 2026-12-14** with a feature
   described in the prompt and "scrivi la card su Linear". The skill loaded, summarised
   the team's settings without asking for them, the Definitions of Ready and Done on
@@ -6604,6 +6608,92 @@ guessed from the tools at hand", and asks everything outside a repository.
 - [x] Bump the minor version in `.claude-plugin/plugin.json`, a new rule in a skill, and
       run `tools/check.sh`. *Done on 2026-12-14*: 2.2.0, released as `v2.2.0` the same
       day.
+
+## 41. Correct what `writing-readable-text` says of its reader in a chat on claude.ai
+
+*Slug*: `readable-text-chat-reader`
+
+*Where it comes from.* The Simulated read of `writing-readable-text` says to skip the read
+"where no subagent can be started, as most likely in a chat on claude.ai". On
+2026-12-14 the skill ran in a chat on claude.ai, as `37 readable-team-docs` records, and
+by the chat's own account `myai:text-reader` ran two rounds there. claude.ai's docs say a
+chat ignores a plugin's agents outside "the unified Claude experience", so whether a
+reader starts depends on the chat, not on claude.ai as such. The sentence was left alone
+then, since a change under `skills/` costs a release, and noted in entry 37 for the next
+change to the skill; this entry carries it so it is not lost.
+
+### Tasks
+
+- [ ] Drop "as most likely in a chat on claude.ai" from The simulated read of
+      `skills/writing-readable-text/SKILL.md`, keeping the rule: where no subagent can
+      be started, skip the read and say so.
+- [ ] Run the skill's cases, as `AGENTS.md` asks after an edit to a `SKILL.md`, and
+      record the results in `evals/writing-readable-text/README.md`.
+- [ ] Bump the patch version in `.claude-plugin/plugin.json`, a wording fix that leaves
+      behaviour as it was, unless it ships with another change under one version, and
+      run `tools/check.sh`.
+
+## 42. Have the skills reuse `writing-readable-text` rather than restate its rules
+
+*Slug*: `skills-reuse-readable-text`
+
+*Where it comes from.* `37 readable-team-docs` designed `writing-readable-text` to be
+called by other skills on the texts they write, and left each skill's move to an entry
+of its own. On 2026-12-14 the requester asked for one entry covering every skill that
+carries directives `writing-readable-text` already handles, so that each one calls it
+instead of implementing them again. This entry groups those moves, a task per skill.
+
+### What each skill restates today, read on 2026-12-14
+
+| Skill | Directives `writing-readable-text` also holds |
+| --- | --- |
+| `writing-cards` | One card's B2 measure, 20 words a sentence and no semicolon between two rules; short means fewer things, never merged sentences; the test of each fact against what the team needs to start the work; the 400-word ceiling; one word per component, explained where first used; `humanizer` on every draft; the third reader's search for sentences above B2 and facts said twice; `check-card.mts`, with the word count, long sentences, semicolons and sentences repeated |
+| `planning-cards` | plain words at B2; visual first, a diagram or a table wherever one carries the idea; the 1,000-word ceiling, about ten minutes of reading; `humanizer`; readers; `check-plan.mts`, with the word ceiling and the dash used as an aside |
+| `reviewing-pull-requests` | plain English as a non-native B2 writer, sentences of at most 40 words; impersonal forms; no em dash; `humanizer`'s limits |
+| `addressing-pull-request-reviews` | replies at B2; no em dash and no en dash; `humanizer` on every reply |
+| `walking-through-and-reviewing-pull-requests` | none of its own: its comments follow `reviewing-pull-requests`, which it loads |
+| `developing-with-tdd` | none |
+
+What stays with each skill is what belongs to its text alone: a card's sections and
+criteria, a plan's seven sections and its diagram rules, a review's 80 words a comment
+and one point per comment, a reply's first person and one line per paragraph.
+
+### Proposed, not yet confirmed
+
+- **Each skill loads `writing-readable-text` as a required sub-skill**, as
+  `walking-through-and-reviewing-pull-requests` loads `reviewing-pull-requests`, gives
+  it the reader, the purpose and the reading time of its text, and drops its own copy of
+  the rules the table names. `README.md` then says these skills need
+  `writing-readable-text` installed beside them.
+- **To decide with the requester, before any skill changes**:
+  - **the sentence limit**: `writing-readable-text` sets 30 words; `writing-cards` 20 and
+    `reviewing-pull-requests` 40. One number for all, or a caller's own kept as a
+    stricter rule of its text;
+  - **the reading time each caller gives**: a card's 400 words, a plan's 1,000, a
+    review's and a reply's;
+  - **the checks**: a script cannot import another skill's files, as `AGENTS.md` says,
+    so a caller either runs `writing-readable-text`'s `check-text.mts` from that skill's
+    folder, or keeps its own script for what its format alone needs;
+  - **the readers**: `writing-cards`' three readers and `planning-cards`' readers
+    against `writing-readable-text`'s one simulated read, and `AGENTS.md`'s rule that
+    Reader testing has two copies;
+  - **one version or one per skill**: each skill's change runs that skill's suite, and
+    the moves may ship together or apart.
+
+### Tasks
+
+- [ ] Decide the proposal and the points above with the requester.
+- [ ] Move `writing-cards`, then run its suite on Opus and record the results.
+- [ ] Move `planning-cards`, then run its suite on Opus and record the results.
+- [ ] Move `reviewing-pull-requests`, then run its suite on Opus and record the results.
+- [ ] Move `addressing-pull-request-reviews`, then run its suite on Opus and record the
+      results.
+- [ ] Check that `walking-through-and-reviewing-pull-requests` still reads as it should
+      once `reviewing-pull-requests` has moved, and run its suite.
+- [ ] Say in `README.md` which skills need `writing-readable-text` installed, and update
+      `AGENTS.md` where its rules on copies change.
+- [ ] Bump the version in `.claude-plugin/plugin.json` for each release, as `AGENTS.md`
+      sets it, and run `tools/check.sh`.
 
 ## Completed
 
