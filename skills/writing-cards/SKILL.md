@@ -33,6 +33,21 @@ correct what changed. Whatever it lacks is asked, and the answer added to it. It
 where each Definition lives, never its text: step 1 reads both again from there for
 every card.
 
+**A setting the file lacks may be looked for in a source**, such as the Definition of
+Ready on the team's wiki, but what is found is a proposal, never the requester's answer:
+
+- **Show each one with its source, marked not confirmed**: "the cards' language,
+  English: from the Definition of Ready, not confirmed". Never show it as a setting
+  already known.
+- **A setting only deduced, with no source that states it, is asked**, the deduction as
+  the recommended answer: "Which team? Tech, since the Definition of Ready speaks of
+  Engineering cards." A fact with no source is a question.
+- **The requester confirms or corrects them in one message, before the first outline**,
+  and only then are they written to the file.
+- **Then say in one line where they were noted.** When the file could not be written,
+  as in a chat whose sandbox keeps nothing, say so, and that they will be asked again
+  next time.
+
 ## A set of cards
 
 - **Each card is the smallest slice possible.** Once done, it adds one feature
