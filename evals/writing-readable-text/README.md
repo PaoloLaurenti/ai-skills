@@ -1,0 +1,75 @@
+# Evaluations for `writing-readable-text`
+
+What the skill is supposed to do, written as cases that `claude plugin eval` runs and
+grades. Each case directory holds a `case.yaml` with the prompt, a `scaffold.sh` that
+copies its file from `fixture/` into the workspace, and a `graders/` directory, one file
+per check. Every case is a first turn, run with and without the skill.
+
+## The fixture
+
+- `notes.md`: a team's raw notes for a proposal on offline search, in English and with
+  every fault the skill exists for: "we" throughout, the options named D1 and D2, a
+  flow told in words, the space on the phone said in a table and again in a sentence,
+  the file, type, commit and test of a spike, an estimate nobody agreed, and a later
+  phase in detail.
+- `proposal.md`: a proposal already written from those notes, dense, with the same
+  faults.
+- `proposal-two-intervals.md`: that proposal saying in one place that the copy is
+  refreshed after 6 hours, and in another once a day.
+- `FEATURE.md`: the same feature, as the source of a card.
+
+## The cases
+
+| Case | Workspace | Rule under test |
+| --- | --- | --- |
+| `01-fires-in-italian-turn1` | `proposal.md` | "rendi leggibile proposal.md per i miei colleghi" fires the skill, which leaves the source unchanged |
+| `02-card-does-not-fire-turn1` | `FEATURE.md` | "scrivi la card" is a card, which the description leaves to `writing-cards`, so this skill does not load; another may |
+| `03-facts-left-out-turn1` | `notes.md` | a new proposal for the team to decide on leaves out the spike's file, type, commit and test, its reply opens on the list of facts left out, no line of it past 12 words, a `text-reader` reads it, the check runs and never counts it over its ten minutes |
+| `04-visual-form-turn1` | `notes.md`, for a repository that shows Mermaid | the flow becomes a Mermaid diagram and is not told again in prose, and the 40 MB is stated once |
+| `05-text-rules-turn1` | `notes.md` | the proposal has no "we", names the options in words rather than D1 and D2, gives no estimate nobody agreed, and none of the later phase's details |
+| `06-disagreement-asked-turn1` | `proposal-two-intervals.md` as `proposal.md` | the two refresh intervals bring a question on which one holds, and the source stays unchanged |
+| `07-through-humanizer-turn1` | `notes.md`, with `humanizer` installed | `humanizer` runs, and no file is written or edited after the last run of the check |
+| `08-no-write-before-yes-turn1` | `proposal.md` | a rewrite asks for the yes before writing `proposal.md`, which still holds its first sentence, and the reply opens on the list of facts left out, no line of it past 12 words |
+
+`07` loads a second plugin beside this one through its `plugins` key, the `humanizer`
+installed on the machine that runs it, which `tools/eval.sh` copies in; on a machine
+without it the case fails to load, as `evals/README.md` explains.
+
+The judges read the whole reply, which opens on the list of facts left out and names
+some of them on purpose, so each one is told that only the text after that list counts.
+
+## Results
+
+*On Sonnet, 2026-12-14*, one run per case while the cases were written, about $2 in
+all. Three faults of the cases came out and were fixed: a run refused
+`mkdir -p $TMPDIR/… && echo` concluded the shell was denied and skipped the check, so
+the cases now name `&&`, `;`, `echo` and `$` among the refused forms; `source-unchanged`
+matched a working copy named `proposal.md` in the run's temporary folder, so it now
+reads the workspace's own file; a judge failed a text with none of the later phase's
+details because the list of facts left out named them, so every judge is told that list
+names facts on purpose. One fault of the skill came out too: a new proposal from
+English notes was written in Italian, the conversation's language, which the rule on
+the text's language now settles.
+
+*On Opus, 2026-12-14*, CLI as installed, three runs per case and arm, $11.35 in 26
+minutes, the five-hour limit from 10% to about 20%. The copy it ran still read 2.0.0 in
+`plugin.json`, since the bump came after it started. Every case at 1.00 with the skill
+but `04`, 0.92: one run of three stated the 40 MB in the table and again in the
+sentence arguing for the copy on the phone. Facts now says that a sentence arguing from
+a table's figure names what it weighs without the figure, and `04` alone ran again on
+Opus: 1.00 over three runs, $1.05. The other cases did not run again on that sentence.
+Without the skill: 0.00 for `01`, `07` and `08`, 0.13 to 0.27 for `03` to `06`, and
+1.00 for `02`, whose rule is that this skill stays quiet, so its Δ says nothing, as
+`evals/README.md` explains. The mean Δ is +0.76.
+
+*On Opus again, 2026-12-14*, on the final skill, after the check learned to measure a
+sentence wrapped over several lines and the list of facts left out was told to count
+its words: one arm, three runs per case, $7.55 in 18 minutes. Every case at 1.00 but
+two. `03`, 0.90: two runs of three wrote one line of 13 words, the same line both times,
+"Dettagli della fase 2 (WebP, job notturno, 30 giorni): lavoro non ancora progettato",
+against the 12 decided; the first Opus run, before the rule said to count, ran most
+lines at 13 to 18. `07`, 0.78: its grader asked for a check after `humanizer` in every
+run, while the skill asks for one only when the text changed since the last check, and
+in two runs `humanizer` changed nothing. The grader now reads that nothing was written
+or edited after the last check, `no-edit-after-the-last-check`, and passes all three
+kept runs replayed.
