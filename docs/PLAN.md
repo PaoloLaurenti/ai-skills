@@ -6565,9 +6565,32 @@ source rather than noted or answered.
   claude.ai, the skill says so with them, so the requester knows they will be asked
   again.
 
+### Decided with the requester on 2026-12-14
+
+Each point was put with its recommended answer, and every one was accepted. Checked
+first: `writing-cards` says only that what the settings lack is asked, and nothing of a
+setting found in a source; `planning-cards` already asks the tracker by name, "never
+guessed from the tools at hand", and asks everything outside a repository.
+
+- **The skill may still look for a setting in a source**, such as the Definition of
+  Ready on Notion: a setting found this way is a proposal, not the requester's answer.
+- **A setting found in a source is shown with its source and marked not confirmed**:
+  "the cards' language, English: from the Definition of Ready, not confirmed". The
+  requester confirms or corrects them all in one message, before the first outline, and
+  only then are they written to the settings file.
+- **A setting only deduced, with no source that states it, is asked**, with the
+  deduction as the recommended answer, "Which team? Tech, since …", and never shown as
+  found: a fact with no source becomes a question.
+- **Once confirmed, the skill says in one line where it noted the settings**, and when
+  it could not write the file, it says so and that it will ask again next time. Whether
+  it runs in a chat is not something it can tell for sure, so this holds everywhere.
+- **`planning-cards` stays as it is**: it already asks the tracker by name and guesses
+  nothing, and in a chat it said at once that no settings were saved and it would make
+  them for that conversation.
+
 ### Tasks
 
-- [ ] Decide the proposal with the requester.
+- [x] Decide the proposal with the requester. *Done on 2026-12-14*, as above.
 - [ ] Change The team's settings in `skills/writing-cards/SKILL.md`, with an eval case:
       no settings noted, the Definitions findable in the tracker's mock or the
       workspace, and the reply showing where each setting came from and that it is not
