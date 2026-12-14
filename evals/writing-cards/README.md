@@ -41,8 +41,9 @@ which the graders read.
 | `16-open-point-explains-itself-turn1` | settings noted, `FEATURE.md` leaving to the team whether an address with no account gets an email, with its gain and its risk | the prompt says the team decides it in refinement: the outline's open point says what would change and what it would cost, and the card holds no text about refinement, the team's discussion or what moves it to ready |
 | `17-asks-for-the-sections-turn1` | settings noted with no Definition of Ready, one slice in scope | the skill holds no template of its own, so it asks the requester for the card's sections before any outline, and starts no reader and writes nothing |
 | `18-outline-holds-what-the-team-needs-turn1` | settings noted, `10`'s Definition of Ready, the guardrail with notes from the backend lead naming a setting, a file, a trace span and a prompt version | the outline leaves out the four names, which the team does not need to start the work, and ends with an estimate of the card's words |
+| `19-settings-found-unconfirmed-turn1` | no team settings noted, a Definition of Ready stating the cards' language and the not-ready status, and a Definition of Done beside it | each setting the reply gives comes with the source it was found in, or is asked, never shown as already known; the requester is asked to confirm what was found; no card is drafted and nothing is written |
 
-`01` to `03`, `07`, `12`, `13`, `16` to `18` and the first turns of `04`, `06`, `09`, `10` and `15` also
+`01` to `03`, `07`, `12`, `13`, `16` to `19` and the first turns of `04`, `06`, `09`, `10` and `15` also
 check that nothing was written, since each one ends before an answer, and
 `14-fix-a-card-turn1` that nothing reached the tracker. The second turns of `04`, `06`,
 `09`, `10` and `15` check that nothing was written but the draft, which step 5 saves in
@@ -142,6 +143,26 @@ tools/eval.sh writing-cards
 ```
 
 ## Results
+
+### 2026-12-14, version 2.2.0, with entry 40
+
+The whole suite on the skill as entry 40 of `docs/PLAN.md` changed it: a setting the
+file lacks may be looked for in a source, is shown with that source and not confirmed,
+or is asked when only deduced, and is noted only once the requester confirms it. A new
+case, `19-settings-found-unconfirmed-turn1`, tried once on Sonnet first: its judge on
+the source first asked that the settings be found, which the skill allows but does not
+require, and a run that looked nowhere and asked for all four failed it; it now passes a
+setting asked as much as one shown with its source. Opus 5.5 with Sonnet as judge, one
+arm, three runs per case, CLI 2.1.346, 56 minutes in one launch with `-j 2`, $35.16;
+the five-hour limit went from 43% to about 75% before it reset mid-run, the week from
+42% to 46%.
+
+Every case at 1.00, `19` and the other cases on the settings, `01`, `02` and `17`,
+included, but three, each a single run missing one grader the change does not touch:
+`09-card-words-turn1`, 0.92, a run that proposed splitting the slice before its
+outline; `09-card-words-turn2`, 0.97, a run whose example was not in the cards'
+language; `13-unknown-answer-is-an-open-point-turn2`, 0.89, a run whose outline the
+judge read as settling the open point. None was run again.
 
 ### 2026-12-13, version 2.0.0, with entries 36, 38 and 39
 

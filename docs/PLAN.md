@@ -28,8 +28,8 @@ alone: a number says nothing to a reader who does not know the plan by heart.
    moves to reuse it does so in an entry of its own. Released as `v2.1.0` on
    2026-12-14, and brought to claude.ai through a synced marketplace the same day.
 
-Not ordered yet: `27 reviewing-development-plans`, `23 implementing-cards` and `40
-cards-settings-unconfirmed`.
+Not ordered yet: `27 reviewing-development-plans` and `23 implementing-cards`.
+`40 cards-settings-unconfirmed` was done and released as `v2.2.0` on 2026-12-14.
 `20 rerecord-09-turns` waits for the reason its entry names.
 
 Already in line, so absent from this plan: the `description` field states
@@ -6591,14 +6591,19 @@ guessed from the tools at hand", and asks everything outside a repository.
 ### Tasks
 
 - [x] Decide the proposal with the requester. *Done on 2026-12-14*, as above.
-- [ ] Change The team's settings in `skills/writing-cards/SKILL.md`, with an eval case:
+- [x] Change The team's settings in `skills/writing-cards/SKILL.md`, with an eval case:
       no settings noted, the Definitions findable in the tracker's mock or the
       workspace, and the reply showing where each setting came from and that it is not
-      confirmed.
-- [ ] Run the suite of `writing-cards` on Opus, as `AGENTS.md` asks after an edit to a
-      `SKILL.md`, and record the results in `evals/writing-cards/README.md`.
-- [ ] Bump the minor version in `.claude-plugin/plugin.json`, a new rule in a skill, and
-      run `tools/check.sh`.
+      confirmed. *Done on 2026-12-14*: four bullets under The team's settings, and
+      `19-settings-found-unconfirmed-turn1`, its Definition of Ready in the workspace
+      stating the language and the not-ready status.
+- [x] Run the suite of `writing-cards` on Opus, as `AGENTS.md` asks after an edit to a
+      `SKILL.md`, and record the results in `evals/writing-cards/README.md`. *Done on
+      2026-12-14*: every case at 1.00 but three single misses in cases the change does
+      not touch.
+- [x] Bump the minor version in `.claude-plugin/plugin.json`, a new rule in a skill, and
+      run `tools/check.sh`. *Done on 2026-12-14*: 2.2.0, released as `v2.2.0` the same
+      day.
 
 ## Completed
 
