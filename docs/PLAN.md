@@ -30,7 +30,8 @@ alone: a number says nothing to a reader who does not know the plan by heart.
 
 3. `42 skills-reuse-readable-text`, every skill writing its text through
    `writing-readable-text`, decided with the requester on 2026-12-14 and built on
-   2026-12-15 and 2026-12-16, as 3.0.0.
+   2026-12-15 and 2026-12-16, and released as `v3.0.0` on 2026-12-16. Its one open
+   task is the try of `writing-cards` in a chat on claude.ai, the requester's.
 
 Not ordered yet: `27 reviewing-development-plans` and `23 implementing-cards`.
 `40 cards-settings-unconfirmed` was done and released as `v2.2.0` on 2026-12-14, and `41
@@ -6905,6 +6906,7 @@ GitHub release included, stopping only if the weekly limit passes 93%.
       whether it loaded `writing-readable-text` and where the check ran from.
 - [x] Bump the major version in `.claude-plugin/plugin.json` to 3.0.0, and run
       `tools/check.sh`. *Done on 2026-12-16*, `claude plugin validate` passing too.
+      Released as `v3.0.0` the same day.
 
 ## Completed
 
