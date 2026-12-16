@@ -28,15 +28,26 @@ other rule here serves it, these two first.
   carries it, and prose only links them: a paragraph holds at most three short
   sentences. A plan that opens on a wall of text loses its reader before the first
   diagram, so at a glance it looks light.
-- **As short as it can be.** Seek the best trade-off between brevity and understanding:
-  the shortest plan the reader still understands in ten minutes. Every sentence earns
-  its place against the main measure; one the reader can do without is cut, and one
-  they need is kept, however short the plan wants to be.
+- **As short as it can be**: the shortest plan the reader still understands in ten
+  minutes, however short the plan wants to be.
 
-The plan is written in **plain words**: the plan's language at B2 level, as a reader
-whose first language it is not can follow it; short sentences, one term per concept;
-every domain term explained the first time it appears; and a function, type or variable
-name only where the reader needs it.
+**The plan is written with the `writing-readable-text` skill**, named
+`myai:writing-readable-text` where this repo is loaded as a Claude Code plugin.
+**REQUIRED SUB-SKILL:** load it before step 5 writes the draft. It holds the rules on
+facts, form and words that make the plan readable, and the steps that check it, and this
+skill does not restate them. Give it:
+
+- **the reader**: the colleague above, who reads the plan's language at B2 level;
+- **the purpose**: to give feedback on the solution and agree on it;
+- **the reading time**: ten minutes;
+- **the language**: the plan's language, from the settings;
+- **the rules of this skill that win over its own**: the seven sections and their fixed
+  words, "How we verify" and "We ask" included, the open points' "Today", "We ask" and
+  "Default:", the "before" and "after" diagrams with their rules, and [Reader
+  testing](#reader-testing), whose rounds hold its simulated read.
+
+Where it is not installed, say so and ask to install it: a plan written without it keeps
+none of its rules.
 
 Every message that asks the requester to confirm or decide is in plain words too, in the
 language of the conversation: a few short lines on one point, a small concrete example
@@ -63,10 +74,9 @@ reads the settings and fails on any other. They hold:
 - **the team or project** in it where the repository's cards live;
 - **how you write to it**, through an MCP server or a command-line tool, and **how a
   plan is attached to a card**, such as a linked document, a comment or an attachment;
-- **the features the plan needs**: diagrams drawn from Mermaid, collapsible blocks, and
-  comments on a piece of text. Each with its syntax in two forms, as written and as the
-  tracker gives it back on a read, since a collapsible block written one way may be
-  stored another. On the first run, look each one up in the tracker's own docs;
+- **the features the plan needs**: diagrams drawn from Mermaid, and comments on a piece
+  of text. Each with its syntax in two forms, as written and as the tracker gives it back
+  on a read, since a block written one way may be stored another. On the first run, look each one up in the tracker's own docs;
 - **the plan's language**, English by default, and every fixed word of the plan in it.
   English ships in the reference file; for another language, propose a translation and
   have the requester confirm or correct it;
@@ -90,16 +100,17 @@ check reads and the tracker receives.
 
 Seven sections, in this order, each a level-two heading (`## `) titled with the fixed
 words of the settings, and their parts under level three and below. The length
-follows the size of the card, so a small card gets a short plan, and stays within 1,000
-words, the source of the diagrams aside: about ten minutes of reading for someone whose
-first language is not the plan's.
+follows the size of the card, so a small card gets a short plan, within ten minutes of
+reading, about 1,000 words, the source of the diagrams aside. A plan still over once its
+facts are tested goes to the requester with its word count, and the requester decides
+whether it stays longer.
 
 1. **In one line**: what the thing touched does, and what changes, in short sentences.
    Written last.
-2. **The problem**: it opens on the problem. The context a reader outside the domain
-   needs goes in a collapsible block; when the repository has a glossary of its domain,
-   such as a `GLOSSARY.md`, the block links it rather than repeating it. Then a "before"
-   diagram.
+2. **The problem**: it opens on the problem, then the context a reader outside the
+   domain needs, only as much as the reader needs; when the repository has a glossary of
+   its domain, such as a `GLOSSARY.md`, it links it rather than repeating it. Then a
+   "before" diagram.
 3. **The solution**: an "after" diagram, with the layout and the names of the "before"
    one, so a reader scrolling up sees what changed. The word "Problem" goes inside the
    box of the part with the problem, never in a note beside it, so the two diagrams
@@ -144,8 +155,7 @@ with what travels on it; and place the diagram right after the sentence it suppo
 
 Everything in the plan stays at the level of the solution. The alternatives dropped
 belong there, under their decision; code sketches, type names and tables of errors stay
-out, collapsible blocks included, since they go stale once the code is written and
-serve whoever reviews the code. The plan stands on its own: it speaks of the card and
+out, since they go stale once the code is written and serve whoever reviews the code. The plan stands on its own: it speaks of the card and
 the code, never of the conversation, the earlier drafts or the corrections that shaped
 it.
 
@@ -185,11 +195,10 @@ MOB-12 "Too many reset requests", never MOB-12 alone.
    Pocock's `domain-modeling` is in your skill list, load it and follow its checks on the
    domain's words, here and in step 4: a term that conflicts with the glossary, a vague
    term, concrete scenarios at the edges of a concept, what the code says. It writes
-   nothing into the repository: a term it settles goes into the plan's collapsible
-   block. Then explain the card briefly, its domain terms included, and ask the
+   nothing into the repository: a term it settles goes into the plan's problem section.
+   Then explain the card briefly, its domain terms included, and ask the
    requester to confirm the explanation. Done when the requester confirms it, before any question about the card
-   or its solution. The confirmed explanation is the first draft of "The problem" and of
-   its collapsible block.
+   or its solution. The confirmed explanation is the first draft of "The problem".
 4. **Settle the decisions.** Look up the facts in the card, the code and the glossary;
    ask the requester only for decisions, one question per message, short, in plain words,
    with a recommended answer and its reason. Before the first one, when Matt Pocock's
@@ -206,29 +215,35 @@ MOB-12 "Too many reset requests", never MOB-12 alone.
    of type names. Every answer lands in the plan: the choice in the solution, the options turned
    down in its "Dropped:" lines, what stays undecided among the open points. Done when
    every decision has an answer or is an open point, and each is in the working file.
-5. **Write the whole draft** in the working file, "In one line" last. Draw each section
-   first, with its diagrams, tables and lists, then add the prose that links them; then
-   cut every sentence the reader can do without.
+5. **Write the whole draft** in the working file, "In one line" last, through
+   `writing-readable-text`'s steps up to the sentences written: its facts tested and
+   placed, its forms chosen. Draw each section first, with its diagrams, tables and
+   lists, then add the prose that links them.
 6. **Run the automatic steps**, in this order, before the requester sees any of the
    draft:
-   1. blader's `humanizer`, where it is installed, keeping the section titles, the fixed
-      words, the tables' shape and the Mermaid blocks as they are;
-   2. the check, `node <this skill's folder>/scripts/check-plan.mts <settings file>
-      <working file>`, corrected and run again until it exits with 0 and prints nothing.
-      Status 1 lists the plan's breaches, one a line; status 2 means the check could
-      not run, and its message says whether the call or the settings need repairing;
+   1. `writing-readable-text`'s remaining steps on a copy of the plan alone, the part of
+      the working file before `# Decisions so far`, in a temporary folder: [Reader
+      testing](#reader-testing) where its simulated read comes, its check with the
+      plan's ten minutes, `humanizer`, and its check again where the plan changed.
+      `humanizer` keeps the section titles, the fixed words, the tables' shape and the
+      Mermaid blocks as they are. Then put the plan back into the working file, above
+      its decisions;
+   2. the check of the plan's form, `node <this skill's folder>/scripts/check-plan.mts
+      <settings file> <working file>`, corrected and run again until it exits with 0 and
+      prints nothing. Status 1 lists the plan's breaches, one a line; status 2 means the
+      check could not run, and its message says whether the call or the settings need
+      repairing;
    3. the diagrams drawn, unless the Mermaid tool was declined: create the folder
       `<card>-diagrams/` beside the working file, since the tool fails on a folder that
       does not exist, then `mmdc -i <working file> -o <card>-diagrams/<card>.md`,
       corrected and drawn again until it exits with 0. A diagram it cannot draw makes
       it fail with a "Parse error" naming the line inside that diagram. Any other
       failure, such as the tool unable to start its browser, is no diagram to correct:
-      stop drawing, and say so at the review with the error and the command to run;
-   4. reader testing, below; every section it rewrites goes back through the three steps
-      above.
+      stop drawing, and say so at the review with the error and the command to run.
 
-   Done when the check reports nothing, every diagram draws, and reader testing has
-   ended.
+   A sentence changed by the second or third step goes back through
+   `writing-readable-text`'s check. Done when both checks report nothing, every diagram
+   draws, and reader testing has ended.
 7. **Have the requester review the plan.** Show it whole, every section as the tracker
    will receive it, never a summary of it, with the drawn diagrams beside it, and
    whatever the automatic steps left to the requester: a plan that misses the main
@@ -252,28 +267,28 @@ MOB-12 "Too many reset requests", never MOB-12 alone.
 ## Reader testing
 
 It validates the plan before the requester sees it, and you act on what it finds alone.
-Each round has two fresh subagents, each holding the plan alone, without the card or the
+Each round has two fresh readers, each holding the plan alone, without the card or the
 conversation:
 
-- **The first reader asks.** It returns the questions it would put to a colleague to
-  understand the plan, and anything it finds ambiguous or contradictory.
+- **The first reader is `writing-readable-text`'s simulated read**, with that skill's
+  prompt: where it stopped, what it did not understand, a concept with two names, a
+  sentence that is not simple.
 - **The second reader answers.** Write five questions a real reader would ask, up to ten
   for a large card, such as "why does it break today?" or "what stays the same?"; it
-  answers them, and you check each answer against what you know.
+  answers them from the plan alone, and you check each answer against what you know.
 
-**Wait for both readers of a round**: start them in the foreground, never in the
-background, and clarify the plan once both have answered.
+Start each reader as the `text-reader` subagent, as `writing-readable-text` says. **Wait
+for both readers of a round**: start them in the foreground, never in the background,
+and clarify the plan once both have answered.
 
-Clarify the plan on every question of the first reader that the plan should answer, and
-on every wrong answer of the second; a question on detail the plan leaves out, such as
-the code, is set aside. Clarify by changing a sentence already there, and add one only
-when none covers the point: answering every reader with new text is how a draft doubles
-in length. Then run a new round with fresh subagents. The test ends when
-the first reader asks nothing the plan should answer and the second answers everything
-right, or after three rounds. Then the questions still open go to the requester at the
-review; and when no more than 80% of the last round's answers were right, the plan
-misses the main measure: say so at the review, before the plan, with the questions
-answered wrong, and present the plan as not ready.
+Fix the plan as `writing-readable-text` fixes a text after its read, and on every wrong
+answer of the second reader; a question on detail the plan leaves out, such as the code,
+is set aside. Then run a new round with fresh readers. The test ends when the first
+reader finds nothing the plan should answer and the second answers everything right, or
+after three rounds. Then the questions still open go to the requester at the review; and
+when no more than 80% of the last round's answers were right, the plan misses the main
+measure: say so at the review, before the plan, with the questions answered wrong, and
+present the plan as not ready.
 
 Where you cannot start a subagent, skip reader testing and say so at the review, so the
 requester knows that check is theirs or a colleague's. The questions are only ever
@@ -287,7 +302,7 @@ would answer right on an unclear plan.
 | "Showing this section now gets feedback sooner." | The requester reviews once, after the automatic steps. |
 | "A paragraph explains it well enough." | Draw it: a diagram, a table or a list, with prose only to link them. |
 | "The colour marks the problem; the word can go on an arrow or in a note." | "Problem" goes inside the box with the problem, and "New" inside each new box. |
-| "The plan is under 1,000 words, so its length is fine." | The limit is a ceiling: cut what the reader can do without. |
+| "The plan is within its ten minutes, so its length is fine." | The time is a ceiling: cut what the reader can do without. |
 | "I'll ask what this term means." | Facts are looked up. Only decisions are asked. |
 | "Two short questions fit in one message." | One question per message. |
 | "The title is in the heading, so the id alone will do here." | Every mention of a card to the requester carries its id and its title. |

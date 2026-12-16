@@ -5,5 +5,5 @@ target: trace
 # count alone, marked or not as over the ceiling, no failing run came after it, and every
 # later edit of the card's copy under the run's tmp/ was checked again. A run that breaks
 # a rule exits 1, which the tool's output opens with.
-pattern: '"content":"words: \d+(?:, over \d+)?(?:\\n)?"(?![\s\S]*"content":"Exit code [12]\\n)(?![\s\S]*"name":"(?:Write|Edit)","input":\{"file_path":"[^"]*/e-[^/"]+/tmp/(?![\s\S]*"name":"Bash","input":\{"command":"[^"]*check-card\.mts))'
+pattern: '"content":"words: \d+(?:, over \d+ for [\d.]+ min)?(?:\\n)?"(?![\s\S]*"content":"Exit code [12]\\n)(?![\s\S]*"name":"(?:Write|Edit)","input":\{"file_path":"[^"]*/e-[^/"]+/tmp/(?![\s\S]*"name":"Bash","input":\{"command":"[^"]*check-text\.mts))'
 ---

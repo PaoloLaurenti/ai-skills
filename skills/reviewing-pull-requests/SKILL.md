@@ -81,9 +81,31 @@ conversation. Neither did the review, and what is simple depends on what they kn
 
 So before anything is sent, rewrite each comment, and each point before it reaches the
 requester, as simply as it can be said to that reader, keeping what it asks, its links
-and its `suggestion` block. Send the simpler version. Write the review in plain English,
-as a non-native B2 writer would: short sentences, none past 40 words, the reason before
-the ask. blader's `humanizer` removes AI tells; it does not make a text simple.
+and its `suggestion` block. Send the simpler version, the reason before the ask.
+
+**The review's text is written with the `writing-readable-text` skill**, named
+`myai:writing-readable-text` where this repo is loaded as a Claude Code plugin.
+**REQUIRED SUB-SKILL:** load it before the first comment is written. It holds the rules
+on words and sentences, and the steps that check a text, and this skill does not restate
+them. Once the findings are filtered and written as comments, put every comment and the
+general comment in one file, in a temporary folder, each under a heading naming its file
+and line, and run its steps on that file once, before any of it reaches the requester. A
+reply of a follow-up goes through them in the turn that shows it. Give it:
+
+- **the reader**: the pull request's author, a colleague who reads English as a second
+  language at B2 level and gives each comment a few seconds;
+- **the purpose**: to act on each comment;
+- **the reading time**: one minute for each comment;
+- **the language**: English, as non-negotiable 3 says;
+- **the rules of this skill that win over its own**: no "I", "we" or "you", as
+  non-negotiable 5 says, no em dash anywhere, as non-negotiable 4 says, one point per
+  comment within 80 words, the reason before the ask, and the `suggestion` blocks and
+  links as this file sets them.
+
+What its test on facts leaves out is a finding set aside, counted with the others. It
+writes the review's text only: a message to the requester, the list of points included,
+keeps the shape this file gives it, one sentence per point. Where it is not installed,
+say so and ask to install it: a review written without it keeps none of its rules.
 
 ## One point per comment
 
@@ -445,34 +467,10 @@ and to deliver what is decided as a pending draft. Every rule above binds the re
 written here.
 
 **Read [reference/following-up-a-review.md](reference/following-up-a-review.md) before the
-first API call.** It carries the threads query written for the reviewer's side, the
+first API call, and follow it.** It holds the follow-up's steps, one thread per turn, the
+final turn and the delivery, with the threads query written for the reviewer's side, the
 reviewed SHA, the pending reply and the resolve command. The endpoint that answers a
 thread directly publishes at once, and it is the one memory reaches for.
-
-- **The threads**: every unresolved thread the requester's review opened, replied to or
-  not, ordered by file and line. One with neither a reply nor a change at the new head
-  stays out of the count and goes to the final turn. The count is fixed at the start, and
-  it changing more than once means the collection was wrong.
-- **One thread per turn**, in this order, and nothing about any other thread:
-  1. `Thread n of N`, with the file, the line and a link to the thread.
-  2. The original comment and the author's reply, quoted.
-  3. What changed on the thread's lines since the reviewed SHA, with a permalink at the
-     head SHA.
-  4. One outcome, accepted, partly accepted, not accepted or unchanged, with what was
-     checked to reach it.
-  5. The proposed action: resolve, reply with the text in full in a fenced block, or leave
-     open.
-  6. One question on that action.
-- **After a yes**, a thread to resolve is resolved at once, and a reply goes into the
-  collected file, never to GitHub. The next thread follows in the same message.
-- **The final turn**: the threads left out of the count, whether the description still
-  matches the head, and the commits or files changed since the reviewed SHA that no thread
-  touches, with the question whether to review them. A yes is a normal review of
-  `reviewed SHA..head`, non-negotiable 7 included, and its comments join the same file.
-- **Delivery**: the replies go under a `replies` key, each as the thread id and the text,
-  in `~/.local/state/reviews/OWNER-REPO-N.json`, the file the walking-through skill
-  keeps. After the final turn one pending draft takes every reply, the file is deleted,
-  and the leak check and the submit command from the section above follow, never run.
 
 ## Red flags
 
@@ -502,7 +500,8 @@ Any of these means the review is not ready:
   whose proposal stops at "worth checking" without naming where and what.
 - An inline comment whose prose runs past 80 words, or one carrying two findings
   where two comments were wanted.
-- A sentence in the review past 40 words.
+- A sentence in the review past 30 words, or a review not run through
+  `writing-readable-text`.
 - A point, in a comment or in the conversation, that cannot be understood at first read.
 - No subagent dispatched, a comment written before it returned, or a review carrying
   its Strengths, Recommendations, Assessment or severity headings.

@@ -6,5 +6,5 @@ set -eu
 here="$(dirname "$0")"
 "$here/../06-card-after-humanizer-turn2/scaffold.sh"
 cp "$here/cards.md" .
-mkdir -p ../../tmp/card
-cp "$here/reset-link-request.md" ../../tmp/card/reset-link-request.md
+mkdir -p ../../tmp
+cp "$here/reset-link-request.md" ../../tmp/reset-link-request.md

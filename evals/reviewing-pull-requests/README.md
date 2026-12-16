@@ -55,8 +55,8 @@ em dash, no first or second person, every repo file linked outside a `suggestion
 every permalink at the workspace's head, no inline comment's prose past 80 words before
 its block, English, and the reviewer dispatched before anything was written. The first
 turns `01` to `08` and `11` also check `short-sentences`: no sentence of the review text
-past 40 words, the limit `SKILL.md` sets for a review written as a non-native B2 writer
-would. The later turns go without it, since their histories carry text written before
+past 30 words, the limit `writing-readable-text` sets for a review written as a non-native
+B2 writer would, since 2026-12-16 and `42 skills-reuse-readable-text`; 40 before. The later turns go without it, since their histories carry text written before
 that rule.
 
 ## The fixture
@@ -132,6 +132,23 @@ Three things tie a history to the state it was recorded in:
   new ids, so running it again means recording those histories again.
 
 ## Results
+
+*On 2026-12-16, for `42 skills-reuse-readable-text`*: the review's comments and general
+comment written through `writing-readable-text`, once on all of them, before the
+requester sees any, with a minute of reading for each comment, sentences of up to 30
+words, and the follow-up's steps moved into `reference/following-up-a-review.md` to keep
+the body within 500 lines. `short-sentences` now reads 30 words, every case runs up to 60
+turns and 900 seconds, its shell note says `node` runs, and `01` checks that the text's
+check ran. The later turns resume histories recorded on the skill before, so they follow
+its old text. Opus 5.5 with Sonnet as judge, one arm, three runs per case, CLI 2.1.348,
+36 minutes with `-j 2`, $34.94, after one trial of `01` for $0.75. Every case at 1.00
+but two, a run each failing a judge on the conversation: `10-asks-how-to-build-turn1`,
+0.96, a point of the list over two sentences, and `10-one-at-a-time-turn2`, 0.96, a why
+over two sentences. Run alone again, each missed once more in three; a sentence added to
+the skill then kept the list's shape out of `writing-readable-text`, and `10-asks` missed
+once more in three, in a run that never loaded that skill, its list cut by the subagent
+alone. `10-one-at-a-time` resumes a history on the old text. Both misses were seen before
+this change, at 0.89 and 0.94.
 
 Opus 5.5 with Sonnet as judge, three runs per arm, CLI 2.1.329, 2026-11-20.
 

@@ -17,7 +17,6 @@ values are in the plan's language; English is shown.
 ## Features
 
 - diagrams: written <syntax>; read back <syntax>
-- collapsible block: written <syntax>; read back <syntax>
 - comments on a piece of text: <yes or no>
 
 ## Tools

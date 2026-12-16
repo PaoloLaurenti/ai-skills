@@ -88,3 +88,16 @@ reader started in all three runs and two of them wrote one line of the list of f
 left out at 13 and 14 words, the miss the run before this one already recorded. Without
 the skill: 0.00 for `01` and `07`, 0.17 to 0.33 for `03` to `06` and `08`, 1.00 for
 `02`, a mean Δ of +0.69.
+
+*For `42 skills-reuse-readable-text`, 2026-12-14*, after When another skill calls took
+the caller's language and named rules, and the check learned to leave quoted messages
+out of a sentence's length and of the repeats and not to compare the cells of one
+column. On Opus, both arms, three runs per case and arm, CLI 2.1.346, $11.27 in 13
+minutes with `-j 2`, the five-hour limit from 51% to 66% and the week from 52% to 54%,
+the session's own work and the rerun of `08` counted in:
+every case at 1.00 with the skill but two. `03`, 0.95: one run wrote one line of the
+list of facts left out over 12 words, the miss already recorded. `08`, 0.94: one run
+opened on two sentences, the new text's path and word count, before the list, and two
+of three judges failed it. Run alone again, `08` scored 1.00 over three runs, $1.41, so
+one miss in six on a rule the change does not touch. Without the skill: 0.00 for `01`
+and `07`, 0.17 to 0.33 for `03` to `06` and `08`, 1.00 for `02`, a mean Δ of +0.68.

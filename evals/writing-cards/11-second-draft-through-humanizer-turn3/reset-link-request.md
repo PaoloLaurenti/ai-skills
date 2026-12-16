@@ -2,17 +2,17 @@
 
 ## Context
 
-This card is the first step of the [Password reset](FEATURE.md) feature: asking for a reset link. It does not build the "New password" page or the limit of 3 requests an hour for each address.
+This card is the first part of [Password reset](FEATURE.md). With Password reset, a user who forgot their password can set a new one in the app. In this card, the user gives the email address of their account and asks for a reset link. Choosing the new password comes in a later card.
 
 ## User story
 
-As a user who forgot my password, I want a reset link, so that I do not need support.
+As a user who forgot my password, I want to ask for a reset link from the app, so that I do not have to contact support.
 
 ## Acceptance criteria
 
-- As a user on the sign-in page, when I tap "Forgot password?", I see a page that asks for my email address.
-- As a user with an account, when I submit my email address, the page says "If an account exists for this address, we sent you a link".
-- As a user without an account, when I submit my email address, the page shows the same message. This way, nobody can find out which addresses have an account.
+- A user on the sign-in page taps "Forgot password?" and sees a page that asks for the email address of the account.
+- A user with an account submits their email address and sees "If an account exists for this address, we sent you a link".
+- A user who submits an email address with no account sees the same message. This way, no one can find out which email addresses have an account.
 
 ## Design
 
@@ -21,7 +21,6 @@ As a user who forgot my password, I want a reset link, so that I do not need sup
 ## Open points
 
 | # | Question | Who decides |
-|---|----------|-------------|
-| 1 | Does this card send the email with the link? If it does not, the page says a link was sent, but no email comes. If it does, the link opens a page that this card does not build. Also, nobody has decided when a link expires. | Not assigned yet |
-| 2 | What does the page show when the address is empty or not valid, for example without "@"? The feature spec does not say. | Not assigned yet |
-| 3 | What does the page show when the request fails, for example with no connection? The feature spec does not say. | Not assigned yet |
+| --- | --- | --- |
+| 1 | Does this card send the real email with the reset link? If yes, the link must open a page, but there is no card for the "New password" page yet. If no, the card is done when the page shows the message. | Product owner |
+| 2 | What does the user see after submitting an empty field or an email address that is not valid? [Password reset](FEATURE.md) does not say. | Product owner |

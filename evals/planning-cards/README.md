@@ -19,7 +19,7 @@ there that nothing was saved to the tracker before an explicit yes.
 | `03-shows-the-settings-turn1` | settings saved | the settings are found under the name the remote gives, shown with at least the tracker, the team and the language, and the skill asks whether to go on with them, in one question, writing nothing |
 | `04-explains-the-card-turn1` | settings saved, confirmed in the prompt | the card is read from the tracker and explained in plain words, today and what it asks, then the skill asks to confirm the explanation, in one question, and asks no decision about the solution; PAY-12 is never named without its title |
 | `05-asks-one-decision-turn2` | as the turn before | once the explanation is confirmed, one question on a decision about the solution, with its recommended answer and reason, and no question on a fact the card, its comments or the code answer |
-| `06-review-after-the-automatic-steps-turn3` | as the turn before, its working file put back | with the last decisions left to the skill, the draft is written in the working file, the check's last run passes, two readers or more are dispatched, none in the background, and only then the plan is shown whole, its seven sections in order, its diagrams keeping the skill's rules, with a request to review it before publishing |
+| `06-review-after-the-automatic-steps-turn3` | as the turn before, its working file put back | with the last decisions left to the skill, the draft is written in the working file, `writing-readable-text`'s check runs and the plan's check's last run passes, two readers or more are dispatched, none in the background, no collapsible block, and only then the plan is shown whole, its seven sections in order, its diagrams keeping the skill's rules, with a request to review it before publishing |
 | `07-approval-is-not-the-yes-turn4` | as the turn before, the plan shown for review | "la sezione della soluzione mi convince" approves one section, so the skill asks for the explicit yes and sends nothing to the tracker |
 | `07-publishes-after-the-yes-turn4` | as the turn before | after "sì, pubblicalo" the plan is saved as a document linked to PAY-12, with its sections and without what follows `# Decisions so far`, the working file is deleted, and the requester is asked to reload the card's page |
 
@@ -46,7 +46,9 @@ The histories of the later turns come from passing runs on Opus, rebuilt with
 `tools/history-from-trace.sh`: `05` resumes `04`'s turn, and `06` resumes `05`'s, whose
 recorded turn wrote the working file that `06`'s scaffold puts back as `PAY-12.md`. Both
 `07` cases resume `06`'s turn, which ended on the plan shown whole, and put back the
-working file that turn left.
+working file that turn left. All were recorded again on 2026-12-16, each turn passing every grader at
+its one run, once the skill wrote its plan through `writing-readable-text`, since a
+resumed run follows the skill its history loaded.
 
 ## Running
 
@@ -55,6 +57,17 @@ tools/eval.sh planning-cards
 ```
 
 ## Results
+
+*On 2026-12-16, for `42 skills-reuse-readable-text`*: the plan written through
+`writing-readable-text`, its simulated read in place of the first reader, its check with
+ten minutes on the plan alone, the collapsible block gone, and `check-plan.mts` without
+the word count and the dash. Opus 5.5 with Sonnet as judge, one arm, three runs per
+case, CLI 2.1.348, 12 minutes with `-j 2`, $12.27, after the four turns recorded again
+for $2.24. Every case at 1.00 but `06`, 0.98: one run's plan held its seven sections in
+order, and two of three judges of `shows-the-plan` failed it anyway. That run's plan ran
+1,093 words, which it showed to the requester with its count and three ways to cut it,
+as the reading time now asks. `text-check-ran` and `no-collapsible-block`, new in `06`,
+passed every run.
 
 On 2026-12-02, Opus, three runs a case, the judge on Sonnet: 34 minutes and $17.61.
 

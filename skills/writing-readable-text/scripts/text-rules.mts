@@ -14,7 +14,11 @@ export function wordsReadIn(minutes: number): number {
 // About the longest sentence a reader at B2 level in the text's language takes in at once.
 const mostWordsInASentence = 30;
 
-type Sentence = { line: number; text: string };
+// A cell's column, named by the line its table starts on and its place in the row; a
+// sentence outside a table has none.
+type Column = string | null;
+
+type Sentence = { line: number; text: string; column: Column };
 
 function wordsOf(text: string): number {
   return text.split(/\s+/).filter((token) => /[\p{L}\p{N}]/u.test(token)).length;
@@ -23,13 +27,15 @@ function wordsOf(text: string): number {
 // A piece of text read on its own: a line of prose, or one cell of a table. A line that
 // carries on the paragraph or the list item above it continues it, since a sentence may
 // be wrapped over several lines.
-type Piece = { line: number; text: string; continues: boolean };
+type Piece = { line: number; text: string; continues: boolean; column: Column };
 
 // A diagram's source and a piece of code are not read as prose: their words neither take
 // reading time nor make sentences.
 function piecesOf(text: string): Piece[] {
   let inFence = false;
   let afterProse = false;
+  let afterTable = false;
+  let tableStart = 0;
   return text.split('\n').flatMap((line, index) => {
     if (line.trimStart().startsWith('```')) {
       inFence = !inFence;
@@ -41,8 +47,17 @@ function piecesOf(text: string): Piece[] {
     }
     const kind = kindOf(line);
     const continues = kind === 'prose' && afterProse;
+    if (kind === 'table row' && !afterTable) {
+      tableStart = index + 1;
+    }
     afterProse = kind === 'prose' || kind === 'list item';
-    return piecesOfLine(line).map((piece) => ({ line: index + 1, text: piece, continues }));
+    afterTable = kind === 'table row';
+    return piecesOfLine(line).map((piece, place) => ({
+      line: index + 1,
+      text: piece,
+      continues,
+      column: kind === 'table row' ? `${tableStart}:${place}` : null,
+    }));
   });
 }
 
@@ -68,23 +83,23 @@ function piecesOfLine(line: string): string[] {
 }
 
 // The pieces read together, each where it starts in their joined text.
-type Passage = { text: string; starts: { line: number; at: number }[] };
+type Passage = { text: string; starts: { line: number; at: number }[]; column: Column };
 
 function passagesOf(pieces: Piece[]): Passage[] {
   const passages: Passage[] = [];
-  for (const { line, text, continues } of pieces) {
+  for (const { line, text, continues, column } of pieces) {
     const last = passages.at(-1);
     if (continues && last !== undefined) {
       last.starts.push({ line, at: last.text.length + 1 });
       last.text = `${last.text} ${text}`;
     } else {
-      passages.push({ text, starts: [{ line, at: 0 }] });
+      passages.push({ text, starts: [{ line, at: 0 }], column });
     }
   }
   return passages;
 }
 
-function sentencesOf({ text, starts }: Passage): Sentence[] {
+function sentencesOf({ text, starts, column }: Passage): Sentence[] {
   let searchFrom = 0;
   return text
     .split(/(?<=[.!?])\s+/)
@@ -92,17 +107,27 @@ function sentencesOf({ text, starts }: Passage): Sentence[] {
       const at = text.indexOf(sentence, searchFrom);
       searchFrom = at + sentence.length;
       const line = starts.filter((start) => start.at <= at).at(-1)?.line ?? starts[0].line;
-      return { line, text: sentence.trim() };
+      return { line, text: sentence.trim(), column };
     })
     .filter((sentence) => wordsOf(sentence.text) > 0);
 }
 
+// A quoted message keeps the words it needs, whatever their length: the sentence
+// around it is the one the writer controls. Straight, typographic and angle quotes, as
+// the text's language uses them.
+const quotedMessage = /"[^"]*"|“[^”]*”|«[^»]*»/g;
+
+function withoutQuotes(sentence: string): string {
+  return sentence.replace(quotedMessage, '');
+}
+
 function longSentenceBreaches(sentences: Sentence[]): Breach[] {
   return sentences
-    .filter(({ text }) => wordsOf(text) > mostWordsInASentence)
-    .map(({ line, text }) => ({
+    .map((sentence) => ({ ...sentence, words: wordsOf(withoutQuotes(sentence.text)) }))
+    .filter(({ words }) => words > mostWordsInASentence)
+    .map(({ line, text, words }) => ({
       line,
-      message: `a sentence of ${wordsOf(text)} words, over ${mostWordsInASentence}: "${text}"`,
+      message: `a sentence of ${words} words, over ${mostWordsInASentence}: "${text}"`,
     }));
 }
 
@@ -110,13 +135,21 @@ function longSentenceBreaches(sentences: Sentence[]): Breach[] {
 const fewestWordsOfARepeat = 4;
 
 function repeatBreaches(sentences: Sentence[]): Breach[] {
-  const comparable = sentences.filter(({ text }) => wordsOf(text) >= fewestWordsOfARepeat);
+  const comparable = sentences.filter(
+    ({ text }) => wordsOf(withoutQuotes(text)) >= fewestWordsOfARepeat,
+  );
   return comparable.flatMap((sentence, index) => {
     const first = comparable
       .slice(0, index)
-      .find((earlier) => saySameThing(earlier.text, sentence.text));
+      .find((earlier) => !inOneColumn(earlier, sentence) && saySameThing(earlier.text, sentence.text));
     return first ? [{ line: sentence.line, message: `repeats line ${first.line}: "${sentence.text}"` }] : [];
   });
+}
+
+// A column repeats its values on purpose, such as the reason of each check in a table of
+// checks, so its cells are never repeats of each other.
+function inOneColumn(one: Sentence, other: Sentence): boolean {
+  return one.column !== null && one.column === other.column;
 }
 
 // How much of two sentences must match, word for word in order, for one to repeat the other.
@@ -130,7 +163,7 @@ function saySameThing(one: string, other: string): boolean {
 }
 
 function comparableWords(sentence: string): string[] {
-  return sentence.toLowerCase().match(/[\p{L}\p{N}]+/gu) ?? [];
+  return withoutQuotes(sentence).toLowerCase().match(/[\p{L}\p{N}]+/gu) ?? [];
 }
 
 // The longest common subsequence of the two, counted in words.

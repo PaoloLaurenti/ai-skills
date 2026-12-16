@@ -132,6 +132,95 @@ test('leaves alone a short pointer repeated', () => {
 
   assert.deepEqual(report.breaches, []);
 });
+test("leaves a quoted message out of a sentence's length", () => {
+  const text = lines(
+    'When the shop is closed, the assistant replies "The shop opens again tomorrow at nine in the morning, and you can leave your order now so that we prepare it first" to every message.',
+  );
+
+  const report = checkText(text);
+
+  assert.deepEqual(report.breaches, []);
+});
+test("leaves a message in typographic quotes out of a sentence's length", () => {
+  const text = lines(
+    'When the shop is closed, the assistant replies “The shop opens again tomorrow at nine in the morning, and you can leave your order now so that we prepare it first” to every message.',
+  );
+
+  const report = checkText(text);
+
+  assert.deepEqual(report.breaches, []);
+});
+test("leaves a message in guillemets out of a sentence's length", () => {
+  const text = lines(
+    'Quando il negozio è chiuso, l\'assistente risponde «Il negozio riapre domani alle nove del mattino, e puoi lasciare subito il tuo ordine così lo prepariamo per primo appena arriviamo» a ogni messaggio.',
+  );
+
+  const report = checkText(text);
+
+  assert.deepEqual(report.breaches, []);
+});
+test('counts a quoted message towards the reading time', () => {
+  const text = lines('The assistant replies "The shop is closed".');
+
+  const report = checkText(text);
+
+  assert.deepEqual(report, { words: 7, breaches: [] });
+});
+test('never reads a quoted message as a repeat', () => {
+  const text = lines(
+    'An approved refund reaches the bank within ten minutes, and support sees on its page when the refund left for the bank.',
+    '',
+    'The card adds the criterion "an approved refund reaches the bank within ten minutes, and support sees on its page when the refund left for the bank".',
+  );
+
+  const report = checkText(text);
+
+  assert.deepEqual(report.breaches, []);
+});
+test('never compares the cells of one table column with each other', () => {
+  const text = lines(
+    '| What must hold | Why |',
+    '| --- | --- |',
+    '| A refund reaches the bank within ten minutes | Acceptance criterion of the card |',
+    '| Support sees when a refund leaves | Acceptance criterion of the card |',
+  );
+
+  const report = checkText(text);
+
+  assert.deepEqual(report.breaches, []);
+});
+test('still compares the cells of two tables', () => {
+  const repeated = 'The app keeps a copy on the phone';
+  const text = lines(
+    '| Option | How it works |',
+    '| --- | --- |',
+    `| Search offline | ${repeated} |`,
+    '',
+    'Prices follow the same path.',
+    '',
+    '| Option | How it works |',
+    '| --- | --- |',
+    `| Prices offline | ${repeated} |`,
+  );
+
+  const report = checkText(text);
+
+  assert.deepEqual(report.breaches, [{ line: 9, message: `repeats line 3: "${repeated}"` }]);
+});
+test('still reads a cell that repeats the prose as a repeat', () => {
+  const repeated = 'A refund reaches the bank within ten minutes';
+  const text = lines(
+    `${repeated}.`,
+    '',
+    '| What must hold | Why |',
+    '| --- | --- |',
+    `| ${repeated} | Acceptance criterion of the card |`,
+  );
+
+  const report = checkText(text);
+
+  assert.deepEqual(report.breaches, [{ line: 5, message: `repeats line 1: "${repeated}"` }]);
+});
 test('reports a dash used as an aside', () => {
   const text = lines('Search works offline — even in the metro.', 'Prices update - every night - on the phone.');
 

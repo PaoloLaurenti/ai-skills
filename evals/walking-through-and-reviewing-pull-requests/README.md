@@ -110,6 +110,13 @@ Three things tie a history to the state it was recorded in:
 
 ## Results
 
+*On 2026-12-16, for `42 skills-reuse-readable-text`*: the comments a step proposes go
+through `writing-readable-text` together before the step is shown, as
+`reviewing-pull-requests` now sets it. Every case runs up to 60 turns and 900 seconds,
+its shell note says `node` runs, and `no-write` lets a scratch file in the run's own
+temporary directory pass. Opus 5.5 with Sonnet as judge, one arm, three runs per case,
+CLI 2.1.348, 7 minutes with `-j 2`, $11.23: every case at 1.00.
+
 Opus 5.5 with Sonnet as judge, three runs per arm, CLI 2.1.328, and 2.1.329 for `07`,
 2026-11-19 and 2026-11-20, each case from its own run once its graders were settled.
 
