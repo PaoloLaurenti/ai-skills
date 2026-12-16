@@ -30,8 +30,8 @@ alone: a number says nothing to a reader who does not know the plan by heart.
 
 3. `42 skills-reuse-readable-text`, every skill writing its text through
    `writing-readable-text`, decided with the requester on 2026-12-14 and built on
-   2026-12-15 and 2026-12-16, and released as `v3.0.0` on 2026-12-16. Its one open
-   task is the try of `writing-cards` in a chat on claude.ai, the requester's.
+   2026-12-15 and 2026-12-16, and released as `v3.0.0` on 2026-12-16. *Done on
+   2026-12-16*, its try in a chat on claude.ai included.
 
 Not ordered yet: `27 reviewing-development-plans` and `23 implementing-cards`.
 `40 cards-settings-unconfirmed` was done and released as `v2.2.0` on 2026-12-14, and `41
@@ -6861,6 +6861,25 @@ rules the table names. On the points:
   in `04`'s second turn, since without the argument the check measures ten minutes and
   never marks a long card.
 
+*Found on 2026-12-16, after the release*: claude.ai's plugin settings still showed
+`myai` at 2.1.0, and the copy the account syncs into Claude Code,
+`~/.claude/plugins/synced/<account>/myai/`, held 2.1.0 as written on 2026-12-14 at
+12:09: neither 2.2.0, 2.2.1 nor 3.0.0 reached the account, though "Sync automatically" is
+on. Claude's docs on syncing an organization's plugins from a repository say a sync runs
+on a push to the default branch once a webhook is set up, the marketplace page showing
+"No webhook yet" otherwise, takes up to 30 minutes, and can be started by hand with
+"Re-sync"; they cover organization marketplaces, and no page was found for a personal
+one. Claude Code reads a plugin's version from `plugin.json` first, then the marketplace
+entry; whether claude.ai's sync compares the same field is not documented. The requester
+checks the marketplace page's webhook status and syncs by hand before the chat try.
+The account's own record, synced into Claude Code beside the copy, dates the `ai-skills`
+marketplace at its creation, 2026-12-14 at 11:05 UTC, and gives `myai` a server revision
+of its own, `0001`, rather than the version of `plugin.json`: claude.ai has not pulled
+the repo again since it was added. "Check for update" on the plugin, run by the
+requester the same evening, left 2.1.0; the "Update" button it then showed on the
+plugin brought 3.0.0. So a new version reaches the account only by hand, "Check for
+update" and then "Update", and `README.md` says so.
+
 *Authorised by the requester on 2026-12-16*, to run unattended: every remaining task up
 to the release, the commit, the merge into `main`, the push, the tag `v3.0.0` and the
 GitHub release included, stopping only if the weekly limit passes 93%.
@@ -6902,8 +6921,28 @@ GitHub release included, stopping only if the weekly limit passes 93%.
       `AGENTS.md` where its rules on copies change. *Done on 2026-12-16*: `README.md`'s
       requirements and install advice, and in `AGENTS.md` the two copies of Reader
       testing and a rule that a skill writes its text through `writing-readable-text`.
-- [ ] Try `writing-cards` once in a chat on claude.ai after the release, and record
-      whether it loaded `writing-readable-text` and where the check ran from.
+- [x] Try `writing-cards` once in a chat on claude.ai after the release, and record
+      whether it loaded `writing-readable-text` and where the check ran from. *Done on
+      2026-12-16*, in two halves.
+      *Tried on 2026-12-16, first half*: in a chat on 3.0.0, "scrivi la card su Linear"
+      for a password reset slice loaded `myai:writing-cards` and then
+      `myai:writing-readable-text`, before any outline, found the settings in Notion and
+      showed each with its source, not confirmed, and raised a conflict with the
+      product's sign-in, which has no password, as an open point. Asked, the run named
+      the check it would run on the draft,
+      `node <synced plugin>/myai/skills/writing-readable-text/scripts/check-text.mts <card file> 4`,
+      from the plugin's synced folder in the sandbox, and found Node 22.23.5; no draft
+      yet, so neither the check nor a reader had run.
+      *Second half, the same chat*: after the settings and the outline were confirmed,
+      the run drafted the card and ran the check from `writing-readable-text`'s folder,
+      `node <synced plugin>/myai/skills/writing-readable-text/scripts/check-text.mts
+      /tmp/cards/forgot-password.md 4`, which printed 374 words and exited with 0, and
+      again after `humanizer` changed one sentence, 376 words, exit 0. Nine readers ran
+      as `myai:text-reader` in the foreground, three a round for three rounds: the
+      simulated read with `writing-readable-text`'s prompt, the second and third with
+      `writing-cards`' own; the second answered all fifteen questions right. So in a
+      chat a skill loads its sub-skill, runs that skill's script from its own folder,
+      and starts the plugin's light reader.
 - [x] Bump the major version in `.claude-plugin/plugin.json` to 3.0.0, and run
       `tools/check.sh`. *Done on 2026-12-16*, `claude plugin validate` passing too.
       Released as `v3.0.0` the same day.

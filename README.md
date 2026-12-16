@@ -77,8 +77,9 @@ as in `npx skills add https://github.com/PaoloLaurenti/ai-skills --skill develop
 On claude.ai, three skills work in a chat: `writing-readable-text`, `writing-cards` and
 `planning-cards`. In claude.ai's plugin settings, add
 `https://github.com/PaoloLaurenti/ai-skills` as a marketplace, install `myai` from it,
-and turn on "Sync automatically": each change to the repo then reaches your account by
-itself. Code execution has to be on. Their readers may not run in a chat, and each
+and turn on "Sync automatically". A new version still reached the account only by hand
+when this was written: after a release, open `myai` in those settings, choose "Check for
+update", then "Update". Code execution has to be on. Their readers may not run in a chat, and each
 skill says so when it skips them. A plugin installed on your account also reaches Claude Code
 at the next start: where Claude Code loads this repo as the `myai` plugin, it skips the
 synced copy, whose name is the same; beside an `npx skills` install, disable that copy
