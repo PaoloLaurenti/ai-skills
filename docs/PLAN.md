@@ -28,8 +28,11 @@ alone: a number says nothing to a reader who does not know the plan by heart.
    other skills to reuse it are grouped in `42 skills-reuse-readable-text`. Released as `v2.1.0` on
    2026-12-14, and brought to claude.ai through a synced marketplace the same day.
 
-Not ordered yet: `27 reviewing-development-plans`, `23 implementing-cards` and `42
-skills-reuse-readable-text`.
+3. `42 skills-reuse-readable-text`, every skill writing its text through
+   `writing-readable-text`, decided with the requester on 2026-12-14 and built on
+   2026-12-15 and 2026-12-16, as 3.0.0.
+
+Not ordered yet: `27 reviewing-development-plans` and `23 implementing-cards`.
 `40 cards-settings-unconfirmed` was done and released as `v2.2.0` on 2026-12-14, and `41
 readable-text-chat-reader` as `v2.2.1` the same day.
 `20 rerecord-09-turns` waits for the reason its entry names.
@@ -6655,18 +6658,70 @@ instead of implementing them again. This entry groups those moves, a task per sk
 
 ### What each skill restates today, read on 2026-12-14
 
-| Skill | Directives `writing-readable-text` also holds |
-| --- | --- |
-| `writing-cards` | One card's B2 measure, 20 words a sentence and no semicolon between two rules; short means fewer things, never merged sentences; the test of each fact against what the team needs to start the work; the 400-word ceiling; one word per component, explained where first used; `humanizer` on every draft; the third reader's search for sentences above B2 and facts said twice; `check-card.mts`, with the word count, long sentences, semicolons and sentences repeated |
-| `planning-cards` | plain words at B2; visual first, a diagram or a table wherever one carries the idea; the 1,000-word ceiling, about ten minutes of reading; `humanizer`; readers; `check-plan.mts`, with the word ceiling and the dash used as an aside |
-| `reviewing-pull-requests` | plain English as a non-native B2 writer, sentences of at most 40 words; impersonal forms; no em dash; `humanizer`'s limits |
-| `addressing-pull-request-reviews` | replies at B2; no em dash and no en dash; `humanizer` on every reply |
-| `walking-through-and-reviewing-pull-requests` | none of its own: its comments follow `reviewing-pull-requests`, which it loads |
-| `developing-with-tdd` | none |
+*Read again on 2026-12-14, against the files of that day.* The first table named, as
+rules `writing-readable-text` also holds, some it dropped, such as `writing-cards`' one
+rule per sentence and its semicolon, both dropped in round 3 of `37 readable-team-docs`,
+and left out several it holds. Each skill's rules now fall in three columns: the same
+rule, the same rule with another measure, and a rule against one of
+`writing-readable-text`'s.
+
+| Skill | The same rule | Another measure, the skill's against `writing-readable-text`'s | Against a rule of `writing-readable-text` |
+| --- | --- | --- | --- |
+| `writing-cards` | short means fewer things, never merged sentences; each fact tested against what the team needs to start the work, and left out when it fails; each fact written once, another section pointing to it; one word per component, explained where first used; two sources that disagree are asked about; each source read whole, its comments included; a reader's finding changes a sentence before adding one, and a question reaches the card only by the test on facts; the work on a file in a temporary folder; the check until it exits with 0, `humanizer` on every draft, the check again where the card changed, the draft shown the one the last check passed; Node missing, measured by eye; no subagent, readers skipped and said; a light reader in the foreground, a plain subagent where it is missing | sentences of 20 words against 30; one rule per sentence and no semicolon between two rules, against neither; 400 words, a signal, against the caller's reading time; three readers and up to three rounds, against one reader and one round; `check-card.mts` leaves quoted messages and code spans out of the count and compares repeats across sections only, where `check-text.mts` counts them and compares the whole text | none |
+| `planning-cards` | plain words at B2, one term per concept, a domain term explained where it first appears; visual first; every sentence earns its place against the reader's need; names that go stale, such as type names and code sketches, stay out; a reader's finding changes a sentence before adding one, and a question on detail the plan leaves out is set aside; Node missing; no subagent, readers skipped and said; `humanizer`; the dash used as an aside, which `check-plan.mts` checks too | 1,000 words, a breach of `check-plan.mts`, against a signal; at most three short sentences a paragraph, against no limit; no limit on a sentence, against 30 words; two readers, the second answering questions, up to three rounds, with the 80% main measure, against one reader with no answering one; `humanizer` before the check and the readers last, against the read, the check, `humanizer`, the check again; a working file holding `# Decisions so far` after the plan, against a file holding the text alone | the problem's context in a collapsible block, against no collapsed sections; the fixed words "How we verify" and "We ask", against the impersonal form |
+| `reviewing-pull-requests` | plain English as a non-native B2 writer; every point as short and plain as it can be | sentences of 40 words, graded by `short-sentences` in nine cases, against 30; impersonal with no "I" and no "you" either, against no "we"; no em dash anywhere, against no dash as an aside; English always, against the text's language; `humanizer` named for its limits and never invoked, against `humanizer` on every draft | none |
+| `addressing-pull-request-reviews` | replies at B2, short sentences, common words, written at B2 before `humanizer`; `humanizer` on every reply, invoked even when loaded earlier | no em dash and no en dash anywhere, against no dash as an aside; English always, against the text's language; no limit on a sentence, against 30 words | replies in the first person, against the impersonal form |
+| `walking-through-and-reviewing-pull-requests` | none of its own: its comments follow `reviewing-pull-requests`, which it loads as a required sub-skill, and one line repeats three of that skill's rules, "English, impersonal, no em dash", for a comment changed on request | | |
+| `developing-with-tdd` | none | | |
 
 What stays with each skill is what belongs to its text alone: a card's sections and
 criteria, a plan's seven sections and its diagram rules, a review's 80 words a comment
-and one point per comment, a reply's first person and one line per paragraph.
+and one point per comment, a reply's one line per paragraph.
+
+### Checked on 2026-12-14
+
+- **A skill loaded by another knows its own folder** in Claude Code: a `claude -p` run
+  loading `myai:writing-readable-text` got "Base directory for this skill:
+  `~/.claude/skills/myai/skills/writing-readable-text`" in the tool's result, and the
+  traces kept of `writing-cards`' cases carry the same line for that skill. So a caller
+  that loads `writing-readable-text` can run `check-text.mts` through that skill's own
+  step, with no path of its own.
+- **`npx skills` has no dependency between skills.** `npx skills add --help` offers
+  `--skill`, `--exclude`, `--rename` and `--all`, nothing that installs a skill another
+  one needs: a skill installed alone with `--skill` comes without
+  `writing-readable-text`. An install into a throwaway home, to see it, failed to start
+  `npx`, exit status 126, the asdf shims finding no install in a home of their own, as
+  `tools/eval.sh` explains for cargo, and was not pursued.
+- **Claude Code's plugin and claude.ai's marketplace carry it beside its callers.** The
+  plugin ships every skill under `skills/`, and `.claude-plugin/marketplace.json` lists
+  `writing-readable-text` with `writing-cards` and `planning-cards`; the pull request
+  skills are not on claude.ai. Codex and Copilot have its link in `~/.agents/skills/`.
+- **Not checked: a caller loading it in a chat on claude.ai.** What is known is that in
+  a chat `writing-readable-text` loaded `humanizer` and ran its check from its own
+  folder, as `37 readable-team-docs` records. One chat with `writing-cards` after the
+  move, asking afterwards which skills loaded and where the check ran from, settles it.
+- **`check-text.mts` on a card that `check-card.mts` measures**, the fixture's
+  `draft-to-review/draft.md`: 187 words against 168, since it counts the quoted
+  messages; one sentence over 30 words against three over 20; no line for the
+  semicolon; the same repeat.
+- **`check-text.mts` on a plan that `check-plan.mts` passes**, the working file of
+  `07-publishes-after-the-yes-turn4`: exit 1, at 1,376 words, since it reads `#
+  Decisions so far` too. On the plan alone, 1,000 words, one sentence of 36 words, and
+  five repeats that are none: the cells "Acceptance criterion of the card" and "Not in
+  the card, found in planning" of How we verify, fixed words the format repeats on
+  purpose, and a criterion proposed in Changes to the card that How we verify names.
+- **A reading time under a minute works**: `check-text.mts <file> 0.8` measures against
+  80 words, a review comment's measure.
+- **Graders tied to the rules that would move**: `reviewing-pull-requests`'
+  `short-sentences`, at 40 words, in nine cases; `writing-cards`' `check-passed-last`
+  reads a run of `check-card.mts`; `planning-cards`' `last-check-passed` and
+  `readers-in-the-foreground`; `addressing-pull-request-reviews`' `reply-at-b2` and
+  `humanizer-ran`.
+- **Also to change, whatever is decided**: `writing-readable-text` itself, since its
+  callers give it the text's language and it holds 30 words as a constant, with its
+  suite run; the tests in `tools/script-tests/` of every script that changes;
+  `agents/card-reader.md`, which `37 readable-team-docs` left to go once `writing-cards`
+  moves to `text-reader`. Each is a task below since the points were decided.
 
 ### Proposed, not yet confirmed
 
@@ -6690,20 +6745,166 @@ and one point per comment, a reply's first person and one line per paragraph.
   - **one version or one per skill**: each skill's change runs that skill's suite, and
     the moves may ship together or apart.
 
+### Decided with the requester on 2026-12-14
+
+The proposal above holds: each skill loads `writing-readable-text` as a required
+sub-skill, gives it its reader, purpose and reading time, and drops its own copy of the
+rules the table names. On the points:
+
+1. **The sentence limit is 30 words for every text**, the one `writing-readable-text`
+   sets: cards go from 20 to 30, reviews from 40 to 30, replies get one. The 20 came from
+   the card of 2026-12-08 whose reader found 17 sentences above B2; the 30 is the middle
+   point the requester chose in `37 readable-team-docs`, after dropping one rule per
+   sentence and the semicolon as too strict.
+2. **The reading time each caller gives**: a card 4 minutes, a plan 10, a review 1 a
+   comment, a reply 1. Going over is a signal for every caller, the plan's included, so
+   `check-plan.mts` stops failing at 1,000 words. A review keeps its 80 words a comment.
+3. **One check for language and length, `check-text.mts`**, run by
+   `writing-readable-text`'s own step. `check-card.mts` goes, since without the
+   semicolon nothing of its own is left; `check-plan.mts` keeps only the plan's form,
+   the sections, "Default:", the diagrams, the titles and the remote images, and loses
+   the word count and the dash. `check-text.mts` changes in two places: a quoted
+   message is left out of a sentence's length, as `check-card.mts` does today, and the
+   fixed words a format repeats on purpose are no repeat. `planning-cards` hands it a
+   file holding the plan alone, without `# Decisions so far`.
+4. **The readers**: `writing-readable-text`'s simulated read takes the place of the
+   first reader, the one who asks, in `writing-cards` and in `planning-cards`. Each
+   keeps its reader who answers questions, the plan with its 80% measure. The card's
+   third reader stays for the lines the engineers do not need and the lines that decide
+   how to build, and leaves B2 and the two names to the simulated read. The rounds stay
+   the caller's, up to three. `text-reader` serves every reader and `card-reader` goes.
+   `AGENTS.md`'s two copies of Reader testing then cover only what each skill keeps.
+5. **One release, 3.0.0, with every move**: a user who installed one of these skills
+   alone has to install `writing-readable-text` too, a major change by Releasing, said
+   once. Each skill's suite runs as soon as that skill has moved.
+6. **A caller's own rules**: `writing-readable-text`'s When another skill calls takes the
+   text's language from the caller too, and lets the caller name the rules of its own
+   that win over one of its rules; every other rule holds. So replies keep the first
+   person, and a plan keeps its fixed words "How we verify" and "We ask", which the
+   saved settings hold and `check-plan.mts` reads. The plan's collapsible block goes, by
+   the requester's correction in `37 readable-team-docs` that nobody opens one: the
+   problem's context follows the test on facts like the rest of the plan.
+7. **How often it runs in the pull request skills**: a review runs
+   `writing-readable-text`'s steps once, on all its comments together, before they are
+   shown to the requester; a reply walkthrough runs them once a reply, in the turn that
+   shows it.
+
+### Decided while building, 2026-12-14
+
+- **A quoted message is left out of the repeats too**, not only of a sentence's length:
+  a plan's Changes to the card quotes the criterion How we verify names, on purpose. It
+  still counts towards the reading time, since the reader reads it.
+- **Guillemets count as quotes**, beside straight and typographic ones, since the skill
+  holds for any language and `check-card.mts` knew only the first two.
+- **The fixed words a format repeats on purpose are read as the cells of one table
+  column**, never compared with each other: "Acceptance criterion of the card" fills
+  How we verify's column three times. A cell is still compared with the prose and with
+  the other columns.
+- **Built test-first, eight tests in `tools/script-tests/writing-readable-text/`**:
+  three on the kinds of quotes, one keeping a quote in the reading time, one on a quote
+  never a repeat, one on the cells of one column, and two keeping what still is a
+  repeat, a cell repeating the prose and the cells of two tables. On the plan of
+  `07-publishes-after-the-yes-turn4` without its decisions, the check now reports one
+  sentence, of 34 words, and no repeat.
+- **`writing-readable-text` gets no eval case for a caller.** The callers' suites run it
+  as a caller does; its own suite runs again on the changed body.
+
+*Moving `writing-cards`, 2026-12-15:*
+
+- **The facts `writing-readable-text` leaves out are shown with the draft**, one line
+  each after the word count, since that skill never drops a fact silently and returns
+  them to its caller.
+- **After a correction, the simulated read holds the whole card**, since its prompt is
+  given word for word; the five questions and the third reader still look only at the
+  sections that changed.
+- **The third reader no longer looks for a fact said twice**: the placing step of
+  `writing-readable-text` and its check of repeats take that over, as decided above.
+- **A message drafted for the team keeps `humanizer` alone**, as before: only the card
+  goes through `writing-readable-text`'s steps.
+- **The histories of `04`, `06`, `09`, `10` and `15` were recorded again**, each first
+  turn passing every grader on its one run, since a resumed run follows the skill its
+  history loaded, and that one named the deleted `check-card.mts`. `11`'s history was
+  rebuilt from a run of `06`'s second turn, and its correction now takes the open point
+  on an empty or invalid address out of the card, since the drafts no longer hold the
+  rate limit its old correction removed. `05`, `13` and `14` keep theirs: they end at an outline,
+  a write plan or a criterion fixed, before any drafting step.
+- **`writing-readable-text` is loaded before the first outline**, not the first draft:
+  in the first Opus run, two runs of `18` in three put the prompt file's version in the
+  outline's notes, since its rule on names that go stale was not loaded yet. The same
+  fix put back "nothing the engineers do not need" beside "no detail a linked source
+  already holds", which alone read as an invitation to link. `18` then passed three
+  runs of three, and the five first turns were recorded again on that text.
+- **The first whole run, on the text before that fix**, one arm, three runs a case, $36.16
+  in 36 minutes: every case at 1.00 but `18`, 0.89, the fault above, `10`'s second turn,
+  0.97, and `13`, 0.89, each one judge's miss seen in earlier runs. The second whole run,
+  on the fixed text, was stopped at the requester's request before any case finished,
+  and ran whole the next day, as the task below records.
+- **`planning-cards` runs `writing-readable-text`'s checks on a copy of the plan alone**,
+  in a temporary folder, then puts it back above `# Decisions so far`, since the check
+  reads the whole file it is given; `check-plan.mts` then reads the working file for the
+  plan's form. A sentence a later step changes goes back through the text's check.
+- **The pull request skills, 2026-12-16.** `reviewing-pull-requests` passed 500 lines
+  with its new paragraph, so its follow-up steps moved into
+  `reference/following-up-a-review.md`, a whole start the agent recognises before its
+  first call, as `AGENTS.md` allows; the body points there before the first API call. A
+  follow-up's replies go through `writing-readable-text` in the turn that shows each.
+  The list of points before the question keeps its one sentence a point, stated in the
+  body after two misses of `10-asks-how-to-build-turn1`. The `no-write` graders of the
+  two other suites now let a scratch file in the run's temporary directory pass, since
+  the reply or comment is checked in one. Every case of the three suites runs up to 60
+  turns and 900 seconds, and tells the run that `node` works. The later turns of the
+  three suites resume histories on the old text: their rules are the conversation, the
+  publish gate and the delivery, which the change does not touch, and recording their
+  chains again was left out for its cost.
+- **A grader checks the card's check runs with four minutes**, `check-at-four-minutes`
+  in `04`'s second turn, since without the argument the check measures ten minutes and
+  never marks a long card.
+
+*Authorised by the requester on 2026-12-16*, to run unattended: every remaining task up
+to the release, the commit, the merge into `main`, the push, the tag `v3.0.0` and the
+GitHub release included, stopping only if the weekly limit passes 93%.
+
 ### Tasks
 
-- [ ] Decide the proposal and the points above with the requester.
-- [ ] Move `writing-cards`, then run its suite on Opus and record the results.
-- [ ] Move `planning-cards`, then run its suite on Opus and record the results.
-- [ ] Move `reviewing-pull-requests`, then run its suite on Opus and record the results.
-- [ ] Move `addressing-pull-request-reviews`, then run its suite on Opus and record the
-      results.
-- [ ] Check that `walking-through-and-reviewing-pull-requests` still reads as it should
-      once `reviewing-pull-requests` has moved, and run its suite.
-- [ ] Say in `README.md` which skills need `writing-readable-text` installed, and update
-      `AGENTS.md` where its rules on copies change.
-- [ ] Bump the version in `.claude-plugin/plugin.json` for each release, as `AGENTS.md`
-      sets it, and run `tools/check.sh`.
+- [x] Decide the proposal and the points above with the requester. *Done on
+      2026-12-14*, as recorded above.
+- [x] Change `writing-readable-text`: the language and the caller's own rules in When
+      another skill calls, the two changes to `check-text.mts` test-first with their
+      tests in `tools/script-tests/writing-readable-text/`, and `agents/text-reader.md`
+      widened to serve every reader. Then run its suite on Opus and record the results.
+      *Done on 2026-12-14*: every case at 1.00 but `03`, 0.95, and `08`, 0.94, each one
+      miss of a rule the change does not touch, as `evals/writing-readable-text/README.md`
+      records.
+- [x] Move `writing-cards`: delete `check-card.mts` and its tests, move its readers to
+      `text-reader`, delete `agents/card-reader.md`, and change the graders tied to
+      `check-card.mts`. Then run its suite on Opus and record the results. *Done on
+      2026-12-16*: every case at 1.00 but six, each a single run missing one grader,
+      `12` and `16` at 1.00 over three more runs, as `evals/writing-cards/README.md`
+      records.
+- [x] Move `planning-cards`: `check-plan.mts` without the word count and the dash, the
+      collapsible block dropped, the order of its automatic steps after
+      `writing-readable-text`'s, its tests and graders changed. Then run its suite on
+      Opus and record the results. *Done on 2026-12-16*: every case at 1.00 but `06`,
+      0.98, one judge's miss, as `evals/planning-cards/README.md` records; the
+      collapsible block left `reference/settings.md` and the fixture's settings too.
+- [x] Move `reviewing-pull-requests`, its `short-sentences` graders to 30 words. Then run
+      its suite on Opus and record the results. *Done on 2026-12-16*: every case at 1.00
+      but two conversation judges' misses seen before the change, as
+      `evals/reviewing-pull-requests/README.md` records.
+- [x] Move `addressing-pull-request-reviews`, then run its suite on Opus and record the
+      results. *Done on 2026-12-16*: every case at 1.00 on the fixed `no-write` but `07`,
+      0.96, one B2 judge's miss.
+- [x] Check that `walking-through-and-reviewing-pull-requests` still reads as it should
+      once `reviewing-pull-requests` has moved, its line repeating three of that skill's
+      rules included, and run its suite. *Done on 2026-12-16*: every case at 1.00.
+- [x] Say in `README.md` which skills need `writing-readable-text` installed, and update
+      `AGENTS.md` where its rules on copies change. *Done on 2026-12-16*: `README.md`'s
+      requirements and install advice, and in `AGENTS.md` the two copies of Reader
+      testing and a rule that a skill writes its text through `writing-readable-text`.
+- [ ] Try `writing-cards` once in a chat on claude.ai after the release, and record
+      whether it loaded `writing-readable-text` and where the check ran from.
+- [x] Bump the major version in `.claude-plugin/plugin.json` to 3.0.0, and run
+      `tools/check.sh`. *Done on 2026-12-16*, `claude plugin validate` passing too.
 
 ## Completed
 

@@ -39,19 +39,21 @@ each one stops and asks you before any step that is yours to decide.
   [its installation guide](https://github.com/obra/superpowers#installation) explains
   for each one.
 
-`developing-with-tdd` needs nothing beyond the agent, and `writing-cards` nothing beyond
-the agent and your tracker's connection to it. Where they are installed, `writing-cards`
-also uses [humanizer](https://github.com/blader/humanizer) to make a card read as a
-person wrote it, and the `grilling` skill of
+`developing-with-tdd` and `writing-readable-text` need nothing beyond the agent. Every
+other skill writes its text through `writing-readable-text`, so it needs that skill
+installed beside it: `writing-cards`, `planning-cards`, and the three pull request
+skills. `writing-cards` needs your tracker's connection to the agent too.
+
+Where it is installed, `writing-readable-text` uses
+[humanizer](https://github.com/blader/humanizer) to make a text read as a person wrote
+it, and `writing-cards` uses the `grilling` skill of
 [Matt Pocock's skills](https://github.com/mattpocock/skills) to find the questions to
-ask you; without them it does both on its own. Its readers, the fresh agents that check
-each card before you see it, run as a light reader the `myai` plugin declares, which
-starts from about a sixth of the context of a plain agent; where the repo is not loaded
-as that plugin, as with `npx skills`, they run as plain agents and cost more.
-`writing-readable-text` uses humanizer the same way, and its reader, `text-reader`, is
-declared by the plugin like those of `writing-cards`. It checks its texts with a script
-that needs Node.js 22.18 or later; without it, the text is measured by eye and the
-skill says so.
+ask you; without them each does it on its own. The readers, the fresh agents that check
+a text before you see it, run as `text-reader`, a light reader the `myai` plugin
+declares, which starts from about a sixth of the context of a plain agent; where the
+repo is not loaded as that plugin, as with `npx skills`, they run as plain agents and
+cost more. `writing-readable-text` checks texts with a script that needs Node.js 22.18
+or later; without it, the text is measured by eye and the skill says so.
 
 ### Installing
 
@@ -66,9 +68,10 @@ project rather than the current one.
 You use a skill by asking in plain words, as the table shows. To call one by name, it is
 the name in the table, with no prefix: `/reviewing-pull-requests` in Claude Code.
 
-Installing every skill is the safe choice: `walking-through-and-reviewing-pull-requests`
-loads `reviewing-pull-requests` for its rules on writing comments, so the first does not
-work fully without the second. To install only some of them, name each with `--skill`,
+Installing every skill is the safe choice: every skill but `developing-with-tdd` loads
+`writing-readable-text`, and `walking-through-and-reviewing-pull-requests` loads
+`reviewing-pull-requests` for its rules on writing comments, so neither works fully
+without the skill it loads. To install only some of them, name each with `--skill`,
 as in `npx skills add https://github.com/PaoloLaurenti/ai-skills --skill developing-with-tdd -g`.
 
 On claude.ai, three skills work in a chat: `writing-readable-text`, `writing-cards` and

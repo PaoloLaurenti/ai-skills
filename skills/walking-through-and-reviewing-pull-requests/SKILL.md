@@ -45,7 +45,8 @@ exactly the reading the requester asked for.
    **REQUIRED SUB-SKILL:** load it before the first step. It decides where the findings come from, how each comment is
    written, how it is anchored, and how the review reaches GitHub. This skill does not
    restate those rules, and where the two seem to disagree, that skill wins on the
-   comment and this one on the conversation.
+   comment and this one on the conversation. The comments a step proposes go through
+   `writing-readable-text` together, as that skill sets it, before the step is shown.
 6. **A point already raised is cited, not proposed again.** When a comment on the pull
    request, pending or published, already covers a point, the step names that comment
    and proposes nothing new for it.
@@ -153,9 +154,9 @@ same menu, but it cannot be anchored: an approved one is held for the general co
   with `Read`, every time, even when the write reported success: it is the only check that
   the comment landed where the delivery will look for it. Only then say in one line that
   the comment is collected and how many the review now holds.
-- **Add with a change**: apply the requester's change, check the result against
-  `reviewing-pull-requests` again (English, impersonal, no em dash, a proposal in it),
-  show the final text, and add that.
+- **Add with a change**: apply the requester's change, take the result through
+  `reviewing-pull-requests`' rules again, `writing-readable-text`'s steps included, show
+  the final text, and add that.
 - **Drop**: add nothing, and list the point as set aside.
 - **Dig in**: read further, run what can be run, present what was found, and ask again.
 - **A word that moves on while a comment of the step is undecided**: add nothing. Name the

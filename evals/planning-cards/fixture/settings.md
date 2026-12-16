@@ -10,7 +10,6 @@
 ## Features
 
 - diagrams: written as a fenced `mermaid` block; read back the same
-- collapsible block: written `+++ Title` ... `+++`; read back `>>> Title` ... `>>>`
 - comments on a piece of text: yes
 
 ## Tools

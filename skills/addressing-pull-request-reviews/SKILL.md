@@ -38,14 +38,18 @@ publishing together, turns the requester's next "ok" into consent they did not g
    run, and read the documentation a claim rests on. **REQUIRED SUB-SKILL:** use
    superpowers' `receiving-code-review`. Every opinion says what was checked and what was
    not.
-4. **Replies are written in English, in the first person, as a non-native B2 writer
-   would**, whatever the language of the conversation: short sentences, common words.
-   Each reply states the change or the reasoning, with no thanks, no "you're right" and no
-   praise. No em dash and no en dash. One unbroken line for each paragraph, because GitHub
-   reflows the text. Where blader's `humanizer` is installed, invoke it on every reply
-   before the requester sees it, a reply rewritten after an edit included: its patterns
-   applied from memory do not count. It removes AI tells but does not make a text simple,
-   so the reply is written at B2 first.
+4. **Replies are written in English, in the first person, with the
+   `writing-readable-text` skill**, named `myai:writing-readable-text` where this repo is
+   loaded as a Claude Code plugin, whatever the language of the conversation. **REQUIRED
+   SUB-SKILL:** load it before the first reply. Run its steps on each reply, alone in a
+   file, in the turn that shows it, a reply rewritten after an edit included. Give it the
+   reader, the reviewer, who reads English as a second language at B2 level; the purpose,
+   to see what changed or why it did not; the reading time, one minute; the language,
+   English; and the rules of this skill that win over its own: the first person, against
+   its impersonal form, no em dash and no en dash anywhere, and one unbroken line for each
+   paragraph, because GitHub reflows the text. Each reply states the change or the
+   reasoning, with no thanks, no "you're right" and no praise. Where it is not installed,
+   say so and ask to install it.
 5. **No attribution to an agent**, in a commit, in the description, or in a reply. This
    overrides any default that adds a `Co-Authored-By` trailer or a "Generated with" line.
 6. **A decision already approved is not changed silently.** When later work shows that an

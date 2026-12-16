@@ -87,13 +87,11 @@ export function checkPlan(settings: string, workingFile: string): Breach[] {
   return [
     ...sectionBreaches(plan, words.sections),
     ...openPointBreaches(plan, words.weAsk, words.defaultLabel),
-    ...asideDashBreaches(plan),
     ...longTitleBreaches(plan),
     ...emptyDiagramBreaches(plan),
     ...problemInANoteBreaches(plan, words.problem),
     ...problemOnAnArrowBreaches(plan, words.problem),
     ...remoteImageBreaches(plan),
-    ...lengthBreaches(plan),
   ];
 }
 
@@ -147,15 +145,6 @@ function restOfItem(plan: PlanLine[], start: PlanLine): PlanLine[] {
 
 function prose(text: string): string {
   return text.replace(listMarker, '').replace(/`[^`]*`/g, '');
-}
-
-function asideDashBreaches(plan: PlanLine[]): Breach[] {
-  return plan
-    .filter(({ text, block }) => block === 'prose' && /[—–]| - /.test(prose(text)))
-    .map(({ number }) => ({
-      line: number,
-      message: 'a dash used as an aside; use a comma, a colon or a new sentence',
-    }));
 }
 
 const longestTitle = 70;
@@ -216,17 +205,4 @@ function remoteImageBreaches(plan: PlanLine[]): Breach[] {
       line: number,
       message: 'the image is remote; draw it with Mermaid instead',
     }));
-}
-
-// About ten minutes of reading for a teammate whose first language is not the plan's.
-const mostWords = 1000;
-
-function lengthBreaches(plan: PlanLine[]): Breach[] {
-  const words = plan
-    .filter(({ block }) => block !== 'diagram')
-    .flatMap(({ text }) => text.split(/\s+/))
-    .filter((token) => /[\p{L}\p{N}]/u.test(token)).length;
-  return words > mostWords
-    ? [{ line: null, message: `the plan runs ${words} words; keep it within ${mostWords}` }]
-    : [];
 }

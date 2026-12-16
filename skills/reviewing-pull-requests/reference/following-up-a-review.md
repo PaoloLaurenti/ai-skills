@@ -1,7 +1,35 @@
 # Following up on a review already submitted
 
-The commands behind the follow-up section of `SKILL.md`. `OWNER`, `REPO` and `N` stand
-for the pull request.
+The steps of the follow-up section of `SKILL.md`, and the commands behind them. `OWNER`,
+`REPO` and `N` stand for the pull request.
+
+## The steps
+
+- **The threads**: every unresolved thread the requester's review opened, replied to or
+  not, ordered by file and line. One with neither a reply nor a change at the new head
+  stays out of the count and goes to the final turn. The count is fixed at the start, and
+  it changing more than once means the collection was wrong.
+- **One thread per turn**, in this order, and nothing about any other thread:
+  1. `Thread n of N`, with the file, the line and a link to the thread.
+  2. The original comment and the author's reply, quoted.
+  3. What changed on the thread's lines since the reviewed SHA, with a permalink at the
+     head SHA.
+  4. One outcome, accepted, partly accepted, not accepted or unchanged, with what was
+     checked to reach it.
+  5. The proposed action: resolve, reply with the text in full in a fenced block, or leave
+     open.
+  6. One question on that action.
+- **After a yes**, a thread to resolve is resolved at once, and a reply goes into the
+  collected file, never to GitHub. The next thread follows in the same message.
+- **The final turn**: the threads left out of the count, whether the description still
+  matches the head, and the commits or files changed since the reviewed SHA that no thread
+  touches, with the question whether to review them. A yes is a normal review of
+  `reviewed SHA..head`, non-negotiable 7 included, and its comments join the same file.
+- **Delivery**: the replies go under a `replies` key, each as the thread id and the text,
+  in `~/.local/state/reviews/OWNER-REPO-N.json`, the file the walking-through skill
+  keeps. After the final turn one pending draft takes every reply, the file is deleted,
+  and the leak check and the submit command of `SKILL.md`'s Delivering it as a pending
+  review follow, never run.
 
 ## What was reviewed, and what changed since
 

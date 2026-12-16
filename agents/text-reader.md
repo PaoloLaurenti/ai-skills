@@ -1,8 +1,9 @@
 ---
 name: text-reader
 description: >-
-  Reads one text file and answers as its prompt asks. Only for the simulated read of
-  the writing-readable-text skill, which names it; never for any other task.
+  Reads one text file and answers as its prompt asks. Only for the readers of the
+  writing-readable-text skill and of the skills that call it, which name it; never for
+  any other task.
 tools: Read
 model: sonnet
 omitClaudeMd: true

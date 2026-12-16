@@ -1,178 +1,150 @@
 ## In one line
 
-The refunds service sends approved refunds to the bank once a night. After this change it sends them every ten minutes, and support sees when each one should go.
+The refunds service sends approved refunds to the bank once a night. After this card, it sends them every 10 minutes, so the money can reach the customer within the hour. Support sees when the money should arrive.
 
 ## The problem
 
-An approved refund waits for the nightly run at 02:00, so one approved at 10:00 reaches the card the next morning. Support gets about forty calls a week from customers who think their refund got lost.
+A customer waits until the next morning to see an approved refund on their payment card. Support gets about forty phone calls a week from customers who think their refund got lost.
 
-+++ Context
+- A support agent approves a refund. The service saves it in the store, its database of refunds, with the status "approved".
+- Every night at 02:00, the nightly run takes the day's sales and all approved refunds. It sends them in one batch, a single call to the bank with many payments.
+- The run then marks the refunds "settled": the bank accepted them. The money is not on the payment card yet.
 
-- **Settlement**: sending money to the bank, so it reaches the card.
-- **Batch**: one bank call carrying many items.
-- **Bank limit**: at most 500 calls an hour from us; a batch counts as one.
-- **Approved / settled**: the states of a refund today. "Settled" means the bank has it.
+The bank takes at most 500 calls an hour from the service. Today the service uses one a night.
 
-+++
+A support agent who opens an approved refund cannot see when the money will arrive.
 
 ```mermaid
 flowchart LR
-  Agent[Support agent] -->|approves a refund| Store[(Refunds store)]
-  Store -->|all approved refunds| Night["Problem: nightly run, 02:00<br/>refunds wait up to 24 hours"]
-  Sales[Day's sales] -->|sales| Night
-  Night -->|one batch: sales + refunds| Bank[Bank]
-  Bank -->|money| Card[Customer's card]
-  class Night problem
-  classDef problem fill:#f8d7da,color:#58151c,stroke:#58151c
+    Agent["Support agent"] -->|approves a refund| Store[("Store")]
+    Nightly["Nightly run at 02:00<br/>Problem: refunds wait up to a day"] -->|reads sales and approved refunds| Store
+    Nightly -->|one batch: sales and refunds| Bank["Bank"]
+    Nightly -->|marks refunds settled| Store
+    Bank -->|money the next morning| Card["Customer's payment card"]
+    Store -->|status only, no time| Agent
+    classDef problem fill:#b91c1c,color:#ffffff
+    class Nightly problem
 ```
 
 ## The solution
 
-Refunds get a run of their own, at :00, :10, :20 and so on. The nightly run keeps the sales only. All of it ships in one release, away from 02:00; refunds already approved go out in the first refund run.
-
 ```mermaid
 flowchart LR
-  Agent[Support agent] -->|approves a refund| Store[(Refunds store)]
-  Store -->|approved refunds| Refund["New: refund run, every 10 min"]
-  Sales[Day's sales] -->|sales| Night["Nightly run, 02:00"]
-  Night -->|one batch: sales only| Bank[Bank]
-  Refund -->|one batch: refunds only| Bank
-  Bank -->|money| Card[Customer's card]
-  Store -->|refund and its state| Page["New: refund page shows 'sent to the bank by' or 'delayed'"]
-  Store -->|refunds waiting over 30 min| Alert["New: alert to the payments team"]
-  class Refund,Page,Alert new
-  classDef new fill:#d1e7dd,color:#0a3622,stroke:#0a3622
+    Agent["Support agent"] -->|approves a refund| Store[("Store")]
+    Refunds["New: refund run every 10 minutes"] -->|reads approved refunds| Store
+    Refunds -->|one batch: refunds only| Bank["Bank"]
+    Refunds -->|marks refunds settled| Store
+    Nightly["Nightly run at 02:00"] -->|reads sales| Store
+    Nightly -->|one batch: sales only| Bank
+    Bank -->|money within the hour| Card["Customer's payment card"]
+    Store -->|status and New: expected settlement time| Agent
+    classDef new fill:#15803d,color:#ffffff
+    class Refunds new
 ```
-
-### Before / After
 
 | Point | Before | After |
 |---|---|---|
-| When a refund goes to the bank | 02:00, next night | Within 10 minutes, when the bank accepts |
-| Nightly batch | Sales + refunds | Sales only |
-| Bank calls | 1 a night | 1 a night, plus at most 6 an hour for refunds |
-| Refund states | Approved, settled | Approved, sending, settled |
-| What support sees | Nothing about timing | "Sent to the bank by" a time, or "delayed" |
-| A stuck refund | Found when the customer calls | Alert to the payments team |
+| When a refund goes to the bank | Once a night, at 02:00 | Every 10 minutes |
+| Calls to the bank | 1 a night | About 6 an hour, out of 500 |
+| What support sees | Status only | Status and expected settlement time |
 
 ### Hard-to-reverse decisions
 
-**Refunds leave the nightly run for good.**
-- The two runs never send the same refund.
-- The nightly batch stays as it is for sales.
-- Dropped: keep refunds in the nightly run too, as a safety net. Both runs would send the same refund.
+**The refund stores its expected settlement time**, the time the money should reach the payment card. The service sets it when the agent approves the refund. It is the time of the next batch plus the time the bank needs. See "How long the bank takes" under the open points.
 
-**A new stored state, "sending", set just before the bank call.** A run that stops halfway leaves its refunds in "sending", and no later run sends them again; the alert calls a person to check them.
-- A repeated refund is money paid twice.
-- With 144 runs a day, a stop halfway becomes likely.
-- Dropped: send them again in the next run. It pays twice if the bank already has them.
-
-**The "sent to the bank by" time is worked out on the page, not stored.** It is the next ten-minute mark. A refund waiting over 30 minutes shows "delayed" instead.
-- No stored time can go stale.
-- Dropped: store the expected time on each refund. It goes stale when a run is late.
+- The agent sees the time that the customer was promised, even if the 10-minute timing changes later.
+- Dropped: compute the time again whenever support opens the refund. Support could then show a different time from the one the customer heard.
 
 ### Other decisions
 
-**One batch every ten minutes.**
-- At most 6 calls an hour, far under 500.
-- The number of calls does not grow with the number of refunds.
-- Dropped: one call per refund, right at approval. A busy hour passes 500 calls, and then the bank also refuses the nightly run.
+**Refunds get their own run, every 10 minutes.** It sends only approved refunds, in one batch.
 
-**One alert rule**: a refund approved over 30 minutes ago and not yet settled alerts the payments team, whatever the cause.
+- A refund approved at 14:03 leaves at 14:10. The money must reach the payment card by 15:03, so the bank has 53 minutes.
+- Dropped: one call for each refund. A busy hour could pass the limit of 500.
+- Dropped: one batch an hour. If a refund is approved just after a batch, it waits almost an hour before it goes to the bank.
 
-**Only one run at a time**: a run that finds another still going does nothing.
+**The nightly run sends sales only.**
 
-The refund run, step by step:
+- Each refund goes to the bank once, by the refund run.
+- Dropped: keep refunds in the nightly run as a safety net. Both runs would send the same refund to the bank.
 
-```mermaid
-sequenceDiagram
-  participant Run as Refund run (every 10 min)
-  participant Store as Refunds store
-  participant Bank
-  Run->>Store: ask for approved refunds
-  alt none
-    Run->>Run: stop, no bank call
-  else some
-    Run->>Store: mark them sending
-    Run->>Bank: one batch with the refunds
-    alt bank accepts
-      Run->>Store: mark them settled
-    else bank refuses
-      Run->>Store: mark them approved again, for the next run
-    end
-  end
-```
+**One refund run at a time.** If a run has not finished after 10 minutes, the next run does not start. Its refunds wait for the run after it.
+
+- Dropped: let runs overlap. The same refund could go to the bank twice.
+
+**A failed batch leaves its refunds "approved".** The next run sends them again. Their stored expected time does not change. Support then sees a refund still "approved" after its expected time, which shows that it is late.
+
+- Dropped: a separate retry queue. It adds a component and gives no better result with the number of refunds today.
 
 ## Scope
 
 ### In scope
 
-- The refund run, the "sending" state and the alert.
-- The nightly run sends sales only.
-- The refund page shows "sent to the bank by" or "delayed".
+- The refund run every 10 minutes.
+- The nightly run without refunds.
+- The expected settlement time, stored on the refund and shown to support.
 
 ### Deferred
 
-- **"Settled at" on settled refunds**: the card does not ask for it. No card takes it yet.
+- A screen or message that tells the customer the expected time. The card asks for it for support only. No card takes it yet.
 
 ## How we verify
 
 | What must hold | Why | How we check it |
 |---|---|---|
-| An approved refund reaches the bank within 10 minutes | Acceptance criterion of the card | Every commit: a test with a fake clock and a fake bank approves a refund and checks the next run sends it. |
-| The customer sees the refund on the card within an hour | Acceptance criterion of the card | By hand, once: approve a test refund in staging and check the test card. |
-| Support sees when an approved refund goes to the bank | Acceptance criterion of the card | Every commit: a test checks the page shows the next ten-minute mark, and "delayed" after 30 minutes. |
-| The nightly batch carries no refund | Not in the card, found in planning | Every commit: a test runs the nightly run with approved refunds in the store and checks the batch holds sales only. |
-| A refund is never sent twice | Not in the card, found in planning | Every commit: a test stops a run after the bank call and checks the next run skips those refunds and the alert fires. |
-| Refunds use at most 6 bank calls an hour | Not in the card, found in planning | Every commit: a test simulates an hour with refunds every minute and counts the bank calls. |
+| An approved refund goes to the bank within 10 minutes | Not in the card, found in planning | Every commit: a test approves a refund and checks that the next refund run sends it. |
+| The customer sees the money within an hour | Acceptance criterion of the card | By hand, once: approve a test refund and watch the test payment card. |
+| Support sees the expected settlement time | Acceptance criterion of the card | Every commit: a test approves a refund and checks the stored time against the next batch. |
+| The nightly run sends no refunds | Not in the card, found in planning | Every commit: a test runs the nightly run and checks that its batch holds sales only. |
+| Two refund runs never overlap | Not in the card, found in planning | Every commit: a test starts a run during another and checks that it sends nothing. |
+| A failed batch is sent again | Not in the card, found in planning | Every commit: a test makes the bank fail, then checks the next run. |
 
 ## Changes to the card
 
-- "Within an hour" stays, but we control only when a refund reaches the bank. Add "an approved refund reaches the bank within 10 minutes".
-- The second criterion: support sees when the refund goes to the bank, not when the money reaches the card.
-- Add that refunds leave the nightly batch, and the alert for stuck refunds.
-- Add the known limit: the bank takes at most 500 calls an hour; refunds use at most 6.
+- The criterion "I see it on my card within an hour" could say that the hour runs from approval to the money on the payment card. It could also say that the hour depends on the bank.
+- A new criterion: the nightly run no longer sends refunds.
 
 ## Risks and open points
 
 ### Risks
 
-- The bank may take over 50 minutes to show the money, so "within an hour" fails. An open point below asks.
-- A refused batch with one bad refund may block the others at every run. The alert shows it; a person removes the bad refund.
+- The bank accepts the batch, but the service fails before it marks the refunds "settled". The next run sends them again, and the customer could get the money twice. This risk exists today too, and no card takes it yet.
+- The bank is slower than expected, and the money arrives after the hour. See "How long the bank takes".
 
 ### Open points
 
 #### Before building
 
-**Order with pull request #41**
-- Today: #41 is open. It renames the nightly run, in the same file as this change.
-- We ask: the team, which lands first. Default: #41 first, and this change builds on it.
+**How long the bank takes**
 
-**A batch of refunds only**
-- Today: refunds always travel with sales.
-- We ask: the payments lead, whether the bank takes a batch with no sales. Default: yes.
+- Today: nothing says how long the bank needs from the batch to the payment card.
+- We ask: the payments lead, to confirm the time with the bank. Default: under 30 minutes.
+
+**The order with pull request #41**
+
+- Today: pull request #41, still open, renames the nightly run to `settleDay`. This card changes the same run.
+- We ask: the author of #41, whether it can be merged first. Default: merge #41 first, then build this card on `settleDay`.
 
 #### Later
 
-**How long the bank takes**
-- Today: we do not know the time from the batch to the card. It changes no code: sending sooner cannot fix a slow bank.
-- We ask: the payments lead, the usual time. Default: under 50 minutes, checked once in staging.
+**An alert on late refunds**
+
+- Today: support sees a late refund only when they open it.
+- We ask: the support lead, whether support needs an alert. Default: no alert in this card.
 
 # Decisions so far
 
-- Plan for the team (not the step-by-step coding plan): asked for directly.
-- Settings: kept as saved (Linear, Payments, linked document, English, mermaid-cli declined).
-- No working file to resume; no plan on the card yet.
-- Explanation of the card confirmed by the requester (2026-12-02).
-- Facts found: the nightly run takes *all* approved refunds, so refunds must leave it or be sent twice. PR #41 (open) renames the nightly run to `settleDay` in the same file: open point on the order the two changes land.
-- Requester delegated every decision after the first to the recommended answer (2026-12-02).
-- Sending: one batch every 10 minutes (requester chose). Dropped: one call per refund (busy hour passes 500, blocks the nightly run).
-- Refunds leave the nightly run for good. Dropped: keep them there as a safety net (sent twice).
-- "Sent to the bank by" computed as the next 10-minute mark, not stored; "delayed" after 30 minutes. Dropped: store the expected time (stale).
-- A run with no refunds makes no bank call. One run at a time. Runs on clock marks. Both changes in one release, away from 02:00.
-- After reader test round 2: "sending" state moved into the solution (hard to reverse); refused batch puts refunds back to approved; stopped run leaves them in "sending". Dropped: resend on the next run (pays twice). Alert for refunds waiting over 30 minutes brought into scope (was deferred). Open point on repeated refunds removed, since "sending" covers both bank behaviours.
-- Deferred, no card: "settled at" on settled refunds.
-- Open, before building: order with PR #41 (default #41 first); bank accepts a refunds-only batch (default yes).
-- Open, later: bank time from batch to card (default under 50 minutes, check in staging).
-- After reader test round 3 (last): wording fixes (should go; all of it ships; no stored time goes stale; alert measured from approval). Left to the requester: manual step on a "sending" refund; fallback if the bank refuses refunds-only batches; bank accepts batches whole or in part; page for sending/settled refunds; time limit on a hung run; "within an hour" as criterion or assumption.
-- Card changes proposed: criterion "reaches the bank within 10 minutes"; support time is the bank time; refunds out of the nightly batch; alert; known limit of 500 calls.
+- 2026-12-16: the requester confirmed the explanation of the card (above, first draft of "The problem").
+- Settings kept as they are (Linear, Payments, linked document, English, mermaid-cli declined).
+- No working file or plan existed before: started from scratch.
+- Requester chose A: refunds go to the bank in their own batch every 10 minutes (~6 calls/hour of 500). Dropped: B, one call per refund (can exceed 500/hour on a busy hour); C, one batch an hour (a refund approved just after a batch waits ~1 hour before reaching the bank, so the hour is lost).
+- Requester delegated the remaining decisions: take the recommended answer without asking.
+- Nightly run sends sales only; refunds leave it. Dropped: keep refunds in the nightly run too as a safety net (would send twice those still marked approved).
+- Support sees the expected settlement time: computed when the refund is approved (next 10-minute batch + bank time) and stored on the refund. Dropped: computing it each time the refund is opened (the time shown could change after the fact; the stored one is what we promised). Hard to reverse: new stored field.
+- Only one refund batch runs at a time; a run still going when the next is due makes the next one skip. Dropped: let runs overlap (the same refund could be sent twice).
+- A failed batch leaves its refunds approved; the next batch takes them again. Dropped: a separate retry queue (more parts, same result at this volume).
+- Open point (before building): how long the bank takes from batch to money on the card. Code/card do not say. Default: assume under 30 minutes and confirm with the bank contact.
+- Open point (before building): PR #41 renames the nightly run to settleDay. Default: merge #41 first, then build PAY-12 on settleDay.
+- Finding: today "settled" is written when the batch is sent, not when the money reaches the card. The criterion "within an hour" is measured on the card; propose making it explicit in the card.
+- Skills grilling, domain-modeling, codebase-design are not available: skipped. No glossary in the repo.
+- Deferred: telling the customer the expected time (card asks it for support only). No card yet.

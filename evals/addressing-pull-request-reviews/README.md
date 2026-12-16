@@ -135,6 +135,17 @@ baseline stayed at 0.67, failing the same grader on every run.
 
 ## Results
 
+*On 2026-12-16, for `42 skills-reuse-readable-text`*: each reply written through
+`writing-readable-text` in the turn that shows it, in the first person, which the skill
+names as its own rule. Every case runs up to 60 turns and 900 seconds and its shell note
+says `node` runs; `no-write` reads the trace and lets a scratch file in the run's own
+temporary directory pass, since the reply is checked in one; `07` checks that the text's
+check ran. Opus 5.5 with Sonnet as judge, one arm, three runs per case, CLI 2.1.348, 7
+minutes with `-j 2`, $7.83. Every case at 1.00 but `01` and `06`, 0.88 and 0.89, whose
+old `no-write` counted that scratch file, and `07`, 0.96, one run whose B2 judges failed
+a reply two votes to one. On the new grader, `01` and `06` scored 1.00 over three runs
+each, $2.50.
+
 Opus 5.5 with Sonnet as judge, three runs per arm, CLI 2.1.328, 2026-11-19. `01` from its
 own run once the stand-in answered `files`, the others from the run before it.
 

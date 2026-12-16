@@ -86,9 +86,9 @@ against it, so a text written without one keeps everything.
 
 ### Words
 
-- **The text's language**: a rewrite keeps the language the text has; a new text takes
-  the one the request names, or else the language of its sources. The language the
-  request is written in names none.
+- **The text's language**: the one a calling skill names; otherwise a rewrite keeps the
+  language the text has, and a new text takes the one the request names, or else the
+  language of its sources. The language the request is written in names none.
 - **B2 in the text's language**: sentences of at most 30 words that stay simple, common
   words, no idioms, no rare phrasal verbs, no figurative expressions. Two ideas may
   share a sentence when it stays simple. Technical terms, product names and code stay as
@@ -163,7 +163,10 @@ It prints the word count, marked when it is over the reading time, ten minutes w
 is given, then one line per sentence over 30 words, sentence repeated, dash used as an
 aside, and series of codes standing for names. It exits with 0 when nothing breaks a
 rule, 1 when something does, and 2 when it could not run. Tables count towards the
-reading time; diagrams and code do not.
+reading time; diagrams and code do not. A quoted message counts towards the reading
+time, but neither towards a sentence's length nor as a repeat, and the cells of one
+table column are not compared with each other, since a column repeats its values on
+purpose.
 
 - **Fix what it reports and run it again until it exits with 0.**
 - **A count over the reading time breaks no rule.** First take out what fails the test
@@ -212,10 +215,18 @@ Only when the requester calls the skill directly.
 
 ## When another skill calls
 
-The calling skill gives the reader, the purpose and the reading time, and this skill
-applies [The text](#the-text) and [The steps](#the-steps) to the text the caller writes.
-The facts left out go back to the caller as a list, one line each. What the requester
-sees, when, and where the text is written stay the caller's.
+The calling skill gives the reader, the purpose, the reading time and the text's
+language, and this skill applies [The text](#the-text) and [The steps](#the-steps) to
+the text the caller writes:
+
+- **A rule of the caller's own wins only where the caller names it**, with the rule of
+  this skill it replaces: replies written in the first person against the impersonal
+  form, a format's fixed words such as a section title. Every rule it does not name
+  holds.
+- **Where the caller has readers of its own**, the simulated read runs in each of the
+  caller's rounds beside the readers it keeps, and the caller's rules on rounds hold.
+- **The facts left out go back to the caller** as a list, one line each. What the
+  requester sees, when, and where the text is written stay the caller's.
 
 ## Red flags
 

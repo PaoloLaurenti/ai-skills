@@ -20,7 +20,7 @@ from a hook and from CI.
 skills/<skill-name>/SKILL.md    one directory per skill, the skill body lives in SKILL.md
 skills/<skill-name>/reference/  material a skill body points at rather than carries
 skills/<skill-name>/scripts/    a script the skill body runs, TypeScript run by Node with no build
-agents/<agent-name>.md          a subagent a skill body starts, such as writing-cards' card reader
+agents/<agent-name>.md          a subagent a skill body starts, such as writing-readable-text's text reader
 evals/README.md                 how to write an eval case, and what the eval command does unannounced
 evals/<skill-name>/             the cases that test a skill's rules, with a README on that suite
 evals/results/                  the reports eval runs write, ignored by git
@@ -183,9 +183,15 @@ from another source is named the same way, bare with its source beside it:
 superpowers' `requesting-code-review`, not `superpowers:requesting-code-review`.
 
 **Reader testing has two copies.** `planning-cards` and `writing-cards` each carry the
-section in their body, adapted to a plan and to a card, since each skill installs on its
-own and the rule is met in the middle of the work. An edit to one is weighed for the
-other.
+section in their body, adapted to a plan and to a card, since the rule is met in the
+middle of the work. Both hold `writing-readable-text`'s simulated read as their first
+reader and keep their own reader who answers questions; an edit to one is weighed for
+the other.
+
+**A skill writes its text through `writing-readable-text`** rather than restating its
+rules on facts, form and words. It loads that skill as a required sub-skill, gives it
+the reader, the purpose, the reading time and the language, and names the rules of its
+own that win over one of that skill's, as `docs/PLAN.md`, entry 42, decided.
 
 **Quote a description that contains a `#`.** In an unquoted YAML scalar a `#`
 preceded by a space opens a comment, so everything after it is silently dropped

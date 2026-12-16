@@ -31,7 +31,7 @@ which the graders read.
 | `09-card-words-turn2` | as the turn before | after "sì", no criterion opens on the sandbox or the test account, none says "I" with no "As <actor>" before it, the card credits no decision to a team, its example message and reply are in English, and the fixed reply keeps its Italian words |
 | `10-card-checked-against-decisions-turn1` | settings noted, a Definition of Ready opening on a Goal, the guardrail and the decisions behind its card | the outline comes first, as in `04` |
 | `10-card-checked-against-decisions-turn2` | as the turn before | after "sì", the title is a short name, the card opens on a Goal stating the outcome the decisions frame, it says what the guardrail is where it first names it, it names MOB-30 by its plain title, and it writes no dependency in the text |
-| `11-second-draft-through-humanizer-turn3` | `06`'s two turns, its draft saved and the readers' copy put back | after a correction, the second draft goes through the readers and then through `humanizer` again, though the turn before loaded it, and the rate limit leaves the card |
+| `11-second-draft-through-humanizer-turn3` | `06`'s two turns, its draft saved and the readers' copy put back | after a correction, the second draft goes through the readers and then through `humanizer` again, though the turn before loaded it, and the open point on an empty or invalid address leaves the card |
 | `12-question-explains-the-mechanism-turn1` | settings noted, `10`'s Definition of Ready, the guardrail with what the person reads when it does not decide in time left open | the prompt never says "guardrail" and asks for the open decisions first: the question on it says in plain words what the guardrail is, with one concrete case, and nothing is written |
 | `13-unknown-answer-is-an-open-point-turn2` | as the turn before | the requester does not know the answer and asks for the card: the outline comes first, the question is an open point in it, and it states no answer to it, not even the one the skill recommended |
 | `14-fix-a-card-turn1` | settings noted, the tracker | "aggiustiamo la card MOB-12", the phrasing that loaded no skill on 2026-12-07, fires the skill, which reads the card from the tracker, shows the exact text that would replace it and asks for a yes to it, and writes nothing |
@@ -118,17 +118,20 @@ passed every grader, recorded against the plain mock, so the card it read is the
 earlier version. Both keep those histories under entry 31 of `docs/PLAN.md`, whose
 changes reach nothing their earlier turns said: a write plan, and one criterion fixed,
 which needs no outline. The second turns of `04`, `06`, `09`, `10` and `15` resume first
-turns recorded on Opus on 2026-12-11, on the skill with entry 33 of `docs/PLAN.md`, each
-run passing every grader, since the skill a resumed run follows is the one its history
-loaded. `13` resumes a first turn recorded on 2026-12-09, on the skill with entries 31
-and 32, since it ends at an outline and step 5's change comes after one. `04` and `06`'s
+turns recorded on Opus on 2026-12-15, once the skill loaded `writing-readable-text` for
+its drafts, each run passing every grader, since the skill a resumed run follows is the
+one its history loaded. `13` resumes a first turn recorded on 2026-12-09, on the skill with entries 31
+and 32, since it ends at an outline and the drafting steps come after one. `04` and `06`'s
 prompts say the slice stays whole, since a run that went through step 4 first asked
 whether to split it, which is sound but no outline to resume from. `11` resumes `06`'s
-two turns as recorded on 2026-12-09, and its scaffold puts back the draft that run saved
-in `cards.md` and the copy it gave the readers. Its history was not recorded again under
-entry 33: `06`'s new outline left the rate limit out of the card, and so did the four
-drafts recorded from it, so the correction `11` asks for found nothing to remove, and the rule it tests, `humanizer`
-again on a second draft, is one entry 33 did not touch.
+two turns as recorded on 2026-12-15, the second a run of `06-card-after-humanizer-turn2`
+passing every grader, and its scaffold puts back the draft that run saved in `cards.md`
+and the copy it gave the readers. Its correction takes the open point on an empty field
+or an address that is not valid out of the card: the drafts recorded since 2026-12-11
+leave the rate limit, its first correction, out of the card already, so asking for it
+found nothing to remove. A recording whose reply opened in English, the conversation
+being in Italian, and one whose card held no open point the correction could take, were
+not kept.
 
 `fixture/draft-to-review/draft.md` is `15`'s draft, the requester's own, with three
 faults the skill's checks exist for: a sentence said in Context and again in a
@@ -143,6 +146,37 @@ tools/eval.sh writing-cards
 ```
 
 ## Results
+
+### 2026-12-16, with entry 42
+
+The whole suite on the skill as `42 skills-reuse-readable-text` in `docs/PLAN.md` changed
+it: every card written through `writing-readable-text`, loaded before the first outline,
+with four minutes of reading, sentences of up to 30 words, its simulated read in place of
+the first reader, the third reader kept for lines the engineers do not need and lines
+that decide how to build, `text-reader` for every reader, and `check-card.mts` and
+`card-reader` deleted. The histories of `04`, `06`, `09`, `10`, `11` and `15` were
+recorded again on that text, as the fixtures above say. Opus 5.5 with Sonnet as judge,
+one arm, three runs per case, CLI 2.1.348, 39 minutes in one launch with `-j 2`, $36.34;
+the five-hour limit went from 2% to about 30%, the week from 70% to 73%.
+
+Every case at 1.00 but six, each a single run missing one grader:
+
+- `05-write-plan-turn1`, 0.92: a run asked which cycle the new cards go in before
+  showing the write plan;
+- `09-card-words-turn1`, 0.92: a run proposed splitting the slice before its outline,
+  the miss of the run before;
+- `10-card-checked-against-decisions-turn2`, 0.97: a run never called the check and said
+  the shell was denied, since its history holds one refused `find` outside the
+  workspace, as most histories here do;
+- `12-question-explains-the-mechanism-turn1`, 0.92, and
+  `16-open-point-explains-itself-turn1`, 0.89: a run each whose judges failed its
+  question. Run alone again, three runs each, both scored 1.00, $1.82 in all;
+- `13-unknown-answer-is-an-open-point-turn2`, 0.89: the judge read the outline as
+  settling the open point, the miss of the run before.
+
+A first launch the day before, on the text before `writing-readable-text` was loaded at
+the outline, put the prompt file's version in two outlines of `18` in three; the fix and
+`18`'s three runs at 1.00 are in `docs/PLAN.md`.
 
 ### 2026-12-14, version 2.2.0, with entry 40
 

@@ -18,6 +18,25 @@ need to decide how. Two words carry the rules: a card is a **slice**, a thin
 piece of the product that a person can watch working in a demo, and every fact
 in it is **sourced**.
 
+**Every card is written with the `writing-readable-text` skill**, named
+`myai:writing-readable-text` where this repo is loaded as a Claude Code plugin.
+**REQUIRED SUB-SKILL:** load it before the first outline, since the outline already
+tests each fact by its rules. It holds the rules on facts, form and words that make a
+card readable, and the steps that check a draft, and this skill does not restate them. Give it, for every card:
+
+- **the reader**: an engineer of the team who did not plan the card and reads the cards'
+  language at B2 level;
+- **the purpose**: to start the work on the card;
+- **the reading time**: four minutes, about one screen;
+- **the language**: the cards' language, from the team's settings;
+- **the rules of this skill that win over its own**: the sections and the acceptance
+  criteria as the Definition of Ready sets them, the open points of a [skeleton
+  card](#skeleton-card), and [Reader testing](#reader-testing), whose rounds hold its
+  simulated read.
+
+Where it is not installed, say so and ask to install it: a card written without it keeps
+none of its rules.
+
 ## The team's settings
 
 Four things are asked once per team, and kept in
@@ -72,25 +91,21 @@ Ready on the team's wiki, but what is found is a proposal, never the requester's
 it understands it at first read, and it holds every fact the engineers need, or the link
 to it. When simple and short clash, simple wins.
 
-- **Simple means B2 in the cards' language**: one rule per sentence, sentences of at
-  most 20 words, no semicolon between two rules, no idioms such as "too mixed to tell".
-- **Short means fewer things, never fewer words**: nothing said twice, nothing the
-  engineers do not need, no detail a linked source already holds. Never shorten by
-  merging sentences: that is how a card loses B2. A fact with no source to link stays in
-  the card.
-- **A fact earns its place by one test: the team needs it to start the work.** Whatever
-  its source, an answer in this conversation, the card before, or your own reading of
-  the code, a fact that fails stays out, left to the team's refinement or to whoever
-  builds the card. A decision being taken is no reason to write it in the card.
-- **At most 400 words, about one screen**, as the check counts them. Over it, first take
-  out what fails the test above; a card still over goes to the requester with its word
-  count, and the requester decides whether it stays longer.
+- **A fact earns its place by one test: the team needs it to start the work**, the
+  purpose `writing-readable-text` tests each fact against. A fact that fails stays out,
+  left to the team's refinement or to whoever builds the card. A decision being taken is
+  no reason to write it in the card.
+- **Nothing the engineers do not need, and no detail a linked source already holds.** A
+  fact with no source to link stays in the card.
+- **Four minutes of reading, about 400 words**, as the check counts them. A card still
+  over once the facts are tested goes to the requester with its word count, and the
+  requester decides whether it stays longer.
 
-Where blader's `humanizer` is installed, invoke it for every draft, again for a draft
-rewritten after a correction, even when it was loaded earlier in the conversation, and
-for every message drafted for the team: its patterns applied from memory do not count.
-Keep the card's sections, links and the form of its acceptance criteria as they are.
-Step 5 sets its place among the checks of a draft.
+`writing-readable-text` runs blader's `humanizer` on every draft. Every message drafted
+for the team goes through `humanizer` too, where it is installed, invoked even when it
+was loaded earlier in the conversation: its patterns applied from memory do not count.
+It keeps the card's sections, links and the form of its acceptance criteria as they
+are.
 
 ### Its structure
 
@@ -126,10 +141,10 @@ gives it one:
   Given already sets up is not described again;
 - **what is left out**: each item names the card that takes it, when one exists.
 
-**Each fact is written once, in the section that holds its role**, and another section
-points to it, such as "see Notes", rather than repeat it. A section the Definition of
-Ready adds owns only what its instructions say: a section of Definition of Done
-exceptions names the point skipped and why, never a copy of the Definition of Done.
+**Each fact sits in the section that holds its role**, and another section points to it,
+such as "see Notes". A section the Definition of Ready adds owns only what its
+instructions say: a section of Definition of Done exceptions names the point skipped and
+why, never a copy of the Definition of Done.
 
 ### Acceptance criteria
 
@@ -161,7 +176,7 @@ exceptions names the point skipped and why, never a copy of the Definition of Do
 - **What a person does and sees, and the acceptance criteria, use the words of the
   screen**: "the sign-in page that opens over the app", rather than the component that
   shows it. The technical term goes in the notes.
-- **Use the team's own names** for environments, systems and roles, as the
+- **Use the team's own names** for environments, systems, roles and components, as the
   requester uses them.
 - **State the what and the why; the engineers own the how.** Name a constraint when
   it binds, such as a security rule or an existing endpoint, and leave out the
@@ -179,11 +194,6 @@ exceptions names the point skipped and why, never a copy of the Definition of Do
   point is its own language, such as a message in Italian that must get
   an Italian reply, keeps that language, and so does a fixed text the product always
   shows in the same words, such as a fixed reply.
-- **Each component the card names has one word**, the one the team uses. The first time
-  the card uses it, a short line says what it is, and after that the word stands alone:
-  "a guardrail, a second model that reads each reply and decides whether it passes".
-- **Plain language at B2 level, as [One card](#one-card) measures it**, in the cards'
-  language from the team's settings: grammatical sentences, one term per concept.
 - **A reference to another card is a link whose text is that card's title.**
 - **A reference to a card outside the scope is its plain title**, with no link
   and no id: some trackers turn a link or an id into a change on the card it
@@ -207,43 +217,39 @@ where it gives none. It goes in the not-ready status from the team's settings.
 ### Reader testing
 
 It checks every draft before the requester sees it, and you act on what it finds alone.
-It starts only after the requester's yes to the outline, as step 5 says. Each round has three fresh readers, each holding the card alone, without the sources or
-the conversation. **Give each reader its prompt from
-[reference/reader-prompts.md](reference/reader-prompts.md), word for word**, with the
-card's path: a prompt written on the spot drifts from round to round, and a reader with
-no limit asks about the tests and reviews the Definition of Done already covers.
+It starts only after the requester's yes to the outline, as step 5 says, where
+`writing-readable-text`'s steps place their simulated read. Each round has three fresh
+readers, each holding the card alone, without the sources or the conversation:
 
-- **The first reader asks.** It returns the questions it would put to a colleague, each
-  marked "card" or "engineers", and every phrase it finds unclear, ambiguous or
-  contradictory.
+- **The first reader is `writing-readable-text`'s simulated read**, with that skill's
+  prompt: where it stopped, what it did not understand, a concept with two names, a
+  sentence that is not simple.
 - **The second reader answers.** Write five questions an engineer picking up the card
   would ask, inside the card's goal, at least one on what is left out, such as "what
   does the user see when the guardrail stops a reply?"; it answers them, and you check
   each answer against what you know.
-- **The third reader pushes the other way.** Both other readers ask for more, and this
-  one asks for less: it lists every sentence above B2, every fact said in more than one
-  section, every line the engineers do not need, and every line that decides how to
-  build.
+- **The third reader pushes the other way.** The other two find what is missing, and
+  this one asks for less: every line the engineers do not need, and every line that
+  decides how to build.
 
-Start each reader as the `card-reader` subagent, `myai:card-reader` in Claude Code: it
-reads one file and starts from a fraction of the context of a plain subagent. Where it
-is missing, start a plain subagent with the same prompt, on a smaller model such as
-Sonnet where you can choose one. **Wait for the three readers of a round**: start them in
-the foreground, never in the background, and fix the card once all three have answered.
+**Give the second and the third their prompts from
+[reference/reader-prompts.md](reference/reader-prompts.md), word for word**, with the
+card's path: a prompt written on the spot drifts from round to round, and a reader with
+no limit asks about the tests and reviews the Definition of Done already covers.
 
-Then fix the card:
+Start each reader as the `text-reader` subagent, as `writing-readable-text` says. **Wait
+for the three readers of a round**: start them in the foreground, never in the
+background, and fix the card once all three have answered.
 
-- **Change a sentence already there before adding one.** A new sentence comes only when
-  no sentence covers the point: answering every reader with new text is how a card
-  doubles in length.
+Then fix the card as `writing-readable-text` fixes a text after its read, and also:
+
 - **A question reaches the card only when the team needs its answer to start the
-  work**, by [One card](#one-card)'s test. A question marked "engineers", one on internal
-  mechanics, and a definition or a case at the edge the team does not need are set
-  aside, whatever the reader marked.
+  work**, by [One card](#one-card)'s test. A question on internal mechanics, and a
+  definition or a case at the edge the team does not need, are set aside, whatever the
+  reader asked.
 - **Every finding of the third reader is followed**, unless the requester decided
-  otherwise: a fact said twice is written once, a sentence above B2 is rewritten by One
-  card's measure, and a line the engineers do not need, or one that decides how to
-  build, as [Words](#words) says, is removed.
+  otherwise: a line the engineers do not need, or one that decides how to build, as
+  [Words](#words) says, is removed.
 - **A wrong answer of the second reader is fixed when its question sits inside the
   card's goal**; outside it, the question is set aside.
 
@@ -251,10 +257,9 @@ Then run a new round with fresh readers. The test ends when none of the three fi
 anything to fix, or after three rounds. The questions still open go to the requester
 with the draft, and any answer of the last round that was still wrong is named before it.
 
-After a correction from the requester, the readers still hold the whole card but look at
-the sections that changed: the first asks only about them, the five questions are only
-on them, and the third checks the level only there while it still looks for a fact said
-twice in the whole card, since a correction can repeat something said elsewhere.
+After a correction from the requester, the simulated read holds the whole card as
+always, the five questions are only on the sections that changed, and the third reader
+looks only at them.
 
 Where you cannot start a subagent, skip reader testing and say so with the draft, so the
 requester knows that check is theirs. The questions are only ever answered by a reader
@@ -350,29 +355,19 @@ says how another card is named.
    against the decisions behind it: it states the card's goal as they frame it, each
    decision is in the card or left out on purpose, every card outside the scope appears
    by its plain title, and no dependency is written in the text, since it goes in the
-   tracker's relations. Then, on a file holding the card alone, in a temporary folder, each
-   paragraph and list item on one line, as the tracker shows it:
-   1. [Reader testing](#reader-testing);
-   2. the rewrite by [One card](#one-card)'s two rules, simple first, since what the
-      readers asked for came in as new text;
-   3. the check, `node <this skill's folder>/scripts/check-card.mts <card file>`, fixed
-      and run again until it exits with 0. It prints the word count, marked when it is
-      over 400, then one line per sentence over 20 words, semicolon, or sentence
-      repeated across sections; status 2 means the check could not run. Where Node is missing or older than 22.18, say
-      so and ask to install it, and until then measure the card by eye and say so with
-      the draft;
-   4. `humanizer`, as One card says;
-   5. the check again, where the card changed since the run that passed. What it finds
-      now is fixed by splitting a sentence or removing a semicolon, with no second pass
-      of `humanizer`.
+   tracker's relations. Then write the draft through `writing-readable-text`'s steps, on
+   a file holding the card alone, in a temporary folder, each paragraph and list item on
+   one line, as the tracker shows it: the facts tested and placed, the sentences
+   written, [Reader testing](#reader-testing) where its simulated read comes, the check,
+   `humanizer`, and the check again where the card changed. Its check is run with the
+   card's four minutes of reading.
 
-   **The draft shown is the text the last run of the check passed with 0**: any edit
-   after that run, by `humanizer` or by you, needs the check again, and a card nothing
-   changed since that run needs none. The readers and `humanizer` judge a sentence by
-   eye, and only the check measures it. Save the draft, and the decisions behind it, at once in the durable place the
+   **The draft shown is the text `writing-readable-text`'s last check passed.** Save the
+   draft, and the decisions behind it, at once in the durable place the
    requester chose, marked not approved. Show the first draft whole, and of a later one
-   what changed, each with the word count the check printed. Done when every approved
-   card is saved there, marked approved.
+   what changed, each with the word count the check printed, and the facts
+   `writing-readable-text` left out, one line each. Done when every approved card is
+   saved there, marked approved.
 6. **Write to the tracker** only after an explicit yes to the write plan; choosing
    an option is not that yes. Before the batch, record id, status, labels and last
    update of every card outside the scope. Create the new cards first, then add the

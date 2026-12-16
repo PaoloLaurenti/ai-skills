@@ -220,66 +220,6 @@ test('accepts a Default on a later line of the same item', () => {
 
   assert.deepEqual(breaches, []);
 });
-test('reports a dash used as an aside', () => {
-  const plan = lines(
-    '## In one line',
-    'Refunds wait \u2014 sometimes for a day.',
-    '## The problem',
-    'Refunds wait \u2013 sometimes for a day.',
-    '## The solution',
-    'Refunds wait - sometimes for a day.',
-    '## Scope',
-    '## How we verify',
-    '## Changes to the card',
-    '## Risks and open points',
-  );
-
-  const breaches = checkPlan(englishSettings, plan);
-
-  const aside = 'a dash used as an aside; use a comma, a colon or a new sentence';
-  assert.deepEqual(breaches, [
-    { line: 2, message: aside },
-    { line: 4, message: aside },
-    { line: 6, message: aside },
-  ]);
-});
-test('leaves dashes inside code alone', () => {
-  const plan = lines(
-    '## In one line',
-    'The command `sync - all` stays as it is.',
-    '## The problem',
-    '```mermaid',
-    'flowchart LR',
-    '  queue[Queue \u2014 nightly] - - > refunds',
-    '```',
-    '## The solution',
-    '## Scope',
-    '## How we verify',
-    '## Changes to the card',
-    '## Risks and open points',
-  );
-
-  const breaches = checkPlan(englishSettings, plan);
-
-  assert.deepEqual(breaches, []);
-});
-test('takes an indented list marker for no dash', () => {
-  const plan = lines(
-    '## In one line',
-    '## The problem',
-    '## The solution',
-    '## Scope',
-    '- In scope:',
-    '  - refunds keep their queue.',
-    '## How we verify',
-    '## Changes to the card',
-    '## Risks and open points',
-  );
-
-  const breaches = checkPlan(englishSettings, plan);
-
-  assert.deepEqual(breaches, []);
-});
 test('reports a title longer than seventy characters', () => {
   const plan = lines(
     '## In one line',
@@ -421,46 +361,6 @@ test('reports a remote image', () => {
   assert.deepEqual(breaches, [
     { line: 3, message: 'the image is remote; draw it with Mermaid instead' },
   ]);
-});
-test('reports a plan over a thousand words', () => {
-  const nineHundredEightyTwoWords = 'refund '.repeat(982);
-  const plan = lines(
-    '## In one line',
-    '## The problem',
-    nineHundredEightyTwoWords,
-    '## The solution',
-    '## Scope',
-    '## How we verify',
-    '## Changes to the card',
-    '## Risks and open points',
-  );
-
-  const breaches = checkPlan(englishSettings, plan);
-
-  assert.deepEqual(breaches, [
-    { line: null, message: 'the plan runs 1001 words; keep it within 1000' },
-  ]);
-});
-test('leaves the source of the diagrams out of the word count', () => {
-  const nineHundredEightyOneWords = 'refund '.repeat(981);
-  const plan = lines(
-    '## In one line',
-    '## The problem',
-    nineHundredEightyOneWords,
-    '```mermaid',
-    'flowchart LR',
-    '  sales --> queue --> refunds',
-    '```',
-    '## The solution',
-    '## Scope',
-    '## How we verify',
-    '## Changes to the card',
-    '## Risks and open points',
-  );
-
-  const breaches = checkPlan(englishSettings, plan);
-
-  assert.deepEqual(breaches, []);
 });
 test('reports settings that lack a word the check reads', () => {
   const settingsWithoutScopeAndDefault = lines(
