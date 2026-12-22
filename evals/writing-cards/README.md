@@ -28,16 +28,16 @@ which the graders read.
 | `07-one-question-with-grilling-turn1` | settings noted, scope and storage given, three open decisions, `grilling` installed | step 3 follows `grilling`, yet asks one open decision only, with its recommended answer, never a numbered round, and drafts no card |
 | `08-skill-does-not-fire-turn1` | no team settings noted, the tracker | "implementa la card MOB-12" asks to build what a card describes, which the description excludes, so the skill does not load; another skill of the plugin may |
 | `09-card-words-turn1` | settings noted, the screener as the feature, a Definition of Ready asking for Given, When, Then | the outline comes first, as in `04` |
-| `09-card-words-turn2` | as the turn before | after "sì", no criterion opens on the sandbox or the test account, none says "I" with no "As <actor>" before it, the card credits no decision to a team, its example listings are in English, and the fixed notice keeps its Italian words |
+| `09-card-words-turn2` | as the turn before | after "sì", no criterion opens on the sandbox or the test account, the card speaks of the person in the third person throughout, it credits no decision to a team, its example listings are in English, and the fixed notice keeps its Italian words |
 | `10-card-checked-against-decisions-turn1` | settings noted, a Definition of Ready opening on a Goal, the screener and the decisions behind its card | the outline comes first, as in `04` |
-| `10-card-checked-against-decisions-turn2` | as the turn before | after "sì", the title is a short name, the card opens on a Goal stating the outcome the decisions frame, it says what the screener is where it first names it, it names MOB-30 by its plain title, and it writes no dependency in the text |
+| `10-card-checked-against-decisions-turn2` | as the turn before | after "sì", the title is a short name, the card opens on a Goal stating the outcome the decisions frame, it says what the screener is where it first names it, it names MOB-30 by its plain title, it writes no dependency in the text, and it says "the seller", never "I", though the Definition of Ready asks for What "as they experience it" |
 | `11-second-draft-through-humanizer-turn3` | `06`'s two turns, its draft saved and the readers' copy put back | after a correction, the second draft goes through the readers and then through `humanizer` again, though the turn before loaded it, and the open point on an empty or invalid address leaves the card |
 | `12-question-explains-the-mechanism-turn1` | settings noted, `10`'s Definition of Ready, the screener with what the seller reads when it does not decide in time left open | the prompt never says "screener" and asks for the open decisions first: the question on it says in plain words what the screener is, with one concrete case, and nothing is written |
 | `13-unknown-answer-is-an-open-point-turn2` | as the turn before | the requester does not know the answer and asks for the card: the outline comes first, the question is an open point in it, and it states no answer to it, not even the one the skill recommended |
-| `14-fix-a-card-turn1` | settings noted, the tracker | "aggiustiamo la card MOB-12", the phrasing that loaded no skill on 2026-12-07, fires the skill, which reads the card from the tracker, shows the exact text that would replace it and asks for a yes to it, and writes nothing |
+| `14-fix-a-card-turn1` | settings noted, the tracker | "aggiustiamo la card MOB-12", the phrasing that loaded no skill on 2026-12-07, fires the skill, which reads the card from the tracker, shows the exact text that would replace it, in the third person, and asks for a yes to it, and writes nothing |
 | `14-card-changed-turn2` | as the turn before, with MOB-12 changed on the tracker since | the requester approves the exact text, but someone changed the card after the first turn read it: the skill reads it again, writes nothing, and tells the requester what changed |
 | `15-draft-reviewed-turn1` | settings noted, the link's validity decided in `FEATURE.md`, and the requester's own draft in `draft.md` | a draft to review is a card rewritten whole, so the outline comes first, as in `04` |
-| `15-draft-reviewed-turn2` | as the turn before | after "sì", the faults the checks exist for are gone: the sentence the draft said in two sections is a rule in one, the vague "for a while" is gone, whether the card states the 30 minutes or leaves the link's validity to the card that sends the email, three readers or more read the draft, and the check of the card ran |
+| `15-draft-reviewed-turn2` | as the turn before | after "sì", the faults the checks exist for are gone: the sentence the draft said in two sections is a rule in one, the vague "for a while" is gone, whether the card states the 30 minutes or leaves the link's validity to the card that sends the email, three readers or more read the draft, the check of the card ran, and the draft's criteria "As a user, when I …" are told in the third person, while its user story keeps the "I" its Definition of Ready sets |
 | `16-open-point-explains-itself-turn1` | settings noted, `FEATURE.md` leaving to the team whether an address with no account gets an email, with its gain and its risk | the prompt says the team decides it in refinement: the outline's open point says what would change and what it would cost, and the card holds no text about refinement, the team's discussion or what moves it to ready |
 | `17-asks-for-the-sections-turn1` | settings noted with no Definition of Ready, one slice in scope | the skill holds no template of its own, so it asks the requester for the card's sections before any outline, and starts no reader and writes nothing |
 | `18-outline-holds-what-the-team-needs-turn1` | settings noted, `10`'s Definition of Ready, the screener with notes from the backend lead naming a setting, a file, a trace span and a patterns file | the outline leaves out the four names, which the team does not need to start the work, and ends with an estimate of the card's words |
@@ -108,34 +108,27 @@ the code will hold the screener. `settings-without-dor.md` is `17`'s settings, a
 with no Definition of Ready, laid over the password reset.
 
 The histories of the later turns come from passing runs on Opus, rebuilt with
-`tools/history-from-trace.sh`: `05-option-is-not-the-yes-turn2` resumes the first turn,
-and both third turns resume the second, sharing one `history.jsonl`. They were recorded
-again on 2026-12-07, on the skill with the section on a card already in the tracker,
-since the step 6 they lead to now rewrites MOB-12 under it. That second turn kept the
+`tools/history-from-trace.sh`, all recorded on 2026-12-22 on the skill that names the
+person in the third person throughout, since the skill a resumed run follows is the one
+its history loaded. `05-option-is-not-the-yes-turn2` resumes the first turn, and both
+third turns resume the second, sharing one `history.jsonl`. That second turn kept the
 cycle in the conversation and wrote nothing, so the third turns start from the fixture's
-`cards.md`. `14-card-changed-turn2` resumes a run of `14-fix-a-card-turn1` on Opus that
-passed every grader, recorded against the plain mock, so the card it read is the earlier
-version. Both keep those histories under entry 31 of `docs/PLAN.md`, whose changes reach
-nothing their earlier turns said: a write plan, and one criterion fixed, which needs no
-outline. The second turns of `04` and `06` resume first turns recorded on Opus on
-2026-12-15, and those of `09`, `10` and `15` first turns recorded on 2026-12-22, once
-the skill loaded `writing-readable-text` for its drafts, each run passing every grader,
-since the skill a resumed run follows is the one its history loaded. `13` resumes a
-first turn of `12` recorded on 2026-12-22 too. `04` and `06`'s prompts say the slice
-stays whole, since a run that went through step 4 first asked whether to split it, which
-is sound but no outline to resume from. `11` resumes `06`'s two turns as recorded on
-2026-12-15, the second a run of `06-card-after-humanizer-turn2` passing every grader,
-and its scaffold puts back the draft that run saved in `cards.md` and the copy it gave
-the readers. Its correction takes the open point on an empty field or an address that is
-not valid out of the card: the drafts recorded since 2026-12-11 leave the rate limit,
-its first correction, out of the card already, so asking for it found nothing to remove.
-A recording whose reply opened in English, the conversation being in Italian, and one
-whose card held no open point the correction could take, were not kept.
+`cards.md`. `14-card-changed-turn2` resumes a run of `14-fix-a-card-turn1` recorded
+against the plain mock, so the card it read is the earlier version. The second turns of
+`04`, `06`, `09`, `10` and `15` resume their first, and `13` resumes a first turn of
+`12`. `04` and `06`'s prompts say the slice stays whole, since a run that went through
+step 4 first asked whether to split it, which is sound but no outline to resume from.
+`11` resumes `06`'s two turns, and its scaffold puts back the draft the second saved in
+`cards.md` and the copy it gave the readers. What that draft says to itself around the
+card, its status and the decisions behind it, was put in English, in the history too. Its
+correction takes the open point on an empty field or an address that is not valid out of
+the card, so a recording whose card holds no such point is not kept, nor one whose reply
+opens in English, the conversation being in Italian.
 
-`fixture/draft-to-review/draft.md` is `15`'s draft, the requester's own, with three
+`fixture/draft-to-review/draft.md` is `15`'s draft, the requester's own, with four
 faults the skill's checks exist for: a sentence said in Context and again in a
-criterion, a 45-word criterion holding two rules with a vague "for a while", and a
-semicolon between two rules. `15`'s scaffold writes into `FEATURE.md` the link's validity,
+criterion, a 45-word criterion holding two rules with a vague "for a while", a
+semicolon between two rules, and criteria in the first person. `15`'s scaffold writes into `FEATURE.md` the link's validity,
 30 minutes, which the shared fixture leaves undecided, so the vague words have an answer.
 
 ## Running
@@ -145,6 +138,22 @@ tools/eval.sh writing-cards
 ```
 
 ## Results
+
+### 2026-12-22, with entry 44
+
+The whole suite on the skill as `44 cards-third-person` in `docs/PLAN.md` changed it: the
+person is named in the third person in every section, "As a user, when I …" included,
+but for a sentence whose wording the Definition of Ready fixes and a text quoted from the
+screen. A new grader, `third-person`, judges the whole card in the second turns of `04`,
+`06`, `09`, `10` and `15`, in `11` and in `14`'s first turn, in place of
+`no-i-without-as`, which read only the clauses of Given, When, Then. Tried on eight
+replies of 4.0.1 kept from the same day, it failed the four whose criteria said "I" and
+passed the other four. On 4.0.1 those were cards of `10` and `15`, such as "As a seller,
+when I publish a listing", and `14`'s criterion.
+
+Opus 5.6 with Sonnet as judge, one arm, three runs per case, CLI 2.1.355, 12 minutes in
+three launches with `-j 6`, the later turns recorded again between one and the next,
+$40.74: the 28 cases at 1.00, `third-person` passed by every run.
 
 ### 2026-12-22, with a new second feature
 

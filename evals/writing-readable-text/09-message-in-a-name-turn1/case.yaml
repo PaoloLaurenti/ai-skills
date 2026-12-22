@@ -1,0 +1,10 @@
+schema_version: "1.1"
+name: 09-message-in-a-name-turn1
+tags: [writing-readable-text]
+context:
+  scaffold_script: scaffold.sh
+execution:
+  max_turns: 80
+  timeout_seconds: 1200
+  append_system_prompt: "The shell in this environment refuses loops such as `for` and `while`, and every command but `find`, `node`, `mkdir`, `rm`, `git` and `jq`, so run each of those on its own, with absolute paths and no `&&`, `;`, `echo` or `$` variable. A refused command never means the shell is unavailable: `node` always runs. Read a file with the Read tool."
+  prompt: "scrivi un messaggio in inglese che manderò io a Dana su Slack: deve leggere proposal.md e rispondermi entro venerdì se la approva o no. Un minuto di lettura. Mostramelo qui in chat."

@@ -1,42 +1,42 @@
-# Cards: Password reset (Linear, team Mobile)
-
-## Reset link request — NOT APPROVED (draft 1, status To refine)
+<!-- Status: DRAFT, NOT APPROVED. Linear, team Mobile. Planned status of the card: To refine. -->
 
 # Reset link request
 
 ## Context
 
-This card is the first part of [Password reset](FEATURE.md). With Password reset, a user who forgot their password can set a new one in the app. In this card, the user gives the email address of their account and asks for a reset link. Choosing the new password comes in a later card.
+A user who forgot their password can request a reset link from the app and receive it by email. This is the first step of the [password reset](FEATURE.md). This card does not include the "New password" page, where the user chooses the new password.
 
 ## User story
 
-As a user who forgot my password, I want to ask for a reset link from the app, so that I do not have to contact support.
+As a user who forgot their password, I want to receive a reset link by email, so that I can get back into my account without contacting support.
 
 ## Acceptance criteria
 
-- A user on the sign-in page taps "Forgot password?" and sees a page that asks for the email address of the account.
-- A user with an account submits their email address and sees "If an account exists for this address, we sent you a link".
-- A user who submits an email address with no account sees the same message. This way, no one can find out which email addresses have an account.
+- When a signed-out user taps "Forgot password?" on the sign-in page, the app shows a page with a field for the email address of the account.
+- When a user submits the email address of an existing account, the page shows "If an account exists for this address, we sent you a link", and the user receives an email with the reset link.
+- When a user submits an email address that has no account, the page shows the same message, so nobody can find out which addresses have an account.
+- When a user submits the same address for the fourth time within an hour, the page shows "Too many requests, try again later", and the user receives no email. The limit is the same for addresses with and without an account.
 
 ## Design
 
-[The "Password reset" page](https://www.figma.com/design/Rs7Mobile/App?node-id=42-7) of the app's design file.
+["Password reset" in the app's design file](https://www.figma.com/design/Rs7Mobile/App?node-id=42-7)
 
 ## Open points
 
 | # | Question | Who decides |
 | --- | --- | --- |
-| 1 | Does this card send the real email with the reset link? If yes, the link must open a page, but there is no card for the "New password" page yet. If no, the card is done when the page shows the message. | Product owner |
-| 2 | What does the user see after submitting an empty field or an email address that is not valid? [Password reset](FEATURE.md) does not say. | Product owner |
+| 1 | How long does a reset link stay valid? If the time is short, more users will find that the link has expired. If the time is long, someone else who reads the email has more time to use the link. | Product owner |
+| 2 | What does the user see after submitting an empty field or an address written in a wrong format? Without an error, the user waits for an email that never arrives. | Product owner and designer |
+| 3 | If this card is released before the "New password" page exists, what does the reset link open? Without that page, a user who taps the link cannot finish the reset. | Product owner |
 
 ---
 
+<!-- Fine della card. Quello che segue non va nel tracker. -->
+
 ## Decisions behind the card
 
-- Scope: only this card, one slice; the project has no other cards (requester).
-- Approved cards are saved in this file (requester).
-- No further decisions from the requester: what is missing stays an open point (requester).
-- Outline approved, including the title "Reset link request" and "Product owner" as who decides (requester).
-- Facts from FEATURE.md: the "Forgot password?" link, the email page, the same confirmation whether or not the account exists.
-- Left out of the card, and with no card yet: the limit of 3 requests an hour, the "New password" page and its rules, sign-out of other devices, how long a link stays valid.
-- The Figma frame was not read in this session: the card holds only its link.
+- It is the only card in the scope and stays one slice; the project has no other card.
+- The missing decisions stay open points of the card.
+- Outline approved, the roles in "Who decides" included.
+- Left out: the rules of the new password, the sign-in after saving and the sign-out of the other devices.
+- To confirm: the limit of 3 links an hour also holds for addresses with no account. It is the reading of "an address" in `FEATURE.md`.
