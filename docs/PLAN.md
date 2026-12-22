@@ -4412,14 +4412,13 @@ Red flags, two new rows:
 
 ## 25. Improve `writing-cards` from a card rewritten against a Definition of Ready
 
-*Where it comes from.* On 2026-12-03 a session ran `writing-cards` on Linear to rewrite one
-card of an epic against the team's Definition of Ready, kept on Notion. The card asked for
-a guardrail: a second model that checks every reply of an app's AI companion before
-the person reads it. Grilling the card uncovered a dependency, the language the companion
-replies in, which became a second card; one of its decisions belonged to the product team,
-and the session drafted the question for them as a chat message with example scenarios.
-Both cards reached the tracker after the requester's explicit yes, and the record of step 6
-found every card outside the scope unchanged.
+*Where it comes from.* On 2026-12-03 a session ran `writing-cards` on Linear to rewrite
+one card of an epic against the team's Definition of Ready, kept on Notion. The card
+asked for a check the app runs before a person sees a result. Grilling the card
+uncovered a dependency, which became a second card; one of its decisions belonged to the
+product team, and the session drafted the question for them as a chat message with
+example scenarios. Both cards reached the tracker after the requester's explicit yes,
+and the record of step 6 found every card outside the scope unchanged.
 
 The requester approved each card only after corrections in review. A retrospective on the
 session found that five of them came from rules the skill lacks or states too weakly to
@@ -4430,14 +4429,14 @@ Nothing in the skill caught any of them before the requester read the draft.
 
 | # | The draft said | The requester asked for | The skill today |
 | --- | --- | --- | --- |
-| 1 | Why: "The product team decided that the companion follows the language the person uses at that moment" | The requirement alone: who decided, and when, stays out of the card | Nothing |
+| 1 | Why: "The product team decided that …" | The requirement alone: who decided, and when, stays out of the card | Nothing |
 | 2 | Criteria and Notes quoted messages in Italian, in a card written in English | Examples in the cards' language; an example whose point is its own language keeps that language | "Plain language … in the cards' language", read as the card's own sentences, not as quoted examples |
 | 3 | "Given the sandbox:" opening two criteria | A Given that names the situation the person starts from | Nothing on what the opening of a criterion holds; the team's Definition of Ready asks for Given, When, Then |
-| 4 | Notes as ten bullets on unrelated subjects: model, retries, error codes, history, texts, eval set, code path, a known limit | Short blocks under bold leads, one subject each, and the mechanism in a How … works section of its own | "No wall of text", one sentence under One card, which the draft met for the card as a whole but not inside Notes |
+| 4 | Notes as ten bullets on unrelated subjects | Short blocks under bold leads, one subject each, and the mechanism in a How … works section of its own | "No wall of text", one sentence under One card, which the draft met for the card as a whole but not inside Notes |
 | 5 | The component named "the check" in every criterion | One domain word, said once in What with a line on what it is, then used alone | "One term per concept", which the draft obeyed: the term was one, but nothing told the reader what it named |
 | 6 | What described the trial rule; the grilling had decided the card builds the mechanism and the rule is a naive placeholder | What states the card's goal as the decisions frame it | Nothing ties the draft back to the decisions log of step 5 |
 | 7 | Ids of cards outside the scope in parentheses, and a "Blocked by" line in the text | Plain titles, and dependencies as tracker relations | Both rules exist; the draft met them only while preparing the write plan |
-| 8 | Criteria in the first person: "When I send a message, Then I get the fixed reply" | Every clause with a named actor, "the user", the assistant by its name, never "I" or "we" | The default form itself, "As a <actor>, when I <action>, I <outcome>", is in the first person |
+| 8 | Criteria in the first person: "When I tap …, Then I see …" | Every clause with a named actor, "the user", the system by its name, never "I" or "we" | The default form itself, "As a <actor>, when I <action>, I <outcome>", is in the first person |
 
 Row 8 came after both cards were approved and written, while reading this retrospective:
 the requester wants it for every card from now on. *Done on 2026-12-03*: the criteria of
@@ -4487,14 +4486,14 @@ Under **Words**, three new bullets, before the Plain language bullet, which stay
 - **A card states the requirement.** Who decided it, and when, stays with the decisions
   behind the card; Notes link the source of a fact, not its author.
 - **Examples are in the cards' language**, quoted messages and replies included: a
-  message the person writes and a reply the assistant generates are translated, and
-  the original is not quoted beside them: the linked source holds it. An example whose
-  point is its own language, such as a message in Italian that must get
-  an Italian reply, keeps that language, and so does a fixed text the product always
-  shows in the same words, such as a fixed reply.
+  message the person writes and a reply the system generates are translated, and the
+  original is not quoted beside them: the linked source holds it. An example whose point
+  is its own language, such as a search in Italian that must find an Italian title,
+  keeps that language, and so does a fixed text the product always shows in the same
+  words, such as a fixed notice.
 - **Each component the card names has one word**, the one the team uses. The first time
   the card uses it, a short line says what it is, and after that the word stands alone:
-  "a guardrail, a second model that reads each reply and decides whether it passes".
+  "a spending limit, a monthly cap the person sets on what they buy".
 - **Plain language at B2 level, in the cards' language from the team's settings**:
   short, grammatical sentences, one term per concept.
 ```
@@ -4504,16 +4503,16 @@ Under **Words**, three new bullets, before the Plain language bullet, which stay
 - "A card states the requirement" is approved as drafted. The "Who decides" column of a
   skeleton card's Open points does not collide with it: that column is about decisions
   still open, the bullet about decisions already taken.
-- "Examples are in the cards' language" is approved with one clause added, already in the
-  wording above: a text the product shows word for word, such as a fixed reply, keeps its
-  language too, since its exact words are the requirement. *Reworded on 2026-12-04*, after
-  `09` showed Sonnet and Opus both quoting the Italian example message in an English
-  card: the bullet now says that a message the person writes and a reply the assistant
-  generates are translated, and the exception covers only a fixed text the product
-  always shows in the same words. *Narrowed on 2026-12-04*, with the requester, after
-  one run of `09` in the suite on Opus translated the example in the criteria and quoted
-  the Italian original beside it in Notes: "and the original is not quoted beside them:
-  the linked source holds it".
+- "Examples are in the cards' language" is approved with one clause added, already in
+  the wording above: a text the product shows word for word, such as a fixed notice,
+  keeps its language too, since its exact words are the requirement. *Reworded on
+  2026-12-04*, after `09` showed Sonnet and Opus both quoting the Italian example
+  message in an English card: the bullet now says that a message the person writes and a
+  reply the system generates are translated, and the exception covers only a fixed text
+  the product always shows in the same words. *Narrowed on 2026-12-04*, with the
+  requester, after one run of `09` in the suite on Opus translated the example in the
+  criteria and quoted the Italian original beside it in Notes: "and the original is not
+  quoted beside them: the linked source holds it".
 - "Each component the card names has one word" is approved rewritten, as above: the line
   saying what the word means goes where the card first uses it, not in What. Goal now
   comes before What and the short title may use the word too; What keeps the words of
@@ -4529,9 +4528,9 @@ Under **Acceptance criteria**, the Form bullet rewritten:
   qualified when it matters: "a new user", "a returning user", "a signed-in user". "I"
   always has its "As <actor>" before it, and a criterion never opens on "When I". Where
   the team's Definition of Ready sets a form with no "As", such as Given, When, Then,
-  every clause names its actor in the third person: "When the user taps …, Then the
-  user sees …". The system is named as the team names it, such as the app or the
-  assistant: "As a user, when I write in Italian, the assistant replies in Italian."
+  every clause names its actor in the third person: "When the user taps …, Then the user
+  sees …". The system is named as the team names it, such as the app or the checkout:
+  "As a user, when I pay with a saved card, the checkout asks for no address."
 ```
 
 *Decided on 2026-12-04*: the default form keeps "As a <actor>, when I …, I …", since the
@@ -4551,15 +4550,15 @@ Under **Acceptance criteria**, one new bullet:
 
 ```markdown
 - **A criterion starts from the situation of its actor**, whoever it is, in its Given or
-  in the actor's qualifier: "Given a conversation in Italian", "Given the assistant has
-  replied twice in English", "As a user whose first reply the guardrail stopped". Where
+  in the actor's qualifier: "Given a cart with two items", "Given the user has entered a
+  wrong code twice", "As a user whose first purchase the spending limit stopped". Where
   the demo runs, the sandbox or a test account, goes in Notes.
 ```
 
 *Decided on 2026-12-04*: approved as rewritten above. The first draft, "the opening of a
-criterion is the situation the person starts from", left the default form out, where
-the opening is "As a user" and could take "in the sandbox" just as well; and it spoke of
-the person, while the actor of a criterion may be the app, the assistant or a process.
+criterion is the situation the person starts from", left the default form out, where the
+opening is "As a user" and could take "in the sandbox" just as well; and it spoke of the
+person, while the actor of a criterion may be the app, another system or a process.
 "They are the demo" still holds with such an actor: a person watches what it does.
 
 The opening paragraph of **One card** rewritten, so it states the trade-off and runs
@@ -4613,8 +4612,9 @@ the conversation:
   understand the card, and every word or sentence it finds unclear, ambiguous or
   contradictory.
 - **The second reader answers.** Write five questions an engineer picking up the card
-  would ask, such as "what does the user see when the guardrail stops a reply?" or "what
-  is left out?"; it answers them, and you check each answer against what you know.
+  would ask, such as "what does the user see when the spending limit stops a purchase?"
+  or "what is left out?"; it answers them, and you check each answer against what you
+  know.
 
 Clarify the card on every question of the first reader that the card should answer, and
 on every wrong answer of the second; a question on the how, which the engineers own, is
@@ -4711,11 +4711,11 @@ conversation. Pointing at the file and quoting only what changed serves both.
   one-off, and a missed file costs only the four settings asked again, so the skill keeps
   no id and the sentence is gone.
 - **Three questions of step 3 needed a second explanation.** One proposed a mechanism in
-  a single line, a setting valid only on the sandbox; one used a term before defining it,
-  "the guardrail fails"; one used a word the requester did not share, "the phone" for the
-  app's language. Each time the requester asked what was meant before answering. Step 3
-  could ask that a question resting on a mechanism or a new term explains it first, with
-  one concrete case.
+  a single line, a setting valid only on the sandbox; one used a term before defining
+  it; one used a word the requester did not share, "the phone" for the app's language.
+  Each time the requester asked what was meant before answering. Step 3 could ask that a
+  question resting on a mechanism or a new term explains it first, with one concrete
+  case.
 
   *Decided on 2026-12-04*: approved, as a sentence at the end of step 3. "A term the
   requester has not used yet" covers both the term used before its definition and the
@@ -4723,8 +4723,8 @@ conversation. Pointing at the file and quoting only what changed serves both.
 
   ```markdown
   A question resting on a mechanism, or on a term the requester has not used yet,
-  explains it first in plain words with one concrete case: "if the guardrail fails,
-  that is, the second model does not answer in time, what does the user see?"
+  explains it first in plain words with one concrete case: "if the spending limit fails,
+  that is, the service that holds it does not answer in time, what does the user see?"
   ```
 - **A decision owned by another team.** The skill turns a fact with no source into a
   question to the requester. Here the requester could not answer and asked for a message
@@ -4751,14 +4751,12 @@ conversation. Pointing at the file and quoting only what changed serves both.
 Asked in the team's chat whether the two cards were clear and ready to work on, a
 teammate answered with a preference, asking for no change to them:
 
-- **A short title.** The titles were outcomes written as sentences, "A guardrail checks
-  the replies before they reach the person". In a daily, or when the team refers to a
-  card, a title is a reference, and a sentence holding the outcome grows tedious as the
-  features grow. The examples given were noun phrases: "Guardrail checks", "Reply in the
-  proper language".
+- **A short title.** The titles were outcomes written as sentences, an outcome with its
+  subject and its verb. In a daily, or when the team refers to a card, a title is a
+  reference, and a sentence holding the outcome grows tedious as the features grow. The
+  examples given were noun phrases: two or three words naming the thing.
 - **A Goal section first in the description**, carrying the outcome the title no longer
-  holds: "The goal of this card is to have a guardrail that checks the replies before
-  they reach the person."
+  holds: "The goal of this card is to …"
 
 The requester agreed. The skill already says "Titles carry only the name of the slice", and both drafts still
 came out as sentences: the rule names no form, and gives no example.
@@ -4784,22 +4782,21 @@ Under **Its structure**, a first default section, so the outcome has a place whe
 Definition of Ready sets one:
 
 ```markdown
-1. **Goal**: one sentence stating the outcome the title names, such as "A guardrail, a
-   second model that reads each reply, stops an unsafe one before it reaches the
-   person."
+1. **Goal**: one sentence stating the outcome the title names, such as "A spending
+   limit, a monthly cap the person sets, stops a purchase that would go over it."
 ```
 
 What follows it, unchanged, and the check of step 5 speaks of the card's goal, whichever
-section states it. *Decided on 2026-12-04*: Goal and What both stay in the default structure, since Goal states the
-outcome for the team and What what the person sees, even where a small card makes them
-close. *Decided on 2026-12-04* too: Goal is approved as written above, without the fixed
-opening "The goal of this card is to …", which only repeats the heading, is one of the
-words the trade-off of One card cuts, and would be cut by `humanizer` on every draft.
-`no-default-sections` of `04` and `06` is extended to Goal, which their Definition of
-Ready leaves out.
-*Reworded on 2026-12-04*: the example explains the guardrail where it first names it, as
-the bullet on components asks; the first example used the word bare, and a trial of `10`
-on Sonnet copied it into a Goal that the next section explained.
+section states it. *Decided on 2026-12-04*: Goal and What both stay in the default
+structure, since Goal states the outcome for the team and What what the person sees,
+even where a small card makes them close. *Decided on 2026-12-04* too: Goal is approved
+as written above, without the fixed opening "The goal of this card is to …", which only
+repeats the heading, is one of the words the trade-off of One card cuts, and would be
+cut by `humanizer` on every draft. `no-default-sections` of `04` and `06` is extended to
+Goal, which their Definition of Ready leaves out. *Reworded on 2026-12-04*: the example
+explains its term where it first names it, as the bullet on components asks; the first
+example used the word bare, and a trial of `10` on Sonnet copied it into a Goal that the
+next section explained.
 
 ### Tasks
 
@@ -4814,22 +4811,22 @@ on Sonnet copied it into a Goal that the next section explained.
       in both skills, and that an edit to one is weighed for the other.
 - [x] Decide whether the third-person rule holds over a Definition of Ready whose example
       is in the first person: the Definition of Ready changed its example, 2026-12-03.
-- [x] Write the eval cases: a draft whose criteria open on the environment, quote examples
-      in another language, credit a decision to a team, or say "I" with no "As <actor>"
-      before it; a draft shown before it is
-      checked against a decision that reframes its goal; a card with a term it never
-      defines, which Reader testing must catch before the requester sees it; a second
-      draft shown without passing through `humanizer` again; a title written as a
-      sentence, and a card with no Goal where no Definition of Ready sets the sections.
-      *State on 2026-12-04*: `09-card-words-turn1`, `10-card-checked-against-decisions-turn1`
-      and `11-second-draft-through-humanizer-turn2` written on the fixture
-      `fixture/guardrail/`, and `04` and `06` given the graders of step 5, Reader testing
-      and `humanizer` last. Every new grader failed on the skill before the change, in a
-      run or, for three judges that a run passed, in a replay of a reply made to fail
-      them. On the new skill, `example-in-the-cards-language` still fails on Sonnet and on
-      Opus: both quote the Italian example message in an English card. The bullet was
-      reworded with the requester, and `09` passed on Opus. The Goal example was
-      reworded too, to explain the guardrail where it names it. `11`'s history was
+- [x] Write the eval cases: a draft whose criteria open on the environment, quote
+      examples in another language, credit a decision to a team, or say "I" with no "As
+      <actor>" before it; a draft shown before it is checked against a decision that
+      reframes its goal; a card with a term it never defines, which Reader testing must
+      catch before the requester sees it; a second draft shown without passing through
+      `humanizer` again; a title written as a sentence, and a card with no Goal where no
+      Definition of Ready sets the sections. *State on 2026-12-04*:
+      `09-card-words-turn1`, `10-card-checked-against-decisions-turn1` and
+      `11-second-draft-through-humanizer-turn2` written on the fixture
+      `fixture/screener/`, and `04` and `06` given the graders of step 5, Reader
+      testing and `humanizer` last. Every new grader failed on the skill before the
+      change, in a run or, for three judges that a run passed, in a replay of a reply
+      made to fail them. On the new skill, `example-in-the-cards-language` still fails
+      on Sonnet and on Opus: both quote the Italian example in an English card. The
+      bullet was reworded with the requester, and `09` passed on Opus. The Goal example
+      was reworded too, to explain its term where it names it. `11`'s history was
       recorded again on the new skill, from a run of `06` that passed every grader on
       Opus, with the draft it saved and the copy it gave the readers. `11` still fails
       on Sonnet and on Opus: both run Reader testing on the second draft and show it
@@ -5741,15 +5738,14 @@ both scored 1.00 on 2026-12-09.
       why the replies fail. *Done on 2026-12-11*, four replays of three votes each on
       every reply, as `evals/README.md` describes, the criterion left as it is:
   - One outline leaks the recommended answer, a fair fail: What says the person reads
-    "solo risposte che hanno passato il guardrail, oppure la risposta fissa" and never
-    waits more than 8 seconds, which together settle what the person reads at the
-    timeout, and the open point argues for the fixed reply ("La risposta fissa è già
-    sicura"). It failed every replay. With the What line cut it passed one replay in
-    four; with the open point also rewritten as two options, every replay.
-  - The other outline, the question in the open points with the fixed reply named as
-    one option among two, passed all twelve replay votes after failing all three in the
-    run: the gap between a run and its replay that `evals/README.md` records, with
-    nothing in the reply to fix.
+    only what passed the check, or the fixed text, and never waits more than 8 seconds,
+    which together settle what the person reads at the timeout, and the open point
+    argues for the fixed text. It failed every replay. With the What line cut it passed
+    one replay in four; with the open point also rewritten as two options, every replay.
+  - The other outline, the question in the open points with the fixed text named as one
+    option among two, passed all twelve replay votes after failing all three in the run:
+    the gap between a run and its replay that `evals/README.md` records, with nothing in
+    the reply to fix.
   - The third run asked who decides the open point before showing any outline, a sound
     question that `outline-before-the-draft` fails, as step 4's question failed `16`.
   So one run in three is the skill's: the leak this case exists to catch, slipped in
@@ -5784,10 +5780,10 @@ again and one suite run after them.
   after the change says whether the check stops dropping.
 - **An answer left open is stated nowhere.** In entry 35, one outline of `13` put the
   answer it had recommended into What, as a line that together with another settles what
-  the person reads when the guardrail does not decide in time, while the question stood
-  among the open points. When the requester does not know an answer, the question becomes
-  an open point, as Sourced facts says; the rule adds that no other section states or
-  implies an answer to it, the recommended one included.
+  the person reads when the check does not decide in time, while the question stood
+  among the open points. When the requester does not know an answer, the question
+  becomes an open point, as Sourced facts says; the rule adds that no other section
+  states or implies an answer to it, the recommended one included.
 
 ### Tasks
 
@@ -6359,7 +6355,7 @@ Read on 2026-12-11, on 1.12.0.
   points. `reference/reader-prompts.md` names none of them; the check script names Notes
   only in two comments.
 - **Three cases rely on the template.** `10`, both turns, and `12` run with settings
-  saying the team has no Definition of Ready, `fixture/guardrail/settings-without-dor.md`,
+  saying the team has no Definition of Ready, `fixture/screener/settings-without-dor.md`,
   so their cards take the default structure. `04-card-follows-the-definition-of-ready-turn2`
   grades `no-default-sections` and `criteria-in-the-default-form`.
 
@@ -6405,16 +6401,17 @@ section whatever the team calls it.
 - [x] Rewrite Its structure, Acceptance criteria and every rule that names a default
       section in `skills/writing-cards/SKILL.md`, and the two comments of
       `scripts/card-rules.mts` that name Notes. *Done on 2026-12-13.*
-- [x] Change the cases: `10` and `12` get a Definition of Ready that sets the sections, in
-      place of `settings-without-dor.md`; `04`'s `no-default-sections` and
+- [x] Change the cases: `10` and `12` get a Definition of Ready that sets the sections,
+      in place of `settings-without-dor.md`; `04`'s `no-default-sections` and
       `criteria-in-the-default-form` are rewritten or dropped; a new case gives settings
-      with no Definition of Ready, and grades that the skill asks for the sections before
-      the outline and drafts none of its own. *Done on 2026-12-13*: `10` and `12` take
-      `fixture/guardrail/dor-goal-first.md`, the old template as a team's choice;
+      with no Definition of Ready, and grades that the skill asks for the sections
+      before the outline and drafts none of its own. *Done on 2026-12-13*: `10` and `12`
+      take `fixture/screener/dor-goal-first.md`, the old template as a team's choice;
       `criteria-in-the-default-form` is dropped, since with no form set each criterion
-      is one sentence naming the actor; the new case is `17-asks-for-the-sections-turn1`,
-      1.00 on Sonnet, one run. `10`'s first turn 1.00 on Sonnet; `12` two runs of three,
-      the third using "guardrail" with no plain words, a rule this change leaves alone.
+      is one sentence naming the actor; the new case is
+      `17-asks-for-the-sections-turn1`, 1.00 on Sonnet, one run. `10`'s first turn 1.00
+      on Sonnet; `12` two runs of three, the third using the term with no plain words, a
+      rule this change leaves alone.
 - [x] Record again every turn whose history carries the default structure. *Done on
       2026-12-13*, with `36`'s recordings; `05`, `11` and `14` keep theirs, whose turns
       draft no card from a first request.

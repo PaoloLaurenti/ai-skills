@@ -6,4 +6,4 @@ set -eu
 here="$(dirname "$0")/../fixture"
 "$here/setup.sh" cached
 rm dor.md
-cp "$here/guardrail/settings-without-dor.md" "$HOME/.local/state/writing-cards/linear-mobile.md"
+cp "$here/screener/settings-without-dor.md" "$HOME/.local/state/writing-cards/linear-mobile.md"

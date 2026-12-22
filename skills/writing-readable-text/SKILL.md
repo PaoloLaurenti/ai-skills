@@ -102,7 +102,7 @@ against it, so a text written without one keeps everything.
   a code has to look up what it stands for.
 - **One name per concept and one meaning per word, with no glossary.** A term is
   explained in a short phrase where it first appears, and after that the word stands
-  alone: "the guardrail, a second model that reads each reply".
+  alone: "the spending limit, a monthly cap the person sets".
 
 ## The steps
 
