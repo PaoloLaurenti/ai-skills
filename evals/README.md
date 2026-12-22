@@ -24,8 +24,8 @@ when a run contradicts one, probe it in a throwaway plugin, with haiku, one run 
 - **Set `execution.timeout_seconds` for a long run.** A run stops at 300 seconds by
   default and fails as "timed out", wherever it had got to; the key sits beside
   `max_turns`, which the report's `timeoutSeconds` confirmed at CLI 2.1.334.
-  `planning-cards`' review case sets 1200, since its reader testing alone ran past 300
-  on Opus.
+  `planning-cards`' plan-writing case sets 1800, since its reader testing alone ran past
+  300 on Opus.
 - **Tell the run that shell loops are refused.** The sandbox refuses any `for` loop
   whatever the grants, Opus opens most runs with one, and a refused loop can make it
   conclude it cannot run anything at all. A line in `execution.append_system_prompt`

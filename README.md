@@ -18,7 +18,7 @@ each one stops and asks you before any step that is yours to decide.
 | [`addressing-pull-request-reviews`](skills/addressing-pull-request-reviews/SKILL.md) | When your own pull request has been reviewed and you have to answer. The agent goes through the comments one at a time, checks each one against the code, tells you whether it agrees, and drafts a reply and the change. Nothing is posted until you say so. | "help me address the feedback on PR 82" |
 | [`developing-with-tdd`](skills/developing-with-tdd/SKILL.md) | When you develop code with Test-Driven Development, the tests driving the design. The agent first proposes the list of behaviours to test and waits for your approval, then builds them one at a time: a failing test, the least code that makes it pass, a refactoring. It stops and asks whenever a decision about the design is yours, unless you ask it not to stop: then it does what the project's rules require, takes the other choices itself and lists them at the end. | "let's TDD this". Asked to add a feature or fix a bug without a word about TDD, it first asks whether you want to work in TDD, and does nothing else until you answer. |
 | [`writing-cards`](skills/writing-cards/SKILL.md) | When a feature has to become cards in a tracker such as Linear, Jira or GitHub Issues, or existing cards need rewriting or fixing. The agent cuts the feature into the smallest slices a person can see working, has a second agent check whether any can be cut thinner, and drafts one short card at a time for your approval, with the sections your team's Definition of Ready sets, or the ones you give when it has none. Nothing reaches the tracker until you say yes. | "split this feature into cards on Linear"; "rewrite this card" |
-| [`planning-cards`](skills/planning-cards/SKILL.md) | When a card needs a plan the team can read and agree on before the code is written. The agent explains the card in plain words, asks you the decisions one at a time, and writes a short plan with diagrams that a colleague reads in under ten minutes. A script and fresh readers check it before you see it, and nothing reaches the tracker until you say yes. | "plan card ENG-123 for the team"; "write the design doc for this ticket" |
+| [`planning-cards`](skills/planning-cards/SKILL.md) | When a card needs a plan the team can read and agree on before the code is written. The agent reads the card and the code, asks you every decision in one message, each with its recommended answer, and writes the plan as a web page with diagrams that a colleague reads in ten minutes: how things work today and after the card, and what the team has to agree on. A script and fresh readers check it before you see it. When the team comments, it prepares the replies for you to paste and carries each decision into the plan. It writes nothing to the tracker. | "plan card ENG-123 for the team"; "write the design doc for this ticket"; "answer the comments on the plan" |
 | [`writing-readable-text`](skills/writing-readable-text/SKILL.md) | When a text has to be read by other people: a document, a page, a proposal or a message, new or already written. The agent keeps only the facts the reader needs for what they must do after reading, and lists at the top of its answer the ones it left out. It turns flows and comparisons into diagrams and tables, and writes plain sentences a colleague reading a second language understands. A script and a fresh reader check the text before you see it, and an existing text is changed only after you say yes. Other skills can call it on the texts they write. | "make this doc readable for my colleagues"; "rendilo leggibile" |
 
 ## Using the skills
@@ -26,9 +26,6 @@ each one stops and asks you before any step that is yours to decide.
 ### Requirements
 
 - [Node.js](https://nodejs.org/) 22.20 or later, for `npx skills`.
-- `planning-cards` draws the diagrams of a plan to check them with the
-  [Mermaid CLI](https://github.com/mermaid-js/mermaid-cli), which it offers to install
-  the first time; without it, that check is skipped.
 - The three pull request skills act on GitHub through the
   [GitHub CLI](https://cli.github.com/), `gh`, signed in with `gh auth login` to an
   account that can read the repository and comment on it.
@@ -42,14 +39,16 @@ each one stops and asks you before any step that is yours to decide.
 `developing-with-tdd` and `writing-readable-text` need nothing beyond the agent. Every
 other skill writes its text through `writing-readable-text`, so it needs that skill
 installed beside it: `writing-cards`, `planning-cards`, and the three pull request
-skills. `writing-cards` needs your tracker's connection to the agent too.
+skills. `writing-cards` needs your tracker's connection to the agent too;
+`planning-cards` reads the card through it, and asks you for the card's text without it.
 
 Where it is installed, `writing-readable-text` uses
 [humanizer](https://github.com/blader/humanizer) to make a text read as a person wrote
-it, and `writing-cards` uses the `grilling` skill of
+it, and `writing-cards` and `planning-cards` use the `grilling` skill of
 [Matt Pocock's skills](https://github.com/mattpocock/skills) to find the questions to
-ask you; without them each does it on its own. The readers, the fresh agents that check
-a text before you see it, run as `text-reader`, a light reader the `myai` plugin
+ask you; `planning-cards` also uses two more of those, `domain-modeling` on the words of
+the domain and `codebase-design` on the architecture. Without them each does it on its
+own. The readers, the fresh agents that check a text before you see it, run as `text-reader`, a light reader the `myai` plugin
 declares, which starts from about a sixth of the context of a plain agent; where the
 repo is not loaded as that plugin, as with `npx skills`, they run as plain agents and
 cost more. `writing-readable-text` checks texts with a script that needs Node.js 22.18
@@ -74,9 +73,9 @@ Installing every skill is the safe choice: every skill but `developing-with-tdd`
 without the skill it loads. To install only some of them, name each with `--skill`,
 as in `npx skills add https://github.com/PaoloLaurenti/ai-skills --skill developing-with-tdd -g`.
 
-On claude.ai, three skills work in a chat: `writing-readable-text`, `writing-cards` and
-`planning-cards`. In claude.ai's plugin settings, add
-`https://github.com/PaoloLaurenti/ai-skills` as a marketplace, install `myai` from it,
+On claude.ai, two skills work in a chat: `writing-readable-text` and `writing-cards`.
+`planning-cards` is left out, since a plan rests on reading and trying the code. In
+claude.ai's plugin settings, add `https://github.com/PaoloLaurenti/ai-skills` as a marketplace, install `myai` from it,
 and turn on "Sync automatically". A new version still reached the account only by hand
 when this was written: after a release, open `myai` in those settings, choose "Check for
 update", then "Update". Code execution has to be on. Their readers may not run in a chat, and each
@@ -97,7 +96,11 @@ with `claude plugin disable`.
   list of what it will write, changes a card only after a yes to its exact new text, and
   touches only the cards you agreed on. It remembers
   your team's settings, such as where the Definition of Ready lives, in
-  `~/.local/state/writing-cards/`, outside your project.
+  `~/.local/state/writing-cards/`, outside your project. `planning-cards` only
+  reads the tracker.
+- **In your plans**, `planning-cards` publishes the page as a private Claude artifact
+  where that tool exists, and as a local file otherwise. Sharing it, linking it from the
+  card and posting the replies to comments stay with you.
 - **In your documents**, `writing-readable-text` writes a new version of an existing
   text, a file or a page, only after a yes to it.
 - **Language**: ask in any language and they answer in it; what they write on GitHub,

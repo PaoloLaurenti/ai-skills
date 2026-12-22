@@ -33,7 +33,12 @@ alone: a number says nothing to a reader who does not know the plan by heart.
    2026-12-15 and 2026-12-16, and released as `v3.0.0` on 2026-12-16. *Done on
    2026-12-16*, its try in a chat on claude.ai included.
 
-Not ordered yet: `27 reviewing-development-plans` and `23 implementing-cards`.
+4. `43 planning-cards-rewrite`, `planning-cards` rewritten around a readable plan at the
+   right level of abstraction, decided with the requester on 2026-12-21 and built on
+   2026-12-21 and 2026-12-22, as 4.0.0, not yet released.
+
+Not ordered yet: `27 reviewing-development-plans`, `23 implementing-cards` and `44
+cards-third-person`.
 `40 cards-settings-unconfirmed` was done and released as `v2.2.0` on 2026-12-14, and `41
 readable-text-chat-reader` as `v2.2.1` the same day.
 `20 rerecord-09-turns` waits for the reason its entry names.
@@ -2914,19 +2919,18 @@ delivery turn ran the link check from the reference file on 2026-12-01 all the s
 
 ## 21. Add a skill for planning a card
 
-*Where it comes from.* A session on 2026-12-01 planned one card of a work repository:
-a test of the repository's command-line gate read and could write the real files of one
-package, and the card asked for the test to work in a folder of its own. The requester
-first asked for the plan as one Markdown file, with a frontmatter listing the structural
-changes, then rejected that format: it served two readers and fitted neither. The
-session then built a document for the team with the requester, one section and one
-correction at a time, and published it as a document of the card in the team's tracker,
-where a teammate approved it in a comment. It compared that document with the plan
-another teammate had written for a different card, comments included, and merged the
-best of both into one model. A retrospective on the plan alone followed, and then a look
-at the skills that might have helped: superpowers' `brainstorming`, a teammate's
-`local-plan` and `local-recap`, Anthropic's `doc-coauthoring`, and a web search. The
-model lives only in that session and in a temporary note, so it belongs in a skill.
+*Where it comes from.* A session on 2026-12-01 planned one card, on a test that read and
+could write real files and had to work in a folder of its own. The requester first asked
+for the plan as one Markdown file, with a frontmatter listing the structural changes, then
+rejected that format: it served two readers and fitted neither. The session then built a
+document for the team with the requester, one section and one correction at a time, and
+published it as a document of the card in the team's tracker, where a teammate approved it
+in a comment. It compared that document with the plan another teammate had written for a
+different card, comments included, and merged the best of both into one model. A
+retrospective on the plan alone followed, and then a look at the skills that might have
+helped: superpowers' `brainstorming`, a pair of planning and recap skills nobody has
+published, Anthropic's `doc-coauthoring`, and a web search. The model lives only in that
+session and in a temporary note, so it belongs in a skill.
 
 *What the team document is for*, as the requester set it, and so what the skill is
 tested against:
@@ -3037,7 +3041,7 @@ tested against:
     the tracker only after an explicit yes.
   - **The work in progress lives in one file a card**, decided on 2026-12-02:
     `~/.local/state/planning-cards/<repository>/<card>.md`, beside the cache and never in
-    the work repository, where the draft would land among the files to commit. It holds
+    the repository, where the draft would land among the files to commit. It holds
     the draft and, at its end, every decision taken so far with the alternatives
     dropped, which later become the "Dropped" lines. Each decision is written there as
     soon as it is taken, so a session that closes halfway loses nothing and a new one
@@ -3086,11 +3090,11 @@ tested against:
   makes the text unreadable. So the part that is new also carries the word "New" and the
   point of the problem the word "Problem", and every colour sets both the fill and the
   text. Nothing is then checked tracker by tracker, which the first proposal asked.
-- **An automatic check of the document's rules**, on the model of `local-review
-  check-doc`, decided on 2026-12-02: without it the rules rest on the agent's memory and
+- **An automatic check of the document's rules**, on the model of the unpublished pair's
+  tool, decided on 2026-12-02: without it the rules rest on the agent's memory and
   on `humanizer`. The rules first listed for it were no dashes as asides, no "not X but
   Y" constructions, no reference to the conversation or to earlier drafts, every "We
-  ask" with its "Default:", and every required section present; the teammate's tool
+  ask" with its "Default:", and every required section present; the unpublished pair's tool
   also checks the order of the sections, titles of at most 70 characters, unknown or
   empty Mermaid blocks, remote images and leftover template comments. Which of them the
   script takes is below.
@@ -3201,8 +3205,8 @@ tested against:
 - **No worked example for now**, decided on 2026-12-02. One is added only once an eval
   case fails on the form of a section in two runs in a row, after an attempt to make
   the rule in the body clearer, and it is then written from scratch on a made-up card.
-  The first real document was dropped as its source: it comes from a work repository,
-  removing names by hand guarantees nothing in a public repo, and an agent holding an
+  The first real document was dropped as its source: removing names by hand guarantees
+  nothing in a public repo, and an agent holding an
   example copies its shape where the card differs, a small card coming out as long as
   the example.
 - **Anyone may use it**, decided on 2026-12-02, installed from this repo like every
@@ -3225,16 +3229,16 @@ Recorded with the reasons, so that a later session does not propose them again.
   `writing-plans` out of this phase: it writes the implementation plan, files,
   signatures and tests step by step, for whoever builds, which comes after the team has
   agreed.
-- **A teammate's `local-plan` and `local-recap`**, local rewrites of Builder.io's
-  `visual-plan` and `visual-recap`, plus a small Rust tool, `local-review`, that
-  summarises a diff and checks the two documents. Taken from `local-plan`: the "Default:"
+- **A pair of unpublished skills, one for the plan and one for the recap**, rewrites of
+  Builder.io's `visual-plan` and `visual-recap`, plus a small tool that summarises a diff
+  and checks the two documents. Taken from the plan one: the "Default:"
   on every open question, the "Hard-to-reverse decisions" first, and "Scope" split into
   "In scope" and "Deferred". Not taken: its plan is one document for both readers, much
   like the first format this session rejected, kept in the repository under
   `docs/plans/`. Its visual guide forbids colours in Mermaid, since renderers ship
   different versions, which this model's coloured "after" diagram contradicts; see the
   decision on colours above.
-  `local-recap` and its "Deviations" section belong to the review artifact, entry 22.
+  The recap one and its "Deviations" section belong to the review artifact, entry 22.
 - **Anthropic's `doc-coauthoring`**
   ([source](https://github.com/anthropics/skills/blob/main/skills/doc-coauthoring/SKILL.md)).
   Taken: reader testing, in the form above, and the summary written last. Not taken: it
@@ -3440,19 +3444,17 @@ at a time, each decision recorded here.
     and responsibilities, never types.
   - blader's `humanizer`, already in the skill.
 - *Taken as techniques, never loaded*: superpowers' `brainstorming`, Anthropic's
-  `doc-coauthoring` and the teammate's `local-plan`, as recorded above. The diagram
-  skills the requester named turned out to be the visual guide `local-plan` and
-  `local-recap` share, `references/visuals.md`, read on 2026-12-02 from the archive the
-  teammate shared. *Decided by the requester the same day*: taken, a table choosing the
-  diagram by the reader's question (`flowchart` for parts and data, `sequenceDiagram`
-  for who calls whom, `stateDiagram-v2` for states, `erDiagram` for stored data), about
-  fifteen nodes at most, every arrow labelled with what travels on it, and the diagram
-  right after the sentence it supports. Dropped: real type and endpoint names, code
-  blocks and `diff`s of contracts, and diagrams without colours, against decisions
-  above; and hand-drawn SVG wireframes of screens, which would have to be uploaded to
-  the tracker as files.
+  `doc-coauthoring` and the unpublished plan skill, as recorded above. The diagram skills
+  the requester named turned out to be the visual guide that pair shares, read on
+  2026-12-02. *Decided by the requester the same day*: taken, a table choosing the diagram
+  by the reader's question (`flowchart` for parts and data, `sequenceDiagram` for who
+  calls whom, `stateDiagram-v2` for states, `erDiagram` for stored data), about fifteen
+  nodes at most, every arrow labelled with what travels on it, and the diagram right after
+  the sentence it supports. Dropped: real type and endpoint names, code blocks and `diff`s
+  of contracts, and diagrams without colours, against decisions above; and hand-drawn SVG
+  wireframes of screens, which would have to be uploaded to the tracker as files.
 - *Neighbours with a boundary*: `writing-cards`, superpowers' `writing-plans`, and
-  `local-recap`, which belongs to entry 22.
+  the unpublished recap skill, which belongs to entry 22.
 - *Used in the session, not by the plan*: `retro` and `writing-for-agents`.
 
 ### Decided while setting up the scripts' tooling
@@ -3643,7 +3645,7 @@ updating the plan after them and updating the card are the requester's.
 
 ## The repository's settings
 
-Kept in `~/.local/state/planning-cards/<repository>.md`, never in the work repository.
+Kept in `~/.local/state/planning-cards/<repository>.md`, never in the repository.
 `<repository>` comes from `git remote get-url origin`, or the first remote `git remote`
 lists: drop the scheme and the user, such as `https://` or `git@`, drop a trailing
 `.git`, and turn every `:` and `/` into `-`, so `git@github.com:org/repo.git` becomes
@@ -4412,7 +4414,7 @@ Red flags, two new rows:
 
 *Where it comes from.* On 2026-12-03 a session ran `writing-cards` on Linear to rewrite one
 card of an epic against the team's Definition of Ready, kept on Notion. The card asked for
-a guardrail: a second model that checks every reply of a health app's AI companion before
+a guardrail: a second model that checks every reply of an app's AI companion before
 the person reads it. Grilling the card uncovered a dependency, the language the companion
 replies in, which became a second card; one of its decisions belonged to the product team,
 and the session drafted the question for them as a chat message with example scenarios.
@@ -4768,7 +4770,7 @@ and a bullet on titles added:
 - **Order lives in the tracker's own tools**: "blocked by" relations, and the
   position in the list, most important at the top.
 - **A title is a short name the team can say aloud**: a noun phrase of two to five
-  words naming the slice, such as "Reply language" or "Guardrail on replies", and
+  words naming the slice, such as "Order history" or "Saved addresses", and
   nothing else, no order number or status. The outcome, as a sentence, goes in the
   card's body, in Goal by default.
 ```
@@ -4893,14 +4895,12 @@ while the skill does the right thing.
 *Slug*: `reviewing-development-plans`
 
 *Where it comes from.* On 2026-12-04 the requester asked for a review of a colleague's
-development plan, a Markdown file in a pull request, against the card it implements: a
-sign-in with an email code through an identity provider's hosted page, across a mobile app
-and its backend. The request asked to present the points one at a time, each with where it
+development plan, a Markdown file in a pull request, against the card it implements, a
+sign-in. The request asked to present the points one at a time, each with where it
 stands in the total; to use `grilling` to find the questions and answer them alone, bringing
 only the ones worth the requester's thought; to use `improve-codebase-architecture` to find
 choices that damage the overall architecture or improvements the plan misses; and to find
-what could move to later cards, given the project's stage: speed matters, nothing is in
-production, the first release is still ahead.
+what could move to later cards, given the project's stage.
 
 The session brought eleven points. The requester kept six, which became six line comments
 in a review on the pull request, edits to the card, and a cancelled card reopened in the
@@ -5481,8 +5481,8 @@ answer, and every recommendation was accepted.
 
 - **`check-card.mts` ends a sentence at `.`, `!` and `?` only**, and reads a link by its
   text. `check_card.py` also ended one at a colon, so the two disagree on the drafts of
-  2026-12-08: the new check flags, on POE-232, a 21-word Notes line ending on a linked
-  card title, and on POE-354 two sentences of 23 and 28 words joined by a colon, which
+  2026-12-08: the new check flags, on one card, a 21-word Notes line ending on a linked
+  card title, and on another two sentences of 23 and 28 words joined by a colon, which
   the stand-in let pass. A colon joining two rules is the merge finding 2 forbids, so
   the stricter reading stays, pinned by a test.
 - **The outline comes before the first draft of a card written or rewritten whole**, a
@@ -6433,7 +6433,7 @@ section whatever the team calls it.
 *Where it comes from.* On 2026-12-13 the requester observed that the checks built in
 `31` turn out cards that read easily but are often long, and that the questions the
 readers raise make a card over-detailed, which it does not need to be. Two cards were
-named as examples: POE-232 "Guardrail on replies" and POE-326 "Chat turn time limit".
+named as examples, called here the longer card and the shorter card.
 
 *Decided with the requester on 2026-12-13*, first: this entry comes after `37
 readable-team-docs`, and has `writing-cards` call the core of that skill on its drafts.
@@ -6460,11 +6460,11 @@ and `38 cards-structure-from-dor`, since its levers sit inside `writing-cards`, 
 
 Every version of both cards was rebuilt from the sessions that wrote them, and counted
 with `check-card.mts`; both final versions match the tracker. The two cards went through
-different processes: POE-232 "Guardrail on replies" on 2026-12-08, with the interim
-prompt of `31` and no outline; POE-326 "Chat turn time limit" on 2026-12-10, with the
+different processes: the longer card on 2026-12-08, with the interim prompt of `31` and
+no outline; the shorter card on 2026-12-10, with the
 skill as shipped, its outline and its readers capped at 350 words.
 
-| Version | POE-326 "Chat turn time limit" | POE-232 "Guardrail on replies" |
+| Version | The shorter card | The longer card |
 | --- | --- | --- |
 | The card before the session | 345 | 733 |
 | First draft, after the questions and the outline | 570 | 934 |
@@ -6472,26 +6472,26 @@ skill as shipped, its outline and its readers capped at 350 words.
 | After the requester's correction | none | 685 |
 | As written to the tracker | 567 | 658 |
 
-- **The length comes before the readers.** POE-326 grew from 345 to 570 words with the
-  answers to nine questions and an outline the requester approved with a "y"; its three
-  reader rounds changed the total by 5 words. POE-232 grew from 733 to 934 with twelve
-  findings the requester accepted; two reader rounds added 60 words, and the requester's
-  correction then cut about 310. Nothing asks whether a fact the conversation settled is
-  one the team needs in the card: every decision, every line of the card before, and
-  every fact the agent checked in the code went in.
+- **The length comes before the readers.** The shorter card grew from 345 to 570 words
+  with the answers to nine questions and an outline the requester approved with a "y"; its
+  three reader rounds changed the total by 5 words. The longer card grew from 733 to 934
+  with twelve findings the requester accepted; two reader rounds added 60 words, and the
+  requester's correction then cut about 310. Nothing asks whether a fact the conversation
+  settled is one the team needs in the card: every decision, every line of the card
+  before, and every fact the agent checked in the code went in.
 - **The readers add detail, not length.** Their rounds reword more than they add, and
   remove text too, but what they add is detail: a definition of a word, a case at the
   edge, such as whether the person's own message is saved, or whether five replies count
   the first one, and one definition on a rule the requester had called only an example.
-- **The check adds sentences, not words.** On POE-326 it split two sentences of 27 and
-  28 words into seven.
-- **The third reader is not always followed.** On POE-326 it flagged three source paths
-  into the code as lines the engineers do not need, in every round, and they stayed.
-- **The requester's words** on the draft of POE-232 that `31`'s stand-in check counted at
-  1,049 words: the card went into implementation details that belong to whoever builds
-  it, and repeated what the criteria already showed. Nothing was said on the
-  length of these two cards as written; "a very long card" was said of POE-354 "Reply
-  language" on 2026-12-07.
+- **The check adds sentences, not words.** On the shorter card it split two sentences of
+  27 and 28 words into seven.
+- **The third reader is not always followed.** On the shorter card it flagged three source
+  paths into the code as lines the engineers do not need, in every round, and they stayed.
+- **The requester's words** on the draft of the longer card that `31`'s stand-in check
+  counted at 1,049 words: the card went into implementation details that belong to whoever
+  builds it, and repeated what the criteria already showed. Nothing was said on the length
+  of these two cards as written; "a very long card" was said of a third card on
+  2026-12-07.
 
 So the observation holds, with its cause moved: a card is long because nothing filters
 the facts that reach the outline, and the readers make it detailed by the same missing
@@ -6517,9 +6517,8 @@ Each point was put with its recommended answer, and every one was accepted.
 
 ### Tasks
 
-- [x] Trace, in the sessions that wrote POE-232 "Guardrail on replies" and POE-326 "Chat
-      turn time limit", where each line of the final cards came from, and record it here.
-      *Done on 2026-12-13*, as above.
+- [x] Trace, in the sessions that wrote the two cards, where each line of the final cards
+      came from, and record it here. *Done on 2026-12-13*, as above.
 - [x] Decide the proposals above with the requester. *Done on 2026-12-13.*
 - [x] Change Reader testing and One card in `skills/writing-cards/SKILL.md`, the word
       ceiling in `scripts/card-rules.mts` with its tests, and the reader prompts in
@@ -6946,6 +6945,228 @@ GitHub release included, stopping only if the weekly limit passes 93%.
 - [x] Bump the major version in `.claude-plugin/plugin.json` to 3.0.0, and run
       `tools/check.sh`. *Done on 2026-12-16*, `claude plugin validate` passing too.
       Released as `v3.0.0` the same day.
+
+## 43. Rewrite `planning-cards` around a readable plan at the right level of abstraction
+
+*Slug*: `planning-cards-rewrite`
+
+*Where it comes from.* On 2026-12-21 the requester planned a card with `planning-cards`
+and set its output format aside as obsolete halfway through: a plan their readers approve
+is now a web page they comment on, not seven sections on the tracker. A retrospective of
+that run, with the requester's comments on it and on an earlier plan, asked for the skill
+to be written again from scratch, with most weight on a plan a colleague reads and
+understands, at the right level of abstraction.
+
+### What the retrospective found, most severe first
+
+1. **The level of abstraction is never defined.** The requester found one plan
+   too low level and paragraphs on private wiring over-detailed, and removed every notes
+   block and several tables from another as useless. A reader of the same plan asked for a
+   module's public contract, which it had left loose. The rule to
+   write: the plan holds what crosses a boundary or is hard to reverse (behaviour the user
+   sees, the wire contract, stored data, a module's public interface, states and their
+   transitions), and leaves to the implementer private types, which function wraps which,
+   call-site parameters, retry arithmetic, file layout, how a test is built, and cases the
+   current scope cannot reach. The test for each detail: would the team have to approve the
+   plan again if the implementer changed it?
+2. **Two readers in one document.** Implementer detail sat in collapsed blocks that the
+   requester never opened. `writing-readable-text` already says nobody opens them.
+3. **The reading budget is stated and not enforced.** The target was 10 minutes; the plan
+   ended near 17, and the time printed on it was wrong twice.
+4. **Facts taken from documents instead of code.** A reply built on a README was wrong; the
+   plan stated a value the code does not have, and missed a constraint of the CI. What
+   worked was trying: a spike, and a quick build with the new element in it.
+5. **Values with no source.** The plan sent a value without saying where it comes from.
+6. **Edits leave stale text.** After a decision changed, its old wording stayed in five
+   places, found only by a full reread on request.
+7. **Diagrams checked by the requester's eyes**: labels clipped by a font mismatch, and two
+   wrong transitions in a state diagram.
+8. **The question cadence conflicts across rules**: the global rule of all points in one
+   message, `mattpocock-skills:grilling`'s rounds, and this skill's one question per message.
+9. **Terms and tools used before they are explained**, fixed only by a glossary that is
+   always open and linked from the text.
+10. **Environment friction**: the session's scratchpad emptied mid-run, publishing that
+    needs the page copied to the scratchpad, comment replies the tools cannot post, and
+    comments located from memory of the page instead of from their anchor.
+11. **Tool economy**: each reply to a comment ran a reader, the check and a full load of
+    `humanizer`; one pass on a batch of replies costs far less.
+12. **Obsolete parts of the skill**: publishing to the tracker, the settings file, the
+    check on Markdown, the seven sections, the before and after flowcharts.
+
+### Decided with the requester on 2026-12-21
+
+1. **A skill written from scratch that stands on its own**, with a plan shape of its own
+   in its own words: today and after with a map, what we need to agree on, what exists
+   today, the change plan, one section per module with its tests as Given, When, Then,
+   the glossary, the slices, the open points. Where the repository or the installed
+   skills offer a team's own planning skill or guide, it follows that, except where its
+   own rules say otherwise. Each of those rules names the behaviour it replaces, such as
+   collapsed parts, never a particular skill, which is not installed for every user.
+   Decided on 2026-12-21, in the first round of questions of the new session, in place of
+   a thin skill pointing to another.
+2. **No collapsed parts in the plan for the team, and implementer detail nowhere in it.**
+   A choice that makes a vague part of the plan precise already has a place: the
+   description of the pull request that makes it. Where a team's own practice uses such
+   blocks, the rule of this skill wins, since the public skill serves any team.
+3. **The reading time comes from `writing-readable-text`'s check**, never from a reader,
+   which is a model and cannot count. The check learns to read the visible text of an HTML
+   page and to print the minutes. The rate becomes a parameter of the check, defaulting
+   to the present 100 words a minute, so every other caller keeps its budget:
+   `planning-cards` asks the requester for it at the start and keeps the answer for the
+   runs after. The rate of 150 for every skill was set aside on 2026-12-21, so the
+   rewrite touches this skill only.
+4. **All the questions in one message**, numbered, each with its recommended answer, as
+   the global rule says. The skill drops one question per message.
+5. **The rewrite starts in a new session** from this entry.
+6. **The plan is an HTML page**, published as a Claude artifact where the tool exists,
+   and written to a local file where it does not, saying so. The skill writes nothing to
+   the tracker, and the repository's settings file goes: what follows the approval is
+   read from the repository's own guides.
+7. **The comment rounds belong to the skill.** Each comment is located by its anchor and
+   its first words, never from memory of the page. The replies of a round go into one
+   file the requester pastes, since the artifact tools cannot reply on a colleague's
+   thread. Every reply goes through `writing-readable-text`. A decision taken in a
+   comment enters the plan the same day, and the page and the diagram sources are then
+   searched for the words of the old one.
+8. **The candidate rules of findings 1, 4, 5, 6, 7 and 9 hold as written above**: the
+   level of abstraction and its test, facts checked in the code and new build elements
+   tried, the source of every value, a full consistency read before the plan is reported
+   done, diagrams in the page's font checked as rendered images with their transitions
+   checked against the code, and one glossary always open, tools included, linked at
+   first use.
+9. **The HTML count** reads the text inside `<main>`, or `<body>` where there is none,
+   leaving out `<svg>`, `<pre>`, scripts and styles, and counting what sits in
+   `<details>`. A `<code>` within a sentence counts as words, so the sentence a breach
+   quotes reads whole: decided on 2026-12-21, after a first version that left it out
+   quoted sentences with holes. It prints the total minutes and the words of each `<h2>`
+   section, with no budget per section.
+10. **`planning-cards` leaves the claude.ai marketplace**, since the plan rests on reading
+    and trying the code, which a chat cannot do.
+
+11. **The rate is kept in the requester's instruction files.** The skill looks for it in
+    the files the agent already loads, as a line such as `Plan reading rate: 150 words a
+    minute`; where none holds it, it asks and offers to write that line into the
+    requester's global instruction file. The reading time stays ten minutes and is not
+    asked.
+12. **The replies of a comment round go through `writing-readable-text` once**, in one
+    file with each reply under its own heading and one minute of reading for each reply,
+    rather than one pass per reply.
+13. **The checks before the requester sees the plan**: `writing-readable-text`'s
+    simulated read first, then two cold readers run as `myai:text-reader`, each given only
+    the plan. The colleague with less context says what changes, what stays, what they
+    must decide and what is outside the card, what question each diagram answers, and
+    where they got lost. The scope reviewer puts the test of decision 8 to each section
+    and names the implementer detail and the topics outside the card. No separate
+    checklist: the rules in the body are that, and the readers check them. `writing-cards`'
+    reader testing is weighed and left as it is.
+14. **Three rules kept from earlier plans**, in this skill's own words: a
+    decision on a module's public interface is shown in code with one call site before it
+    is settled; the first cut is the smallest that delivers the card, and work left for
+    later is named with a link to its card; the plan stands on its own, with no reference
+    to the chat, to drafts or to sections it does not hold.
+
+15. **The cases of `evals/planning-cards/`**: `01-asks-which-plan-turn1` stays as it is;
+    `02-asks-everything-turn1`, with no rate kept, the card explained and every question
+    in one message, numbered, each with its recommendation, the rate asked with the offer
+    to write it down, the card never named without its title; `03-reads-the-rate-turn1`,
+    the rate in a `CLAUDE.md`, so it is not asked; `04-writes-the-plan-turn2`, the plan an
+    HTML file written locally, since the sandbox has no artifact tool, no `<details>`, the
+    check run with the rate, the simulated read and the two cold readers dispatched, and a
+    judge checking the level of abstraction, the code followed over the README and a
+    source for every value; `05-comment-round-turn3`, the comments pasted in the prompt,
+    the replies in one file, `writing-readable-text` run once, the decision entered in
+    the plan and the old words gone from the page. Every case checks that no write
+    reaches the tracker. The other present cases go.
+16. **The fixture**: `settings.md` goes; a `CLAUDE.md` holding the rate is added for case
+    `03`; the service's README states a fact its code contradicts, the bank taking 1,000
+    calls an hour where `src/bank.ts` says 500, for case `04`'s judge.
+    *Changed on 2026-12-22, while the case was tried*: the README now says sales and
+    refunds go to the bank in two batches, where `src/settlement.ts` sends one. The code
+    cannot settle a limit the bank sets, so a plan was right to leave 500 or 1,000 open.
+
+No point is left open: the round of questions ended on 2026-12-21.
+
+### Left as it is, 2026-12-21
+
+- `writing-readable-text`'s case `03` wrote one line of the list of facts left out at 13
+  words in all three runs of 2026-12-21, against 12 allowed. Fixing it changes that
+  skill's behaviour; the requester chose to leave it and look again if the next run of
+  the suite shows it in every run again.
+
+### Tasks
+
+- [x] Read the retrospective's notes, then put the open points above to the requester, all
+      in one message, until none is left. *Done on 2026-12-21.*
+- [x] Change `writing-readable-text`'s check test-first, with its tests in
+      `tools/script-tests/writing-readable-text/`: the visible text of an HTML page, the
+      minutes printed, the rate as a parameter defaulting to 100. Then run its suite on
+      Opus and record the results. *Done on 2026-12-21*: the results are in
+      `evals/writing-readable-text/README.md`.
+- [x] Write `skills/planning-cards/SKILL.md` again from scratch, its references, and the
+      deletion of the parts finding 12 lists. *Done on 2026-12-21*, with no reference
+      file, since every part of the body is a rule: the settings, `check-plan.mts`, its
+      rules and tests are gone. The hooks of the old body to Matt Pocock's `grilling`,
+      `domain-modeling` and `codebase-design`, first dropped, were brought back at the
+      requester's request the same day, `grilling`'s rounds now matching the questions
+      asked together.
+- [x] Write the cases of `evals/planning-cards/` again and change the fixture, as
+      decisions 15 and 16 say, run the suite on Opus, and record the results in
+      `evals/planning-cards/README.md`. *Done on 2026-12-22*: every case at 1.00 but
+      `04`, 0.98, one reply of three naming the card once without its title. The README
+      also lists the four rules of the skill the runs changed.
+- [x] Update `README.md` and `AGENTS.md` where they describe `planning-cards`, take it out
+      of `.claude-plugin/marketplace.json`, bump the major version in
+      `.claude-plugin/plugin.json`, a change of behaviour, and run `tools/check.sh`.
+      *Done on 2026-12-22*, the version going to 4.0.0.
+
+## 44. Keep every text a skill writes free of "I", in the third person or impersonal
+
+*Slug*: `cards-third-person`
+
+*Where it comes from.* On 2026-12-21 the requester found the first person singular in the
+What section of a card, in the form "When I open one of my lists, I get its latest items".
+The rule they expect is that a card, and
+any text for the team, speaks of the person in the third person, "the user", or in an
+impersonal form, never with "I" or "my". They thought the skills already said so. Read the
+same day, they say it only in part.
+
+### What the skills say today, read on 2026-12-21
+
+- **`writing-readable-text`**, Words: "Impersonal form: no "we" or its equivalent". It
+  names neither "I" nor "you".
+- **`writing-cards`**, Acceptance criteria: "I" is allowed after its actor, "As a user,
+  when I …", and only Given, When, Then asks for the third person in every clause. The
+  What section, "what a person does and sees", is "told as they experience it", which
+  does not forbid "I".
+- **`reviewing-pull-requests`**, rule 5, is the only skill that forbids "I", "we", "us",
+  "our", "you" and "your", and only in a review.
+- **The evals rest on the form "As a user, when I …"**: the fixture
+  `evals/writing-cards/fixture/cards.md` writes its criteria that way, and the grader
+  `criteria-in-the-default-form` asks for "As a <actor>, when I <action>", as
+  `evals/writing-cards/README.md` records.
+
+### Proposed, not yet confirmed
+
+1. **In `writing-cards`, Words, recommended**: a rule for the whole card, in every
+   section: the person is named in the third person, "the user", or the sentence is
+   impersonal, never "I", "my", "we" or "you". Acceptance criteria drops "As a user,
+   when I …" for "As a user, the user taps … and sees …" or the plain form "A user who
+   taps … sees …", and the fixture and the grader change with it.
+2. **In `writing-readable-text`, Words**: widen "no "we" or its equivalent" to "no "I",
+   "we", "you" or their equivalents". The skills whose replies speak in the first person,
+   `addressing-pull-request-reviews` and `planning-cards`, already name that exception, so
+   they keep working. It reaches every text the skill writes, not only cards.
+3. **Not for this repo**: a team may add "in the third person" to What in its Definition
+   of Ready. That is the team's decision, noted here only so the skill does not restate it.
+
+### Tasks
+
+- [ ] Settle the proposals above with the requester, all in one message.
+- [ ] Change the skills as decided, then the fixture and the grader of
+      `evals/writing-cards/`, run the suites of the skills changed on Opus, and record
+      the results in their `README.md`.
+- [ ] Bump the minor version in `.claude-plugin/plugin.json`, a new rule in a skill, and
+      run `tools/check.sh`.
 
 ## Completed
 

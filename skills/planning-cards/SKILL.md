@@ -3,310 +3,299 @@ name: planning-cards
 description: >-
   Use when planning how a card in a tracker (Linear, Jira, GitHub Issues or any
   other) will be solved before it is built, writing the plan the team reads to
-  agree on the solution, or planning a card again after the team turned the plan
-  down or the card changed, including phrasings like "pianifica la card ENG-123",
-  "scrivi il plan di implementazione della card ENG-123", "prepariamo il piano
-  della card per il team", "scrivi il documento di design di questa card",
-  "rifacciamo il piano della card", "plan this card", "write the design doc for
-  this ticket", or "draft the plan for this issue so the team can review it". Not
-  for the step-by-step list of files, signatures and tests for whoever writes the
-  code, which superpowers' writing-plans writes, nor for writing the card itself.
+  agree on the solution, revising it, or answering the team's comments on it,
+  including phrasings like "pianifica la card ENG-123", "scrivi il plan di
+  implementazione della card ENG-123", "prepariamo il piano della card per il
+  team", "scrivi il documento di design di questa card", "rifacciamo il piano
+  della card", "rispondi ai commenti sul plan", "aggiorna il plan dopo i
+  commenti", "plan this card", "write the design doc for this ticket", "draft the
+  plan for this issue so the team can review it", or "answer the comments on the
+  plan". Not for the step-by-step list of files, signatures and tests for whoever
+  writes the code, which superpowers' writing-plans writes, nor for writing the
+  card itself.
 ---
 
 # Planning Cards
 
 A card says what to build and why. The **plan** says how it will be solved, so the team
-can give feedback and agree before the code is written. It has one **reader**: a
-colleague who does not have the card in mind and should not need to read it,
-understands a diagram better than a paragraph, and wants the solution at a high level.
+can agree on the solution before any code is written. Once approved, it is the reference
+for the card's code and its reviews.
 
-The plan succeeds when a teammate who does not remember the card's details reads it in
-under ten minutes and understands more than 80% of it. That is the main measure: every
-other rule here serves it, these two first.
+It has one **reader**: a colleague who knows the repository but not the card, and reads
+the plan in ten minutes before talking about it. From the first screen they can say how
+things work today, how they work after the card, and what they are asked to decide.
+Every rule below serves that reader.
 
-- **Visual first.** Wherever a diagram, a table or a short list can carry an idea, it
-  carries it, and prose only links them: a paragraph holds at most three short
-  sentences. A plan that opens on a wall of text loses its reader before the first
-  diagram, so at a glance it looks light.
-- **As short as it can be**: the shortest plan the reader still understands in ten
-  minutes, however short the plan wants to be.
+## Writing through `writing-readable-text`
 
-**The plan is written with the `writing-readable-text` skill**, named
-`myai:writing-readable-text` where this repo is loaded as a Claude Code plugin.
-**REQUIRED SUB-SKILL:** load it before step 5 writes the draft. It holds the rules on
-facts, form and words that make the plan readable, and the steps that check it, and this
-skill does not restate them. Give it:
+**The plan and every reply to a comment are written with the `writing-readable-text`
+skill**, named `myai:writing-readable-text` where this repo is loaded as a Claude Code
+plugin. **REQUIRED SUB-SKILL:** load it before the first draft. It holds the rules on
+facts, form and words, and the steps that check a text, and this skill does not restate
+them. Give it:
 
 - **the reader**: the colleague above, who reads the plan's language at B2 level;
-- **the purpose**: to give feedback on the solution and agree on it;
-- **the reading time**: ten minutes;
-- **the language**: the plan's language, from the settings;
-- **the rules of this skill that win over its own**: the seven sections and their fixed
-  words, "How we verify" and "We ask" included, the open points' "Today", "We ask" and
-  "Default:", the "before" and "after" diagrams with their rules, and [Reader
-  testing](#reader-testing), whose rounds hold its simulated read.
+- **the purpose**: to agree on the solution, or to say what in the plan is wrong;
+- **the reading time**: ten minutes for the plan, one minute for each reply to a comment;
+- **the rate**: the words a minute the requester gave, as [The rate](#the-rate) says,
+  passed to its check as the third argument;
+- **the language**: the language of the team's plans: the repository's documents, or
+  the requester's answer when they disagree;
+- **the rules of this skill that win over its own**: [The plan's shape](#the-plans-shape)
+  and its section titles, "What we need to agree on" included, against its impersonal
+  form; the glossary, against its "no glossary"; [Reader testing](#reader-testing),
+  whose rounds hold its simulated read; replies written in the requester's first person;
+  and the replies of a round written together, one file and one pass, instead of comments
+  handled one by one.
 
 Where it is not installed, say so and ask to install it: a plan written without it keeps
 none of its rules.
 
-Every message that asks the requester to confirm or decide is in plain words too, in the
-language of the conversation: a few short lines on one point, a small concrete example
-where it helps, and the question at the end.
+## A team's own planning practice
 
-The skill ends once the plan is published on the card. Following the comments,
-updating the plan after them and updating the card are the requester's.
+Where the repository or the installed skills give a planning guide or skill of the
+team's own, follow its shape and its process, and read from the repository's guides what
+happens to the plan once approved, such as a copy of it in the repository. These rules
+of this skill win over it, each replacing the behaviour it names:
 
-## The repository's settings
+- **No collapsed parts** (`<details>` or the like) **in the plan**, where the team's
+  practice keeps notes, tables or the glossary closed: nobody opens them.
+- **Implementer detail stays out of the plan and out of any copy of it**, where the
+  team's practice keeps it in notes. A choice that makes a vague part precise goes where
+  the repository's guides put such choices, such as the description of the pull request
+  that makes it.
+- **All the questions that can be asked now go in one message**, where the team's
+  practice asks one question per message.
+- **The reading time comes from `writing-readable-text`'s check**, never from a reader's
+  estimate.
+- **One glossary, always open, linked at each term's first use.**
 
-Kept in `~/.local/state/planning-cards/<repository>.md`, never in the work repository.
-`<repository>` comes from `git remote get-url origin`, or the first remote `git remote`
-lists: drop the scheme and the user, such as `https://` or `git@`, drop a trailing
-`.git`, and turn every `:` and `/` into `-`, so `git@github.com:org/repo.git` becomes
-`github.com-org-repo`. Outside a repository, or in one with no remote, everything is
-asked, and the run's settings are written beside its working file as
-`<card>.settings.md`, to be deleted with it.
+## What the plan holds
 
-Before writing or updating the settings, read
-[reference/settings.md](reference/settings.md) and follow its shape: the automatic check
-reads the settings and fails on any other. They hold:
+**The plan holds what the team must agree on: what crosses a boundary or is hard to
+reverse.** That is the behaviour the user sees, the wire contract, stored data, the
+public interface of a module (what its callers see, by name and shape), and states with
+their transitions.
 
-- **the tracker**, asked by name the first time, never guessed from the tools at hand;
-- **the team or project** in it where the repository's cards live;
-- **how you write to it**, through an MCP server or a command-line tool, and **how a
-  plan is attached to a card**, such as a linked document, a comment or an attachment;
-- **the features the plan needs**: diagrams drawn from Mermaid, and comments on a piece
-  of text. Each with its syntax in two forms, as written and as the tracker gives it back
-  on a read, since a block written one way may be stored another. On the first run, look each one up in the tracker's own docs;
-- **the plan's language**, English by default, and every fixed word of the plan in it.
-  English ships in the reference file; for another language, propose a translation and
-  have the requester confirm or correct it;
-- **whether the Mermaid command-line tool** is installed, or was declined.
+**It leaves to whoever implements the card**: private types and visibility, which
+function wraps which, the parameters at a call site, retry arithmetic, file layout, how
+a test is built, and cases the card's scope cannot reach.
 
-When the tracker lacks one of the features, say so and ask how to go on: a diagram the
-tracker shows as source text is a diagram nobody reads.
+**The test for every detail: if the implementer changed it, would the team have to
+approve the plan again?** No means it leaves the plan. Too little detail fails the same
+test from the other side: a module that is new, or whose public contract changes, shows
+that contract, each function its callers use by name and shape, which part changes and
+how its state changes.
 
-## The working file
+**Every value the design sends, stores or compares says who writes it and where it
+comes from.** A version the app sends exists in the app's code; a key the backend reads
+has a writer.
 
-One a card, in `~/.local/state/planning-cards/<repository>/<card>.md`, or in
-`~/.local/state/planning-cards/outside-a-repository/` outside a repository. `<card>` is
-the card's id, or a short slug of its title when the card has none. The file holds the
-draft, then a last heading `# Decisions so far`, in English whatever the plan's
-language, with every decision taken and the alternatives dropped. Write each decision
-there as soon as it is taken, so a session that closes halfway loses nothing and the
-next one asks nothing twice. What comes before that heading is the plan: the text the
-check reads and the tracker receives.
+## The plan's shape
 
-## The plan
+An HTML page: the content inside `<main>`, each section an `<h2>`, so the check counts
+each section. In this order:
 
-Seven sections, in this order, each a level-two heading (`## `) titled with the fixed
-words of the settings, and their parts under level three and below. The length
-follows the size of the card, so a small card gets a short plan, within ten minutes of
-reading, about 1,000 words, the source of the diagrams aside. A plan still over once its
-facts are tested goes to the requester with its word count, and the requester decides
-whether it stays longer.
+1. **The title**: the card's id and title.
+2. **Today and after**: one paragraph on how it works today and how it works after the
+   card. Then the map of what the card changes, as [Diagrams](#diagrams) says, marking
+   what stays, what changes and what is new. Under it, two lines for each part it
+   touches. A reader who stops here knows the shape of the whole card.
+3. **What we need to agree on**: one statement per decision, each linked to the section
+   that argues it, the hard-to-reverse ones first. It ends with an invitation to comment
+   on the section a statement points to.
+4. **What exists today**: one diagram or one sentence for each part the card touches,
+   only what is there. When nothing exists yet, one sentence says so.
+5. **The change**: the rules that hold everywhere, such as security or the boundaries
+   between modules; then the main path as numbered sequences, with the actors of the
+   map.
+6. **One section per module whose change a reader needs**, a module where little
+   changes keeping its two lines under the map: what it is, for a new one, or how it
+   changes, for one that exists, with states, messages and effects in tables, and code
+   only where its public interface is the decision; then its tests, as behaviour seen
+   from outside with concrete data, Given, When, Then.
+7. **Words used in this plan**: the glossary, tools and libraries included, one line
+   per term, always open. Each section links a term at its first use.
+8. **Slices**, only when the plan splits the work: each slice and what it delivers.
+9. **Open points**, only those still open: each with its options and their cost, the
+   recommended answer, and when to look at it again. Once decided, a point moves into
+   its module's section, with its reason.
 
-1. **In one line**: what the thing touched does, and what changes, in short sentences.
-   Written last.
-2. **The problem**: it opens on the problem, then the context a reader outside the
-   domain needs, only as much as the reader needs; when the repository has a glossary of
-   its domain, such as a `GLOSSARY.md`, it links it rather than repeating it. Then a
-   "before" diagram.
-3. **The solution**: an "after" diagram, with the layout and the names of the "before"
-   one, so a reader scrolling up sees what changed. The word "Problem" goes inside the
-   box of the part with the problem, never in a note beside it, so the two diagrams
-   compare box by box; the word "New" goes inside each new part. Each has a colour too,
-   and every colour sets both the fill and the text, so the diagram still reads where a
-   tracker drops colours or a dark theme darkens them. Under it, a "Before / After" table, point
-   by point. Then the decisions, each with the idea, at most two reasons, and one
-   "Dropped:" line for each alternative with the reason it was dropped. The decisions
-   that cost dearly to change later, such as a stored format, a public interface or a
-   boundary between modules, come first, under "Hard-to-reverse decisions". A sequence
-   diagram only when a flow changes.
-4. **Scope**: "In scope", what this card delivers, and "Deferred", what stays out on
-   purpose, each item with its reason and the card that takes it, or "No card takes it
-   yet". Whatever is already decided to be put off goes here. The skill creates no card.
-5. **How we verify**: a table with the columns "What must hold", "Why" and "How we check
-   it". "Why" holds "Acceptance criterion of the card" or "Not in the card, found in
-   planning". "How we check it" tells in words what the check does, opening with "Every
-   commit:" or "By hand, once:", since a check by hand protects the criterion only on
-   the day it runs.
-6. **Changes to the card**: what the analysis proposes to change in the card, such as a
-   new criterion or a known limit, in plain sentences. They are proposals: the card stays
-   the source of truth until the team accepts them in the comments.
-7. **Risks and open points**: first the risks, one line each, what can go wrong and what
-   is done about it; when the answer is separate work, the line names the card that
-   takes it, or says no card takes it yet. Then the open points, under "Before
-   building", those whose answer changes how the code is written, and "Later", those
-   that can close during the work or after it without redoing anything. Each has
-   "Today", how it is now, and "We ask", what is needed and from whom, ending with
-   "Default:" and the recommended answer, so the reader can reply in one word.
+The first cut is the smallest one that delivers the card; work left for later is named,
+with a link to its card, or says that no card takes it yet. **The plan stands on its
+own**: it never refers to the conversation, to drafts, or to a section it does not hold.
 
-**Diagrams.** Pick each one by the question the reader has:
+### Diagrams
 
-| The reader asks | Diagram |
-|---|---|
-| Which parts exist, and how does data move between them? | Mermaid `flowchart` |
-| Who calls whom, in which order? | Mermaid `sequenceDiagram` |
-| Which states can it be in? | Mermaid `stateDiagram-v2` |
-| What does the stored data look like? | Mermaid `erDiagram` |
+A diagram answers one question of the reader, chosen first, then the form:
 
-Keep each diagram to about fifteen nodes, splitting a larger one; label every arrow
-with what travels on it; and place the diagram right after the sentence it supports.
+| The reader asks | Form |
+| --- | --- |
+| Which parts are involved, and what does the card change? | a container map: people, our parts, external systems and the arrows between them |
+| In what order do things happen? | a numbered sequence diagram, for the few paths that matter |
+| Which states can it be in? | a state diagram, every arrow naming the event that moves it |
+| What does the stored data look like? | an entity diagram |
+| Why this option and not another? | a table of the options against the criteria |
 
-Everything in the plan stays at the level of the solution. The alternatives dropped
-belong there, under their decision; code sketches, type names and tables of errors stay
-out, since they go stale once the code is written and serve whoever reviews the code. The plan stands on its own: it speaks of the card and
-the code, never of the conversation, the earlier drafts or the corrections that shaped
-it.
+Below three parts joined by two arrows, four steps across three actors, or three
+states, text alone. Every element has a label saying what it is, every arrow says what
+travels on it, and a key explains every colour or line style.
+
+- **One font for the diagrams and the page**, so no label is cut where the diagram tool
+  measured one font and the page draws another.
+- **Look at every diagram rendered as an image before anyone reads it**: a label cut, an
+  arrow crossing a box, a colour the key does not explain. Where nothing here can render
+  them, say so with the link, so the requester looks at them first.
+- **Check every transition and every arrow against the code**, and against the plans the
+  card builds on.
+
+## The rate
+
+The check counts the reading time at the words a minute the requester reads. Look for
+the rate in the instruction files you already load, as a line such as `Plan reading
+rate: 150 words a minute`. Where none holds it, ask for it among the first questions,
+with 100 as the recommended answer, and offer to write that line into the requester's
+global instruction file, so the next run does not ask again.
+
+## The working folder
+
+Keep the page, the diagrams' sources and the list of decisions in a folder that lasts
+past the session, never in a session's scratch folder, which can be emptied without
+warning. Where the requester's instructions name a folder for such work, use a
+`<card>-plan/` folder inside it; otherwise ask where, among the first questions. Write
+each decision into the folder's list as soon as it is taken, with the options dropped,
+so a session that closes halfway asks nothing twice.
 
 ## Steps
 
 **In a message to the requester, a card is named by its id and its title together**:
-MOB-12 "Too many reset requests", never MOB-12 alone.
+MOB-12 "Too many reset requests", never MOB-12 alone. Before sending a message, look
+for the id in it: each place without the title gets it, or says "the card" instead.
 
-1. **Make sure which plan is asked for.** A request such as "the implementation plan of
-   the card" may mean this plan, for the team, or the step-by-step list of files,
-   signatures and tests for whoever writes the code. When the request leaves it open,
-   ask which one, before any other question, naming both in plain words. For the
-   second, stop here: it is superpowers' `writing-plans`' job. Done when the requester
-   has said it is the plan for the team, or the request already said so.
-2. **Open with the settings.** Find the repository's settings, the card's working file,
-   and a plan already attached to the card. Then, one message each:
-   - With settings, show everything they hold and ask whether to go on with them or
-     update them. Without, ask which tracker, then fill the rest as above.
-   - With a working file, show it and ask whether to resume from it or start over.
-   - With a plan already attached, say so and propose to update it, read from the
-     tracker as the starting point. Its comments are read only to avoid proposing again
-     a road the team dropped; answering them stays the requester's.
-   - Where you cannot write to the tracker, say so: at the yes you hand over the final
-     file instead of publishing. Where you cannot read the card, say so and ask for its
-     text, agent notes included, then go on the same way.
-   - Where the Mermaid tool is missing and was never declined, say so and ask to install
-     it with `npm install -g @mermaid-js/mermaid-cli`; save the answer in the settings.
-     Where Node is missing or older than 22.18, say so and ask to install it.
+1. **Make sure which plan is asked for.** "The implementation plan of the card" may mean
+   this plan, for the team, or the step-by-step list for whoever writes the code. When
+   the request leaves it open, ask which one, naming both in plain words, and nothing
+   else. For the second, stop: it is superpowers' `writing-plans`' job.
+2. **Read before asking.** Read the card whole, its comments and agent notes included,
+   through the tracker's tools; where you cannot reach the tracker, ask for its text.
+   Read the code it touches, the repository's guides and its glossary, and a plan of the
+   card that already exists.
+   - **Every claim about the code is checked in the code**: the file, its references, a
+     test run. A README, an agent note or a guide is a lead, never the fact.
+   - **Every new element of the build, the CI or the tooling is tried before it enters
+     the plan**, in a throwaway spike outside the repository's tracked files: a generator
+     run on the real input, a constant built into the real app.
+   - **When Matt Pocock's `domain-modeling`, from `mattpocock-skills`, is in your skill
+     list, load it** and follow its checks on the domain's words, here and in step 3: a
+     term that conflicts with the glossary, a vague term, concrete scenarios at the edges
+     of a concept, what the code says. It writes nothing into the repository: a term it
+     settles goes into the plan's glossary.
+3. **Ask, in one message.** Explain the card in plain words, today and what it asks.
+   Then every question that changes the design and that the code cannot answer,
+   numbered, each with its facts, a small example, the options with their cost and your
+   recommended answer, so a yes accepts it; the rate and the working folder too, when
+   they are missing. A question on a public interface shows the signatures, the types
+   and one call site in code. A question that depends on an answer not yet given waits
+   for a later message.
+   - **When Matt Pocock's `grilling`, from `mattpocock-skills`, is in your skill list,
+     load it before the first question** and follow it to find the decisions and their
+     order: its rounds are these messages, each holding every question that can be asked
+     at that point.
+   - **When Matt Pocock's `codebase-design`, from `mattpocock-skills`, is in your skill
+     list, load it** and ask whether the solution can improve the architecture of what
+     the card touches, such as gathering a scattered rule into one module. An improvement
+     that fits the card becomes one of the decisions, with its options; a larger one
+     becomes work left for later that no card takes yet.
 
-   Done when the settings hold every item of their list and each question here has an
-   answer.
-3. **Explain the card in plain words.** Read the card whole, its comments and agent notes
-   included, the code it touches, and the domain glossary when the repository has one.
-   Check the agent notes against the code, and against which base: they are a proposal,
-   not a fact. When the card was written on a pull request not yet merged, the plan says
-   so among the open points, with the order in which the two changes land. When Matt
-   Pocock's `domain-modeling` is in your skill list, load it and follow its checks on the
-   domain's words, here and in step 4: a term that conflicts with the glossary, a vague
-   term, concrete scenarios at the edges of a concept, what the code says. It writes
-   nothing into the repository: a term it settles goes into the plan's problem section.
-   Then explain the card briefly, its domain terms included, and ask the
-   requester to confirm the explanation. Done when the requester confirms it, before any question about the card
-   or its solution. The confirmed explanation is the first draft of "The problem".
-4. **Settle the decisions.** Look up the facts in the card, the code and the glossary;
-   ask the requester only for decisions, one question per message, short, in plain words,
-   with a recommended answer and its reason. Before the first one, when Matt Pocock's
-   `grilling`, from `mattpocock-skills`, is in your skill list, load it and follow it to
-   find the decisions and their order, with one change: a single question per message,
-   never a round of several. Start from the section with the most unknowns, usually the
-   solution. Look for what the card does not say, such as a check that reads the wrong
-   data: each finding goes in the "Why" column and in "Changes to the card". When Matt
-   Pocock's `codebase-design` is in your skill list, load it and ask whether the
-   solution can improve the architecture of what the card touches, such as gathering a
-   scattered rule into one module: an improvement that fits the card becomes a decision
-   of the solution, with its "Dropped:" lines, and a larger one a "Deferred" item that
-   no card takes yet. The plan speaks of modules and where a responsibility lives, never
-   of type names. Every answer lands in the plan: the choice in the solution, the options turned
-   down in its "Dropped:" lines, what stays undecided among the open points. Done when
-   every decision has an answer or is an open point, and each is in the working file.
-5. **Write the whole draft** in the working file, "In one line" last, through
-   `writing-readable-text`'s steps up to the sentences written: its facts tested and
-   placed, its forms chosen. Draw each section first, with its diagrams, tables and
-   lists, then add the prose that links them.
-6. **Run the automatic steps**, in this order, before the requester sees any of the
-   draft:
-   1. `writing-readable-text`'s remaining steps on a copy of the plan alone, the part of
-      the working file before `# Decisions so far`, in a temporary folder: [Reader
-      testing](#reader-testing) where its simulated read comes, its check with the
-      plan's ten minutes, `humanizer`, and its check again where the plan changed.
-      `humanizer` keeps the section titles, the fixed words, the tables' shape and the
-      Mermaid blocks as they are. Then put the plan back into the working file, above
-      its decisions;
-   2. the check of the plan's form, `node <this skill's folder>/scripts/check-plan.mts
-      <settings file> <working file>`, corrected and run again until it exits with 0 and
-      prints nothing. Status 1 lists the plan's breaches, one a line; status 2 means the
-      check could not run, and its message says whether the call or the settings need
-      repairing;
-   3. the diagrams drawn, unless the Mermaid tool was declined: create the folder
-      `<card>-diagrams/` beside the working file, since the tool fails on a folder that
-      does not exist, then `mmdc -i <working file> -o <card>-diagrams/<card>.md`,
-      corrected and drawn again until it exits with 0. A diagram it cannot draw makes
-      it fail with a "Parse error" naming the line inside that diagram. Any other
-      failure, such as the tool unable to start its browser, is no diagram to correct:
-      stop drawing, and say so at the review with the error and the command to run.
+   Done when every decision has an answer or is an open point, and each is in the list
+   of decisions.
+4. **Write the draft** in the working folder, through `writing-readable-text`'s steps up
+   to the sentences written. Where the publishing tool has a guide of its own on pages
+   and design, read it first.
+5. **Check the draft**, in this order, before the requester sees any of it:
+   1. `writing-readable-text`'s check on the page, `node <its folder>/scripts/check-text.mts
+      <page> 10 <rate>`, and every rule of [What the plan holds](#what-the-plan-holds)
+      read against each section;
+   2. [Reader testing](#reader-testing);
+   3. `humanizer`, as `writing-readable-text` says, then its check again;
+   4. every diagram rendered and looked at, as [Diagrams](#diagrams) says;
+   5. **a full read for consistency**: every decision said the same way in the text, the
+      tests, the glossary, the diagrams and their captions.
 
-   A sentence changed by the second or third step goes back through
-   `writing-readable-text`'s check. Done when both checks report nothing, every diagram
-   draws, and reader testing has ended.
-7. **Have the requester review the plan.** Show it whole, every section as the tracker
-   will receive it, never a summary of it, with the drawn diagrams beside it, and
-   whatever the automatic steps left to the requester: a plan that misses the main
-   measure, the gaps reader testing left open, reader testing skipped, the diagrams or
-   the check not run. When the repository has a glossary, list after the plan the terms
-   to add to it or correct in it, for the requester to write or not. When step 4 found a
-   larger architectural opportunity, suggest the requester run Matt Pocock's
+   Done when the check reports nothing over the rules, the readers' findings are fixed
+   or listed for the requester, and every diagram was looked at.
+6. **Publish the page privately.** As a Claude artifact where that tool exists, copying
+   the page into the session's scratch folder first when the tool refuses the working
+   folder; otherwise as a local HTML file, saying so. Give the requester the link and, in
+   a few lines, the points to agree on, the open points, what the readers found and the
+   check's minutes. When the repository has a glossary, list the terms to add to it or
+   correct in it, for the requester to write or not. When step 3 found a larger
+   architectural opportunity, suggest the requester run Matt Pocock's
    `improve-codebase-architecture` on that part of the code, a skill only a person can
-   start. The requester's corrections go back through step 6 before the plan comes back.
-   Done at an explicit yes to publish; choosing an option or approving a section is not
-   that yes.
-8. **Publish.** When the card already has the plan, read it from the tracker first; if
-   it changed since you last read it, merge into it rather than overwrite it. Attach the
-   plan as the settings say, then ask whoever has the page open to reload it, since an
-   edit made through the API does not reach an open page, and saving from that page
-   overwrites the edit. Where you cannot write to the tracker, hand over the plan as a
-   Markdown file with the steps to publish it by hand. Then delete the working file, its
-   `<card>-diagrams/` folder and, outside a repository, the run's settings. Done when the
-   plan is on the card or handed over, and the working file is gone.
+   start. Never paste the plan into the chat. Nothing is written to the tracker:
+   sharing the page and linking it from the card are the requester's.
+7. **Answer a round of comments.** Read every comment with its anchor, the text it is
+   attached to, and locate it by that anchor and its first words, never from memory of
+   the page. Write all the replies of the round in one file of the working folder, each
+   under a heading that quotes the anchor's first words, in the requester's first
+   person, then run `writing-readable-text` once on that file, one minute of reading for
+   each reply. Hand over the file for the requester to paste, since the artifact tools
+   cannot reply on a colleague's thread.
+8. **Carry every decision into the plan the same day.** A decision taken in a comment
+   changes the plan's text, then search the page and the diagrams' sources for every
+   word of the old decision, and run step 5 again on what changed before publishing
+   again. The page stays the one copy in charge until the team approves it: at that
+   moment no thread is open, and the card's text agrees with the plan, any change to the
+   card proposed to the requester rather than written.
 
 ## Reader testing
 
-It validates the plan before the requester sees it, and you act on what it finds alone.
-Each round has two fresh readers, each holding the plan alone, without the card or the
-conversation:
+It validates the plan before the requester sees it, and you act on what it finds
+yourself. Each round has three fresh readers, each holding the plan alone, without the
+card, the code or the conversation:
 
-- **The first reader is `writing-readable-text`'s simulated read**, with that skill's
-  prompt: where it stopped, what it did not understand, a concept with two names, a
-  sentence that is not simple.
-- **The second reader answers.** Write five questions a real reader would ask, up to ten
-  for a large card, such as "why does it break today?" or "what stays the same?"; it
-  answers them from the plan alone, and you check each answer against what you know.
+- **`writing-readable-text`'s simulated read**, with that skill's prompt.
+- **The colleague with less context**, given this brief: "You are a developer on this
+  repository, and you have never seen this card. You have ten minutes to read the plan
+  below before a meeting about it. Answer: what changes for the user and in the code
+  when the card is done; what stays as it is; what you are asked to decide; what is
+  outside this card. For each diagram, say in one sentence what question it answers.
+  Then quote every passage where you got lost, guessed what a name means, or could not
+  say what a diagram shows."
+- **The scope reviewer**, given this brief: "You review plans before the team approves
+  them. For each section of the plan below, quote it and answer: is it about this card;
+  if whoever implements the card changed what it says, would the team have to approve
+  the plan again; does it describe behaviour, or how something is built? List the
+  sections or details you would remove, with one line of reason each."
 
-Start each reader as the `text-reader` subagent, as `writing-readable-text` says. **Wait
-for both readers of a round**: start them in the foreground, never in the background,
-and clarify the plan once both have answered.
+Start each reader as the `text-reader` subagent, as `writing-readable-text` says, in the
+foreground, never in the background, and wait for all three. Give them no history of the
+drafts and no request to be critical, which produces nitpicks.
 
-Fix the plan as `writing-readable-text` fixes a text after its read, and on every wrong
-answer of the second reader; a question on detail the plan leaves out, such as the code,
-is set aside. Then run a new round with fresh readers. The test ends when the first
-reader finds nothing the plan should answer and the second answers everything right, or
-after three rounds. Then the questions still open go to the requester at the review; and
-when no more than 80% of the last round's answers were right, the plan misses the main
-measure: say so at the review, before the plan, with the questions answered wrong, and
-present the plan as not ready.
+Compare each answer with what the plan means: every difference is a passage to rewrite,
+and every detail the scope reviewer would remove leaves unless the test of [What the
+plan holds](#what-the-plan-holds) keeps it. After a large rewrite, run a new round with
+fresh readers, at most three rounds. What is still open then goes to the requester with
+the link.
 
-Where you cannot start a subagent, skip reader testing and say so at the review, so the
-requester knows that check is theirs or a colleague's. The questions are only ever
-answered by a reader who has the plan alone: you know the card and the conversation, and
-would answer right on an unclear plan.
+Where you cannot start a subagent, skip reader testing and say so with the link, so the
+requester knows that check is theirs or a colleague's. Never answer the readers'
+questions yourself: you know the card, and would read an unclear plan as clear.
 
 ## Red flags
 
 | Thought | Reality |
-|---|---|
-| "Showing this section now gets feedback sooner." | The requester reviews once, after the automatic steps. |
-| "A paragraph explains it well enough." | Draw it: a diagram, a table or a list, with prose only to link them. |
-| "The colour marks the problem; the word can go on an arrow or in a note." | "Problem" goes inside the box with the problem, and "New" inside each new box. |
-| "The plan is within its ten minutes, so its length is fine." | The time is a ceiling: cut what the reader can do without. |
-| "I'll ask what this term means." | Facts are looked up. Only decisions are asked. |
-| "Two short questions fit in one message." | One question per message. |
+| --- | --- |
+| "This detail helps whoever implements it, I'll keep it in a note." | Would the team approve the plan again if it changed? No means it leaves the plan. |
+| "A collapsed block keeps it out of the way." | Nobody opens it. The plan has no collapsed parts. |
+| "The README says how it works." | A document is a lead. Check the claim in the code. |
+| "This build step will surely work." | Try it in a spike before it enters the plan. |
+| "The plan sends this value, its origin is obvious." | Say who writes it and where it comes from. |
+| "One question at a time is gentler." | Every question that can be asked now goes in one message. |
+| "The reader said it reads in about eight minutes." | A reader cannot count. The check gives the minutes. |
+| "I changed the decision in its section, that's done." | Search the page and the diagrams for every word of the old one. |
+| "The diagram source looks right." | Look at it rendered, and check its transitions against the code. |
+| "Each reply needs its own pass of the checks." | The replies of a round go through `writing-readable-text` once, together. |
+| "That comment was on the second section, I remember." | Locate it by its anchor and its first words. |
 | "The title is in the heading, so the id alone will do here." | Every mention of a card to the requester carries its id and its title. |
-| "The agent notes say how the code works." | Notes are a proposal: check them against the code and its base. |
-| "The requester picked an option, so I can publish." | Only an explicit yes publishes. |
-| "No subagent here, so I'll answer the reader's questions myself." | Skip reader testing and say so. |
-| "My file is the latest version, I'll write it over the tracker's." | Read the tracker's first, and merge. |
+| "No subagent here, so I'll read it as a colleague myself." | Skip reader testing and say so. |

@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PAY-12: Settle refunds within the hour</title>
+<style>
+  body { margin: 0; background: #fff; color: #1f2933; font: 17px/1.6 Arial, Helvetica, sans-serif; }
+  main { max-width: 900px; margin: 0 auto; padding: 40px 20px 80px; }
+  h1 { font-size: 30px; line-height: 1.25; }
+  h2 { font-size: 23px; margin-top: 48px; border-top: 1px solid #d5dbe1; padding-top: 24px; }
+  h3 { font-size: 18px; margin-top: 28px; }
+  a { color: #0b5cad; }
+  table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 16px; }
+  th, td { text-align: left; vertical-align: top; padding: 8px 10px; border: 1px solid #d5dbe1; }
+  th { background: #f3f5f7; }
+  code { font-family: Menlo, Consolas, monospace; font-size: 0.88em; background: #f3f5f7; padding: 1px 4px; }
+  pre { background: #f3f5f7; padding: 14px; overflow-x: auto; line-height: 1.45; }
+  pre code { padding: 0; }
+  li { margin-bottom: 8px; }
+  figure { margin: 24px 0; overflow-x: auto; }
+  figcaption { font-size: 15px; color: #52606d; }
+  svg { display: block; width: 100%; min-width: 720px; height: auto; }
+  svg text { font-family: Arial, Helvetica, sans-serif; font-size: 14px; fill: #1f2933; }
+  svg .name { font-weight: bold; font-size: 15px; }
+  .same { fill: #eef1f4; stroke: #7b8794; stroke-width: 1.5; }
+  .changed { fill: #fff0cc; stroke: #a86500; stroke-width: 1.5; }
+  .line { stroke: #7b8794; stroke-width: 1.8; fill: none; }
+  .new { stroke: #0b5cad; stroke-width: 2.6; fill: none; }
+  .life { stroke: #c3cad1; stroke-width: 1.5; stroke-dasharray: 5 5; }
+  svg .halo { paint-order: stroke; stroke: #fff; stroke-width: 5px; }
+</style>
+</head>
+<body>
+<main>
+<h1>PAY-12: Settle refunds within the hour</h1>
+
+<h2 id="today-and-after">Today and after</h2>
+<p>Today an approved refund waits for the 02:00 run, which sends it to the bank with the day's sales. The customer sees the money the next morning. After this card, a new job sends the approved refunds every 10 minutes. The bank pays the customer within 20 minutes of receiving them, so the longest normal wait is about 30 minutes. The service also gives the latest time the money should arrive. Showing it to the support agent needs a change in another repository, outside this card.</p>
+
+<figure>
+<svg viewBox="0 0 900 530" role="img" aria-label="Map of the parts involved and what the card changes">
+  <defs>
+    <marker id="grey" markerWidth="10" markerHeight="10" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L9,4 L0,8 z" fill="#7b8794"/></marker>
+    <marker id="blue" markerWidth="12" markerHeight="12" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L10,5 L0,10 z" fill="#0b5cad"/></marker>
+  </defs>
+  <rect class="same" x="20" y="20" width="220" height="70" rx="6"/>
+  <text class="name" x="130" y="50" text-anchor="middle">Support agent</text>
+  <text x="130" y="72" text-anchor="middle">person</text>
+  <rect class="same" x="340" y="20" width="220" height="70" rx="6"/>
+  <text class="name" x="450" y="50" text-anchor="middle">Scheduler</text>
+  <text x="450" y="72" text-anchor="middle">starts jobs at set times</text>
+  <rect class="same" x="660" y="20" width="220" height="70" rx="6"/>
+  <text class="name" x="770" y="50" text-anchor="middle">Customer</text>
+  <text x="770" y="72" text-anchor="middle">person</text>
+
+  <rect class="same" x="20" y="190" width="220" height="70" rx="6"/>
+  <text class="name" x="130" y="220" text-anchor="middle">support-desk</text>
+  <text x="130" y="242" text-anchor="middle">screen, other repository</text>
+  <rect class="changed" x="340" y="190" width="220" height="70" rx="6"/>
+  <text class="name" x="450" y="220" text-anchor="middle">Settlement</text>
+  <text x="450" y="242" text-anchor="middle">sends batches to the bank</text>
+  <rect class="same" x="660" y="190" width="220" height="70" rx="6"/>
+  <text class="name" x="770" y="220" text-anchor="middle">Bank</text>
+  <text x="770" y="242" text-anchor="middle">external system</text>
+
+  <rect class="changed" x="20" y="360" width="220" height="70" rx="6"/>
+  <text class="name" x="130" y="390" text-anchor="middle">Refunds</text>
+  <text x="130" y="412" text-anchor="middle">approves and shows refunds</text>
+  <rect class="changed" x="340" y="360" width="220" height="70" rx="6"/>
+  <text class="name" x="450" y="390" text-anchor="middle">Store</text>
+  <text x="450" y="412" text-anchor="middle">keeps sales and refunds</text>
+
+  <path class="line" d="M130,90 V188" marker-end="url(#grey)"/>
+  <text x="142" y="144">approves a refund</text>
+  <path class="line" d="M410,90 V188" marker-end="url(#grey)"/>
+  <text x="400" y="134" text-anchor="end">02:00 run,</text>
+  <text x="400" y="152" text-anchor="end">sales only</text>
+  <path class="new" d="M490,90 V188" marker-end="url(#blue)"/>
+  <text x="502" y="134">refund run,</text>
+  <text x="502" y="152">every 10 minutes</text>
+  <path class="line" d="M770,190 V92" marker-end="url(#grey)"/>
+  <text x="760" y="134" text-anchor="end">money</text>
+  <text x="760" y="152" text-anchor="end">arrives</text>
+
+  <path class="line" d="M560,208 H658" marker-end="url(#grey)"/>
+  <text x="609" y="200" text-anchor="middle">sales batch</text>
+  <path class="new" d="M560,242 H658" marker-end="url(#blue)"/>
+  <text x="609" y="262" text-anchor="middle">refund batch</text>
+
+  <path class="line" d="M90,260 V358" marker-end="url(#grey)"/>
+  <text x="80" y="314" text-anchor="end">approval</text>
+  <path class="new" d="M170,360 V262" marker-end="url(#blue)"/>
+  <text x="182" y="304">status and latest time</text>
+  <text x="182" y="322">the money should arrive</text>
+  <path class="new" d="M450,260 V358" marker-end="url(#blue)"/>
+  <text x="462" y="304">takes approved refunds,</text>
+  <text x="462" y="322">marks them settled</text>
+  <path class="new" d="M240,395 H338" marker-end="url(#blue)"/>
+  <text x="289" y="386" text-anchor="middle">refund, time</text>
+  <text x="289" y="414" text-anchor="middle">of approval</text>
+
+  <rect class="same" x="20" y="480" width="26" height="18"/><text x="54" y="494">stays as it is</text>
+  <rect class="changed" x="190" y="480" width="26" height="18"/><text x="224" y="494">changes</text>
+  <path class="line" d="M330,489 H368" marker-end="url(#grey)"/><text x="378" y="494">exchange that stays</text>
+  <path class="new" d="M560,489 H598" marker-end="url(#blue)"/><text x="608" y="494">new or changed exchange</text>
+</svg>
+<figcaption>What the card changes, and what it leaves alone. support-desk can read the new time, but does not show it yet.</figcaption>
+</figure>
+
+<p>Refunds, Settlement and Store are modules of this repository.</p>
+<ul>
+  <li><strong>Refunds</strong> saves when each refund was approved.<br>It also gives the latest time the money should arrive.</li>
+  <li><strong>Settlement</strong> gains a refund run every 10 minutes.<br>Its 02:00 run sends only sales.</li>
+  <li><strong>Store</strong> keeps the time of approval and one new status, <code>sending</code>.<br>It hands each approved refund to one run only.</li>
+  <li><strong>Scheduler</strong> starts one more job.<br>It can already start a job at any interval.</li>
+</ul>
+
+<h2 id="agree">What we need to agree on</h2>
+<ol>
+  <li>A refund is saved as <code>sending</code> before it goes to the bank, and is never sent again automatically: <a href="#settlement">Settlement</a>.</li>
+  <li>Each refund stores its time of approval, and the time given to the agent is one hour later: <a href="#refunds">Refunds</a>.</li>
+  <li>The 02:00 run no longer sends refunds, so only one job sends them: <a href="#change">The change</a>.</li>
+  <li>Refunds go in one batch every 10 minutes, not one call per approval: <a href="#change">The change</a>.</li>
+  <li>The status of a refund shows whether it still waits, so there is no separate queue: <a href="#store">Store</a>.</li>
+</ol>
+<p>Please comment on the section a statement points to.</p>
+
+<h2 id="exists">What exists today</h2>
+<ul>
+  <li><strong>Refunds</strong>: <code>approveRefund</code> saves a refund as <code>approved</code>, without the time. No function reads a single refund.</li>
+  <li><strong>Settlement</strong>: <code>settleNightly</code> sends sales and refunds in one <a href="#w-batch">batch</a>, then marks the refunds <code>settled</code>. Pull request #41 renames it to <code>settleDay</code>. This plan uses the new name and expects that merge first.</li>
+  <li><strong>Bank</strong>: it accepts 500 calls an hour and refuses the rest. A batch counts as one call.</li>
+</ul>
+
+<h2 id="change">The change</h2>
+<h3>Rules that are always true</h3>
+<ul>
+  <li><strong>Only the <a href="#w-refund-run">refund run</a> sends refunds.</strong> The 02:00 run would add no safety, because the next refund run already takes every refund that still waits.</li>
+  <li><strong>One <a href="#w-batch">batch</a> per run.</strong> That makes at most 6 calls an hour, however many refunds are approved. One call per approval could reach the bank's limit on a busy day.</li>
+  <li><strong>No approved refunds, no call.</strong></li>
+</ul>
+<h3>The main path</h3>
+<figure>
+<svg viewBox="0 0 900 500" role="img" aria-label="Sequence from the approval to the money arriving">
+  <path class="life" d="M75,60 V480 M225,60 V480 M375,60 V480 M525,60 V480 M675,60 V480 M825,60 V480"/>
+  <rect class="changed" x="15" y="20" width="120" height="40" rx="6"/><text class="name" x="75" y="45" text-anchor="middle">Refunds</text>
+  <rect class="same" x="165" y="20" width="120" height="40" rx="6"/><text class="name" x="225" y="45" text-anchor="middle">Scheduler</text>
+  <rect class="changed" x="315" y="20" width="120" height="40" rx="6"/><text class="name" x="375" y="45" text-anchor="middle">Settlement</text>
+  <rect class="changed" x="465" y="20" width="120" height="40" rx="6"/><text class="name" x="525" y="45" text-anchor="middle">Store</text>
+  <rect class="same" x="615" y="20" width="120" height="40" rx="6"/><text class="name" x="675" y="45" text-anchor="middle">Bank</text>
+  <rect class="same" x="765" y="20" width="120" height="40" rx="6"/><text class="name" x="825" y="45" text-anchor="middle">Customer</text>
+  <path class="new" d="M75,110 H523" marker-end="url(#blue)"/>
+  <text class="halo" x="300" y="100" text-anchor="middle">1. 10:01, saves the refund as approved, with the time</text>
+  <path class="new" d="M225,170 H373" marker-end="url(#blue)"/>
+  <text x="300" y="142" text-anchor="middle">2. 10:10, starts</text><text x="300" y="160" text-anchor="middle">the refund run</text>
+  <path class="new" d="M375,230 H523" marker-end="url(#blue)"/>
+  <text x="450" y="202" text-anchor="middle">3. takes approved,</text><text x="450" y="220" text-anchor="middle">now "sending"</text>
+  <path class="new" d="M375,285 H673" marker-end="url(#blue)"/>
+  <text x="600" y="275" text-anchor="middle">4. sends one batch</text>
+  <path class="new" d="M675,335 H377" marker-end="url(#blue)"/>
+  <text x="600" y="325" text-anchor="middle">5. accepts it</text>
+  <path class="new" d="M375,395 H523" marker-end="url(#blue)"/>
+  <text x="450" y="367" text-anchor="middle">6. marks them</text><text x="450" y="385" text-anchor="middle">settled</text>
+  <path class="line" d="M675,455 H823" marker-end="url(#grey)"/>
+  <text x="750" y="427" text-anchor="middle">7. by 10:30, the</text><text x="750" y="445" text-anchor="middle">money arrives</text>
+</svg>
+<figcaption>A refund approved at 10:01. Yellow parts and blue arrows are new or changed, grey ones stay.</figcaption>
+</figure>
+<p>The first refund run also sends the refunds already waiting at the release.</p>
+
+<h2 id="refunds">Refunds</h2>
+<p><code>approveRefund</code> writes the new field <a href="#w-approved-at"><code>approvedAt</code></a> when it saves a refund. A new function reads one refund and adds <a href="#w-settles-by"><code>settlesBy</code></a>, which is <code>approvedAt</code> plus one hour and is not stored.</p>
+<pre><code>type Refund = {
+  // id, orderId and amountCents stay as they are
+  status: 'approved' | 'sending' | 'settled';  // 'sending' is new
+  approvedAt: Date | null;                     // new
+};
+
+// new
+getRefund(store: Store, id: string): Promise&lt;(Refund &amp; { settlesBy: Date | null }) | null&gt;</code></pre>
+<p>One hour is what the card promises, and the normal wait of 30 minutes leaves room for a delay. The time of the next run would only say when the refund is sent, not when the money arrives.</p>
+<p>For refunds approved before the release, <code>approvedAt</code> and <code>settlesBy</code> are empty, because a guessed time could be wrong.</p>
+<p>The screen is in <a href="#w-support-desk">support-desk</a>. The agent sees no new time until that repository shows it, and no card covers that work yet. It must also accept the new status <code>sending</code>.</p>
+<h3>Tests</h3>
+<table>
+  <tr><th>Given</th><th>When</th><th>Then</th></tr>
+  <tr><td>The clock says 10:01</td><td>A refund of €25 is approved and read</td><td>It is <code>approved</code>, and <code>settlesBy</code> is 11:01</td></tr>
+  <tr><td>A refund saved before the release</td><td>It is read</td><td>Its status is shown and <code>settlesBy</code> is empty</td></tr>
+</table>
+
+<h2 id="settlement">Settlement</h2>
+<p><code>settleRefunds(store, bank)</code> is the new <a href="#w-refund-run">refund run</a>. <code>settleDay</code> is called as before, but sends only sales.</p>
+<p>The difficult case is a run that stops halfway, or a call to the bank that fails. The bank may have received the batch, but the refunds are not marked <code>settled</code>. Nobody knows yet whether the bank ignores a refund it receives twice. For this reason, a refund is saved as <a href="#w-sending"><code>sending</code></a> before the call, and later runs do not take it.</p>
+<figure>
+<svg viewBox="0 0 900 250" role="img" aria-label="Statuses of a refund and the events that move it">
+  <rect class="same" x="40" y="60" width="160" height="60" rx="30"/><text class="name" x="120" y="95" text-anchor="middle">approved</text>
+  <rect class="changed" x="370" y="60" width="160" height="60" rx="30"/><text class="name" x="450" y="95" text-anchor="middle">sending</text>
+  <rect class="same" x="700" y="60" width="160" height="60" rx="30"/><text class="name" x="780" y="95" text-anchor="middle">settled</text>
+  <path class="line" d="M120,20 V58" marker-end="url(#grey)"/><text x="132" y="36">agent approves</text>
+  <path class="new" d="M200,90 H368" marker-end="url(#blue)"/><text x="285" y="80" text-anchor="middle">a refund run takes it</text>
+  <path class="new" d="M530,90 H698" marker-end="url(#blue)"/><text x="615" y="80" text-anchor="middle">bank accepts batch</text>
+  <path class="new" d="M420,120 V180 H120 V122" marker-end="url(#blue)"/><text x="270" y="202" text-anchor="middle">a person finds the bank did not get it</text>
+  <path class="new" d="M480,120 V180 H780 V122" marker-end="url(#blue)"/><text x="630" y="202" text-anchor="middle">a person finds the bank got it</text>
+</svg>
+<figcaption>The statuses of a refund. The yellow status and the blue arrows are new, grey exists today.</figcaption>
+</figure>
+<p>A refund that stays in <code>sending</code> needs a person, who asks the bank and corrects the status in the stored data. This card adds no tool for it. Until then, the agent reads <code>sending</code> and a <code>settlesBy</code> that may have passed. Each run still sends the newly approved refunds. It then ends with an error that names the refunds an earlier run left in <code>sending</code>.</p>
+<table>
+  <tr><th>Option for a run that stops halfway</th><th>Risk</th><th>Cost</th></tr>
+  <tr><td><strong>Stop and ask a person (chosen)</strong></td><td>A refund can miss the hour</td><td>One more status, and manual work after a failure</td></tr>
+  <tr><td>Send again automatically</td><td>The customer can be paid twice, unless the bank ignores duplicates</td><td>No manual work</td></tr>
+</table>
+<h3>Tests</h3>
+<table>
+  <tr><th>Given</th><th>When</th><th>Then</th></tr>
+  <tr><td>Two approved refunds and one sale</td><td>The refund run starts</td><td>The bank gets one batch with the two refunds, and both become <code>settled</code></td></tr>
+  <tr><td>No approved refunds</td><td>The refund run starts</td><td>The bank gets no call</td></tr>
+  <tr><td>The bank call fails for refund A</td><td>The next run starts, with refund B approved</td><td>Only B is sent, A stays <code>sending</code>, and the error names A</td></tr>
+  <tr><td>One sale and one approved refund</td><td><code>settleDay</code> runs</td><td>The bank gets only the sale, and the refund stays <code>approved</code></td></tr>
+</table>
+
+<h2 id="store">Store</h2>
+<p>The Store stays the only place that knows which refunds wait. A separate queue would be a second record of the same fact, and the two could disagree.</p>
+<pre><code>// new: moves every approved refund to 'sending' and returns them, in one step
+takeApprovedRefunds(): Promise&lt;Refund[]&gt;;   // replaces approvedRefunds()
+
+// new: the refunds now in 'sending'
+sendingRefunds(): Promise&lt;Refund[]&gt;;
+
+// new: one refund, or null when the id is unknown
+refund(id: string): Promise&lt;Refund | null&gt;;</code></pre>
+<p>Taking and marking happen in one step, so two runs that overlap never get the same refund.</p>
+<h3>Tests</h3>
+<table>
+  <tr><th>Given</th><th>When</th><th>Then</th></tr>
+  <tr><td>Three approved refunds</td><td>Two runs take refunds at the same moment</td><td>Each refund goes to one run only</td></tr>
+</table>
+
+<h2 id="words">Words used in this plan</h2>
+<ul>
+  <li id="w-approved-at"><strong><code>approvedAt</code></strong>: the time a support agent approved the refund.</li>
+  <li id="w-batch"><strong>Batch</strong>: a list of payments sent to the bank in one call.</li>
+  <li id="w-refund-run"><strong>Refund run</strong>: the new job, <code>settleRefunds</code>, started every 10 minutes.</li>
+  <li id="w-sending"><strong><code>sending</code></strong>: the status of a refund that a run has taken and the bank has not yet confirmed.</li>
+  <li id="w-settled"><strong><code>settled</code></strong>: the status of a refund in a batch the bank accepted. The customer gets the money up to 20 minutes later.</li>
+  <li id="w-settles-by"><strong><code>settlesBy</code></strong>: the latest time the money should arrive, <code>approvedAt</code> plus one hour.</li>
+  <li id="w-support-desk"><strong>support-desk</strong>: the repository <code>acme/support-desk</code>, which holds the support agent's screen.</li>
+</ul>
+
+<h2 id="open">Open points</h2>
+<h3>Does the bank ignore a refund it receives twice with the same <code>id</code>?</h3>
+<table>
+  <tr><th>Answer</th><th>What it means</th></tr>
+  <tr><td>Yes</td><td>A stopped run can be sent again automatically, with no manual work</td></tr>
+  <tr><td>No, or no answer</td><td>The design stays as written here</td></tr>
+</table>
+<p>Recommended: ask the bank now, and build the design as written. Look at it again when the bank answers.</p>
+<h3>Who is told about a refund left in <code>sending</code>, and who asks the bank?</h3>
+<table>
+  <tr><th>Option</th><th>Cost</th></tr>
+  <tr><td>The payments team</td><td>Someone must watch the errors of the refund run</td></tr>
+  <tr><td>Support</td><td>Support needs a contact at the bank and a way to correct the status</td></tr>
+</table>
+<p>Recommended: the payments team, because correcting the status means changing stored data. Decide before the release.</p>
+</main>
+</body>
+</html>
