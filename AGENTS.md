@@ -5,10 +5,10 @@
 Personal skills for AI agents, kept under version control here instead of
 scattered across the configuration directories of the individual tools. The
 deliverable is the prose in the skill files themselves. A skill may also ship a
-script its body runs, under its own `scripts/`, as `planning-cards` checks its plan
-with one. The rest of the code serves whoever develops the skills: a small Rust crate
-under `tools/`, which checks the shape of the skill files and the rules this file
-states about the tree they sit in, never the quality of what they say, the stand-in
+script its body runs, under its own `scripts/`, as `writing-readable-text`
+checks a text with one. The rest of the code serves whoever develops the skills: a
+small Rust crate under `tools/`, which checks the shape of the skill files and the rules
+this file states about the tree they sit in, never the quality of what they say, the stand-in
 for `gh` the eval cases run against, and the few lines of shell that run the checks
 from a hook and from CI.
 

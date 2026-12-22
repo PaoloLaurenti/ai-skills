@@ -6,11 +6,10 @@
     {
       "name": "myai",
       "source": "./",
-      "description": "Readable texts, tracker cards and the plans that solve them.",
+      "description": "Readable texts and tracker cards.",
       "skills": [
         "./skills/writing-readable-text",
-        "./skills/writing-cards",
-        "./skills/planning-cards"
+        "./skills/writing-cards"
       ]
     }
   ]

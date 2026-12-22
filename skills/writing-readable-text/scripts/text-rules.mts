@@ -2,13 +2,16 @@ export type Breach = { line: number; message: string };
 
 export type TextCheck = { words: number; breaches: Breach[] };
 
-// About what a reader at B2 level in the text's language reads in a minute. A text over
-// its reading time is shown with its count, and the requester decides whether it stays
-// longer, so passing it breaks no rule.
-const wordsReadInAMinute = 100;
+export type Section = { heading: string; words: number };
 
-export function wordsReadIn(minutes: number): number {
-  return minutes * wordsReadInAMinute;
+export type PageCheck = TextCheck & { sections: Section[] };
+
+export function wordsReadIn(minutes: number, wordsAMinute: number): number {
+  return minutes * wordsAMinute;
+}
+
+export function minutesToRead(words: number, wordsAMinute: number): number {
+  return Math.ceil(words / wordsAMinute);
 }
 
 // About the longest sentence a reader at B2 level in the text's language takes in at once.
@@ -222,7 +225,10 @@ function codeBreaches(pieces: Piece[]): Breach[] {
 }
 
 export function checkText(text: string): TextCheck {
-  const pieces = piecesOf(text);
+  return checkPieces(piecesOf(text));
+}
+
+function checkPieces(pieces: Piece[]): TextCheck {
   const sentences = passagesOf(pieces).flatMap(sentencesOf);
   return {
     words: pieces.reduce((total, piece) => total + wordsOf(piece.text), 0),
@@ -233,4 +239,112 @@ export function checkText(text: string): TextCheck {
       ...codeBreaches(pieces),
     ],
   };
+}
+
+const namedCharacters: Record<string, string> = {
+  amp: '&',
+  nbsp: '\u00a0',
+  quot: '"',
+  lt: '<',
+  gt: '>',
+};
+
+function withCharacters(text: string): string {
+  return text
+    .replace(/&#(\d+);/g, (_, code: string) => String.fromCodePoint(Number(code)))
+    .replace(/&(\w+);/g, (reference, name: string) => namedCharacters[name] ?? reference);
+}
+
+// What is left out of a page keeps its line breaks, so every breach names its line in the page.
+function linesOnly(html: string): string {
+  return html.replace(/[^\n]/g, '');
+}
+
+// The elements a browser lays out as blocks of their own: a sentence never runs from one
+// into the next.
+const blocks = new Set([
+  'address', 'article', 'aside', 'blockquote', 'body', 'caption', 'dd', 'details', 'div',
+  'dl', 'dt', 'figcaption', 'figure', 'footer', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'header',
+  'hr', 'li', 'main', 'nav', 'ol', 'p', 'section', 'summary', 'table', 'tbody', 'td', 'tfoot',
+  'th', 'thead', 'tr', 'ul',
+]);
+
+// A piece of a page, and whether it is the heading that opens one of the page's sections.
+type PagePiece = Piece & { opensSection: boolean };
+
+function piecesOfPage(html: string): PagePiece[] {
+  const pieces: PagePiece[] = [];
+  let line = 1;
+  let text = '';
+  let start = line;
+  let inSectionHeading = false;
+  let tableStart = line;
+  let cell = 0;
+  let column: Column = null;
+  const endBlock = () => {
+    const read = text.replace(/\s+/g, ' ').trim();
+    if (read !== '') {
+      pieces.push({
+        line: start,
+        text: read,
+        continues: false,
+        column,
+        opensSection: inSectionHeading,
+      });
+    }
+    text = '';
+  };
+  for (const [token, closing, tag] of html.matchAll(/<(\/?)([a-zA-Z][\w-]*)[^>]*>|[^<]+/g)) {
+    if (tag !== undefined) {
+      const name = tag.toLowerCase();
+      if (blocks.has(name)) {
+        endBlock();
+      }
+      const opening = closing === '';
+      if (name === 'h2') {
+        inSectionHeading = opening;
+      } else if (name === 'table' && opening) {
+        tableStart = line;
+      } else if (name === 'tr' && opening) {
+        cell = 0;
+      } else if (name === 'td' || name === 'th') {
+        column = opening ? `${tableStart}:${cell++}` : null;
+      }
+    } else {
+      const read = withCharacters(token);
+      const firstLetter = read.search(/\S/);
+      if (text.trim() === '' && firstLetter >= 0) {
+        start = line + (read.slice(0, firstLetter).match(/\n/g)?.length ?? 0);
+      }
+      text += read;
+    }
+    line += token.match(/\n/g)?.length ?? 0;
+  }
+  endBlock();
+  return pieces;
+}
+
+function sectionsOf(pieces: PagePiece[]): Section[] {
+  const sections: Section[] = [];
+  for (const { text, opensSection } of pieces) {
+    if (opensSection) {
+      sections.push({ heading: text, words: 0 });
+    }
+    const current = sections.at(-1);
+    if (current !== undefined) {
+      current.words += wordsOf(text);
+    }
+  }
+  return sections;
+}
+
+export function checkPage(page: string): PageCheck {
+  const body = page
+    .replace(/<!--[\s\S]*?-->|<![^>]*>/g, linesOnly)
+    .replace(/<head>[\s\S]*?<\/head>/g, linesOnly);
+  const main = /<main\b[\s\S]*<\/main>/.exec(body);
+  const read = main ? linesOnly(body.slice(0, main.index)) + main[0] : body;
+  const shown = read.replace(/<(svg|pre|script|style)\b[\s\S]*?<\/\1>/g, linesOnly);
+  const pieces = piecesOfPage(shown);
+  return { ...checkPieces(pieces), sections: sectionsOf(pieces) };
 }

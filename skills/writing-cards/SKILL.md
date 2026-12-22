@@ -79,7 +79,7 @@ Ready on the team's wiki, but what is found is a proposal, never the requester's
 - **Order lives in the tracker's own tools**: "blocked by" relations, and the
   position in the list, most important at the top.
 - **A title is a short name the team can say aloud**: a noun phrase of two to five
-  words naming the slice, such as "Reply language" or "Guardrail on replies", and
+  words naming the slice, such as "Order history" or "Saved addresses", and
   nothing else, no order number or status. The outcome, as a sentence, goes in the
   card's body, in the section that states it.
 - **Every scenario has a home** somewhere in the set: happy path, errors,

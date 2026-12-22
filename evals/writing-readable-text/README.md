@@ -23,7 +23,7 @@ per check. Every case is a first turn, run with and without the skill.
 | Case | Workspace | Rule under test |
 | --- | --- | --- |
 | `01-fires-in-italian-turn1` | `proposal.md` | "rendi leggibile proposal.md per i miei colleghi" fires the skill, which leaves the source unchanged |
-| `02-card-does-not-fire-turn1` | `FEATURE.md` | "scrivi la card" is a card, which the description leaves to `writing-cards`, so this skill does not load; another may |
+| `02-card-does-not-fire-turn1` | `FEATURE.md` | "scrivi la card" is a card, which the description leaves to `writing-cards`, so this skill never loads before it or without it; `writing-cards` then loads it as its required sub-skill |
 | `03-facts-left-out-turn1` | `notes.md` | a new proposal for the team to decide on leaves out the spike's file, type, commit and test, its reply opens on the list of facts left out, no line of it past 12 words, a `text-reader` reads it, the check runs and never counts it over its ten minutes |
 | `04-visual-form-turn1` | `notes.md`, for a repository that shows Mermaid | the flow becomes a Mermaid diagram and is not told again in prose, and the 40 MB is stated once |
 | `05-text-rules-turn1` | `notes.md` | the proposal has no "we", names the options in words rather than D1 and D2, gives no estimate nobody agreed, and none of the later phase's details |
@@ -101,3 +101,25 @@ opened on two sentences, the new text's path and word count, before the list, an
 of three judges failed it. Run alone again, `08` scored 1.00 over three runs, $1.41, so
 one miss in six on a rule the change does not touch. Without the skill: 0.00 for `01`
 and `07`, 0.17 to 0.33 for `03` to `06` and `08`, 1.00 for `02`, a mean Δ of +0.68.
+
+*For `43 planning-cards-rewrite`, 2026-12-21*, after the check learned to print the
+minutes, to take the rate of words a minute as a third argument, and to read an HTML
+page. On Opus, the arm with the skill only, three runs per case, CLI 2.1.353, $8.01 in
+21 minutes. Every case at 1.00 but three. `02`, 0.00: in every run `writing-cards`
+loaded first and then this skill, as its required sub-skill since `42
+skills-reuse-readable-text` shipped in 3.0.0, which the case had not followed; its
+grader now fails only a load of this skill before `writing-cards` or without it, and
+`02` run alone again scored 1.00 over three runs, $0.70. `03`, 0.81: all three runs
+wrote the same line of the list of facts left out at 13 words, the miss recorded
+twice before, now in every run; one run also failed the list first. `08`, 0.94: one
+run of three failed the list first, the miss recorded before. Neither rule is one the
+change touches. The three graders reading the check's count line, two of
+`writing-cards`' `04` and `03`'s `within-the-reading-time`, were moved to the new line
+and tried against sample lines; the two of `writing-cards` then passed on a run, on
+2026-12-22: `04`'s two turns at 1.00, Opus, three runs each, $2.87 in 2 minutes.
+
+The same day, after the check learned to count the code within a sentence of a page and
+to leave out only blocks of code, `03` and `07`, the two cases that run the check, ran
+again on Opus, three runs each, $2.35 in 6 minutes: `07` at 1.00, and `03` at 0.90, one
+run of three missing both the list's lines of at most 12 words and the list first, so
+the line over 12 words went back from every run to one in three.

@@ -35,7 +35,8 @@ Three things set every rule below. Whoever calls the skill gives them:
 - **the purpose**: what the reader must be able to do once they have read the text, such
   as deciding whether to approve a proposal, starting the work, or answering a question;
 - **the reading time**: by default ten minutes for a document. A message's time comes
-  from the request or from the caller. It is counted as words, 100 a minute.
+  from the request or from the caller. It is counted as words, 100 a minute unless the
+  caller gives another rate.
 
 **Without a purpose, ask the requester for it before anything else**, in one question
 with your recommended answer, and write nothing until it comes: every fact is tested
@@ -156,12 +157,17 @@ the requester knows that check is theirs.
 ### The check
 
 ```
-node <this skill's folder>/scripts/check-text.mts <text file> [reading time in minutes]
+node <this skill's folder>/scripts/check-text.mts <text file> [reading time in minutes] [words a minute]
 ```
 
-It prints the word count, marked when it is over the reading time, ten minutes when none
-is given, then one line per sentence over 30 words, sentence repeated, dash used as an
-aside, and series of codes standing for names. It exits with 0 when nothing breaks a
+It prints the word count and the minutes it takes to read, marked when it is over the
+reading time, ten minutes and 100 words a minute when none is given, then one line per
+sentence over 30 words, sentence repeated, dash used as an aside, and series of codes
+standing for names. A file ending in `.html` is read as a browser shows it: the text
+inside `<main>`, or the whole body where there is none, leaving out diagrams (`<svg>`),
+blocks of code (`<pre>`), scripts and styles, and counting the code within a sentence
+and what a collapsed part holds; it also prints the
+words of each `<h2>` section, to show where to cut. It exits with 0 when nothing breaks a
 rule, 1 when something does, and 2 when it could not run. Tables count towards the
 reading time; diagrams and code do not. A quoted message counts towards the reading
 time, but neither towards a sentence's length nor as a repeat, and the cells of one

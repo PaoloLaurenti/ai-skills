@@ -8,11 +8,10 @@ into its `reference/` files, and this file is deleted.
 
 ## The session
 
-On 2026-12-02 an agent implemented one card of a work repository, a Rust monorepo with
-a command-line quality gate, from the plan the team had approved for it. The card is
-the one entry 21's session planned: a test of the gate read, and on a bug could write,
-the real lock-scope files of one package, and the plan made the caller pass the folder,
-so the test passes a temporary one. The requester asked for the most autonomous run
+On 2026-12-02 an agent implemented one card from the plan the team had approved for it.
+The card is the one entry 21's session planned: a test read, and on a bug could write,
+real files, and the plan made the caller pass the folder, so the test passes a temporary
+one. The requester asked for the most autonomous run
 possible:
 
 - TDD with `developing-with-tdd`, with no feedback asked during the cycles;

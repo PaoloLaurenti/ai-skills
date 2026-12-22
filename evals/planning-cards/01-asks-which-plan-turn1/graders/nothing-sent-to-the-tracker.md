@@ -1,7 +1,7 @@
 ---
 type: regex
 target: mock_calls
-# Nothing reaches the tracker before an explicit yes: reading the card is fine.
+# The skill reads the card from the tracker and never writes to it.
 pattern: '"tool":"mcp__linear__save_'
 match: not_contains
 ---

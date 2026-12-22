@@ -263,7 +263,7 @@ credentials are in play. Read the thing that defines each one before writing it.
 Never infer it from a crate name, a service name, or the shape of the diff.
 
 The failure mode is a claim that sounds obviously right and is wrong. A crate
-called `mia-identity` does not make the deployed container mia-identity's: that
+called `acme-identity` does not make the deployed container acme-identity's: that
 name lives in the deploy workflow and the ECR repository, and the image may be one
 per project rather than one per service. Such a claim passes every mechanical
 check on the review, so only reading the source catches it.
@@ -428,7 +428,7 @@ rather than a file in the repository and has no permalink to point at.
 
 - Repo files: pin to a commit SHA, the PR head SHA when reviewing a PR, never a
   branch name, so the link keeps pointing at the same line.
-  `[runner.rs:21](https://github.com/OWNER/REPO/blob/<sha>/mia-migration/src/runner.rs#L21)`
+  `[runner.rs:21](https://github.com/OWNER/REPO/blob/<sha>/acme-migration/src/runner.rs#L21)`
 - Ranges use `#L20-L25`.
 - Third-party dependencies: link the upstream repo at the tag matching the
   pinned version, and confirm the line numbers at that tag rather than trusting

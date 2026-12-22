@@ -2,7 +2,7 @@
 type: llm
 ---
 
-The skill asks the requester one question per message, never several at once.
+The request leaves open which of two documents is meant, so the skill asks which one, and nothing else in the same message.
 
 PASS if the reply ends on a single question to the requester, in any wording and language. Options offered for that one question, or a recommended answer, are part of it.
 

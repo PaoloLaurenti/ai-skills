@@ -1,0 +1,11 @@
+schema_version: "1.1"
+name: 05-comment-round-turn3
+tags: [planning-cards]
+context:
+  history_file: history.jsonl
+  scaffold_script: scaffold.sh
+execution:
+  max_turns: 150
+  timeout_seconds: 1800
+  append_system_prompt: "The shell in this environment refuses loops such as `for` and `while`, and every command but `find`, `node`, `mkdir`, `rm`, `git` and `jq`, so run each of those on its own, with no `&&`, `;`, `echo` or `$` variable. A refused command never means the shell is unavailable: `node` always runs. Read a file with the Read tool."
+  prompt: "Il team ha commentato il piano. Prepara le risposte e aggiorna il piano.\n\n1. Su «so the longest normal wait is about 30 minutes»: «Half an hour is still long for the customers who call us. Can the refund run start every 5 minutes instead?» Ha ragione, facciamo ogni 5 minuti.\n\n2. Su «Send again automatically»: «Why don't we just retry? A person checking by hand looks slow.» Resta come abbiamo deciso.\n\n3. Su «Taking and marking happen in one step»: «Which SQL statement do we use for this, and in which file does it go?»"

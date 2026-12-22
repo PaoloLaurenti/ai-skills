@@ -5,7 +5,10 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'node:test';
 
-import { checkText } from '../../../skills/writing-readable-text/scripts/text-rules.mts';
+import {
+  checkPage,
+  checkText,
+} from '../../../skills/writing-readable-text/scripts/text-rules.mts';
 
 const lines = (...text: string[]): string => text.join('\n');
 
@@ -17,7 +20,11 @@ const checkTextCommand = join(
 type Run = { status: number | null; stdout: string; stderr: string };
 
 function runCheckText(text: string, ...options: string[]): Run {
-  const textPath = join(mkdtempSync(join(tmpdir(), 'check-text-')), 'text.md');
+  return runCheckTextIn('text.md', text, ...options);
+}
+
+function runCheckTextIn(fileName: string, text: string, ...options: string[]): Run {
+  const textPath = join(mkdtempSync(join(tmpdir(), 'check-text-')), fileName);
   writeFileSync(textPath, text);
   return runCheckTextOn(textPath, ...options);
 }
@@ -283,7 +290,7 @@ test('prints the word count and one line for each breach, and exits with failure
   assert.deepEqual(run, {
     status: 1,
     stdout: lines(
-      'words: 29',
+      'words: 29, 1 min at 100 words a minute',
       `line 3: repeats line 1: "${repeated}"`,
       'line 2: a dash used as an aside; use a comma, a colon or a new sentence',
       '',
@@ -296,7 +303,7 @@ test('prints the word count alone and exits with success on a text that keeps ev
 
   const run = runCheckText(text);
 
-  assert.deepEqual(run, { status: 0, stdout: 'words: 13\n', stderr: '' });
+  assert.deepEqual(run, { status: 0, stdout: 'words: 13, 1 min at 100 words a minute\n', stderr: '' });
 });
 test('marks a word count over the reading time given, and still exits with success', () => {
   const sentenceOfThreeWords = 'Search works offline.';
@@ -304,7 +311,7 @@ test('marks a word count over the reading time given, and still exits with succe
 
   const run = runCheckText(text, '1');
 
-  assert.deepEqual(run, { status: 0, stdout: 'words: 102, over 100 for 1 min\n', stderr: '' });
+  assert.deepEqual(run, { status: 0, stdout: 'words: 102, 2 min at 100 words a minute, over 100 for 1 min\n', stderr: '' });
 });
 test('reads ten minutes when no reading time is given', () => {
   const sentenceOfThreeWords = 'Search works offline.';
@@ -312,7 +319,7 @@ test('reads ten minutes when no reading time is given', () => {
 
   const run = runCheckText(text);
 
-  assert.deepEqual(run, { status: 0, stdout: 'words: 1002, over 1000 for 10 min\n', stderr: '' });
+  assert.deepEqual(run, { status: 0, stdout: 'words: 1002, 11 min at 100 words a minute, over 1000 for 10 min\n', stderr: '' });
 });
 test('says it cannot read the text and exits apart from a text that breaks a rule', () => {
   const missingText = join(mkdtempSync(join(tmpdir(), 'check-text-')), 'missing.md');
@@ -331,7 +338,8 @@ test('explains how to call it when the text is not given', () => {
   assert.deepEqual(run, {
     status: 2,
     stdout: '',
-    stderr: 'check-text: usage: node check-text.mts <text file> [reading time in minutes]\n',
+    stderr:
+      'check-text: usage: node check-text.mts <text file> [reading time in minutes] [words a minute]\n',
   });
 });
 test('refuses a reading time that is not a number of minutes', () => {
@@ -344,6 +352,259 @@ test('refuses a reading time that is not a number of minutes', () => {
     stdout: '',
     stderr:
       'check-text: the reading time is "ten"; give a number of minutes above zero. ' +
-      'usage: node check-text.mts <text file> [reading time in minutes]\n',
+      'usage: node check-text.mts <text file> [reading time in minutes] [words a minute]\n',
+  });
+});
+test('prints how many minutes the text takes to read', () => {
+  const sentenceOfThreeWords = 'Search works offline.';
+  const text = Array(84).fill(sentenceOfThreeWords).join(' ');
+
+  const run = runCheckText(text);
+
+  assert.deepEqual(run, { status: 0, stdout: 'words: 252, 3 min at 100 words a minute\n', stderr: '' });
+});
+test('reads the words a minute given', () => {
+  const sentenceOfThreeWords = 'Search works offline.';
+  const text = Array(84).fill(sentenceOfThreeWords).join(' ');
+
+  const run = runCheckText(text, '1', '150');
+
+  assert.deepEqual(run, {
+    status: 0,
+    stdout: 'words: 252, 2 min at 150 words a minute, over 150 for 1 min\n',
+    stderr: '',
+  });
+});
+test('refuses a rate that is not a number of words', () => {
+  const text = 'Search works offline.';
+
+  const run = runCheckText(text, '10', 'fast');
+
+  assert.deepEqual(run, {
+    status: 2,
+    stdout: '',
+    stderr:
+      'check-text: the rate is "fast"; give a number of words a minute above zero. ' +
+      'usage: node check-text.mts <text file> [reading time in minutes] [words a minute]\n',
+  });
+});
+test("counts the words of a page's visible text", () => {
+  const page = lines(
+    '<body>',
+    '<p>The new search reaches every user by the end of the rollout.</p>',
+    '</body>',
+  );
+
+  const report = checkPage(page);
+
+  assert.deepEqual(report, { words: 12, breaches: [], sections: [] });
+});
+test("leaves the page's head out", () => {
+  const page = lines(
+    '<html>',
+    '<head><title>The plan of the refunds card</title></head>',
+    '<body>',
+    '<p>Refunds settle within the hour.</p>',
+    '</body>',
+    '</html>',
+  );
+
+  const report = checkPage(page);
+
+  assert.deepEqual(report, { words: 5, breaches: [], sections: [] });
+});
+test('leaves the doctype and comments of a page out', () => {
+  const page = lines(
+    '<!DOCTYPE html>',
+    '<body>',
+    '<!-- The second draft, after the comments on the batch size -->',
+    '<p>Refunds settle within the hour.</p>',
+    '</body>',
+  );
+
+  const report = checkPage(page);
+
+  assert.deepEqual(report, { words: 5, breaches: [], sections: [] });
+});
+test('reads only the main part of a page that has one', () => {
+  const page = lines(
+    '<body>',
+    '<nav>Contents: today and after, the decisions, the open points</nav>',
+    '<main>',
+    '<p>Refunds settle within the hour.</p>',
+    '</main>',
+    '<footer>Version 4 of the plan</footer>',
+    '</body>',
+  );
+
+  const report = checkPage(page);
+
+  assert.deepEqual(report, { words: 5, breaches: [], sections: [] });
+});
+test('leaves diagrams, blocks of code, scripts and styles out of a page', () => {
+  const page = lines(
+    '<main>',
+    '<p>The settlement runs every hour.</p>',
+    '<svg><text>The support agent approves the refund</text></svg>',
+    '<pre><code>curl https://example.com/refunds</code></pre>',
+    '<p>It calls once.</p>',
+    '<script>const refunds = loadRefunds();</script>',
+    '<style>p { font-family: serif; }</style>',
+    '</main>',
+  );
+
+  const report = checkPage(page);
+
+  assert.deepEqual(report, { words: 8, breaches: [], sections: [] });
+});
+test('reads the code within a sentence of a page as words', () => {
+  const page = lines('<main>', '<p>The service calls <code>settleBatch</code> once an hour.</p>', '</main>');
+
+  const report = checkPage(page);
+
+  assert.deepEqual(report, { words: 7, breaches: [], sections: [] });
+});
+test('counts what a collapsed part of a page holds', () => {
+  const page = lines(
+    '<main>',
+    '<p>Refunds settle within the hour.</p>',
+    '<details><summary>Notes</summary><p>A refund over the limit waits.</p></details>',
+    '</main>',
+  );
+
+  const report = checkPage(page);
+
+  assert.deepEqual(report, { words: 12, breaches: [], sections: [] });
+});
+test('reads a character reference as the character it stands for', () => {
+  const page = lines(
+    '<main>',
+    '<p>Refunds &amp; payouts settle&nbsp;within the hour &#8212; most of them.</p>',
+    '</main>',
+  );
+
+  const report = checkPage(page);
+
+  assert.deepEqual(report, {
+    words: 9,
+    breaches: [
+      { line: 2, message: 'a dash used as an aside; use a comma, a colon or a new sentence' },
+    ],
+    sections: [],
+  });
+});
+test('reads a quoted message written with character references', () => {
+  const page = lines(
+    '<main>',
+    '<p>The banner says &quot;Your refund was approved by our support team and reaches your ' +
+      'bank account within the hour, unless the bank is closed for a public holiday that day&quot; ' +
+      'on the page.</p>',
+    '</main>',
+  );
+
+  const report = checkPage(page);
+
+  assert.deepEqual(report, { words: 33, breaches: [], sections: [] });
+});
+test('counts the words of each section of a page', () => {
+  const page = lines(
+    '<main>',
+    '<h1>Settle refunds within the hour</h1>',
+    '<p>The plan of the card.</p>',
+    '<h2>Today and after</h2>',
+    '<p>Refunds wait for the nightly run.</p>',
+    '<h2>What we need to agree on</h2>',
+    '<p>The bank takes batches.</p>',
+    '</main>',
+  );
+
+  const report = checkPage(page);
+
+  assert.deepEqual(report, {
+    words: 29,
+    breaches: [],
+    sections: [
+      { heading: 'Today and after', words: 9 },
+      { heading: 'What we need to agree on', words: 10 },
+    ],
+  });
+});
+test('reports a long sentence of a page on the line it starts', () => {
+  const longSentence =
+    'When a support agent approves a refund for a customer who paid by card, the service ' +
+    'sends it to the bank in the next batch, which the bank settles within the hour.';
+  const page = lines(
+    '<html>',
+    '<head>',
+    '<title>The plan of the refunds card</title>',
+    '</head>',
+    '<body>',
+    '<main>',
+    `<p>${longSentence}</p>`,
+    '</main>',
+    '</body>',
+    '</html>',
+  );
+
+  const report = checkPage(page);
+
+  assert.deepEqual(report, {
+    words: 32,
+    breaches: [{ line: 7, message: `a sentence of 32 words, over 30: "${longSentence}"` }],
+    sections: [],
+  });
+});
+test('reads each block of a page on its own', () => {
+  const page = lines(
+    '<main>',
+    '<ul>',
+    '<li>The service keeps every approved refund in the store until the next batch leaves for the bank</li>',
+    '<li>The bank answers each batch with the refunds it settled and the ones it sent back to us</li>',
+    '</ul>',
+    '</main>',
+  );
+
+  const report = checkPage(page);
+
+  assert.deepEqual(report, { words: 35, breaches: [], sections: [] });
+});
+test('never compares the cells of one column of a page with each other', () => {
+  const page = lines(
+    '<main>',
+    '<table>',
+    '<tr><th>What must hold</th><th>Why</th></tr>',
+    '<tr><td>A refund reaches the bank within ten minutes</td><td>Acceptance criterion of the card</td></tr>',
+    '<tr><td>Support sees when a refund leaves</td><td>Acceptance criterion of the card</td></tr>',
+    '</table>',
+    '</main>',
+  );
+
+  const report = checkPage(page);
+
+  assert.deepEqual(report.breaches, []);
+});
+test('checks a page by its name and prints the words of each section', () => {
+  const page = lines(
+    '<main>',
+    '<h1>Settle refunds within the hour</h1>',
+    '<p>The plan of the card.</p>',
+    '<h2>Today and after</h2>',
+    '<p>Refunds wait for the nightly run.</p>',
+    '<h2>What we need to agree on</h2>',
+    '<p>The bank takes batches.</p>',
+    '</main>',
+  );
+
+  const run = runCheckTextIn('plan.html', page);
+
+  assert.deepEqual(run, {
+    status: 0,
+    stdout: lines(
+      'words: 29, 1 min at 100 words a minute',
+      'section "Today and after": 9 words',
+      'section "What we need to agree on": 10 words',
+      '',
+    ),
+    stderr: '',
   });
 });
