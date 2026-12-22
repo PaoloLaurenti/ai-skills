@@ -1,7 +1,7 @@
 schema_version: "1.1"
 name: 13-unknown-answer-is-an-open-point-turn2
 tags: [writing-cards]
-# `12`'s second turn: asked what the person reads when the guardrail does not decide in
+# `12`'s second turn: asked what the seller reads when the screener does not decide in
 # time, with a recommended answer, the requester does not know.
 context:
   history_file: history.jsonl

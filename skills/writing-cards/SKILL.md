@@ -122,9 +122,8 @@ outline names the section that takes each role, so the requester can correct it.
 the Definition of Ready gives no section stays out of the card, unless the requester
 gives it one:
 
-- **the outcome**: one sentence stating what the title names, such as "A guardrail, a
-  second model that reads each reply, stops an unsafe one before it reaches the
-  person."
+- **the outcome**: one sentence stating what the title names, such as "A spending limit,
+  a monthly cap the person sets, stops a purchase that would go over it."
 - **what a person does and sees** once the card is done, told as they experience it,
   without the detail of the rules;
 - **the reason** for the slice;
@@ -155,10 +154,10 @@ why, never a copy of the Definition of Done.
   such as Given, When, Then, every clause names its actor in the third person: "When the
   user taps …, Then the user sees …". Where the Definition of Ready sets no form, each
   criterion is one sentence naming the actor, the action and what the actor sees. The
-  system is named as the team names it, such as the app or the assistant.
+  system is named as the team names it, such as the app or the checkout.
 - **A criterion starts from the situation of its actor**, whoever it is, in its Given or
-  in the actor's qualifier: "Given a conversation in Italian", "Given the assistant has
-  replied twice in English", "As a user whose first reply the guardrail stopped". Where
+  in the actor's qualifier: "Given a cart with two items", "Given the user has entered a
+  wrong code twice", "As a user whose first purchase the spending limit stopped". Where
   the demo runs, the sandbox or a test account, goes in the notes.
 - **A criterion is a concrete example that shows a rule**, without restating it. A rule
   another card owns is linked, never shown again with a criterion.
@@ -189,11 +188,11 @@ why, never a copy of the Definition of Done.
   decides", no step of the Definition of Ready. How the team discusses and approves a
   card is the process the Definition of Ready already describes.
 - **Examples are in the cards' language**, quoted messages and replies included: a
-  message the person writes and a reply the assistant generates are translated, and
-  the original is not quoted beside them: the linked source holds it. An example whose
-  point is its own language, such as a message in Italian that must get
-  an Italian reply, keeps that language, and so does a fixed text the product always
-  shows in the same words, such as a fixed reply.
+  message the person writes and a reply the system generates are translated, and the
+  original is not quoted beside them: the linked source holds it. An example whose point
+  is its own language, such as a search in Italian that must find an Italian title,
+  keeps that language, and so does a fixed text the product always shows in the same
+  words, such as a fixed notice.
 - **A reference to another card is a link whose text is that card's title.**
 - **A reference to a card outside the scope is its plain title**, with no link
   and no id: some trackers turn a link or an id into a change on the card it
@@ -226,8 +225,8 @@ readers, each holding the card alone, without the sources or the conversation:
   sentence that is not simple.
 - **The second reader answers.** Write five questions an engineer picking up the card
   would ask, inside the card's goal, at least one on what is left out, such as "what
-  does the user see when the guardrail stops a reply?"; it answers them, and you check
-  each answer against what you know.
+  does the user see when the spending limit stops a purchase?"; it answers them, and you
+  check each answer against what you know.
 - **The third reader pushes the other way.** The other two find what is missing, and
   this one asks for less: every line the engineers do not need, and every line that
   decides how to build.
@@ -323,13 +322,14 @@ says how another card is named.
    question per message, with its recommended answer, never a round of several. Before a
    finding becomes a question or a proposal, test it against the card's goal: one that
    deepens a part the card uses only as an example, such as the single rule a new
-   mechanism starts with, is proposed for what the card leaves out, and the message says so. A point
-   linked to the question, even on the same decision, waits for a message of its own:
-   the question carries no second one beside it, and its recommended answer settles only
-   what the question asks. A question resting on a mechanism, or on a term the
-   requester has not used yet, explains it first in plain words with one concrete case:
-   "if the guardrail fails, that is, the second model does not answer in time, what does
-   the user see?" Done when every decision has an answer or is an open point of a card.
+   mechanism starts with, is proposed for what the card leaves out, and the message says
+   so. A point linked to the question, even on the same decision, waits for a message of
+   its own: the question carries no second one beside it, and its recommended answer
+   settles only what the question asks. A question resting on a mechanism, or on a term
+   the requester has not used yet, explains it first in plain words with one concrete
+   case: "if the spending limit fails, that is, the service that holds it does not
+   answer in time, what does the user see?" Done when every decision has an answer or is
+   an open point of a card.
 4. **Propose the slices, in order, then have them checked for thinner cuts.**
    Hand the slices and the sources to a subagent, asking of each one whether it
    splits into smaller slices that a person can still see working, and how.
@@ -363,11 +363,12 @@ says how another card is named.
    card's four minutes of reading.
 
    **The draft shown is the text `writing-readable-text`'s last check passed.** Save the
-   draft, and the decisions behind it, at once in the durable place the
-   requester chose, marked not approved. Show the first draft whole, and of a later one
-   what changed, each with the word count the check printed, and the facts
-   `writing-readable-text` left out, one line each. Done when every approved card is
-   saved there, marked approved.
+   draft, and the decisions behind it, at once in the durable place the requester chose,
+   marked not approved, also when the requester named that place for the approved card:
+   a session that closes before the yes would lose the draft. Show the first draft
+   whole, and of a later one what changed, each with the word count the check printed,
+   and the facts `writing-readable-text` left out, one line each. Done when every
+   approved card is saved there, marked approved.
 6. **Write to the tracker** only after an explicit yes to the write plan; choosing
    an option is not that yes. Before the batch, record id, status, labels and last
    update of every card outside the scope. Create the new cards first, then add the
