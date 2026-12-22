@@ -35,11 +35,11 @@ into my account without contacting support.
 
 ### Acceptance criteria
 
-- As a user, when I tap "Forgot password?" on the sign-in page, I see a page asking for
-  my email address.
-- As a user, when I send an address, I see "If an account exists for this address, we
+- When a user taps "Forgot password?" on the sign-in page, the app shows a page asking
+  for the user's email address.
+- When a user sends an address, the app shows "If an account exists for this address, we
   sent you a link", whether or not the account exists.
-- As a user with an account, when I send my address, I get an email with a link that
+- When a user with an account sends the address, the user gets an email with a link that
   opens the app.
 
 ### Design
@@ -61,12 +61,11 @@ that I can sign in again.
 
 ### Acceptance criteria
 
-- As a user, when I open the link from the email, I see the "New password" page in the
-  app.
-- As a user, when I enter a password shorter than 12 characters or equal to my current
-  one, I see which rule it breaks, and it is not saved.
-- As a user, when I save a valid new password, I am signed in on this device, and every
-  other device signed in to my account is signed out.
+- When a user opens the link from the email, the app shows the "New password" page.
+- When a user enters a password shorter than 12 characters or equal to the current one,
+  the app shows which rule it breaks, and does not save it.
+- When a user saves a valid new password, the user is signed in on this device, and every
+  other device signed in to the account is signed out.
 
 ### Design
 
@@ -87,7 +86,7 @@ them.
 
 ### Acceptance criteria
 
-- As a user, when I ask for a fourth link for the same address within an hour, I see
+- When a user asks for a fourth link for the same address within an hour, the app shows
   "Too many requests, try again later", and no email is sent.
 
 ### Design

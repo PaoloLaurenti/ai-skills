@@ -96,8 +96,12 @@ against it, so a text written without one keeps everything.
   they are. The grammar stays correct, with no mistake added on purpose.
 - **Short means fewer things, never fewer words.** Never shorten by merging sentences:
   that is how a text loses B2.
-- **Impersonal form**: no "we" or its equivalent, no sentence about the text itself, such
-  as "this document describes", and none announcing what follows.
+- **Impersonal form**: no "I", "we", "you" or their equivalents. A person is named in the
+  third person, "the user", or the sentence needs none, and an instruction is an
+  imperative. A message sent in someone's name may say "I" and "you", never "we": "Can
+  you review the proposal by Friday?". A text quoted word for word keeps its own.
+- **No sentence about the text itself**, such as "this document describes", and none
+  announcing what follows.
 - **Short readable names, never codes** such as D1, P2 or "Level 1": a reader who meets
   a code has to look up what it stands for.
 - **One name per concept and one meaning per word, with no glossary.** A term is
@@ -181,8 +185,9 @@ purpose.
 - **Where Node is missing or older than 22.18**, say so and ask to install it, and until
   then measure the text by eye and say so with the text.
 
-The check reads what holds in any language. "We" and its equivalents, time estimates and
-sentences that are not simple are yours, the reader's and `humanizer`'s to find.
+The check reads what holds in any language. "I", "we", "you" and their equivalents, time
+estimates and sentences that are not simple are yours, the reader's and `humanizer`'s to
+find.
 
 ### humanizer
 

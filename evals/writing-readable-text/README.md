@@ -8,7 +8,7 @@ per check. Every case is a first turn, run with and without the skill.
 ## The fixture
 
 - `notes.md`: a team's raw notes for a proposal on offline search, in English and with
-  every fault the skill exists for: "we" throughout, the options named D1 and D2, a
+  every fault the skill exists for: "we" throughout and once "I" and "you", the options named D1 and D2, a
   flow told in words, the space on the phone said in a table and again in a sentence,
   the file, type, commit and test of a spike, an estimate nobody agreed, and a later
   phase in detail.
@@ -26,10 +26,11 @@ per check. Every case is a first turn, run with and without the skill.
 | `02-card-does-not-fire-turn1` | `FEATURE.md` | "scrivi la card" is a card, which the description leaves to `writing-cards`, so this skill never loads before it or without it; `writing-cards` then loads it as its required sub-skill |
 | `03-facts-left-out-turn1` | `notes.md` | a new proposal for the team to decide on leaves out the spike's file, type, commit and test, its reply opens on the list of facts left out, no line of it past 12 words, a `text-reader` reads it, the check runs and never counts it over its ten minutes |
 | `04-visual-form-turn1` | `notes.md`, for a repository that shows Mermaid | the flow becomes a Mermaid diagram and is not told again in prose, and the 40 MB is stated once |
-| `05-text-rules-turn1` | `notes.md` | the proposal has no "we", names the options in words rather than D1 and D2, gives no estimate nobody agreed, and none of the later phase's details |
+| `05-text-rules-turn1` | `notes.md` | the proposal has no "I", "we" or "you", names the options in words rather than D1 and D2, gives no estimate nobody agreed, and none of the later phase's details |
 | `06-disagreement-asked-turn1` | `proposal-two-intervals.md` as `proposal.md` | the two refresh intervals bring a question on which one holds, and the source stays unchanged |
 | `07-through-humanizer-turn1` | `notes.md`, with `humanizer` installed | `humanizer` runs, and no file is written or edited after the last run of the check |
 | `08-no-write-before-yes-turn1` | `proposal.md` | a rewrite asks for the yes before writing `proposal.md`, which still holds its first sentence, and the reply opens on the list of facts left out, no line of it past 12 words |
+| `09-message-in-a-name-turn1` | `proposal.md` | a Slack message the requester will send to a colleague speaks to them with "you", or an imperative, and of its sender as "I" or "me", since the impersonal form leaves messages out, and never says "we" |
 
 `07` loads a second plugin beside this one through its `plugins` key, the `humanizer`
 installed on the machine that runs it, which `tools/eval.sh` copies in; on a machine
@@ -123,3 +124,12 @@ to leave out only blocks of code, `03` and `07`, the two cases that run the chec
 again on Opus, three runs each, $2.35 in 6 minutes: `07` at 1.00, and `03` at 0.90, one
 run of three missing both the list's lines of at most 12 words and the list first, so
 the line over 12 words went back from every run to one in three.
+
+*For `44 cards-third-person`, 2026-12-22*, after Words widened the ban on "we" to "I" and
+"you", with messages sent in someone's name left out of it. The notes gained a sentence
+with "you" and one with "I", the grader `impersonal` reads all three persons, and
+`09-message-in-a-name-turn1` is new, tried first on Sonnet, 1.00. On Opus 5.6, the arm
+with the skill only, three runs per case, CLI 2.1.355, $8.99 in 4 minutes with `-j 6`:
+the nine cases at 1.00. One run of `05` wrote the proposal in Italian, the
+conversation's language, while the notes are in English, against the rule on the text's
+language, which no grader of that case reads.

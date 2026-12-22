@@ -37,8 +37,11 @@ alone: a number says nothing to a reader who does not know the plan by heart.
    right level of abstraction, decided with the requester on 2026-12-21 and built on
    2026-12-21 and 2026-12-22, and released as `v4.0.0` on 2026-12-22.
 
-Not ordered yet: `27 reviewing-development-plans`, `23 implementing-cards` and `44
-cards-third-person`.
+5. `44 cards-third-person`, then `27 reviewing-development-plans`, then `23
+   implementing-cards`, ordered with the requester on 2026-12-22. `44` was built and
+   released as `v4.1.0` the same day. `23` comes last since its context file still
+   describes the plan as it was before `v4.0.0` and has to be updated first.
+
 `40 cards-settings-unconfirmed` was done and released as `v2.2.0` on 2026-12-14, and `41
 readable-text-chat-reader` as `v2.2.1` the same day.
 `20 rerecord-09-turns` waits for the reason its entry names.
@@ -7138,32 +7141,51 @@ same day, they say it only in part.
 - **`reviewing-pull-requests`**, rule 5, is the only skill that forbids "I", "we", "us",
   "our", "you" and "your", and only in a review.
 - **The evals rest on the form "As a user, when I …"**: the fixture
-  `evals/writing-cards/fixture/cards.md` writes its criteria that way, and the grader
-  `criteria-in-the-default-form` asks for "As a <actor>, when I <action>", as
-  `evals/writing-cards/README.md` records.
+  `evals/writing-cards/fixture/cards.md` writes its criteria that way.
 
-### Proposed, not yet confirmed
+### Checked again on 2026-12-22
 
-1. **In `writing-cards`, Words, recommended**: a rule for the whole card, in every
-   section: the person is named in the third person, "the user", or the sentence is
-   impersonal, never "I", "my", "we" or "you". Acceptance criteria drops "As a user,
-   when I …" for "As a user, the user taps … and sees …" or the plain form "A user who
-   taps … sees …", and the fixture and the grader change with it.
-2. **In `writing-readable-text`, Words**: widen "no "we" or its equivalent" to "no "I",
-   "we", "you" or their equivalents". The skills whose replies speak in the first person,
-   `addressing-pull-request-reviews` and `planning-cards`, already name that exception, so
-   they keep working. It reaches every text the skill writes, not only cards.
-3. **Not for this repo**: a team may add "in the third person" to What in its Definition
-   of Ready. That is the team's decision, noted here only so the skill does not restate it.
+- **The likely cause of the "I" in What** is the instruction to tell it "as they
+  experience it", in the skill, and "as they live it", in the team's Definition of Ready:
+  neither says in which person.
+- **The grader `criteria-in-the-default-form` no longer exists**: it was dropped once the
+  Definition of Ready set the form. The one left on this subject is `no-i-without-as`, in
+  `09-card-words-turn2`, which looks only at Given, When, Then clauses.
+- **Proposal 1 reverses a decision of 2026-12-04**, entry 25, which kept "As a user, when
+  I …" and turned down the third person throughout.
+- **A Definition of Ready may itself ask for "I"**, as the fixture's User story section
+  does, "As a <person>, I want <goal>", so the rule needs to say which one wins.
+- **`writing-readable-text` also writes messages**, where "I" and "you" are natural: "can
+  you review it by Friday?".
+
+### Decided with the requester on 2026-12-22
+
+1. **In `writing-cards`, Words**: a rule for the whole card, in every section. The person
+   is named in the third person, "the user", or the sentence is impersonal, never "I",
+   "my", "we" or "you". Acceptance criteria drops "As a user, when I …" for "When the
+   user taps …, the app shows …".
+2. **Two texts of a card keep their own words**: a sentence whose wording the Definition
+   of Ready fixes, such as "As a <person>, I want <goal>", and a text quoted from the
+   screen.
+3. **In `writing-readable-text`, Words**: no "I", "we", "you" or their equivalents in a
+   document or a page. A message sent in someone's name may say "I" and "you", "we"
+   staying out as before. The skills whose replies speak in the first person,
+   `addressing-pull-request-reviews` and `planning-cards`, already name that exception.
+4. **Not for this repo**: a team may add "in the third person" to What in its Definition
+   of Ready. That is the team's decision. The skill holds the rule without it, also when
+   the Definition of Ready asks for What "as they experience it".
 
 ### Tasks
 
-- [ ] Settle the proposals above with the requester, all in one message.
-- [ ] Change the skills as decided, then the fixture and the grader of
-      `evals/writing-cards/`, run the suites of the skills changed on Opus, and record
-      the results in their `README.md`.
-- [ ] Bump the minor version in `.claude-plugin/plugin.json`, a new rule in a skill, and
-      run `tools/check.sh`.
+- [x] Settle the proposals with the requester, all in one message.
+- [x] Change the skills as decided, then the fixtures and the graders, record the later
+      turns again, and run the suites of the two skills on Opus: `writing-cards` 28 cases
+      of 28 and `writing-readable-text` 9 of 9 at 1.00, in their `README.md`.
+      Two skills that write through it were run again too: `planning-cards`' `04`, the
+      plan, at 1.00, and the first turns of `addressing-pull-request-reviews`, where one
+      miss was an old grader's fault, fixed.
+- [x] Bump the minor version in `.claude-plugin/plugin.json`, 4.1.0, a new rule in a
+      skill, and run `tools/check.sh`. *Done on 2026-12-22.*
 
 ## Completed
 

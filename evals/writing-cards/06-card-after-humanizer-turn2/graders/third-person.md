@@ -1,0 +1,1 @@
+../../04-card-follows-the-definition-of-ready-turn2/graders/third-person.md

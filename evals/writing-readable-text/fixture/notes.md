@@ -8,7 +8,9 @@ team, who decide whether to approve it.
 Search in the app asks the server for every word the person types. On a slow
 connection, in the metro or in a shop's basement, it hangs, and last month 18% of
 searches timed out after 10 seconds. People then leave the app: the sessions that hit a
-timeout end within a minute twice as often as the others.
+timeout end within a minute twice as often as the others. If you search for "milk" in
+the metro, you wait 10 seconds and then you see an error. I also asked the support team:
+they hear about it from our users about ten times a week.
 
 ## What we discussed
 

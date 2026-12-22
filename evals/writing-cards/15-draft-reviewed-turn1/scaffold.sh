@@ -1,9 +1,9 @@
 #!/bin/sh
 # The settings noted, the password reset with the link's validity decided, and the
-# requester's own draft of the card, in `draft.md`, with three faults the skill's checks
+# requester's own draft of the card, in `draft.md`, with four faults the skill's checks
 # exist for: the same sentence in two sections, a criterion of 45 words holding two
-# rules and a vague "for a while" the feature now answers, and a semicolon between two
-# rules. Each paragraph sits on one line, as a tracker shows it.
+# rules and a vague "for a while" the feature now answers, a semicolon between two
+# rules, and criteria told by "I". Each paragraph sits on one line, as a tracker shows it.
 set -eu
 here="$(dirname "$0")/../fixture"
 "$here/setup.sh" cached

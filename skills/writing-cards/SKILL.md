@@ -124,8 +124,8 @@ gives it one:
 
 - **the outcome**: one sentence stating what the title names, such as "A spending limit,
   a monthly cap the person sets, stops a purchase that would go over it."
-- **what a person does and sees** once the card is done, told as they experience it,
-  without the detail of the rules;
+- **what a person does and sees** once the card is done, told from their side in the
+  third person, without the detail of the rules;
 - **the reason** for the slice;
 - **the rules of the mechanism** the card rests on, only when the engineers need it
   explained, such as how a session stays alive: a link to the document that explains
@@ -149,15 +149,14 @@ why, never a copy of the Definition of Done.
 
 - **Form**: the one the Definition of Ready sets. Whatever the form, each criterion
   names its actor, "a user", qualified when it matters: "a new user", "a returning
-  user", "a signed-in user". "I" always has its actor before it, as in "As a user, when
-  I …", and a criterion never opens on "When I". In a form with no actor of its own,
-  such as Given, When, Then, every clause names its actor in the third person: "When the
-  user taps …, Then the user sees …". Where the Definition of Ready sets no form, each
-  criterion is one sentence naming the actor, the action and what the actor sees. The
+  user", "a signed-in user". In a form made of clauses, such as Given, When, Then, every
+  clause names its actor: "When the user taps …, Then the user sees …". Where the
+  Definition of Ready sets no form, each criterion is one sentence naming the actor, the
+  action and what the actor sees: "When a signed-in user taps …, the app shows …". The
   system is named as the team names it, such as the app or the checkout.
 - **A criterion starts from the situation of its actor**, whoever it is, in its Given or
   in the actor's qualifier: "Given a cart with two items", "Given the user has entered a
-  wrong code twice", "As a user whose first purchase the spending limit stopped". Where
+  wrong code twice", "Given a user whose first purchase the spending limit stopped". Where
   the demo runs, the sandbox or a test account, goes in the notes.
 - **A criterion is a concrete example that shows a rule**, without restating it. A rule
   another card owns is linked, never shown again with a criterion.
@@ -172,6 +171,13 @@ why, never a copy of the Definition of Done.
 
 ### Words
 
+- **The third person, in every section.** The person is "the user", or the role the team
+  names, and a sentence that needs no person is impersonal. Never "I", "my", "we" or
+  "you", also when the Definition of Ready asks for a section told as the person lives
+  it: "When I open a list, I get its latest items" becomes "When the user opens a list,
+  the app shows its latest items". Two texts keep their own words: a sentence whose
+  wording the Definition of Ready fixes, such as "As a <person>, I want <goal>", and a
+  text quoted from the screen. The rest of the section around them holds the rule.
 - **What a person does and sees, and the acceptance criteria, use the words of the
   screen**: "the sign-in page that opens over the app", rather than the component that
   shows it. The technical term goes in the notes.

@@ -135,6 +135,14 @@ baseline stayed at 0.67, failing the same grader on every run.
 
 ## Results
 
+*On 2026-12-22, for `44 cards-third-person`*: `writing-readable-text` now bans "I" and
+"you" as well as "we", and this skill still names its first person as its own rule. The
+four first turns on Opus 5.6, one arm, three runs per case, CLI 2.1.355, $4.76 in 2
+minutes with `-j 6`: every case at 1.00 but `06`, 0.96. One run failed `no-edit` for
+editing its own scratch copy of the reply, which `no-write` lets pass and reads for both
+Write and Edit since 2026-12-16. `no-edit` was left over from before and is gone from
+`01` and `06`; `no-write` passes the three kept runs of `06`.
+
 *On 2026-12-16, for `42 skills-reuse-readable-text`*: each reply written through
 `writing-readable-text` in the turn that shows it, in the first person, which the skill
 names as its own rule. Every case runs up to 60 turns and 900 seconds and its shell note
