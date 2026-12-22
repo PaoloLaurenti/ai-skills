@@ -35,7 +35,7 @@ alone: a number says nothing to a reader who does not know the plan by heart.
 
 4. `43 planning-cards-rewrite`, `planning-cards` rewritten around a readable plan at the
    right level of abstraction, decided with the requester on 2026-12-21 and built on
-   2026-12-21 and 2026-12-22, as 4.0.0, not yet released.
+   2026-12-21 and 2026-12-22, and released as `v4.0.0` on 2026-12-22.
 
 Not ordered yet: `27 reviewing-development-plans`, `23 implementing-cards` and `44
 cards-third-person`.
@@ -7117,7 +7117,7 @@ No point is left open: the round of questions ended on 2026-12-21.
 - [x] Update `README.md` and `AGENTS.md` where they describe `planning-cards`, take it out
       of `.claude-plugin/marketplace.json`, bump the major version in
       `.claude-plugin/plugin.json`, a change of behaviour, and run `tools/check.sh`.
-      *Done on 2026-12-22*, the version going to 4.0.0.
+      *Done on 2026-12-22*, released as `v4.0.0` the same day.
 
 ## 44. Keep every text a skill writes free of "I", in the third person or impersonal
 
