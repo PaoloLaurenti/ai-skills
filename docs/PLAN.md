@@ -37,12 +37,12 @@ alone: a number says nothing to a reader who does not know the plan by heart.
    right level of abstraction, decided with the requester on 2026-12-21 and built on
    2026-12-21 and 2026-12-22, and released as `v4.0.0` on 2026-12-22.
 
-5. `44 cards-third-person`, then `27 reviewing-development-plans`, then `45
-   orchestrating-work-through-subagents`, then `23 implementing-cards`, ordered with the
-   requester on 2026-12-22, `45` added on 2026-12-24. `44` was built and
-   released as `v4.1.0` the same day it was ordered. `45` comes before `23`, which may
-   delegate through it. `23` comes last since its context file still
-   describes the plan as it was before `v4.0.0` and has to be updated first.
+5. `44 cards-third-person`, then `45 orchestrating-work-through-subagents`, then `23
+   implementing-cards`, ordered with the requester on 2026-12-22, `45` added on
+   2026-12-24 and `27` dropped on 2026-12-26. `44` was built and released as `v4.1.0` the
+   same day it was ordered. `45` comes before `23`, which may delegate through it. `23`
+   comes last since its context file still describes the plan as it was before `v4.0.0`
+   and has to be updated first.
 
 `40 cards-settings-unconfirmed` was done and released as `v2.2.0` on 2026-12-14, and `41
 readable-text-chat-reader` as `v2.2.1` the same day.
@@ -4894,133 +4894,10 @@ while the skill does the right thing.
 
 ## 27. Add a skill for reviewing a development plan
 
-*Slug*: `reviewing-development-plans`
-
-*Where it comes from.* On 2026-12-04 the requester asked for a review of a colleague's
-development plan, a Markdown file in a pull request, against the card it implements, a
-sign-in. The request asked to present the points one at a time, each with where it
-stands in the total; to use `grilling` to find the questions and answer them alone, bringing
-only the ones worth the requester's thought; to use `improve-codebase-architecture` to find
-choices that damage the overall architecture or improvements the plan misses; and to find
-what could move to later cards, given the project's stage.
-
-The session brought eleven points. The requester kept six, which became six line comments
-in a review on the pull request, edits to the card, and a cancelled card reopened in the
-backlog. Two more reviews followed: one listing the card's edits, one on the plan's
-delivery organisation. A retrospective on the session found that no skill says at which
-level a plan is reviewed, so the tools in use pulled the points down to the code, and that
-several points reached the requester before they were checked against what the session
-already knew.
-
-### What the requester corrected
-
-| # | The session did | The requester asked for | Where it comes from |
-| --- | --- | --- | --- |
-| 1 | Four of eleven points went down to implementation: a list of the new texts and what one waiting screen shows; moving a flow into a module of its own inside the app; where a client module of the backend's protocol sits; documentation updated per pull request | Points at the level of the plan's design; each of the four dropped as "too low a level of detail" | No skill for plans; `improve-codebase-architecture` looks for modules to restructure and `grilling` walks every branch down |
-| 2 | Recommended a native welcome screen with one sign-in button, against the card, which opened the provider's page at launch | Reversed by the requester: once the provider's page shows every sign-in method, the native screen only adds a tap. This followed from a decision taken two points earlier, that the backend no longer chooses the method | Nothing checks a point against the decisions already taken |
-| 3 | Said the design had no waiting screen for the sign-in | The screen was in the design file, as a frame outside the section the card linked; found only when the whole file was scanned for another question | Only the sections the card linked were read |
-| 4 | Stated that retrying after a network error cannot help, since the token is handed over once | True only when the answer is lost on the way back; a request that never reached the backend succeeds on retry. Corrected after the requester challenged it | A claim stated without the case it holds in |
-| 5 | The first version of this retrospective read the four dropped points as a plan "too implementation-heavy" | Detailed design (internal states, module layout, interfaces) is fine in a plan; only the organisation of the delivery, how the work splits into pull requests and when the docs are updated, does not belong there, and became one comment | The reason for a rejection was inferred instead of asked |
-| 6 | Explained a point with dense, technical sentences | Asked three times for a simpler explanation: on the method the backend passes to the provider, on what `prompt=login` is, and on why a retry fails | The global rule "say every technical term in everyday words the first time" was in context and was overrun |
-| 7 | Offered to apply each card edit as soon as it was decided | All card edits collected and applied at the end, in the order the requester chose ("one point at a time, I drive") | Nothing |
-
-### What worked, to keep
-
-- Weighing each deferral against the project's stage: three parts moved to later cards
-  (handling a session the backend no longer accepts, cleaning up expired sign-in attempts,
-  the general-purpose parts of an in-app browser), and one deferral was refused with a
-  reason the requester accepted (restoring an attempt after the system kills the app,
-  since every user leaves the app to read the code).
-- Checking a claim in the code before stating it: the backend's write-then-redirect order
-  and its one-time token handover were read, not assumed.
-- Naming, for each deferral, the card that takes it and its state, after reading that card;
-  a cancelled card was reopened rather than a new one written.
-- Plan feedback delivered as line comments in a pending review, with `suggestion` blocks,
-  through `reviewing-pull-requests`.
-
-### Proposed, not yet confirmed
-
-A model-invoked skill, `reviewing-development-plans`, fired by a request to review or give
-an opinion on a development plan, its trigger phrasings in English and Italian. Its content:
-
-- **A plan is reviewed for its design**: the choices that shape what the user gets and how
-  the system is built, and that cost the most to change once code exists. Every point is
-  one of those choices; the rest of the plan is read to understand them.
-- **What a point is about**, measured against the card or request the plan implements:
-  behaviour (what a person sees and does, every case of the card's criteria; plan and card
-  disagreeing is a point whichever is right); contracts (what crosses a boundary between
-  parts of the system); architecture (where responsibilities sit, what depends on what,
-  which choice is hard to reverse, a part more general than any planned work needs); scope
-  (what the plan adds, leaves out, or can move to a later card at the project's stage);
-  risk (security, data loss, failures the user notices).
-- **What a plan may hold without a point**: detailed design (types, internal states,
-  module layout, interfaces, lists of tests), raised only where it breaks one of the
-  choices above. The organisation of the delivery and the wording of texts and names are
-  decided while writing the code; a plan carrying them earns at most one comment.
-- Kept abstract on purpose: the skill names no technology, layer or part of any one
-  system, so it holds for any plan.
-
-Steps the retrospective's second finding adds, written as completion criteria:
-
-- Before the first point: the card, the plan, every source the card links read whole (a
-  design file whole, not only the linked section), and every card related to it. Done when
-  each is read.
-- Before each point reaches the requester: checked against the decisions already taken in
-  the session and the other points; a claim carries the case it holds in; a deferral names
-  the card that takes it, after reading that card.
-- When the requester rejects a point: ask why rather than infer it.
-- Presenting: one point per message with its place in the total. Before sending, list every
-  technical term in the message: each one gets an everyday explanation, with a small
-  example where it helps, or it leaves the message. The global rule "say every technical
-  term in everyday words the first time it appears" was in context and was overrun three
-  times in this session, so the step is a check with a clear result rather than advice.
-- Changes to the card and to the plan are collected and applied at the end, in the order
-  the requester chooses; plan feedback goes through `reviewing-pull-requests`.
-
-*Confirmed on 2026-12-04*: the requester kept these steps as written, and the check on
-technical terms went into the requester's global `CLAUDE.md` too.
-
-### For a plan kept as an artifact, found on 2026-12-07
-
-On 2026-12-07 the same conversation went on, as entry 28 tells, and found one more thing
-for this skill.
-
-*Proposed on 2026-12-07, to read with the rest of the skill's content*: the plan had
-moved from a Markdown file in the pull request to a Claude artifact, a shared web page
-where the colleague left comments. The agent first looked for the colleague's comment
-elsewhere, and its reply to it was refused with "Claude is not activated on this thread":
-a reply works only on a thread someone sent to Claude, which the comment's `to_claude_at`
-field shows. `reviewing-development-plans` gets a paragraph for a plan kept as an
-artifact: read the page together with every comment, since the comments hold the latest
-discussion; before replying to a comment, check that it was sent to Claude, reply there
-when it was, and otherwise hand the reply to the requester in a file to paste, saying so
-at once.
-
-### Found beside it
-
-The two retrospectives of this session found work for three other skills too, each now an
-entry of its own: `writing-cards` in entry 28, `planning-cards` in entry 29, and
-`reviewing-pull-requests` in entry 30. The three items found on 2026-12-04 were decided with
-the requester that day, one at a time.
-
-### Tasks
-
-- [ ] Read the proposed content with the requester, rule by rule, the paragraph for a plan
-      kept as an artifact included.
-- [x] Decide the three items found beside the skill, one at a time.
-- [ ] Write the eval cases: an Italian request to review a plan fires the skill; a plan
-      carrying detailed design and a delivery split gets points only at design level, and
-      one comment on the split; a plan that contradicts its card gets that point; a design
-      frame outside the linked section is found.
-- [ ] Write `skills/reviewing-development-plans/SKILL.md`, with the card-naming sentence
-      of entry 28.
-- [ ] Add its row to the skills table in `README.md`, since `tools/check.sh` fails on a
-      skill with no row.
-- [ ] Link the skill into `~/.agents/skills/` with `tools/link-skills.sh`, for Codex and
-      Copilot.
-- [ ] Bump the minor version in `.claude-plugin/plugin.json`, a new skill, unless it ships
-      with another of entries 28 to 30 under one version.
-- [ ] Run `tools/check.sh`.
+*Dropped on 2026-12-26*: the requester no longer wants it. It was to review a team's
+development plan for its design choices rather than its code. Entries 28, 29 and 30 came
+out of the same session, of 2026-12-04, and are done. What this entry gathered is in this
+file's history before that date.
 
 ## 28. Improve `writing-cards` from the plan review's retrospectives
 
