@@ -37,9 +37,11 @@ alone: a number says nothing to a reader who does not know the plan by heart.
    right level of abstraction, decided with the requester on 2026-12-21 and built on
    2026-12-21 and 2026-12-22, and released as `v4.0.0` on 2026-12-22.
 
-5. `44 cards-third-person`, then `27 reviewing-development-plans`, then `23
-   implementing-cards`, ordered with the requester on 2026-12-22. `44` was built and
-   released as `v4.1.0` the same day. `23` comes last since its context file still
+5. `44 cards-third-person`, then `27 reviewing-development-plans`, then `45
+   orchestrating-work-through-subagents`, then `23 implementing-cards`, ordered with the
+   requester on 2026-12-22, `45` added on 2026-12-24. `44` was built and
+   released as `v4.1.0` the same day it was ordered. `45` comes before `23`, which may
+   delegate through it. `23` comes last since its context file still
    describes the plan as it was before `v4.0.0` and has to be updated first.
 
 `40 cards-settings-unconfirmed` was done and released as `v2.2.0` on 2026-12-14, and `41
@@ -7186,6 +7188,70 @@ same day, they say it only in part.
       miss was an old grader's fault, fixed.
 - [x] Bump the minor version in `.claude-plugin/plugin.json`, 4.1.0, a new rule in a
       skill, and run `tools/check.sh`. *Done on 2026-12-22.*
+
+## 45. Add a skill for orchestrating work through subagents
+
+*Slug*: `orchestrating-work-through-subagents`
+
+*Where it comes from.* On 2026-12-23 and 2026-12-24 an agent was asked to lead a long
+piece of work and delegate it to subagents. The delegation worked, but the main session
+also did much of the work in person, until its context was at 90% and the requester had to
+remind it of its role. The requester also had to set the models, ask how long was left,
+and correct a task launched on the wrong pull request. The skill makes that way of working
+repeatable, with the role and the preferences given once.
+
+[`orchestrating-work-through-subagents-context.md`](orchestrating-work-through-subagents-context.md)
+is its requirements document: the problem, the twenty-seven decisions with their reasons,
+how it is tested, and what is left to the draft.
+
+### Decided with the requester on 2026-12-24
+
+In short; the context file gives each one in full.
+
+- **For any long work, not code alone**, started only on request or by another skill. Its
+  body names no caller.
+- **One message before the start**, with the goal, the tasks, the permissions and every
+  question, then a yes. Permissions are asked for each piece of work.
+- **The main session never does the work**, a one-line edit included. It divides, briefs,
+  decides, checks and keeps the notes.
+- **Three levels of task**, mechanical, ordinary and critical, each mapped to a model in a
+  settings file, open to other vendors' models.
+- **A report is never proof**, and a subagent that fails is corrected, then replaced, then
+  reported.
+- **A progress file** from which alone a new session can restart.
+- **Left out of the first version:** agent teams, workflows, restarting at a set time, and
+  claude.ai.
+
+### Added with the requester on 2026-12-26
+
+A second session ran the same way a few hours after the decisions, with the skill not yet
+written. Its retrospective added nine decisions; the context file gives each one with what
+happened.
+
+- **Checks, integration and the triage of findings have an owner** that is not the main
+  session, which had run 281 commands in person.
+- **A subagent that hangs** is found by the main session, and **work handed to a review
+  bot or to CI** stays open until the answer is handled.
+- **Shared files are named when the work is divided**, and **one of several similar tasks
+  goes first**, so the others start from what it found.
+- **The model is always passed at launch**, a label names the object and the step, the
+  progress file has a state and a log, and a check runs before the requester leaves.
+
+### Tasks
+
+- [ ] Draft the skill, settling the points under "Left to the draft" in the context file,
+      and read it end to end with the requester.
+- [ ] Create `skills/orchestrating-work-through-subagents/SKILL.md` and its `reference/`
+      files from it.
+- [ ] Add its row to the skills table in `README.md`, saying it was not tried with GitHub
+      Copilot.
+- [ ] Write the nine cases in `evals/orchestrating-work-through-subagents/`, with the
+      suite's `README.md`, and run them.
+- [ ] Try by hand Codex as the orchestrator, and Claude handing a task to Codex.
+- [ ] Bump the minor version in `.claude-plugin/plugin.json`.
+- [ ] Link the skill into `~/.agents/skills/` with `tools/link-skills.sh`.
+- [ ] Move what is still true in the context file into the skill, and delete the file.
+- [ ] Run `tools/check.sh`.
 
 ## Completed
 
