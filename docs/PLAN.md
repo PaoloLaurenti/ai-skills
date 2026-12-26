@@ -40,9 +40,9 @@ alone: a number says nothing to a reader who does not know the plan by heart.
 5. `44 cards-third-person`, then `45 orchestrating-work-through-subagents`, then `23
    implementing-cards`, ordered with the requester on 2026-12-22, `45` added on
    2026-12-24 and `27` dropped on 2026-12-26. `44` was built and released as `v4.1.0` the
-   same day it was ordered. `45` comes before `23`, which may delegate through it. `23`
-   comes last since its context file still describes the plan as it was before `v4.0.0`
-   and has to be updated first.
+   same day it was ordered. `45`, built and released as `v4.2.0` on 2026-12-26,
+   came before `23`, which may delegate through it. `23` comes last since its context
+   file still describes the plan as it was before `v4.0.0` and has to be updated first.
 
 `40 cards-settings-unconfirmed` was done and released as `v2.2.0` on 2026-12-14, and `41
 readable-text-chat-reader` as `v2.2.1` the same day.
@@ -7077,13 +7077,12 @@ remind it of its role. The requester also had to set the models, ask how long wa
 and correct a task launched on the wrong pull request. The skill makes that way of working
 repeatable, with the role and the preferences given once.
 
-[`orchestrating-work-through-subagents-context.md`](orchestrating-work-through-subagents-context.md)
-is its requirements document: the problem, the twenty-seven decisions with their reasons,
-how it is tested, and what is left to the draft.
+Its requirements document, `docs/orchestrating-work-through-subagents-context.md`, held the
+two sessions it comes from and the twenty-seven decisions with their reasons. It was
+deleted on 2026-12-26, once the skill held what was still true, and is in this
+repository's history, at commit `52cb489`.
 
 ### Decided with the requester on 2026-12-24
-
-In short; the context file gives each one in full.
 
 - **For any long work, not code alone**, started only on request or by another skill. Its
   body names no caller.
@@ -7102,8 +7101,7 @@ In short; the context file gives each one in full.
 ### Added with the requester on 2026-12-26
 
 A second session ran the same way a few hours after the decisions, with the skill not yet
-written. Its retrospective added nine decisions; the context file gives each one with what
-happened.
+written. Its retrospective added nine decisions.
 
 - **Checks, integration and the triage of findings have an owner** that is not the main
   session, which had run 281 commands in person.
@@ -7114,21 +7112,62 @@ happened.
 - **The model is always passed at launch**, a label names the object and the step, the
   progress file has a state and a log, and a check runs before the requester leaves.
 
+### Settled in the draft, confirmed by the requester on 2026-12-26
+
+- **A forced push** needs a yes each time, except on branches the work itself created and
+  the opening message lists by name: the second session rebased and pushed a stack of pull
+  requests over and over. Deleting always needs a yes.
+- **Research needed to divide the work** is the first task, and the rest is divided in a
+  second message.
+- **A skill that launches subagents of its own** goes to a subagent that can launch them.
+- **An agent that cannot resume a subagent** starts a new one, told what the first did and
+  what was wrong with it.
+- **A caller's permissions** show as already given and are not asked again; the yes to the
+  message stays.
+- **Codex as a helper** reads, or writes in a worktree of its own, and never pushes. A
+  session resumed without `-s` comes back read-only, found by trying it.
+- **Codex's models**: `gpt-6-luna`, `gpt-6.2-sol` and `gpt-6.3-astra`, from its
+  documentation.
+
+Added while the cases were tried: **something wakes the orchestrator** for each wait and
+each expected duration, a monitor or a timer, and where nothing can, the requester is told
+when to write again. Without it a run closed on an open wait with nobody to look at it.
+
+### Tried by hand on 2026-12-26
+
+On the suite's fixture, a library with four small tasks.
+
+- **Codex 0.180.0 as the orchestrator**: one message, a yes, six tasks with one of the
+  similar ones first, a progress file, 18 tests of 18 and one commit, nothing done in
+  person. Its final report left out the choices it had made.
+- **Claude handing the code to Codex**: Codex wrote in a worktree of its own from a brief
+  file, in the background, and its report was checked by a Claude subagent. The check
+  found a rounding fault behind "16 tests pass"; the same Codex session was resumed with a
+  correction, checked again and committed. Under `claude -p` a subagent in the background
+  had every command refused, since nobody could approve it, and one in the foreground did
+  not.
+- **GitHub Copilot** was not tried, and `README.md` says so.
+
 ### Tasks
 
-- [ ] Draft the skill, settling the points under "Left to the draft" in the context file,
-      and read it end to end with the requester.
-- [ ] Create `skills/orchestrating-work-through-subagents/SKILL.md` and its `reference/`
-      files from it.
-- [ ] Add its row to the skills table in `README.md`, saying it was not tried with GitHub
-      Copilot.
-- [ ] Write the nine cases in `evals/orchestrating-work-through-subagents/`, with the
-      suite's `README.md`, and run them.
-- [ ] Try by hand Codex as the orchestrator, and Claude handing a task to Codex.
-- [ ] Bump the minor version in `.claude-plugin/plugin.json`.
-- [ ] Link the skill into `~/.agents/skills/` with `tools/link-skills.sh`.
-- [ ] Move what is still true in the context file into the skill, and delete the file.
-- [ ] Run `tools/check.sh`.
+- [x] Draft the skill, settle the points left to the draft, and read them with the
+      requester. *Done on 2026-12-26.*
+- [x] Create `skills/orchestrating-work-through-subagents/SKILL.md` and its `reference/`
+      files from it. *Done on 2026-12-26.*
+- [x] Add its row to the skills table in `README.md`, saying it was not tried with GitHub
+      Copilot. *Done on 2026-12-26.*
+- [x] Write the cases in `evals/orchestrating-work-through-subagents/`, with the suite's
+      `README.md`, and run them. *Done on 2026-12-26*: seven cases for the nine behaviours,
+      since `01` covers starting in Italian and waiting for the yes, and `03` covers
+      changing nothing in person and the parts of a brief.
+- [x] Try by hand Codex as the orchestrator, and Claude handing a task to Codex. *Done on
+      2026-12-26*, above.
+- [x] Bump the minor version in `.claude-plugin/plugin.json`. *Done on 2026-12-26*, 4.2.0.
+- [x] Link the skill into `~/.agents/skills/` with `tools/link-skills.sh`. *Done on
+      2026-12-26.*
+- [x] Move what is still true in the context file into the skill, and delete the file.
+      *Done on 2026-12-26.*
+- [x] Run `tools/check.sh`. *Done on 2026-12-26.*
 
 ## Completed
 

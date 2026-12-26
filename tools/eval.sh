@@ -111,7 +111,8 @@ results="$repo/evals/results/$(date -u +%Y-%m-%dT%H-%M-%SZ)"
 # granted because a skill may dispatch a reviewer, as `addressing-pull-request-reviews`
 # does before publishing. Read and Edit are granted on the collected reviews under each
 # run's home, where `walking-through-and-reviewing-pull-requests` keeps the review it
-# builds, and Read, Edit and Write on the team's settings `writing-cards` notes there;
+# builds, and Read, Edit and Write on the settings `writing-cards` and
+# `orchestrating-work-through-subagents` note there;
 # outside the workspace, a run refuses them otherwise. `find` and `jq` are granted because
 # `reviewing-pull-requests` names them, to look for the repo's docs and to read what
 # `gh` answers, `node` because `writing-readable-text` runs its check with it, and `mkdir`
@@ -123,6 +124,7 @@ results="$repo/evals/results/$(date -u +%Y-%m-%dT%H-%M-%SZ)"
 run_home='//private/tmp/e-*/home'
 collected="$run_home/.local/state/reviews/**"
 settings="$run_home/.local/state/writing-cards/**"
+orchestration="$run_home/.local/state/orchestrating-work-through-subagents/**"
 claude plugin eval "$copy" \
     --output-dir "$results" \
     --report "$results/report.html" \
@@ -133,6 +135,6 @@ claude plugin eval "$copy" \
     --model opus \
     --judge-model sonnet \
     --max-cost-usd 16 \
-    --allow-tools Edit Write Agent 'Bash(cargo:*)' 'Bash(git:*)' 'Bash(gh:*)' 'Bash(find:*)' 'Bash(jq:*)' 'Bash(node:*)' 'Bash(mkdir:*)' 'Bash(rm:*)' "Read(/$copy/**)" 'Read(//private/tmp/e-*/tmp/**)' "Read($collected)" "Edit($collected)" "Read($settings)" "Edit($settings)" "Write($settings)" \
+    --allow-tools Edit Write Agent 'Bash(cargo:*)' 'Bash(git:*)' 'Bash(gh:*)' 'Bash(find:*)' 'Bash(jq:*)' 'Bash(node:*)' 'Bash(mkdir:*)' 'Bash(rm:*)' "Read(/$copy/**)" 'Read(//private/tmp/e-*/tmp/**)' "Read($collected)" "Edit($collected)" "Read($settings)" "Edit($settings)" "Write($settings)" "Read($orchestration)" "Edit($orchestration)" "Write($orchestration)" \
     --tag "$skill" \
     "$@"

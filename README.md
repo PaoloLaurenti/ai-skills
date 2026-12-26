@@ -1,7 +1,8 @@
 # ai-skills
 
 Agent skills for everyday software development: reviewing pull requests, answering the
-reviews you receive, and developing code with Test-Driven Development.
+reviews you receive, developing code with Test-Driven Development, and leading long work
+through subagents.
 
 A skill is a set of instructions that an AI coding agent loads when a request matches it,
 so the agent works the same way every time instead of improvising. These work with Claude
@@ -19,6 +20,7 @@ each one stops and asks you before any step that is yours to decide.
 | [`developing-with-tdd`](skills/developing-with-tdd/SKILL.md) | When you develop code with Test-Driven Development, the tests driving the design. The agent first proposes the list of behaviours to test and waits for your approval, then builds them one at a time: a failing test, the least code that makes it pass, a refactoring. It stops and asks whenever a decision about the design is yours, unless you ask it not to stop: then it does what the project's rules require, takes the other choices itself and lists them at the end. | "let's TDD this". Asked to add a feature or fix a bug without a word about TDD, it first asks whether you want to work in TDD, and does nothing else until you answer. |
 | [`writing-cards`](skills/writing-cards/SKILL.md) | When a feature has to become cards in a tracker such as Linear, Jira or GitHub Issues, or existing cards need rewriting or fixing. The agent cuts the feature into the smallest slices a person can see working, has a second agent check whether any can be cut thinner, and drafts one short card at a time for your approval, with the sections your team's Definition of Ready sets, or the ones you give when it has none. Nothing reaches the tracker until you say yes. | "split this feature into cards on Linear"; "rewrite this card" |
 | [`planning-cards`](skills/planning-cards/SKILL.md) | When a card needs a plan the team can read and agree on before the code is written. The agent reads the card and the code, asks you every decision in one message, each with its recommended answer, and writes the plan as a web page with diagrams that a colleague reads in ten minutes: how things work today and after the card, and what the team has to agree on. A script and fresh readers check it before you see it. When the team comments, it prepares the replies for you to paste and carries each decision into the plan. It writes nothing to the tracker. | "plan card ENG-123 for the team"; "write the design doc for this ticket"; "answer the comments on the plan" |
+| [`orchestrating-work-through-subagents`](skills/orchestrating-work-through-subagents/SKILL.md) | When a long piece of work should be led by one agent and done by others. The agent shows you how it divides the work, which model does each part, the permissions it needs and its questions, all in one message, and starts after your yes. It then briefs subagents, checks a fact behind each report, and never does the work itself, so its memory of the whole lasts to the end. It keeps a progress file from which a new session can carry on. It starts only when you ask for it, since many subagents cost a lot. Not tried with GitHub Copilot. | "act as the orchestrator and delegate this to subagents"; "fai da orchestratore" |
 | [`writing-readable-text`](skills/writing-readable-text/SKILL.md) | When a text has to be read by other people: a document, a page, a proposal or a message, new or already written. The agent keeps only the facts the reader needs for what they must do after reading, and lists at the top of its answer the ones it left out. It turns flows and comparisons into diagrams and tables, and writes plain sentences a colleague reading a second language understands. A script and a fresh reader check the text before you see it, and an existing text is changed only after you say yes. Other skills can call it on the texts they write. | "make this doc readable for my colleagues"; "rendilo leggibile" |
 
 ## Using the skills
@@ -36,8 +38,9 @@ each one stops and asks you before any step that is yours to decide.
   [its installation guide](https://github.com/obra/superpowers#installation) explains
   for each one.
 
-`developing-with-tdd` and `writing-readable-text` need nothing beyond the agent. Every
-other skill writes its text through `writing-readable-text`, so it needs that skill
+`developing-with-tdd`, `writing-readable-text` and `orchestrating-work-through-subagents`
+need nothing beyond an agent, one that can launch subagents for the last. Every other
+skill writes its text through `writing-readable-text`, so it needs that skill
 installed beside it: `writing-cards`, `planning-cards`, and the three pull request
 skills. `writing-cards` needs your tracker's connection to the agent too;
 `planning-cards` reads the card through it, and asks you for the card's text without it.
@@ -67,10 +70,10 @@ project rather than the current one.
 You use a skill by asking in plain words, as the table shows. To call one by name, it is
 the name in the table, with no prefix: `/reviewing-pull-requests` in Claude Code.
 
-Installing every skill is the safe choice: every skill but `developing-with-tdd` loads
-`writing-readable-text`, and `walking-through-and-reviewing-pull-requests` loads
-`reviewing-pull-requests` for its rules on writing comments, so neither works fully
-without the skill it loads. To install only some of them, name each with `--skill`,
+Installing every skill is the safe choice: every skill but `developing-with-tdd` and
+`orchestrating-work-through-subagents` loads `writing-readable-text`, and
+`walking-through-and-reviewing-pull-requests` loads `reviewing-pull-requests` for its
+rules on writing comments, so neither works fully without the skill it loads. To install only some of them, name each with `--skill`,
 as in `npx skills add https://github.com/PaoloLaurenti/ai-skills --skill developing-with-tdd -g`.
 
 On claude.ai, two skills work in a chat: `writing-readable-text` and `writing-cards`.

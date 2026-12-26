@@ -376,8 +376,9 @@ run against `tools/fake-gh`, a stand-in answering from a pull request photograph
 GitHub and logging every call for the graders. Its answers come from the real `gh`,
 never from memory: each suite's `fixture/photograph.sh` takes its pull requests,
 `tools/fake-gh/record.sh` records the answers the stand-in must give as GitHub does, and
-the hook's second step checks them once a day. `evals/README.md` says when each is run
-again and what that costs.
+the hook's second step checks them once a day. `orchestrating-work-through-subagents`'
+case on a review bot borrows `addressing-pull-request-reviews`' fixture.
+`evals/README.md` says when each is run again and what that costs.
 
 `writing-cards` writes to a tracker through MCP, and its cases run against a mock of the
 tracker's server that `claude plugin eval` starts from a case's `mocks/` directory: an
