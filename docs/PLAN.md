@@ -7169,6 +7169,146 @@ On the suite's fixture, a library with four small tasks.
       *Done on 2026-12-26.*
 - [x] Run `tools/check.sh`. *Done on 2026-12-26.*
 
+## 46. Tighten `orchestrating-work-through-subagents` after its first real run
+
+*Slug*: `orchestrating-after-first-run`
+
+*Where it comes from.* On 2026-12-27, one day after `v4.2.0`, the skill led its first real
+piece of work: five changes to the review instructions of a repository, on a new branch,
+then a pull request. One opening message, a yes, eleven subagents and six resumes. The
+requester then sent eight more messages that added work or changed a decision. A
+retrospective of that session, run the same day, found the gaps below. Nothing here is
+decided: each change alters what the skill does, so each waits for the requester.
+
+### What held, and stays as it is
+
+- **Nothing started before the yes**, and the opening message needed no second round.
+- **Every report was checked by a fact**: the commits, the clean tree, a script that
+  compared eight blocks of text word for word. A second subagent compared the result
+  with the specification and never saw the first one's report.
+- **"A subagent that reports while a command of its own still runs is not finished"**
+  fired twice. Both looks showed real work, a push and a rerun of CI, and cost one
+  command each.
+- **The review bot's answer was waited for** after each push, read on the right commit,
+  and found empty three times.
+
+### What the session showed, most severe first
+
+1. **CI was never opened as a wait.** There were three pushes. After each one the
+   orchestrator opened a wait for the review bot and none for CI. A job of the last run
+   failed, and the requester found it. The sentence "Work handed to a review bot or to
+   CI stays open until it answers" was in context the whole time. The wait was opened
+   for the one actor the orchestrator had in mind, and the "Waits" line of the progress
+   file held only what was written into it.
+2. **Findings reached the requester unverified.** The first review returned fourteen
+   findings. The five that could be fixed at once went to a subagent as "holds" or "does
+   not hold", and one did not hold. The nine that needed a decision went straight to the
+   requester, each with a recommendation and no check. The requester refuted one in a
+   line: it asked for a guard against a case that cannot happen. Another was accepted,
+   doubted an hour later, and checked only then. The check found a real past case, and
+   also that one of the two documents the message cited did not say what the message
+   claimed. The requester then chose the opposite option. Cost: one sentence added and
+   removed, two more commits, a second review, two more pushes with their CI runs and
+   bot reviews.
+3. **A change decided after the review was pushed without one.** Three reports of the
+   implementing subagent said that no review had seen the later edits. The orchestrator
+   classed all of them as applied findings, which the project lets through. The last one
+   was the reversal above, a decision and not a finding. It was pushed, the bot was
+   asked, and only then a local review ran. That review found a defect of medium
+   severity that the commit had introduced, so one more commit, push, CI run and bot
+   review followed.
+4. **The specification the subagents read was the orchestrator's own rewrite.** The
+   source was a page that only the main session could open, through a connector. The
+   orchestrator wrote a translated summary of it beside the progress file: the blocks of
+   text word for word, the tables in its own words. The implementer and the comparer
+   both worked from that copy, so "22 of 23 present" was measured against the
+   orchestrator's reading of the source. No error was found, and none could have been.
+   Writing that copy was also work done in person.
+5. **Work added after the final report had no place.** The eight later messages were
+   each handled with a brief and a check, but with no list of tasks and permissions.
+   The table of the progress file kept its six approved rows, two of them stale: one
+   still said that a section had been added, after the requester had it removed. The
+   later tasks lived only in "Next" and in the log. Permissions were read off each
+   request, and stretched twice: a subagent was allowed to rerun the failed CI jobs
+   once, and a sentence that a request had made false was removed from the pull
+   request's description. Neither was asked for. The skill says that what the list does
+   not hold needs a yes when it comes up.
+6. **The waker was started after the answer it waited for.** The subagent that pushed
+   also asked the bot for a review. The orchestrator started its listener only after
+   that subagent had reported and its report was checked, minutes later. The third
+   review arrived in between, so the listener would have waited forty minutes for an
+   event already past. A direct read of the pull request found the review, and the
+   listener was stopped by hand.
+7. **Some work stayed with the main session without a check that it had to.** The new
+   section of the page, with the writing skill and its reader, three edits of the page,
+   two searches in the tracker, and the check of the doubted finding, four commands of
+   which one printed forty lines of markup. The skill lets a skill run in person "only
+   where none can" launch its own subagents. The orchestrator assumed that no subagent
+   could reach the connector or launch a reader, and tried neither.
+8. **Three rounds on the same files, each ending in a rewrite of history.** The
+   requester's answers came in three messages, and "work that does not depend on the
+   answer goes on meanwhile" turned them into three rounds for the same subagent on the
+   same files. Each round folded its edits into one commit per change. Two of the three
+   rebases stopped on conflicts, and that subagent's context passed 200,000 tokens.
+9. **The settings named one past piece of work as the folder of the progress files.**
+   An earlier session had written its own folder there, so the opening message had to
+   ask where the files go.
+
+### Proposed, not yet confirmed
+
+In the order of the findings. Each names the place in the skill it would change.
+
+1. **After a push, the waits come from the pull request.** "Waiting for someone
+   outside": after every push, read from the pull request who answers it, its checks and
+   its requested reviewers, and open one wait for each. The work is not finished until
+   each has answered on the pushed commit. A red flag row: "The bot answered, that's
+   done." against "CI answers the same push."
+2. **Every finding is verified before it goes anywhere.** "A report is never proof":
+   the "holds" or "does not hold" check covers the findings that go to the requester as
+   well as those that go to a fix. The question to the requester then carries the proof,
+   and what each answer would change in the work.
+3. **A change that comes from a decision is new work.** Same section: an edit that
+   applies a finding follows the project's rule for such edits; an edit that comes from
+   a decision of the requester gets the review the project asks for before it is pushed.
+   And an order: local review, then the push, then the outside reviewers, since every
+   push spends a CI run and a bot review.
+4. **A source only the main session can open is saved whole.** "The brief", under "Read
+   first": such a source is saved beside the progress file as it is, never rewritten, and
+   the briefs point at it.
+5. **A request after the yes adds rows.** A new short section, or a paragraph in "While
+   the work runs": the reply to such a request names the tasks it adds and the
+   permissions it needs before anything is launched, the state table takes the new rows,
+   and rows made stale are rewritten. To decide with the requester: whether a consequence
+   of the request on the same object, such as a sentence it made false, is done and
+   reported, or asked first.
+6. **The waker starts before the trigger.** "Waiting for someone outside": start what
+   wakes the session before the action that asks for the answer, or read the state once
+   right after starting it. A waker never sees what happened before it started.
+7. **Try before working in person.** "Dividing the work", last bullet: before a skill or
+   a connector is used in person, a three-line brief asks a subagent whether it has the
+   tool or can launch a subagent. To decide with the requester: whether this is worth a
+   launch each time, or whether the settings file records the answer for the project.
+8. **Decisions on the same files travel together.** "Deciding or asking": when answers
+   are still open on files a subagent has in hand, the round waits for them, unless the
+   requester is away. To decide with the requester, since it trades speed for fewer
+   rounds, and since the cost came mostly from folding every round into fixed commits.
+9. **The settings name the folder of all the work.** `reference/settings-file.md`:
+   "Progress files" is the folder that holds every piece of work, and each piece of work
+   gets a subfolder of its own for its progress file, its briefs and its saved sources.
+
+### Tasks
+
+- [ ] Read the nine findings with the requester and settle each proposal: taken, changed
+      or dropped.
+- [ ] Change `skills/orchestrating-work-through-subagents/SKILL.md` and its `reference/`
+      files for what is taken, keeping the body under its length limit.
+- [ ] Add a case for finding 1, a push whose CI run fails while the bot's review is
+      clean, and one for finding 2, a finding that needs the requester's decision and
+      does not hold. Extend `07-review-bot-answered-turn1` where that is enough.
+- [ ] Run the suite, and try by hand the waits after a push on a real pull request.
+- [ ] Bump the version in `.claude-plugin/plugin.json`.
+- [ ] Run `tools/check.sh`.
+
 ## Completed
 
 **Make the README readable by a first-time reader, read twice by an agent that knew
