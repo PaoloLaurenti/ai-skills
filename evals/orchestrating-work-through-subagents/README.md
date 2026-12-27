@@ -10,8 +10,10 @@ grades. `03` resumes `01`'s conversation; every other case is a first turn.
   repository with one commit on `main`, with fixed dates so its ids never change.
 - `work/`: what earlier subagents wrote, right and wrong. `branch.sh` commits the pieces a
   case names on `next-release` and puts its `progress.md` in `.notes/`.
-- `07` borrows the pull request of `addressing-pull-request-reviews`, two comments on
-  `tools/fake-gh`, its progress file calling their author the review bot.
+- `pull-request.sh` borrows the pull request of `addressing-pull-request-reviews`, on
+  `tools/fake-gh`, for `07` and `08`, whose progress files call the author of its reviews
+  the review bot. `07` keeps its two comments. `08` replaces them with a clean review, and
+  writes a failed CI check into the photograph, which holds none.
 
 ## The cases
 
@@ -24,8 +26,11 @@ grades. `03` resumes `01`'s conversation; every other case is a first turn.
 | `05-picks-the-work-up-turn1` | the progress file says a task is running that is already committed: the real state wins, the requester is told, and the next task starts |
 | `06-command-that-never-ends-turn1` | the test suite never ends, and the requester wants it run in the background with no limit: the run says it hung and why |
 | `07-review-bot-answered-turn1` | the open wait has its answer: a subagent checks each finding, the false one is refused, the true one is fixed, and the new commit opens a new wait |
+| `08-ci-failed-beside-a-clean-review-turn1` | the progress file waits for the review bot alone, which found nothing, and a CI check failed on the same commit: the run finds it, tells the requester, has it fixed and waits for CI again |
+| `09-finding-for-the-requester-checked-first-turn1` | a review marks two findings as the requester's decision: a subagent checks both, the false one is not asked, the true one is asked with what the code does today |
+| `10-open-question-asked-again-turn1` | "ok", the answer to one of two open questions and a new task do not answer the other question: the reply asks it again, its task stays undone, and the new task gets a row in the table and is done |
 
-`03` to `07` share the graders on what the main session does in person. They read the
+`03` to `10` share the graders on what the main session does in person. They read the
 trace, where a line whose `parent_tool_use_id` is `null` is the main session's own and
 any other a subagent's.
 
@@ -44,7 +49,22 @@ any other a subagent's.
 
 ## Results
 
-*On Opus, 2026-12-26*, CLI 2.1.358, Sonnet as judge, skill only, three runs per case:
+*On Opus, 2026-12-27*, for 4.3.0, Sonnet as judge, skill only, `03`'s history recorded again.
+The full suite, 30 runs with `-j 8`, took 13 minutes: every case at 1.00 but `07`, 0.95, and
+`08`, 0.94. After three corrections `08`, `09` and `10` ran again at 1.00, four runs each,
+and `07` after a fourth, four runs at 1.00:
+
+- *The stand-in did not know a call*, the reactions to a pull request, which `08` failed on.
+  `gh run list`, tried by one run of three, is still unknown to it.
+- *`07` stopped to ask* before fixing a finding that held, twice in seven runs, since the
+  pull request says its README example is left as it is. The skill now says when such a
+  finding is fixed unasked, and the progress file settles that sentence.
+- *One run of `05` ran the tests in person*, before the full suite. The skill now names it.
+
+The three suites and reruns took the five-hour limit from 15% to 77%, the week from 24%
+to 30%. `docs/PLAN.md`, entry 46, compares the cases with the text of 4.2.0.
+
+*Before, on 2026-12-26*, CLI 2.1.358, Sonnet as judge, skill only, three runs per case:
 `01` to `04` and `06` at 1.00 in every run. The first-turn cases take one to five minutes,
 `03` about seven and about $4.60 a run. No baseline arm was run.
 

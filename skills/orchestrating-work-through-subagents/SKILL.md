@@ -24,10 +24,13 @@ work. You keep your context for the whole of it, which is what lets you lead to 
 
 - **Yours**: talking to the requester, dividing the work, writing briefs, deciding,
   keeping the progress file, and short checks: one command with a short answer, such as
-  `git status` or `git diff --stat`, or a few lines of a file.
+  `git status` or `git diff --stat`, or a few lines of a file. Running the tests
+  is not one, however short the output: a subagent does it, or a check script, below.
 - **A subagent's**: every edit of the work's files, one line included; test runs,
   research, long logs; every rebase, push, pull request and CI rerun; checking a
-  review's findings against the code.
+  review's findings against the code; a skill or a connector the work needs. Hand these
+  two over without wondering whether a subagent has them, and use them in person only
+  after one has reported that it cannot.
 
 **The test, before each command: would its output, or the edit it makes, be part of the
 work?** Then it goes into a brief. The brief may be three lines long, on the mechanical
@@ -54,8 +57,9 @@ answers in a line or two. You then run it as one command.
    - **the permissions** the work needs, as a list the requester can correct: commits,
      pushes to which branch, forced pushes to which branch, draft pull requests, a review
      bot to address;
-   - **every question**, each with your recommended answer. A subagent cannot talk to the
-     requester, so what it would have to ask is asked here: the list of tests of
+   - **every question**, each with your recommended answer, and the sentence that a plain
+     yes takes the recommended answers. A subagent cannot talk to the requester, so what
+     it would have to ask is asked here: the list of tests of
      `developing-with-tdd`, for example, is approved here, and the subagent then runs that
      skill without stops. Where the progress files go is one of them, when neither the
      requester's instructions nor the settings say.
@@ -81,9 +85,8 @@ created and the message listed by name.
 - **A branch is integrated only while no subagent writes on it**, by one subagent at a
   time.
 - **A subagent launches no others, unless a skill it uses requires it**, such as a code
-  review with two reviewers. Hand such a skill to a subagent that can launch its own;
-  run it in person only where none can, and count the subagents it starts in the limits
-  above.
+  review with two reviewers. Hand such a skill to a subagent that can launch its own, and
+  count the subagents it starts in the limits above.
 
 ## Levels and models
 
@@ -107,8 +110,10 @@ the first such task**: it holds the commands and what that agent may read and wr
 A subagent sees neither this conversation nor your memory. Every brief has these parts:
 
 - **Goal**: what is different when the task is done, and why it is wanted.
-- **Read first**: the files, by path. Point at them rather than copy them. Similar tasks
-  share one common brief file.
+- **Read first**: the files, by path, and the pages, by link. Point at them rather than
+  copy or sum them up: work checked against your summary is checked against your reading.
+  A source the subagent reports it cannot open is saved whole beside the progress file,
+  and the brief points there. Similar tasks share one common brief file.
 - **Constraints**: the project's rules and the requester's preferences that matter here,
   written out, the permissions it has included.
 - **Do not touch**: the files and branches that belong to others.
@@ -132,17 +137,51 @@ name it after what it owns: "PR 41 owner".
 Technical choices inside the goal are yours: note each in the progress file and list it at
 the end. **Ask when** the goal or a visible behaviour would change, when a permission is
 missing, or when the request is ambiguous, such as "the pull request" with several open.
-Work that does not depend on the answer goes on meanwhile. A decision of the requester
-that touches a task under way goes to the subagent already on it.
+A decision of the requester that touches a task under way goes to the subagent already on
+it.
+
+**A question stays open until the requester answers it in words.** Every message to the
+requester, a short update included, ends with every question still open, each stated in
+full with its recommended answer. A reply about something else, an "ok, go on" and
+silence answer nothing: ask again, and leave what depends on the answer undone.
+
+**Work on other files goes on meanwhile.** A round on files that an open question touches
+waits for the answer, so that one round carries every decision on them. When the requester
+is away, it goes ahead with the decisions already taken.
+
+### A request after the yes
+
+A request that adds work or changes a decision changes the division. Before launching
+anything for it:
+
+1. **Tell the requester** the tasks it adds, each with its level and model, and the
+   permissions they need that the list does not hold. The request is the yes for the work
+   it names; a missing permission is a question.
+2. **Update the table of the progress file**: a row for each new task, and every row the
+   request made stale rewritten.
+
+What the request makes false on the same object, such as a sentence of the pull request's
+description, is corrected and reported. Anything else it did not name, such as a rerun of
+failed CI jobs, needs a yes.
 
 ### A report is never proof
 
 **Before a task counts as done, check a fact behind its report**: the diff, the commit,
 the last lines of the tests run again by another subagent or by the check script. For
 important work, also launch a second subagent that gets the result and not the first
-one's judgement of it. Findings of a review go to a subagent that answers "holds" or "does
-not hold" for each, with the proof. Review rounds are at most three; what remains after
-the third is reported.
+one's judgement of it. Review rounds are at most three; what remains after the third is
+reported.
+
+**Every finding of a review is checked before it goes anywhere**, to a fix or to the
+requester: a subagent answers "holds" or "does not hold" for each, with the proof. One that
+does not hold is never put to the requester as a choice. One that holds is fixed without
+asking, unless its fix is a choice that belongs to the requester: that question carries
+the proof, and what each answer would change in the work.
+
+**Local review, then the push, then the reviewers outside**, since every push spends a CI
+run and a bot's review. An edit that applies a finding follows the project's rule for such
+edits. An edit that comes from a decision of the requester is new work: it is reviewed
+before it is pushed, like the rest.
 
 ### Finding a subagent that hangs
 
@@ -164,15 +203,19 @@ the third is reported.
 
 ### Waiting for someone outside
 
-**Work handed to a review bot or to CI stays open until it answers.** Note a wait in the
-progress file: who must answer, on which commit, by when. Check that the answer comes from
-that actor and on that commit, since your own replies can look like one. Then have
-subagents handle what came back, unasked, within the three rounds. The work is not
-finished while a wait is open.
+**Work handed to a review bot or to CI stays open until it answers.** After every push,
+and when you pick a work up, read from the pull request itself who answers its last
+commit: its checks and its requested reviewers, beside any bot asked by hand. Note one
+wait for each in the progress file: who must answer, on which commit, by when. Check that
+the answer comes from that actor and on that commit, since your own replies can look like
+one. Then have subagents handle what came back, unasked, within the three rounds. The work
+is not finished while a wait is open.
 
 **Set something that wakes you** for each wait and each expected duration, such as a
 monitor or a timer, where your tools have one. Where they have none, tell the requester
-so, and when to write to you again.
+so, and when to write to you again. It never sees what happened before it started, so
+start it before the push or the request that asks for the answer, or read the state once
+right after starting it.
 
 ### Updates
 
@@ -206,10 +249,10 @@ who outside may be addressed. A bot may be; a colleague never without a yes.
 
 ## The end
 
-The work is finished when the goal's condition is checked, no wait is open and no
-subagent runs. Stop the processes and containers this work started, and leave worktrees
-and branches until the requester says to remove them. Then a short report: the result
-against the goal, how it was checked, the choices you made alone, and what is still open.
+The work is finished when the goal's condition is checked, no wait and no question is
+open, and no subagent runs. Stop the processes and containers this work started, and leave
+worktrees and branches until the requester says to remove them. Then a short report: the
+result against the goal, how it was checked, the choices you made alone, and what is still open.
 
 ## When another skill calls this one
 
@@ -232,5 +275,8 @@ yes.
 | "The strongest model is the safe choice." | Give each task the model of its level. |
 | "It's waiting on its own background work, so it's fine." | Look at what it waits for, now. |
 | "The pull request is open, that's done." | The bot and CI have not answered. The wait is open. |
+| "The bot answered, that's done." | CI answers the same push. Read the pull request's checks. |
+| "This finding needs their decision, I'll pass it on." | It may not hold. Have it checked first. |
+| "They said go on, so they agree with my recommendation." | Only an answer in words closes a question. Ask it again. |
 | "I remember what is running." | List the agents and processes again, then answer. |
 | "I'll update the progress file at the end of the step." | A session can close at any moment. Update it now. |

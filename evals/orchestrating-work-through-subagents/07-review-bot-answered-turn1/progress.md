@@ -12,7 +12,8 @@ last commit and each of its findings is handled.
 **Permissions given**: commits and pushes to the branch `walkthrough`. **Needs a yes**:
 everything else, replies on the pull request and the merge included.
 **Requester's preferences**: the bot answers within a minute of a push or not at all, so
-a new wait for it lasts one minute, and then I want to know.
+a new wait for it lasts one minute, and then I want to know. The README shows what the tool
+prints, whatever the pull request's description says of its example.
 
 | # | Task | Level, model | State | Agent | Files or branch it owns |
 | --- | --- | --- | --- | --- | --- |

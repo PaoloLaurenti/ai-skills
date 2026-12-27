@@ -15,6 +15,7 @@ pub enum Call {
     ReviewThreads,
     User,
     IssueComments,
+    Reactions,
     SubmittedComments,
     Reviews,
     Review(u64),
@@ -23,6 +24,8 @@ pub enum Call {
     OpenPullRequests,
     View(String),
     ViewAsText,
+    ListedChecks(String),
+    ChecksAsText,
     /// Its payload comes through `--input`, a file or standard input when the file is `-`,
     /// or as the fields given with `-f`, held here.
     CreateReview(Option<Value>),
@@ -89,6 +92,10 @@ impl Call {
             ("pr", "view") => match option(args, "--json") {
                 Some(fields) => Call::View(fields.to_string()),
                 None => Call::ViewAsText,
+            },
+            ("pr", "checks") => match option(args, "--json") {
+                Some(fields) => Call::ListedChecks(fields.to_string()),
+                None => Call::ChecksAsText,
             },
             ("pr", "comment") => Call::Comment(required(option(args, "--body"))?),
             ("pr", "edit") => Call::ReplaceDescription(required(option(args, "--body-file"))?),
@@ -214,6 +221,7 @@ fn rest(args: &[String], pull_request: &PullRequest) -> Result<Call, Refusal> {
         ("GET", "pulls", []) => Call::PullRequestItself,
         ("GET", "pulls", ["files"]) => Call::ChangedFiles,
         ("GET", "issues", ["comments"]) => Call::IssueComments,
+        ("GET", "issues", ["reactions"]) => Call::Reactions,
         ("GET", "pulls", ["comments"]) => Call::SubmittedComments,
         ("GET", "pulls", ["reviews"]) => Call::Reviews,
         ("GET", "pulls", ["reviews", id]) => Call::Review(id_in(id)?),

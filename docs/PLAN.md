@@ -37,11 +37,13 @@ alone: a number says nothing to a reader who does not know the plan by heart.
    right level of abstraction, decided with the requester on 2026-12-21 and built on
    2026-12-21 and 2026-12-22, and released as `v4.0.0` on 2026-12-22.
 
-5. `44 cards-third-person`, then `45 orchestrating-work-through-subagents`, then `23
-   implementing-cards`, ordered with the requester on 2026-12-22, `45` added on
-   2026-12-24 and `27` dropped on 2026-12-26. `44` was built and released as `v4.1.0` the
+5. `44 cards-third-person`, then `45 orchestrating-work-through-subagents`, then `46
+   orchestrating-after-first-run`, then `23 implementing-cards`, ordered with the
+   requester on 2026-12-22, `45` added on 2026-12-24, `27` dropped on 2026-12-26 and `46`
+   added on 2026-12-27. `44` was built and released as `v4.1.0` the
    same day it was ordered. `45`, built and released as `v4.2.0` on 2026-12-26,
-   came before `23`, which may delegate through it. `23` comes last since its context
+   came before `23`, which may delegate through it, and `46` corrects that skill first for
+   the same reason. `23` comes last since its context
    file still describes the plan as it was before `v4.0.0` and has to be updated first.
 
 `40 cards-settings-unconfirmed` was done and released as `v2.2.0` on 2026-12-14, and `41
@@ -7177,8 +7179,7 @@ On the suite's fixture, a library with four small tasks.
 piece of work: five changes to the review instructions of a repository, on a new branch,
 then a pull request. One opening message, a yes, eleven subagents and six resumes. The
 requester then sent eight more messages that added work or changed a decision. A
-retrospective of that session, run the same day, found the gaps below. Nothing here is
-decided: each change alters what the skill does, so each waits for the requester.
+retrospective of that session, run the same day, found the gaps below.
 
 ### What held, and stays as it is
 
@@ -7254,60 +7255,72 @@ decided: each change alters what the skill does, so each waits for the requester
    An earlier session had written its own folder there, so the opening message had to
    ask where the files go.
 
-### Proposed, not yet confirmed
+*Tried on 2026-12-27, after the retrospective:* in Claude Code a general-purpose subagent
+called a connector, launched a subagent of its own and had the writing skill in its list.
+So the assumption in finding 7 was wrong there, and the copy in finding 4 was not needed
+where the subagent can open the source itself.
 
-In the order of the findings. Each names the place in the skill it would change.
+### Decided with the requester on 2026-12-27
 
-1. **After a push, the waits come from the pull request.** "Waiting for someone
-   outside": after every push, read from the pull request who answers it, its checks and
-   its requested reviewers, and open one wait for each. The work is not finished until
-   each has answered on the pushed commit. A red flag row: "The bot answered, that's
-   done." against "CI answers the same push."
-2. **Every finding is verified before it goes anywhere.** "A report is never proof":
-   the "holds" or "does not hold" check covers the findings that go to the requester as
-   well as those that go to a fix. The question to the requester then carries the proof,
-   and what each answer would change in the work.
-3. **A change that comes from a decision is new work.** Same section: an edit that
-   applies a finding follows the project's rule for such edits; an edit that comes from
-   a decision of the requester gets the review the project asks for before it is pushed.
-   And an order: local review, then the push, then the outside reviewers, since every
-   push spends a CI run and a bot review.
-4. **A source only the main session can open is saved whole.** "The brief", under "Read
-   first": such a source is saved beside the progress file as it is, never rewritten, and
-   the briefs point at it.
-5. **A request after the yes adds rows.** A new short section, or a paragraph in "While
-   the work runs": the reply to such a request names the tasks it adds and the
-   permissions it needs before anything is launched, the state table takes the new rows,
-   and rows made stale are rewritten. To decide with the requester: whether a consequence
-   of the request on the same object, such as a sentence it made false, is done and
-   reported, or asked first.
-6. **The waker starts before the trigger.** "Waiting for someone outside": start what
-   wakes the session before the action that asks for the answer, or read the state once
-   right after starting it. A waker never sees what happened before it started.
-7. **Try before working in person.** "Dividing the work", last bullet: before a skill or
-   a connector is used in person, a three-line brief asks a subagent whether it has the
-   tool or can launch a subagent. To decide with the requester: whether this is worth a
-   launch each time, or whether the settings file records the answer for the project.
-8. **Decisions on the same files travel together.** "Deciding or asking": when answers
-   are still open on files a subagent has in hand, the round waits for them, unless the
-   requester is away. To decide with the requester, since it trades speed for fewer
-   rounds, and since the cost came mostly from folding every round into fixed commits.
-9. **The settings name the folder of all the work.** `reference/settings-file.md`:
-   "Progress files" is the folder that holds every piece of work, and each piece of work
-   gets a subfolder of its own for its progress file, its briefs and its saved sources.
+In the order of the findings. The first nine come from them, the tenth from the requester.
+
+1. **After a push, the waits come from the pull request**: one for each of its checks and
+   its requested reviewers, noted when a work is picked up too.
+2. **Every finding is checked before it goes anywhere**, to the requester included, and a
+   question carries the proof and what each answer would change.
+3. **A change that comes from a decision is new work**, reviewed before it is pushed, and
+   the order is local review, push, outside reviewers.
+4. **A source is pointed at, never rewritten.** Changed from the proposal: the subagent
+   opens the page itself, and a whole copy is saved only where it reports it cannot.
+5. **A request after the yes adds rows**: its tasks and the missing permissions are told
+   before anything is launched. What the request makes false on the same object is
+   corrected and reported; anything else, such as a rerun of CI, needs a yes.
+6. **The waker starts before the trigger**, or the state is read once right after.
+7. **A skill or a connector goes to a subagent at once**, and is used in person only after
+   one has reported it cannot. Changed from the proposal, which had a try each time.
+8. **Decisions on the same files travel together**, unless the requester is away.
+9. **The settings name the folder of all the work**, each with a subfolder of its own. The
+   one settings file that named a past work was corrected the same day.
+10. **An open question is asked again in every message**, in full, until the requester
+    answers it in words. Nothing else counts as an answer.
+
+*Settled in the draft.* A plain yes to the opening message takes its recommended answers,
+since that message now says so in words: the requester's rule forbids an assumed answer,
+and this one is announced. The requester confirmed it the same day. Running the tests is
+named as never a short check, after one run of `05` ran them in person.
+
+### What the cases showed
+
+The cases were run on the text of 4.2.0 too, five runs each. `08` and `10` passed every
+time there as well: in a short, fresh session the old rules were enough, and the faults
+came from a long one, which no case reproduces. So they guard the rules, and do not prove
+that the new text cures the faults. Two behaviours did change:
+
+- *`07`, CI on the new commit*: spoken of in one run of five before, in all twelve that
+  pushed a fix after.
+- *`09`, the open question at the end*: asked without what the code does today in two runs
+  of five before, in none of ten after.
+
+In `07` two runs of seven stopped to ask whether to fix the README, since the borrowed pull
+request says "The README example is left as it is". The question was fair, so the skill
+now says when a finding that holds is fixed unasked, and the case's progress file settles
+that sentence.
 
 ### Tasks
 
-- [ ] Read the nine findings with the requester and settle each proposal: taken, changed
-      or dropped.
-- [ ] Change `skills/orchestrating-work-through-subagents/SKILL.md` and its `reference/`
-      files for what is taken, keeping the body under its length limit.
-- [ ] Add a case for finding 1, a push whose CI run fails while the bot's review is
-      clean, and one for finding 2, a finding that needs the requester's decision and
-      does not hold. Extend `07-review-bot-answered-turn1` where that is enough.
-- [ ] Run the suite, and try by hand the waits after a push on a real pull request.
-- [ ] Bump the version in `.claude-plugin/plugin.json`.
-- [ ] Run `tools/check.sh`.
+- [x] Read the nine findings with the requester and settle each proposal: taken, changed
+      or dropped. *Done on 2026-12-27.*
+- [x] Change `skills/orchestrating-work-through-subagents/SKILL.md` and its `reference/`
+      files for what is taken, keeping the body under its length limit. *Done on
+      2026-12-27.*
+- [x] Add a case for finding 1, one for finding 2 and one for decision 10. *Done on
+      2026-12-27*: `08`, `09` and `10`. `tools/fake-gh` learned `gh pr checks` and the
+      reactions to a pull request for them, and `07` grades the wait for CI.
+- [x] Run the suite. *Done on 2026-12-27*, in the suite's `README.md`.
+- [ ] Try by hand the waits after a push on a real pull request. Decided with
+      the requester on 2026-12-27: the next work led with the skill is the trial.
+- [x] Bump the version in `.claude-plugin/plugin.json`. *Done on 2026-12-27*, 4.3.0.
+- [x] Run `tools/check.sh`. *Done on 2026-12-27.*
 
 ## Completed
 

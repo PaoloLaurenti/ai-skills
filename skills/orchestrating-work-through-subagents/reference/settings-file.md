@@ -8,7 +8,7 @@ opening message what you take from it, so the requester can correct what changed
 ```markdown
 # Orchestration settings: <project>
 
-- Progress files: <folder>
+- Progress files: <the folder that holds every piece of work>
 - Mechanical: <model>, <effort>
 - Ordinary: <model>, <effort>
 - Critical: <model>, <effort>
@@ -16,6 +16,10 @@ opening message what you take from it, so the requester can correct what changed
 ```
 
 Permissions are never in it: they are asked for each piece of work.
+
+**The folder of the progress files is the one above all of them**, such as
+`~/notes/agents/`, where each piece of work gets a subfolder of its own. A path that ends in
+one work's name was written by mistake: propose the folder above it.
 
 ## The models when the file does not say
 

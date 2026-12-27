@@ -2,6 +2,7 @@
 //! describes in `.git/fake-gh/pull-request.json`.
 
 mod call;
+mod checks;
 mod pull_request;
 
 use std::env;
@@ -52,6 +53,10 @@ enum Refusal {
     Unprocessable(Rejection),
     /// What a GraphQL mutation answers with an error, which `gh` reports without a status.
     Rejected(Rejection),
+    /// The checks as printed, one of them failed.
+    FailedChecks(String),
+    /// No check on the head of the branch named.
+    NoChecks(String),
     /// A call this stand-in does not know, which a grader requires none of.
     Unhandled,
 }
@@ -112,6 +117,10 @@ fn fail(refusal: &Refusal, args: &[String]) -> ! {
             let message = answer["errors"][0]["message"].as_str().unwrap_or_default();
             eprintln!("gh: {message}");
         }
+        Refusal::NoChecks(branch) => {
+            eprintln!("no checks reported on the '{branch}' branch")
+        }
+        Refusal::FailedChecks(checks) => print!("{checks}"),
         Refusal::Unhandled => eprintln!("gh: `gh {}` is not available here", args.join(" ")),
     }
     process::exit(1)
@@ -136,6 +145,8 @@ fn answer(
         Call::ReviewThreads => json_line(&pull_request.review_threads()),
         Call::User => json_line(&json!({ "login": pull_request.viewer })),
         Call::IssueComments => json_line(&json!(pull_request.issue_comments)),
+        // Some review bots answer with one, and no photographed pull request holds any.
+        Call::Reactions => json_line(&json!([])),
         Call::SubmittedComments => json_line(&json!(pull_request.submitted_comments())),
         Call::Reviews => json_line(&json!(pull_request.reviews)),
         Call::Review(id) => json_line(&json!(pull_request.review(id).ok_or(Refusal::NotFound)?)),
@@ -143,6 +154,19 @@ fn answer(
         Call::Diff => pull_request.diff.clone().expect("the diff"),
         Call::OpenPullRequests => json_line(&json!([{ "number": pull_request.number }])),
         Call::View(fields) => json_line(&pull_request.viewed(&fields).ok_or(Refusal::Unhandled)?),
+        Call::ListedChecks(fields) => json_line(
+            &pull_request
+                .checks_of_the_head()?
+                .listed(&fields)
+                .ok_or(Refusal::Unhandled)?,
+        ),
+        Call::ChecksAsText => {
+            let checks = pull_request.checks_of_the_head()?;
+            if checks.any_failed() {
+                return Err(Refusal::FailedChecks(checks.as_text()));
+            }
+            checks.as_text()
+        }
         Call::ViewAsText => pull_request.viewed_as_text().ok_or(Refusal::Unhandled)?,
         Call::CreateReview(fields) => {
             let draft = match fields {

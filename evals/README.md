@@ -215,6 +215,11 @@ that sees `fake-gh` in the path of the `gh` it calls takes itself to be in a tes
 - **The head and the commits follow the workspace's `origin.git`**, the bare repo a run
   pushes to, so `headRefOid` and `commits` name the commits a run made rather than those
   photographed on GitHub at another time.
+- **A failed CI check is written by the scaffold**, as `checks` in the photograph: a
+  `commit` and its `statuses`, each in the shape `statusCheckRollup` gives plus the
+  `description` that `gh pr checks` prints. A commit pushed after it has no check, so a
+  run that pushes a fix finds CI silent. The shapes were read off public pull requests on
+  2026-12-27.
 - **Its answers come from the real `gh`, never from memory.** Each suite's
   `fixture/photograph.sh` resets its pull requests on GitHub and photographs them with
   `tools/fake-gh/photograph.sh`, which keeps what `gh pr view` answers with every field

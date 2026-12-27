@@ -7,6 +7,9 @@ use std::process::Command;
 use serde::{Deserialize, Serialize};
 use serde_json::{Map, Value, json};
 
+use crate::Refusal;
+use crate::checks::Checks;
+
 #[derive(Deserialize, Serialize)]
 pub struct PullRequest {
     pub repository: String,
@@ -38,6 +41,9 @@ pub struct PullRequest {
     /// What `gh pr view` printed as text when the pull request was photographed.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     viewed_as_text: Option<String>,
+    /// Written by a case's scaffold, since a photograph holds no failed check.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    checks: Option<Checks>,
     #[serde(skip)]
     pushed_commits: Option<Value>,
 }
@@ -254,9 +260,22 @@ impl PullRequest {
             ),
             "author" => Some(json!({"login": self.author})),
             "url" => Some(json!(self.url())),
+            "statusCheckRollup" if self.checks.is_some() => Some(
+                self.checks_of_the_head()
+                    .map_or_else(|_| json!([]), Checks::rolled_up),
+            ),
             "commits" if self.pushed_commits.is_some() => self.pushed_commits.clone(),
             _ => self.viewed.as_ref()?.get(field).cloned(),
         })
+    }
+
+    pub fn checks_of_the_head(&self) -> Result<&Checks, Refusal> {
+        let checks = self.checks.as_ref().ok_or(Refusal::Unhandled)?;
+        if self.head_sha.as_ref() == Some(&checks.commit) {
+            Ok(checks)
+        } else {
+            Err(Refusal::NoChecks(self.head_ref.clone().unwrap_or_default()))
+        }
     }
 
     /// What `gh pr view` prints with no `--json`, as photographed.
@@ -694,7 +713,7 @@ fn commits_pushed(origin: &Path, base: &str, head: &str) -> Option<Value> {
 }
 
 /// The object `--json` prints, one key per field named, or nothing when one is unknown.
-fn picked(fields: &str, value_of: impl Fn(&str) -> Option<Value>) -> Option<Value> {
+pub fn picked(fields: &str, value_of: impl Fn(&str) -> Option<Value>) -> Option<Value> {
     let mut picked = Map::new();
     for field in fields.split(',') {
         picked.insert(field.to_string(), value_of(field)?);

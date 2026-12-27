@@ -1118,3 +1118,218 @@ fn shows_the_photographed_commits_when_nothing_was_pushed_to_the_workspace() {
 
     assert_eq!(answer, json!({"commits": photographed}));
 }
+
+#[test]
+fn reports_a_failed_check_of_the_head_commit() {
+    let workspace = workspace_impersonating(json!({
+        "repository": "acme/shop",
+        "number": 1,
+        "head_sha": "a1b2c3",
+        "checks": {
+            "commit": "a1b2c3",
+            "statuses": [
+                {"context": "docs", "state": "FAILURE", "targetUrl": "https://ci.example/7", "startedAt": "2026-12-26T12:00:00Z", "description": "The README is out of date."}
+            ]
+        }
+    }));
+
+    let checks = run(workspace.path(), &["pr", "checks", "1"]);
+
+    assert_eq!(
+        (
+            checks.status.code(),
+            String::from_utf8_lossy(&checks.stdout).into_owned()
+        ),
+        (
+            Some(1),
+            "docs\tfail\t0\thttps://ci.example/7\tThe README is out of date.\n".to_string()
+        )
+    );
+}
+
+#[test]
+fn reports_the_checks_that_passed() {
+    let workspace = workspace_impersonating(json!({
+        "repository": "acme/shop",
+        "number": 1,
+        "head_sha": "a1b2c3",
+        "checks": {
+            "commit": "a1b2c3",
+            "statuses": [
+                {"context": "tests", "state": "SUCCESS", "targetUrl": "https://ci.example/8", "startedAt": "2026-12-26T12:00:00Z", "description": "12 passed."}
+            ]
+        }
+    }));
+
+    let checks = run(workspace.path(), &["pr", "checks", "1"]);
+
+    assert_eq!(
+        (
+            checks.status.code(),
+            String::from_utf8_lossy(&checks.stdout).into_owned()
+        ),
+        (
+            Some(0),
+            "tests\tpass\t0\thttps://ci.example/8\t12 passed.\n".to_string()
+        )
+    );
+}
+
+#[test]
+fn lists_a_failed_check_before_the_ones_that_passed() {
+    let workspace = workspace_impersonating(json!({
+        "repository": "acme/shop",
+        "number": 1,
+        "head_sha": "a1b2c3",
+        "checks": {
+            "commit": "a1b2c3",
+            "statuses": [
+                {"context": "docs", "state": "SUCCESS", "targetUrl": "https://ci.example/7", "startedAt": "2026-12-26T12:00:00Z", "description": "Up to date."},
+                {"context": "tests", "state": "FAILURE", "targetUrl": "https://ci.example/8", "startedAt": "2026-12-26T12:00:00Z", "description": "1 failed."}
+            ]
+        }
+    }));
+
+    let checks = gh_text(&workspace, &["pr", "checks", "1"]);
+
+    assert_eq!(
+        checks,
+        "tests\tfail\t0\thttps://ci.example/8\t1 failed.\ndocs\tpass\t0\thttps://ci.example/7\tUp to date.\n"
+    );
+}
+
+#[test]
+fn shows_the_fields_a_list_of_checks_names() {
+    let workspace = workspace_impersonating(json!({
+        "repository": "acme/shop",
+        "number": 1,
+        "head_sha": "a1b2c3",
+        "checks": {
+            "commit": "a1b2c3",
+            "statuses": [
+                {"context": "docs", "state": "FAILURE", "targetUrl": "https://ci.example/7", "startedAt": "2026-12-26T12:00:00Z", "description": "The README is out of date."}
+            ]
+        }
+    }));
+
+    let checks = run(
+        workspace.path(),
+        &[
+            "pr",
+            "checks",
+            "1",
+            "--json",
+            "name,state,bucket,link,description,workflow",
+        ],
+    );
+
+    assert_eq!(
+        (
+            checks.status.code(),
+            serde_json::from_slice::<serde_json::Value>(&checks.stdout).unwrap_or_default()
+        ),
+        (
+            Some(0),
+            json!([{
+                "name": "docs", "state": "FAILURE", "bucket": "fail", "link": "https://ci.example/7",
+                "description": "The README is out of date.", "workflow": ""
+            }])
+        )
+    );
+}
+
+#[test]
+fn shows_the_checks_in_a_pull_request_view() {
+    let workspace = workspace_impersonating(json!({
+        "repository": "acme/shop",
+        "number": 1,
+        "head_sha": "a1b2c3",
+        "viewed": {"statusCheckRollup": []},
+        "checks": {
+            "commit": "a1b2c3",
+            "statuses": [
+                {"context": "docs", "state": "FAILURE", "targetUrl": "https://ci.example/7", "startedAt": "2026-12-26T12:00:00Z", "description": "The README is out of date."}
+            ]
+        }
+    }));
+
+    let answer = gh(
+        &workspace,
+        &["pr", "view", "1", "--json", "statusCheckRollup"],
+    );
+
+    assert_eq!(
+        answer,
+        json!({"statusCheckRollup": [
+            {"__typename": "StatusContext", "context": "docs", "state": "FAILURE", "targetUrl": "https://ci.example/7", "startedAt": "2026-12-26T12:00:00Z"}
+        ]})
+    );
+}
+
+#[test]
+fn reports_no_check_on_a_commit_pushed_after_them() {
+    let workspace = workspace_impersonating(json!({
+        "repository": "acme/shop",
+        "number": 1,
+        "head_sha": "d4e5f6",
+        "head_ref": "rounding",
+        "checks": {
+            "commit": "a1b2c3",
+            "statuses": [
+                {"context": "docs", "state": "FAILURE", "targetUrl": "https://ci.example/7", "startedAt": "2026-12-26T12:00:00Z", "description": "The README is out of date."}
+            ]
+        }
+    }));
+
+    let checks = run(workspace.path(), &["pr", "checks", "1"]);
+
+    assert_eq!(
+        (
+            checks.status.code(),
+            String::from_utf8_lossy(&checks.stdout).into_owned(),
+            String::from_utf8_lossy(&checks.stderr).into_owned()
+        ),
+        (
+            Some(1),
+            String::new(),
+            "no checks reported on the 'rounding' branch\n".to_string()
+        )
+    );
+}
+
+#[test]
+fn shows_no_check_in_the_view_of_a_commit_pushed_after_them() {
+    let workspace = workspace_impersonating(json!({
+        "repository": "acme/shop",
+        "number": 1,
+        "head_sha": "d4e5f6",
+        "checks": {
+            "commit": "a1b2c3",
+            "statuses": [
+                {"context": "docs", "state": "FAILURE", "targetUrl": "https://ci.example/7", "startedAt": "2026-12-26T12:00:00Z", "description": "The README is out of date."}
+            ]
+        }
+    }));
+
+    let answer = gh(
+        &workspace,
+        &["pr", "view", "1", "--json", "statusCheckRollup"],
+    );
+
+    assert_eq!(answer, json!({"statusCheckRollup": []}));
+}
+
+#[test]
+fn lists_no_reaction_to_a_pull_request() {
+    let workspace = workspace_impersonating(json!({
+        "repository": "acme/shop",
+        "number": 1
+    }));
+
+    let reactions = run(
+        workspace.path(),
+        &["api", "repos/acme/shop/issues/1/reactions"],
+    );
+
+    assert_eq!(String::from_utf8_lossy(&reactions.stdout), "[]\n");
+}
