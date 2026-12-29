@@ -7487,6 +7487,13 @@ Added while the cases were written and run, on 2026-12-29:
 - **The guides of a package left alone stay closed**, not even opened to see whether they
   matter, which one run did.
 
+Added after the release, asked for by the requester on 2026-12-29:
+
+- **Every text for people goes through `writing-readable-text`**, a README and the
+  documentation included, never a file for agents. Before, only the description and the guide to
+  the checks by hand did. In a document that exists only what the change touches is rewritten,
+  and the yes at the start covers it.
+
 ### Tasks
 
 - [x] Merge this entry and `23 implementing-cards` into one with the requester, closing the
@@ -7512,6 +7519,7 @@ Added while the cases were written and run, on 2026-12-29:
       on which departures from a plan to report and the one on the shape of a pull request.
       *Both deleted on 2026-12-29.*
 - [x] Run `tools/check.sh`. *Passed on 2026-12-29.*
+- [x] Release the rule on texts for people, as 4.6.0. *Released as `v4.6.0` on 2026-12-29.*
 
 ## 48. Correct `orchestrating-work-through-subagents` after a day-long run
 

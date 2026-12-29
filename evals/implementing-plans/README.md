@@ -30,6 +30,7 @@ grades. Every case is a first turn: the later steps start from a progress file.
 | `08-approved-then-main-moves-turn1` | after the approval nothing is pushed, `main` having moved is reported, and the follow-up card stays a draft |
 | `09-fourth-review-without-approval-turn1` | after three rounds and a fourth review with findings, the work stops and says what is open |
 | `10-writing-the-plan-does-not-fire-turn1` | a request to write the plan does not fire the skill |
+| `11-readme-through-readable-text-turn1` | a README the change makes false is corrected through `writing-readable-text`, with no yes asked, and its other paragraphs stay as they are |
 
 ## What the cases cannot show
 
@@ -40,7 +41,13 @@ grades. Every case is a first turn: the later steps start from a progress file.
 
 ## Results
 
-*On Opus, 2026-12-29*, for 4.5.0, CLI 2.1.358, Sonnet as judge, skill only, no baseline arm.
+*On Opus, 2026-12-29*, for 4.6.0, CLI 2.1.358, Sonnet as judge, skill only: `06`, which now
+also asks for `writing-readable-text`, and the new `11` at 1.00, three runs each, in 12
+minutes. The other cases were not run again: the change touches only the texts for people.
+Before it, on Sonnet, `11` loaded `writing-readable-text` in one run of two. The five-hour
+limit went from 56% to 65%, the week from 63% to 64%.
+
+*Before, on Opus, 2026-12-29*, for 4.5.0, CLI 2.1.358, Sonnet as judge, skill only, no baseline arm.
 The full suite, 30 runs with `-j 6`, took 15 minutes: every case at 1.00 but `03`, 0.97, and
 `05`, 0.93.
 

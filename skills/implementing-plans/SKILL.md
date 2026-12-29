@@ -37,8 +37,9 @@ fewer.
 - **`developing-with-tdd`**, `myai:developing-with-tdd` in the plugin. Every brief that
   adds or changes behaviour asks for it **without stops**. What it still stops on comes
   back to you in the subagent's report.
-- **`writing-readable-text`**, for the pull request's description and the guide to the
-  checks by hand, and **`writing-cards`**, for the cards born from the work.
+- **`writing-readable-text`**, `myai:writing-readable-text` in the plugin, for
+  [every text a person reads](#texts-for-people), and **`writing-cards`**, for the cards born
+  from the work.
 
 Where one of the first two is not installed, say so and ask to install it. Where one of
 the others is missing, go on and say so in the report.
@@ -155,8 +156,11 @@ each guide on the list and each class the bot looks for, and fixes what it finds
 local review is there for what escapes, not for what was put off. The guide to the checks
 by hand is started now too, so that a check that needs a deploy is known early.
 
-Done when every test the plan asks for exists and passes, and the project's own checks
-pass.
+The documents the change makes false are corrected in this step, so that the reviewers read
+them: the ones for people [through `writing-readable-text`](#texts-for-people).
+
+Done when every test the plan asks for exists and passes, the project's own checks pass, and
+no document says what is no longer true.
 
 ### 5. Review it locally
 
@@ -208,7 +212,8 @@ Done when each check has a result or a line that says why it has to wait.
 
 ### 7. Take the pull request out of the draft
 
-**The description gives the review bot everything it needs to approve.** It follows the
+**The description gives the review bot everything it needs to approve.** The brief of
+whoever writes it has it [load `writing-readable-text`](#texts-for-people). It follows the
 repository's template: every section, in its order, filled in as the template asks. Where
 there is none, **open [reference/pull-request.md](reference/pull-request.md)**: it holds
 the shape. Either way it answers, before they are asked, the questions the change raises:
@@ -298,6 +303,27 @@ pull request holds and in what order they merge, with the cost of each. When the
 describes the split, recommend it. When the change outgrows the bot's limit halfway, put
 the same choice then.
 
+## Texts for people
+
+**Every text for people that the work writes or changes goes through
+`writing-readable-text`**: the pull request's description, a README, the documentation, the
+guide to the checks by hand. Files for agents do not: `AGENTS.md`, `CLAUDE.md`, a skill, a
+brief, the progress file, the log.
+
+The brief of the subagent that writes the text **has it load that skill**, and gives what the
+skill asks of its caller:
+
+- **the reader, the purpose, the reading time and the language**, from the project's guides
+  where they say. For the description: whoever reviews, to decide whether to approve;
+- **what wins over that skill's rules**: the project's own guides and the fixed words of its
+  template;
+- **only what the change touches**, in a document that exists: the sentences it makes false
+  and the ones it adds. The rest stays as it is, however hard to read, since a rewrite nobody
+  asked for fills the pull request with lines to review;
+- **no yes to wait for**: the one given at the start covers these texts.
+
+The facts it leaves out come back in the report, and one a reviewer needs goes back in.
+
 ## The log of choices
 
 One file beside the progress file, a line for each entry, **written the moment the choice
@@ -342,6 +368,7 @@ description.
 | "I'll fill the log in at the end." | The reason is lost by then. Write the line now. |
 | "This finding was there before us." | On code the change touches, it is fixed. |
 | "This finding holds, but I'd leave it: a note in the report will do." | It is a question to the requester. |
+| "It is one line of the README, I'll just write it." | A person reads it. Its brief loads `writing-readable-text`, for that line alone. |
 | "The bot named one file, I'll fix that one." | Look for the same class in the whole change. |
 | "One more push and it will surely approve." | After three rounds and a fourth reading, stop. |
 | "It is approved, I'll just fix this typo." | A push can drop the approval. Say it, and wait. |
