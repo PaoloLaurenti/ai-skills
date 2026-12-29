@@ -3955,6 +3955,9 @@ before that date.
 
 *Slug*: `implementing-cards`
 
+*Read with `47 implementing-plans`*, added on 2026-12-29: the same skill, seen from a large
+plan. It renames the skill and changes some of the decisions below.
+
 *Where it comes from.* On 2026-12-02 an agent implemented, from its approved plan, the
 card entry 21's session had planned, as autonomously as the requester could ask: a
 grilling of the request, TDD with no stops, the reviewer and a plan verifier as
@@ -7321,6 +7324,259 @@ that sentence.
       the requester on 2026-12-27: the next work led with the skill is the trial.
 - [x] Bump the version in `.claude-plugin/plugin.json`. *Done on 2026-12-27*, 4.3.0.
 - [x] Run `tools/check.sh`. *Done on 2026-12-27.*
+
+## 47. Add a skill for implementing an approved plan, up to the approved pull request
+
+*Slug*: `implementing-plans`
+
+*Where it comes from.* On 2026-12-28 an agent led the implementation of a large approved
+plan through subagents, from the first commit to the approval of a review bot. The change
+touched five packages and about 170 files, in 67 commits. No skill covers that road:
+`planning-cards` ends when the plan is approved, and `orchestrating-work-through-subagents`
+says how work is handed out, not what the work is. Every step was invented on the way, and
+the review bot needed five reviews, in three rounds of fixes, before it approved. A
+retrospective on 2026-12-29 settled what a skill would do.
+
+**This entry and `23 implementing-cards` are about the same skill.** Entry 23 comes from a
+small card built by one agent in 12 minutes, this one from a large plan built by about
+fifty subagents in a day. Read both, with
+[`implementing-cards-context.md`](implementing-cards-context.md), before drafting.
+[What changes in entry 23](#what-changes-in-entry-23) lists where they differ, and merging
+the two is the first task below.
+
+The evidence that names private work, such as the reviews word for word, stays out of this
+public repository, in the requester's own notes on that session.
+
+### What the session showed, most severe first
+
+1. **The bot showed one class of problem at a time, the gravest first.** All its findings
+   but one had been in the code since the morning, and they came out one review after the
+   other, across almost four hours. The
+   number of rounds was the number of classes that the local reviews had left uncovered,
+   so fewer rounds come from a wider local review, not from faster fixes.
+
+   | Bot's review | What it found | Why no local review had found it |
+   | --- | --- | --- |
+   | first | a function that opens links took text that is no address | its test tried only the empty text |
+   | first | a screen's only button cut off with large text in a short window | no test and no check by hand tried large text |
+   | second | nothing in the code: files too large to be shown to it, and the declared deviations | the size of the pull request, and how its description was written |
+   | third | a tool of the project's own in a language that a root rule refuses | the author had logged the language as a plain choice, and nobody held it against the rule |
+   | fourth | names that break the naming guide, which it did not list | naming was one of about ten things the reviewer looks for |
+   | fifth | nothing: approved | |
+
+2. **A reviewer with one question finds what a reviewer with ten misses.** The project's
+   reviewer had the naming guide among its rules and had read the code in pieces, by
+   package. After the fourth review, three readers were given that one question on the
+   whole branch. In two or three minutes each they listed about a hundred names.
+3. **The rehearsals looked at half of the matter.** Two subagents played the bot before the
+   pull request was opened, on the plan and the description alone. Their briefs left the
+   code out, and three of the four reviews that did not approve were about the code.
+4. **A conflict between the plan and a rule came out at the end.** The plan asked for a
+   generator and named no language. Read against the root rules before any code, the
+   question would have cost a sentence. After the third review it cost four commits, a
+   local review and two runs of every check.
+5. **The bot does not read a pull request of any size.** On 41 pull requests of one
+   repository it left out no file up to about 300,000 characters of diff, and always some
+   from about 350,000. This one had 976,000. The provider's documentation names no limit.
+6. **How a choice is worded decides how it is read.** An item that opened with "the plan
+   says X, the code does Y" read as a broken decision even where the plan had left the
+   point open. Three true sentences in the description removed both reasons of the second
+   review with no commit: the deviations are all declared and none touches the structure,
+   the large files can be read whole on the branch, and which checks by hand were done.
+7. **Cards opened too early.** Seven follow-up cards were created before the requester had
+   read them. Three were deleted the same day.
+8. **Checks by hand came last and unprepared.** The guide was written on the evening of the
+   pull request. One check turned out to be impossible before a deploy, a fact that the
+   project's documentation had stated all along.
+
+### What held, and stays
+
+- **The plan's text never changed**, proved at each commit by comparing it with the first
+  one. What was built went in a section of its own.
+- **A subagent compared the plan file with the approved original**, and again at the end.
+- **Findings went to a subagent as "holds" or "does not hold"**, with the proof. One of the
+  bot's examples was wrong while its finding was right, and the reply said both.
+- **One script ran every check**, 33 of them, and answered in two lines. Run in two parallel
+  tracks it took 8 minutes in place of about 28.
+- **The replies to the bot** said what was checked, what changed and in which commit, in
+  two to four sentences.
+
+### Decided with the requester on 2026-12-29
+
+- **The name is `implementing-plans`**, beside `planning-cards`.
+- **It holds for any repository.** The project's rules on plans, branches, pull requests
+  and its review bot are read from the project's own guides, never written in the skill.
+- **More than one pull request when the plan touches more than one package**, one for each
+  part of the plan, in the way the project's guides give for splitting a card. The bot then
+  reads every file, and its findings arrive while the work goes on. It does not promise the
+  last approval: one earlier card was split and did not get it, and this one was not split
+  and did.
+- **Four reviewers in parallel before every pull request, each with one question, whatever
+  its size.** A threshold in lines, and one reviewer with four questions on a small change,
+  were both proposed and refused: the simpler rule wins over the cost, four more agents a
+  pull request and more doubtful findings to sort. They stand beside the project's own
+  reviewer, and read the whole change, never one package at a time:
+  1. **the plan**: is every difference from it declared, true, and in the right list?
+  2. **the general rules**: does every new tool, package and dependency respect the
+     project's root rules?
+  3. **the names**: does every name the change adds follow the naming guide?
+  4. **the edges**: what happens with bad input of each kind, and on a small screen with
+     the largest text?
+- **The findings of the four are fixed together**, in one push.
+
+### The road, step by step
+
+Shown to the requester on 2026-12-29 and agreed in outline. The wording is the draft's.
+
+1. **The plan against the rules, before any code.** For each tool, package, dependency and
+   public item of the plan, the rule of the project that speaks of it, and whether the plan
+   satisfies it. A conflict goes to the requester at once.
+2. **The division of the work**, in one message with the permissions and every question,
+   through `orchestrating-work-through-subagents` when the work is handed to subagents.
+3. **The code, with a log of choices.** Each choice or deviation is written the moment it is
+   made, one line each, with the sentence of the plan it rests on. A deviation is only where
+   the code does something else than the plan says; a choice settles what the plan left
+   open. The log becomes the record of what was built.
+4. **The four reviewers**, then the fixes, on each pull request.
+5. **The checks by hand**, with their guide written while the code is, so that what cannot
+   be checked before a deploy is known early. The date, the device and what was seen are
+   recorded, and nothing beyond them is claimed. The requester fills and empties every
+   secret file in person; the agent neither reads nor writes one.
+6. **The cards born from the work**, as drafts the requester reads first. Created after the
+   yes, once the tracker shows that no card covers them.
+7. **The last pull request.** The description gives the facts a reviewer needs, as finding 6
+   says. The bot has at most three rounds, then the requester gets a short account of why
+   it does not approve. A review with nothing open that only asks for a person's judgement
+   stops the rounds, unless what it names can be fixed.
+8. **After the approval, nothing is pushed**, since many projects drop an approval at each
+   push. The person who must approve gets the list of their own files at once, with the few
+   that deserve care first.
+
+### What changes in entry 23
+
+| Entry 23 says | After this session |
+| --- | --- |
+| the skill is named `implementing-cards` | `implementing-plans` |
+| one worktree, one draft pull request | one pull request for each part of a plan that touches more than one package |
+| the project's reviewer and a plan verifier | the project's reviewer and the four reviewers; the plan verifier becomes the first of them, with its prompt |
+| future cards are only listed | drafted, read by the requester, then created |
+| the report does not wait for CI, and nothing follows it unasked | the work ends at the approval, so the review bot and CI are waited for |
+| a choice that keeps the plan's shape is not reported | still not a question for the requester, but logged where the project asks for a record of every choice |
+
+Everything else in entry 23 stands, such as the grilling on the card alone, TDD in the
+no-stop mode, the commit subjects, the secret files and the report as an index.
+
+### Open points, to settle in the draft
+
+- **Does a small card go down the same road?** Entry 23's run took 37 minutes from the first
+  test to the draft pull request. Steps 2, 5 and 6 can be empty for a small card, and the
+  skill has to say so without a second path.
+- **Is `orchestrating-work-through-subagents` required, or used only for a large plan?**
+- **What do the four reviewers get as a prompt?** One file for each in `reference/`, on the
+  model of the reader prompt of `writing-readable-text`. The third needs a naming guide, and
+  where the project has none, a default has to be chosen or the reviewer left out.
+- **How are doubtful findings sorted?** On the names, about four in ten were doubtful, and
+  sorting them was the orchestrator's work.
+- **What happens with no review bot?** Steps 7 and 8 speak of one.
+
+### Tasks
+
+- [ ] Merge this entry and `23 implementing-cards` into one with the requester, closing the
+      other, and bring `implementing-cards-context.md` in line with `planning-cards` as it is
+      since `v4.0.0` and with the table above.
+- [ ] Settle the open points with the requester.
+- [ ] Draft the skill, and read it end to end with the requester.
+- [ ] Create `skills/implementing-plans/SKILL.md` and its `reference/` files: the prompts of
+      the four reviewers, the pull request shape and the settings.
+- [ ] Add its row to the skills table in `README.md`.
+- [ ] Write its cases in `evals/implementing-plans/`. At least: a plan that breaks a root
+      rule is raised before any code; the four reviewers start on a small change too; a
+      follow-up card is not created before the yes; nothing is pushed after an approval.
+- [ ] Bump the minor version in `.claude-plugin/plugin.json`.
+- [ ] Link the skill into `~/.agents/skills/` with `tools/link-skills.sh`.
+- [ ] Move what is still true in the context file into the skill, and delete the file.
+- [ ] Run `tools/check.sh`.
+
+## 48. Correct `orchestrating-work-through-subagents` after a day-long run
+
+*Slug*: `orchestrating-after-long-run`
+
+*Where it comes from.* On 2026-12-28 the skill led the implementation of a large plan: about
+fifty subagents in a day, a summary of the context in the middle, and three rounds with a
+review bot. `47 implementing-plans` holds what the session said about implementing a plan;
+this entry holds what it said about leading the work.
+
+### What held, and stays as it is
+
+- **"A report is never proof"** and "look at what it waits for" held all day, and
+  each look cost one command.
+- **Brief files beside the progress file.** When the session restarted, the earlier
+  subagents could not be resumed, and the briefs on disk made each new launch cheap.
+- **A push that the permission check denied was not tried in another way**, and waited for
+  the requester.
+
+### What the session showed, most severe first
+
+1. **The requester got about 25 messages that said "still working".** Each came from an event
+   of the tool, a subagent waiting on a command of its own, and not from the work. The
+   section "Updates" says when to write, and says nothing of an event that needs no word.
+   Asking subagents to wait for a commit in the foreground does not cure it: in one run the
+   tool moved the commit to the background by itself after three minutes.
+2. **Three recommendations rested on a rule quoted from memory, and were wrong.** One said
+   that a change was safer for the review, and the project's rules said it was not. One
+   said that splitting a pull request would cure a limit that it does not touch. The
+   requester's doubt made the orchestrator read the rules again, twice.
+3. **A brief said the opposite of the rule it summed up.** It told three readers that a name
+   already in use is no fault, while the naming guide says in its first paragraph that the
+   existing code does not decide. The three were corrected while they ran. Decision 4 of
+   entry 46, a source is pointed at and never rewritten, was applied to sources and not to
+   rules.
+4. **After the automatic summary, the orchestrator went on with an old copy of the skill.**
+   The skill says to read it again. The copy that the tool puts back in context looked like
+   the skill and was the text of 4.2.0, loaded when the session began, five hours before
+   4.3.0 was committed.
+5. **The times in the log were estimates**, and ran up to two hours ahead of the clock.
+   Nothing says where a time comes from.
+6. **Two writers in one folder would have blocked each other's commits**, since the project's
+   commit hook checks the whole tree and not the files of the commit. The skill allows two
+   writers in one folder when their files differ. A worktree of its own for the second one,
+   and its commits brought over at the end, worked twice with no conflict.
+
+### Decided with the requester on 2026-12-29
+
+All six were taken as proposed.
+
+1. **An event that needs no decision and breaks nothing gets one line at most**, with no
+   account of the state. It goes in "Updates", beside when to write.
+2. **A recommendation that rests on a rule comes after reading that rule again**, and quotes
+   it. The same holds for a limit of an outside service: its documentation, or a measure.
+3. **A brief points at a rule and never sums it up**, as decision 4 of entry 46 does for a
+   source. A brief may add to a rule, and says so.
+4. **After a summary, the skill is read again from its file**, and not from the copy in
+   context.
+5. **Every time in the progress file comes from the clock**, read when the line is written.
+6. **Where the commit checks look at the whole tree, a second writer works in a worktree of
+   its own**, and its commits are brought over by one subagent once the first has finished.
+
+### Open, to settle in the draft
+
+- **Decision 10 of entry 46 pulls against the first one here**: every message, a short
+  update included, ends with every open question in full. With one line for an event that
+  asks nothing, either that line carries the questions too, or it is not a message in the
+  sense of that rule.
+
+### Tasks
+
+- [ ] Settle the open point with the requester.
+- [ ] Change `skills/orchestrating-work-through-subagents/SKILL.md`, and
+      `reference/progress-file.md` for the clock, keeping the body under its length limit.
+- [ ] Add rows to its red flags for the ones that are a thought: "I remember what the rule
+      says" and "I'll put the rule in my own words, it is shorter".
+- [ ] Add a case for the first decision and one for the third. The others show only in a long
+      session, which no case reproduces, as entry 46 found.
+- [ ] Run the suite.
+- [ ] Bump the minor version in `.claude-plugin/plugin.json`.
+- [ ] Run `tools/check.sh`.
 
 ## Completed
 
