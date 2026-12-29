@@ -45,7 +45,8 @@ alone: a number says nothing to a reader who does not know the plan by heart.
    one `48` corrects. `44` was built and released as `v4.1.0` the
    same day it was ordered. `45`, built and released as `v4.2.0` on 2026-12-26,
    came before `23`, which may delegate through it, and `46` corrects that skill first for
-   the same reason. `23` was merged into `47` on 2026-12-29, and `47` was built the same day.
+   the same reason. `23` was merged into `47` on 2026-12-29, and `47` was built and
+   released as `v4.5.0` the same day.
 
 `40 cards-settings-unconfirmed` was done and released as `v2.2.0` on 2026-12-14, and `41
 readable-text-chat-reader` as `v2.2.1` the same day.
@@ -7502,13 +7503,14 @@ Added while the cases were written and run, on 2026-12-29:
       structural change is asked about before it is built, and a private detail goes in the
       description as a refinement. *Done on 2026-12-29: ten cases, results in
       [the suite's README](../evals/implementing-plans/README.md).*
-- [x] Bump the minor version in `.claude-plugin/plugin.json`, to 4.5.0.
+- [x] Bump the minor version in `.claude-plugin/plugin.json`, to 4.5.0. *Released as
+      `v4.5.0` on 2026-12-29.*
 - [x] Link the skill into `~/.agents/skills/` with `tools/link-skills.sh`.
 - [x] Delete `implementing-cards-context.md`, and correct what links to it. *Done on
       2026-12-29.*
-- [ ] Propose deleting the two notes in the agent's memory that the skill replaces, the one
+- [x] Propose deleting the two notes in the agent's memory that the skill replaces, the one
       on which departures from a plan to report and the one on the shape of a pull request.
-      *Proposed on 2026-12-29.*
+      *Both deleted on 2026-12-29.*
 - [x] Run `tools/check.sh`. *Passed on 2026-12-29.*
 
 ## 48. Correct `orchestrating-work-through-subagents` after a day-long run
