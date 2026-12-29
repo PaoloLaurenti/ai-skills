@@ -40,7 +40,9 @@ alone: a number says nothing to a reader who does not know the plan by heart.
 5. `44 cards-third-person`, then `45 orchestrating-work-through-subagents`, then `46
    orchestrating-after-first-run`, then `23 implementing-cards`, ordered with the
    requester on 2026-12-22, `45` added on 2026-12-24, `27` dropped on 2026-12-26 and `46`
-   added on 2026-12-27. `44` was built and released as `v4.1.0` the
+   added on 2026-12-27. `48 orchestrating-after-long-run` was started on 2026-12-29 before
+   `47 implementing-plans`, which absorbs `23`, since that skill may delegate through the
+   one `48` corrects. `44` was built and released as `v4.1.0` the
    same day it was ordered. `45`, built and released as `v4.2.0` on 2026-12-26,
    came before `23`, which may delegate through it, and `46` corrects that skill first for
    the same reason. `23` comes last since its context
@@ -7320,8 +7322,10 @@ that sentence.
       2026-12-27*: `08`, `09` and `10`. `tools/fake-gh` learned `gh pr checks` and the
       reactions to a pull request for them, and `07` grades the wait for CI.
 - [x] Run the suite. *Done on 2026-12-27*, in the suite's `README.md`.
-- [ ] Try by hand the waits after a push on a real pull request. Decided with
-      the requester on 2026-12-27: the next work led with the skill is the trial.
+- [x] Try by hand the waits after a push on a real pull request. Decided with
+      the requester on 2026-12-27: the next work led with the skill is the trial. *Done on
+      2026-12-28*, in the session of `48 orchestrating-after-long-run`: the requester
+      confirmed on 2026-12-29 that the waits worked.
 - [x] Bump the version in `.claude-plugin/plugin.json`. *Done on 2026-12-27*, 4.3.0.
 - [x] Run `tools/check.sh`. *Done on 2026-12-27.*
 
@@ -7558,25 +7562,31 @@ All six were taken as proposed.
 6. **Where the commit checks look at the whole tree, a second writer works in a worktree of
    its own**, and its commits are brought over by one subagent once the first has finished.
 
-### Open, to settle in the draft
+### Settled in the draft
 
-- **Decision 10 of entry 46 pulls against the first one here**: every message, a short
-  update included, ends with every open question in full. With one line for an event that
-  asks nothing, either that line carries the questions too, or it is not a message in the
-  sense of that rule.
+- **Decision 10 of entry 46 wins over the first one here**, chosen by the requester on
+  2026-12-29: the one line on an event is followed by every open question, in full. A short
+  reminder in the same line, and no reminder, were proposed and refused.
+- **"The project's rules, written out" left the brief's list of parts**, since it asked for
+  what decision 3 forbids. Rules go in by file and section; the requester's preferences and
+  the permissions, which no file of the project holds, are still written out.
 
 ### Tasks
 
-- [ ] Settle the open point with the requester.
-- [ ] Change `skills/orchestrating-work-through-subagents/SKILL.md`, and
+- [x] Settle the open point with the requester. *Done on 2026-12-29.*
+- [x] Change `skills/orchestrating-work-through-subagents/SKILL.md`, and
       `reference/progress-file.md` for the clock, keeping the body under its length limit.
-- [ ] Add rows to its red flags for the ones that are a thought: "I remember what the rule
-      says" and "I'll put the rule in my own words, it is shorter".
-- [ ] Add a case for the first decision and one for the third. The others show only in a long
-      session, which no case reproduces, as entry 46 found.
-- [ ] Run the suite.
-- [ ] Bump the minor version in `.claude-plugin/plugin.json`.
-- [ ] Run `tools/check.sh`.
+      *Done on 2026-12-29.*
+- [x] Add rows to its red flags for the ones that are a thought: "I remember what the rule
+      says" and "I'll put the rule in my own words, it is shorter". *Done on 2026-12-29.*
+- [x] Add a case for the first decision and one for the third. The others show only in a long
+      session, which no case reproduces, as entry 46 found. *Done on 2026-12-29*: `11` and
+      `12`. On the text of 4.3.0 `11` fails three runs of five and `12` none, so `12` guards
+      its rule and does not prove that the new text cures the fault.
+- [x] Run the suite. *Done on 2026-12-29*, in the suite's `README.md`. One run of `10` ran the
+      tests in person while picking the work up, so the skill now names that moment too.
+- [x] Bump the minor version in `.claude-plugin/plugin.json`. *Done on 2026-12-29*, 4.4.0.
+- [x] Run `tools/check.sh`. *Done on 2026-12-29.*
 
 ## Completed
 

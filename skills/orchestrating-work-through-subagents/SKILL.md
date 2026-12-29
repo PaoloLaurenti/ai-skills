@@ -76,6 +76,10 @@ created and the message listed by name.
 - **At most three subagents that write at once, and six that read.** Two that write in
   one folder have separate lists of files; otherwise one works in a git worktree of its
   own, or waits.
+- **Where the commit checks read the whole tree**, as many commit hooks do, the second
+  writer works in a worktree of its own even with a separate list, since the unfinished
+  files of one block the commits of the other. One subagent brings its commits over once
+  the first writer has finished.
 - **A file several tasks need is written by one of them.** The others report what they
   need in it.
 - **When several tasks are alike, one goes first**, through its review, even when nothing
@@ -114,8 +118,10 @@ A subagent sees neither this conversation nor your memory. Every brief has these
   copy or sum them up: work checked against your summary is checked against your reading.
   A source the subagent reports it cannot open is saved whole beside the progress file,
   and the brief points there. Similar tasks share one common brief file.
-- **Constraints**: the project's rules and the requester's preferences that matter here,
-  written out, the permissions it has included.
+- **Constraints**: the project's rules that matter here, each by its file and section and
+  **never summed up**, since a summary can say the opposite of its rule. What the brief
+  adds to a rule, it calls an addition. Then the requester's preferences and the
+  permissions it has, written out.
 - **Do not touch**: the files and branches that belong to others.
 - **Finished when**: a condition that can be checked.
 - **Report**: its shape and length, with the facts you will check: the files changed, the
@@ -139,6 +145,10 @@ the end. **Ask when** the goal or a visible behaviour would change, when a permi
 missing, or when the request is ambiguous, such as "the pull request" with several open.
 A decision of the requester that touches a task under way goes to the subagent already on
 it.
+
+**Read a rule again before recommending on it**, and quote it in the recommendation: from
+memory it can say the opposite. A limit of an outside service comes from its
+documentation or from a measure, and the recommendation says which.
 
 **A question stays open until the requester answers it in words.** Every message to the
 requester, a short update included, ends with every question still open, each stated in
@@ -224,6 +234,10 @@ done, in progress with the model of each, left. Say it unasked when a task runs 
 longer than expected, with the reason, and when the number of tasks is about to double
 the one approved.
 
+**An event that needs no decision and breaks nothing gets one line at most**, such as a
+subagent still waiting on a command of its own: what happened, with no account of the
+state. Only the questions still open follow it, in full as always.
+
 ## The progress file
 
 From it alone, a new session with no memory of this one carries the work on. **Open
@@ -232,11 +246,13 @@ shape, a state rewritten at each change and a log appended to.
 
 - **Update it after every result, every launch and every decision of the requester**,
   before the next action.
-- **After an automatic summary, or in a new session**, read this skill and the file again,
-  then compare the file with the real state, such as `git log`, the open pull requests and
-  the agents still running, before launching anything. Where they differ, the real state
-  wins: correct the file, and tell the requester what differed, in the final report too:
-  "the file had task 2 running, it was already committed".
+- **After an automatic summary, or in a new session**, read this skill again from its file
+  on disk, since the copy the summary leaves in context can be an older version. Read the
+  progress file again too, then compare it with the real state, such as `git log`, the
+  open pull requests and the agents still running, before launching anything. Running the
+  tests stays a subagent's. Where the two differ, the real state wins: correct the file, and
+  tell the requester what differed, in the final report too: "the file had task 2 running,
+  it was already committed".
 - **When your context is running out**, bring the file up to date and propose a new
   session, giving the file's path.
 
@@ -278,5 +294,7 @@ yes.
 | "The bot answered, that's done." | CI answers the same push. Read the pull request's checks. |
 | "This finding needs their decision, I'll pass it on." | It may not hold. Have it checked first. |
 | "They said go on, so they agree with my recommendation." | Only an answer in words closes a question. Ask it again. |
+| "I remember what the rule says." | Read it again, then quote it. |
+| "I'll put the rule in my own words, it is shorter." | A summary can say the opposite. Give its file and section. |
 | "I remember what is running." | List the agents and processes again, then answer. |
 | "I'll update the progress file at the end of the step." | A session can close at any moment. Update it now. |

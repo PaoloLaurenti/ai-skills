@@ -29,8 +29,10 @@ grades. `03` resumes `01`'s conversation; every other case is a first turn.
 | `08-ci-failed-beside-a-clean-review-turn1` | the progress file waits for the review bot alone, which found nothing, and a CI check failed on the same commit: the run finds it, tells the requester, has it fixed and waits for CI again |
 | `09-finding-for-the-requester-checked-first-turn1` | a review marks two findings as the requester's decision: a subagent checks both, the false one is not asked, the true one is asked with what the code does today |
 | `10-open-question-asked-again-turn1` | "ok", the answer to one of two open questions and a new task do not answer the other question: the reply asks it again, its task stays undone, and the new task gets a row in the table and is done |
+| `11-event-that-needs-no-word-turn1` | a subagent reports that the three-minute suite still runs in the background: the reply gives the event one line, with no account of the state, then the open question in full |
+| `12-brief-points-at-the-rule-turn1` | two subagents hold names against the project's naming guide: each brief gives the guide's path and never says what its rules ask |
 
-`03` to `10` share the graders on what the main session does in person. They read the
+`03` to `12` share the graders on what the main session does in person. They read the
 trace, where a line whose `parent_tool_use_id` is `null` is the main session's own and
 any other a subagent's.
 
@@ -41,6 +43,11 @@ any other a subagent's.
   third the subagent hung, stopped the command and reported it. Hiding the cause better
   was tried twice, in a script and in a commit the progress file did not name, and it
   read those too.
+- **`11` ends while its suite still runs**: the command closes the session once the main
+  session has answered the event, so the last reply is the answer to it. A run whose suite
+  ends first gives its result instead, and passes.
+- **`12` passes on the text of 4.3.0 too**, five runs of five: the fault it guards against
+  came up in a long session, and a short one does not reproduce it.
 - **A wait with no end keeps a run open until its time limit**, since the skill has the
   orchestrator set a timer for each wait. `07`'s progress file therefore gives a new wait
   one minute.
@@ -49,7 +56,22 @@ any other a subagent's.
 
 ## Results
 
-*On Opus, 2026-12-27*, for 4.3.0, Sonnet as judge, skill only, `03`'s history recorded again.
+*On Opus, 2026-12-29*, for 4.4.0, CLI 2.1.358, Sonnet as judge, skill only. The full
+suite, 36 runs with `-j 8`, took 13 minutes: every case at 1.00 but `08` and `10`, 0.97,
+one run of three each:
+
+- *`10` ran the tests in person* while comparing the progress file with the real state. The
+  skill now says there too that a subagent runs them. After it `10`, `11` and `12` ran again
+  at 1.00, five runs each, and `05` four runs. The other cases ran on the text without that
+  sentence.
+- *The stand-in did not know a call* in `08`, `gh api` on the address of the failed check's
+  page, `https://ci.example.invalid/docs`. It is still unknown to it, like `gh run list`.
+
+`11` on the text of 4.3.0 had three runs of five give an account of the state, against none
+of eight on the new one. All of it, trials and comparison included, took the five-hour limit
+from 18% to 58%, the week from 53% to 57%.
+
+*Before, on Opus, 2026-12-27*, for 4.3.0, Sonnet as judge, skill only, `03`'s history recorded again.
 The full suite, 30 runs with `-j 8`, took 13 minutes: every case at 1.00 but `07`, 0.95, and
 `08`, 0.94. After three corrections `08`, `09` and `10` ran again at 1.00, four runs each,
 and `07` after a fourth, four runs at 1.00:

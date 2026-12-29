@@ -8,8 +8,8 @@ rewritten at each change and stays under a screen or two; only the log grows.
 # <the work>
 
 This session orchestrates: it follows the skill `orchestrating-work-through-subagents`
-and never does the work in person. Read that skill and this file, then compare the state
-below with the real one, before launching anything.
+and never does the work in person. Read that skill from its file on disk, and this file,
+then compare the state below with the real one, before launching anything.
 
 ## State, <date and time>
 
@@ -37,6 +37,9 @@ asked; it leaves this line only when answered in words>.
 
 - <date and time> <one line: a launch, a result, a decision, a failure>
 ```
+
+**Every time in it comes from the clock**, read with a command such as `date` when the line
+is written, never estimated: a wait or an expected duration is judged against it.
 
 Long material, such as a common brief, a saved source or a report worth keeping, is a
 file beside this one, linked from the row it belongs to.
