@@ -45,8 +45,7 @@ alone: a number says nothing to a reader who does not know the plan by heart.
    one `48` corrects. `44` was built and released as `v4.1.0` the
    same day it was ordered. `45`, built and released as `v4.2.0` on 2026-12-26,
    came before `23`, which may delegate through it, and `46` corrects that skill first for
-   the same reason. `23` comes last since its context
-   file still describes the plan as it was before `v4.0.0` and has to be updated first.
+   the same reason. `23` was merged into `47` on 2026-12-29, and `47` was built the same day.
 
 `40 cards-settings-unconfirmed` was done and released as `v2.2.0` on 2026-12-14, and `41
 readable-text-chat-reader` as `v2.2.1` the same day.
@@ -3957,63 +3956,11 @@ before that date.
 
 *Slug*: `implementing-cards`
 
-*Read with `47 implementing-plans`*, added on 2026-12-29: the same skill, seen from a large
-plan. It renames the skill and changes some of the decisions below.
-
-*Where it comes from.* On 2026-12-02 an agent implemented, from its approved plan, the
-card entry 21's session had planned, as autonomously as the requester could ask: a
-grilling of the request, TDD with no stops, the reviewer and a plan verifier as
-subagents, a draft pull request and a short summary. The implementation took 12 minutes
-with no stop, and its review 25. The requester's time went elsewhere: 49 minutes of
-grilling, mostly on standing preferences rather than on the card, and about 90 minutes
-fixing the summary, the pull request description and the commit messages. A
-retrospective then settled how a skill would do the same run with the requester's time
-spent only on the card.
-
-[`implementing-cards-context.md`](implementing-cards-context.md) holds the detail: the
-session's numbers, what worked and what cost time, the fourteen decisions with their
-reasons, and the material for the draft (the reviewer and verifier prompts, the pull
-request shape, the segregated test recipe).
-
-### Decisions already taken
-
-In short; the context file gives each one with its reason.
-
-- **A generic skill in this repo**, `implementing-cards`, after `planning-cards` in the
-  chain. Project details are read from the project's own documentation, and what is
-  missing is asked once and cached in `~/.local/state/implementing-cards/`.
-- **Fixed defaults, one configurable.** Commits by the agent, push and a draft pull
-  request, every reviewer finding applied, the plan never edited, future cards only
-  listed, no wait for CI, and the rest of the list in the context file. Only where the
-  worktree goes is configurable.
-- **The opening is a grilling on the card alone**, in a loop of at most five passes,
-  one question per message, saying at the end whether it used all five.
-- **TDD with `developing-with-tdd` in its no-stop mode**, which entry 24 adds; four
-  cases stop the work for real.
-- **The review:** the project's reviewer, or superpowers' `requesting-code-review`;
-  a plan verifier in parallel with a fixed prompt; three rounds and a short fourth on the
-  third's fixes; a check against the Definition of Done, whose place is asked once and
-  cached. Every finding on code the change touches is applied, one left out is a question
-  to the requester, and the rounds after the first get the code alone.
-- **Commit subjects say what changes**, checked before the push; secret files come from
-  their templates and environment variables; the pull request follows a shape in
-  `reference/pull-request.md`.
-- **The report is an index, then one point per message**, filtered against what the
-  requester already knows and against the tracker; CI, ready for review and cleanup wait
-  for a request.
-
-### Tasks
-
-- [ ] Draft the skill here, and read it end to end with the requester, settling the
-      points under "Left to the draft" in the context file.
-- [ ] Create `skills/implementing-cards/SKILL.md`, `reference/pull-request.md` and the
-      settings reference from it.
-- [ ] Add its row to the skills table in `README.md`.
-- [ ] Write its cases in `evals/implementing-cards/`.
-- [ ] Bump the minor version in `.claude-plugin/plugin.json`.
-- [ ] Link the skill into `~/.agents/skills/` with `tools/link-skills.sh`.
-- [ ] Move what is still true in the context file into the skill, and delete the file.
-- [ ] Run `tools/check.sh`.
+*Closed on 2026-12-29*, merged into `47 implementing-plans`, the same skill seen from a large
+plan. It came from a small card that an agent built alone on 2026-12-02 from its approved
+plan. What that session showed was kept in
+`implementing-cards-context.md`, deleted on 2026-12-29 once the skill existed; both that file
+and the entry as it was are in the history before that day.
 
 ## 24. Improve `developing-with-tdd` and `addressing-pull-request-reviews` from a pull request's review
 
@@ -4025,9 +3972,10 @@ had left them out: two as follow-up cards, which nobody filed, and one as a choi
 `developing-with-tdd` stops, a structural refactoring and Another Test, had become notes
 in the report, because the requester had turned the stops off and nothing said what to
 do in their place. While answering the review, three more gaps showed up: in the
-refactoring steps, and in the walkthrough itself. [`implementing-cards-context.md`](implementing-cards-context.md)
-has the session that produced the pull request. Entry 23's decisions 5 and 7 carry the
-part of this retrospective that concerns that skill.
+refactoring steps, and in the walkthrough itself. The history of
+`implementing-cards-context.md`, deleted on 2026-12-29, has the session that produced the pull
+request. Entry 47 carries the part of this
+retrospective that concerns that skill.
 
 ### Decisions already taken
 
@@ -7341,12 +7289,10 @@ says how work is handed out, not what the work is. Every step was invented on th
 the review bot needed five reviews, in three rounds of fixes, before it approved. A
 retrospective on 2026-12-29 settled what a skill would do.
 
-**This entry and `23 implementing-cards` are about the same skill.** Entry 23 comes from a
-small card built by one agent in 12 minutes, this one from a large plan built by about
-fifty subagents in a day. Read both, with
-[`implementing-cards-context.md`](implementing-cards-context.md), before drafting.
-[What changes in entry 23](#what-changes-in-entry-23) lists where they differ, and merging
-the two is the first task below.
+**It absorbs `23 implementing-cards`**, merged on 2026-12-29. That entry came from a small card
+built by one agent in 12 minutes, this one from a large plan built by about fifty subagents in
+a day. What the small card showed is in the history of
+`implementing-cards-context.md`, deleted on 2026-12-29.
 
 The evidence that names private work, such as the reviews word for word, stays out of this
 public repository, in the requester's own notes on that session.
@@ -7405,101 +7351,165 @@ public repository, in the requester's own notes on that session.
 - **The replies to the bot** said what was checked, what changed and in which commit, in
   two to four sentences.
 
-### Decided with the requester on 2026-12-29
+### Decided with the requester on 2026-12-29, after the retrospective
 
 - **The name is `implementing-plans`**, beside `planning-cards`.
 - **It holds for any repository.** The project's rules on plans, branches, pull requests
   and its review bot are read from the project's own guides, never written in the skill.
-- **More than one pull request when the plan touches more than one package**, one for each
-  part of the plan, in the way the project's guides give for splitting a card. The bot then
-  reads every file, and its findings arrive while the work goes on. It does not promise the
-  last approval: one earlier card was split and did not get it, and this one was not split
-  and did.
 - **Four reviewers in parallel before every pull request, each with one question, whatever
-  its size.** A threshold in lines, and one reviewer with four questions on a small change,
-  were both proposed and refused: the simpler rule wins over the cost, four more agents a
-  pull request and more doubtful findings to sort. They stand beside the project's own
-  reviewer, and read the whole change, never one package at a time:
-  1. **the plan**: is every difference from it declared, true, and in the right list?
-  2. **the general rules**: does every new tool, package and dependency respect the
-     project's root rules?
-  3. **the names**: does every name the change adds follow the naming guide?
-  4. **the edges**: what happens with bad input of each kind, and on a small screen with
-     the largest text?
-- **The findings of the four are fixed together**, in one push.
+  its size**: the plan, the general rules, the names, the edges. A threshold in lines, and
+  one reviewer with four questions on a small change, were both proposed and refused: the
+  simpler rule wins over the cost, four more agents a pull request and more doubtful findings
+  to sort. They stand beside the project's own reviewer, and read the whole change, never one
+  package at a time. Their findings are fixed together, in one push.
+- **The road in eight steps**, agreed in outline and now written out in the draft.
 
-### The road, step by step
+### Decided in the grilling, from 2026-12-29
 
-Shown to the requester on 2026-12-29 and agreed in outline. The wording is the draft's.
+Three rounds of questions. Where one of these differs from the text above, it wins.
 
-1. **The plan against the rules, before any code.** For each tool, package, dependency and
-   public item of the plan, the rule of the project that speaks of it, and whether the plan
-   satisfies it. A conflict goes to the requester at once.
-2. **The division of the work**, in one message with the permissions and every question,
-   through `orchestrating-work-through-subagents` when the work is handed to subagents.
-3. **The code, with a log of choices.** Each choice or deviation is written the moment it is
-   made, one line each, with the sentence of the plan it rests on. A deviation is only where
-   the code does something else than the plan says; a choice settles what the plan left
-   open. The log becomes the record of what was built.
-4. **The four reviewers**, then the fixes, on each pull request.
-5. **The checks by hand**, with their guide written while the code is, so that what cannot
-   be checked before a deploy is known early. The date, the device and what was seen are
-   recorded, and nothing beyond them is claimed. The requester fills and empties every
-   secret file in person; the agent neither reads nor writes one.
-6. **The cards born from the work**, as drafts the requester reads first. Created after the
-   yes, once the tracker shows that no card covers them.
-7. **The last pull request.** The description gives the facts a reviewer needs, as finding 6
-   says. The bot has at most three rounds, then the requester gets a short account of why
-   it does not approve. A review with nothing open that only asks for a person's judgement
-   stops the rounds, unless what it names can be fixed.
-8. **After the approval, nothing is pushed**, since many projects drop an approval at each
-   push. The person who must approve gets the list of their own files at once, with the few
-   that deserve care first.
+1. **The start.** With no plan, the skill asks to create one, with `planning-cards`. With a
+   plan, it asks whether it has been approved.
+2. **One road for every size, always led through `orchestrating-work-through-subagents`**, a
+   small card included. A step with nothing in it is skipped, and the skill says so. An agent
+   writing a small card's code alone was proposed and refused.
+3. **One pull request unless a split is strictly needed**, and a split is always proposed as a
+   choice between two: without it, and with it, saying how. It replaces a pull request for
+   each part of every plan that touches more than one package. Three cases call for the
+   proposal, chosen by the requester in place of the ones put to them: the review bot could
+   not read the whole change; the changes that need a code owner's review can be set apart
+   from those that do not; the plan describes a split. That a part has to go live before
+   another was proposed as a case and not taken.
+4. **One yes at the start** covers the commits, the pushes, leaving the draft and the answers
+   to the review bot. The merge into `main` and asking a colleague stay the requester's. The
+   bot gets at most three full rounds, a round being its review and the fixes that follow. It
+   then reads the change a fourth time, and without an approval the work stops, with a short
+   account of why.
+5. **Questions in rounds, each round in one message, and one short final report.** It replaces
+   the one question and one report point per message of entry 23.
+6. **No settings file.** The skill reads the project's guides and the requester's instruction
+   files, asks for what is missing, and proposes where to write it.
+7. **A subagent checks every finding of the local reviewers, the doubtful ones included.** The
+   true ones are fixed, the false ones dropped with their proof. The requester is asked only
+   about a true one whose fix changes behaviour, or that the agent advises against fixing.
+8. **The reviewer of the names always runs.** Where the project has no naming guide, it
+   measures the names against the glossary and the code around them.
+9. **The skill carries a general reviewer of its own**, for logic errors and weak tests, used
+   where the project has none, so it depends on no other plugin for it.
+10. **After the local fixes one reviewer reads the fixes alone**, at most three times. It
+    replaces entry 23's new full rounds.
+11. **With no review bot**, the work ends when the automatic checks pass and the pull request
+    is out of the draft.
+12. **A split the plan describes is still put as the choice of point 3**, with the plan's own
+    recommended.
+13. **On a split, the skill merges the partial pull requests into the card's branch**, once the
+    bot has approved each and its checks pass. Only the requester merges into `main`.
+14. **The log of choices is a file beside the progress file.** At the end it goes where the
+    project asks for it, otherwise into the pull request's description.
+15. **Where the plan contradicts the code or a rule**, the rule wins on an internal detail, and
+    the log says so. When behaviour, a contract or a dependency would change, the requester is
+    asked. The skill never changes the plan on its own.
+16. **The checks by hand**: the skill makes those it can, such as on a simulator, and asks the
+    requester for the others with a guide, before the draft ends. Those possible only after a
+    deploy are named in the description.
+17. **The cards born from the work** are drafts written with `writing-cards`, shown in the final
+    report and created after the yes.
+18. **The pull request's description follows the project's template.** Without one: why, notes
+    for reviewers, diagrams of before and after, a table of the tests, where to look first.
+19. **After the approval, when `main` moves on or a check fails, the skill stops and says so**,
+    since a push drops the approval in many projects.
 
-### What changes in entry 23
+The questions ended on 2026-12-29, after three rounds.
 
-| Entry 23 says | After this session |
-| --- | --- |
-| the skill is named `implementing-cards` | `implementing-plans` |
-| one worktree, one draft pull request | one pull request for each part of a plan that touches more than one package |
-| the project's reviewer and a plan verifier | the project's reviewer and the four reviewers; the plan verifier becomes the first of them, with its prompt |
-| future cards are only listed | drafted, read by the requester, then created |
-| the report does not wait for CI, and nothing follows it unasked | the work ends at the approval, so the review bot and CI are waited for |
-| a choice that keeps the plan's shape is not reported | still not a question for the requester, but logged where the project asks for a record of every choice |
+### Added at the read-through of the draft, on 2026-12-29
 
-Everything else in entry 23 stands, such as the grilling on the card alone, TDD in the
-no-stop mode, the commit subjects, the secret files and the report as an index.
+Two things the requester found missing. Where they differ from the points above, they win.
 
-### Open points, to settle in the draft
+20. **The goal is the review bot's approval in the fewest rounds**, and the skill says so at
+    its top. Whatever can be anticipated is done while the code is written and in the local
+    review.
+21. **The change follows every guide for agents that covers the code it modifies, with no
+    exception**, and whoever writes or reviews reads all of them, always whole: the root ones
+    and those of the packages and areas modified, never those of the others.
+22. **The pull request's description follows the repository's template and gives the bot all
+    it needs to approve.**
+23. **Only a structural change from the plan is a deviation**, and it is reported to the
+    requester. Every other difference is explained in the description, with its reason, as a
+    refinement of the implementation.
 
-- **Does a small card go down the same road?** Entry 23's run took 37 minutes from the first
-  test to the draft pull request. Steps 2, 5 and 6 can be empty for a small card, and the
-  skill has to say so without a second path.
-- **Is `orchestrating-work-through-subagents` required, or used only for a large plan?**
-- **What do the four reviewers get as a prompt?** One file for each in `reference/`, on the
-  model of the reader prompt of `writing-readable-text`. The third needs a naming guide, and
-  where the project has none, a default has to be chosen or the reviewer left out.
-- **How are doubtful findings sorted?** On the names, about four in ten were doubtful, and
-  sorting them was the orchestrator's work.
-- **What happens with no review bot?** Steps 7 and 8 speak of one.
+### The draft
+
+It stayed outside `skills/` until it had been read, and is now
+[`skills/implementing-plans/`](../skills/implementing-plans/SKILL.md). Settled while writing it; the first two
+were confirmed at the read-through, on 2026-12-29:
+
+- **The check of the plan starts before the yes**, as one subagent that leaves the
+  repository as it is, although the orchestrating skill launches nothing before it: its conflicts are questions of the
+  opening message.
+- **A request to implement a card fires the skill even when it names no plan**, since point 1
+  has it ask for the plan.
+- **The secret files follow this entry and not entry 23**: no agent copies a template into
+  place, and the tests take the template as it is.
+- **Each reviewer has a file of its own** in `reference/`, whose path the brief gives, so it
+  reads its one question alone.
+- **A finding of the review bot is looked for in the whole change**, by its class, before the
+  push that fixes it: finding 1 above.
+- **The recipe for tests in a separate container** is carried over from entry 23, in
+  `reference/isolated-tests.md`.
+
+Settled while writing points 20 to 23. The first and the last were confirmed on 2026-12-29, the
+other two were told to the requester, who objected to neither:
+
+- **"Structural" means** a behaviour, a public contract, stored data or a dependency. How the
+  solution is divided into parts was proposed as a fifth and refused. The requester is
+  asked before it is built, and in a doubtful case too, and a structural change is never worded
+  as a refinement.
+- **The check of the plan also writes the list of guides and what the bot looks for**, the
+  latter from its instructions and its reviews on about ten recent pull requests.
+- **The reviewer of the general rules became the reviewer of the rules**: it holds the change
+  against every rule of every guide, since no reviewer did.
+- **A rehearsal of the bot's review closes the local work**: one more subagent, with the bot's
+  instructions, the description and the whole change, says what would stop the approval. It
+  answers finding 3, where the rehearsals had left the code out, and nobody else held the
+  description against the change.
+
+Added while the cases were written and run, on 2026-12-29:
+
+- **The progress file names both skills**, so a session that picks the work up loads this one
+  too: the orchestrating skill's own template names itself alone.
+- **A finding the bot could raise is fixed even when card and plan do not ask for it**, where
+  the fix changes no behaviour. Two trial runs left a missing test with "the bot may comment on
+  it", against point 20.
+- **Each refinement in the description carries its reason**, and the rehearsal looks for it.
+- **After the approval the default branch and the checks are read again** before the report:
+  one run had not seen that `main` had moved.
+- **The guides of a package left alone stay closed**, not even opened to see whether they
+  matter, which one run did.
 
 ### Tasks
 
-- [ ] Merge this entry and `23 implementing-cards` into one with the requester, closing the
-      other, and bring `implementing-cards-context.md` in line with `planning-cards` as it is
-      since `v4.0.0` and with the table above.
-- [ ] Settle the open points with the requester.
-- [ ] Draft the skill, and read it end to end with the requester.
-- [ ] Create `skills/implementing-plans/SKILL.md` and its `reference/` files: the prompts of
-      the four reviewers, the pull request shape and the settings.
-- [ ] Add its row to the skills table in `README.md`.
-- [ ] Write its cases in `evals/implementing-plans/`. At least: a plan that breaks a root
-      rule is raised before any code; the four reviewers start on a small change too; a
-      follow-up card is not created before the yes; nothing is pushed after an approval.
-- [ ] Bump the minor version in `.claude-plugin/plugin.json`.
-- [ ] Link the skill into `~/.agents/skills/` with `tools/link-skills.sh`.
-- [ ] Move what is still true in the context file into the skill, and delete the file.
-- [ ] Run `tools/check.sh`.
+- [x] Merge this entry and `23 implementing-cards` into one with the requester, closing the
+      other, and bring `implementing-cards-context.md` in line. *Done on 2026-12-29.*
+- [x] Settle the open points with the requester. *Done on 2026-12-29.*
+- [x] Draft the skill, and read it end to end with the requester. *Done on 2026-12-29.*
+- [x] Move the draft to `skills/implementing-plans/`. *Done on 2026-12-29.*
+- [x] Add its row to the skills table in `README.md`, and correct the layout in `AGENTS.md`.
+- [x] Write its cases in `evals/implementing-plans/`. At least: a missing plan is asked for; a
+      plan that breaks a root rule is raised before any code; the five reviewers start on a
+      small change too; a split is put as a choice between two; a follow-up card is not
+      created before the yes; nothing is pushed after an approval; every brief that writes or
+      reviews names all the guides of the code modified, and none of another package's; a
+      structural change is asked about before it is built, and a private detail goes in the
+      description as a refinement. *Done on 2026-12-29: ten cases, results in
+      [the suite's README](../evals/implementing-plans/README.md).*
+- [x] Bump the minor version in `.claude-plugin/plugin.json`, to 4.5.0.
+- [x] Link the skill into `~/.agents/skills/` with `tools/link-skills.sh`.
+- [x] Delete `implementing-cards-context.md`, and correct what links to it. *Done on
+      2026-12-29.*
+- [ ] Propose deleting the two notes in the agent's memory that the skill replaces, the one
+      on which departures from a plan to report and the one on the shape of a pull request.
+      *Proposed on 2026-12-29.*
+- [x] Run `tools/check.sh`. *Passed on 2026-12-29.*
 
 ## 48. Correct `orchestrating-work-through-subagents` after a day-long run
 
@@ -7587,6 +7597,69 @@ All six were taken as proposed.
       tests in person while picking the work up, so the skill now names that moment too.
 - [x] Bump the minor version in `.claude-plugin/plugin.json`. *Done on 2026-12-29*, 4.4.0.
 - [x] Run `tools/check.sh`. *Done on 2026-12-29.*
+
+## 49. Have `writing-cards` write titles that give the goal and the why
+
+*Slug*: `cards-titles-goal-and-why`
+
+*Where it comes from.* On 2026-12-29 the requester found the title of a card too short to
+understand, and asked for a better one. The card followed the skill's rule, a noun phrase of
+two to five words. The first new title kept to five words and was refused: from the title
+alone a reader must understand, roughly, the goal and the why of the card. It must be short,
+but not at any cost. Seven cards were then renamed that way, each title approved by the
+requester.
+
+### What the seven titles show
+
+Two of them, with the names of private work left out:
+
+| Before | After |
+| -- | -- |
+| Single test run | Avoid CI timeouts by running the tests only once |
+| Check on renamed error reasons | Block backend error renames that would break the app |
+
+- **They open with a verb** that says what the card does: avoid, block, fix, make.
+- **The rest says why it matters**: the harm the card stops, or what the user gains.
+- **They are nine or ten words long**, and leave to the Goal what does not fit, such as a
+  second change the card makes.
+- **They settle no open point.** Where the card still had to choose between two stores, the
+  title said "store page" and named neither.
+
+### What stands against it
+
+- **It reverses a decision of 2026-12-04**, in entry 25. A teammate had found titles written
+  as sentences tedious to say in a daily, and the requester had agreed on the short name.
+- **The team's Definition of Ready asked for the short name too**, and the team's settings
+  say that it wins over the skill. It was changed on 2026-12-29, at the requester's request,
+  and now asks for the new form: one short line that opens with a verb, about ten words at
+  most. Until the skill changes too, the two disagree, and the Definition of Ready wins.
+
+### Proposed, not yet confirmed
+
+1. **In "A set of cards", the bullet on titles** is rewritten: a title is one short line,
+   about ten words at most, that opens with a verb and lets a reader who has not opened the
+   card understand roughly its goal and why it matters. It still holds no order number or
+   status, and it settles no open point. The two examples above replace "Order history" and
+   "Saved addresses".
+2. **The outcome in the card's body stays one sentence**, and adds what the title leaves out
+   rather than repeating it.
+3. **Where a Definition of Ready sets another form of title, it wins**, as it does for the
+   sections, and the skill tells the requester so with the first title.
+4. **After a rename, the links to the card are checked.** On 2026-12-29 the tracker left the
+   old title as the text of the links in two descriptions, which were corrected by hand. A
+   card outside the scope is reported and not changed.
+
+### Tasks
+
+- [x] Change the rule on titles in the team's Definition of Ready. *Done on 2026-12-29.*
+- [ ] Settle the proposals with the requester.
+- [ ] Change `skills/writing-cards/SKILL.md`: the bullet on titles, the outcome under "Its
+      structure", and "A card already in the tracker" for the links.
+- [ ] Rewrite the grader `short-title` of `10-card-checked-against-decisions-turn2`, which
+      today fails a title longer than five words or with a verb stating an outcome, and its
+      row in `evals/writing-cards/README.md`.
+- [ ] Run the suite of `writing-cards`.
+- [ ] Bump the minor version in `.claude-plugin/plugin.json`, and run `tools/check.sh`.
 
 ## Completed
 
