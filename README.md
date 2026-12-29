@@ -20,6 +20,7 @@ each one stops and asks you before any step that is yours to decide.
 | [`developing-with-tdd`](skills/developing-with-tdd/SKILL.md) | When you develop code with Test-Driven Development, the tests driving the design. The agent first proposes the list of behaviours to test and waits for your approval, then builds them one at a time: a failing test, the least code that makes it pass, a refactoring. It stops and asks whenever a decision about the design is yours, unless you ask it not to stop: then it does what the project's rules require, takes the other choices itself and lists them at the end. | "let's TDD this". Asked to add a feature or fix a bug without a word about TDD, it first asks whether you want to work in TDD, and does nothing else until you answer. |
 | [`writing-cards`](skills/writing-cards/SKILL.md) | When a feature has to become cards in a tracker such as Linear, Jira or GitHub Issues, or existing cards need rewriting or fixing. The agent cuts the feature into the smallest slices a person can see working, has a second agent check whether any can be cut thinner, and drafts one short card at a time for your approval, with the sections your team's Definition of Ready sets, or the ones you give when it has none. Nothing reaches the tracker until you say yes. | "split this feature into cards on Linear"; "rewrite this card" |
 | [`planning-cards`](skills/planning-cards/SKILL.md) | When a card needs a plan the team can read and agree on before the code is written. The agent reads the card and the code, asks you every decision in one message, each with its recommended answer, and writes the plan as a web page with diagrams that a colleague reads in ten minutes: how things work today and after the card, and what the team has to agree on. A script and fresh readers check it before you see it. When the team comments, it prepares the replies for you to paste and carries each decision into the plan. It writes nothing to the tracker. | "plan card ENG-123 for the team"; "write the design doc for this ticket"; "answer the comments on the plan" |
+| [`implementing-plans`](skills/implementing-plans/SKILL.md) | When the plan for a card is approved and you want the pull request, approved by the review bot in as few rounds as possible. The agent checks the plan against the project's rules and the code, asks you every question in one message, and starts after one yes. Subagents then write the code with TDD, five reviewers with one question each read the change, and a last one plays the review bot before the real one sees it. It answers the bot for at most three rounds and tells you when it needs you. You merge, and you ask your colleagues. It uses many subagents, whatever the card's size, so it costs a lot. | "implement card ENG-123"; "the plan is approved, go ahead" |
 | [`orchestrating-work-through-subagents`](skills/orchestrating-work-through-subagents/SKILL.md) | When a long piece of work should be led by one agent and done by others. The agent shows you how it divides the work, which model does each part, the permissions it needs and its questions, all in one message, and starts after your yes. It then briefs subagents, checks a fact behind each report, and never does the work itself, so its memory of the whole lasts to the end. It keeps a progress file from which a new session can carry on. It starts only when you ask for it, since many subagents cost a lot. Not tried with GitHub Copilot. | "act as the orchestrator and delegate this to subagents"; "fai da orchestratore" |
 | [`writing-readable-text`](skills/writing-readable-text/SKILL.md) | When a text has to be read by other people: a document, a page, a proposal or a message, new or already written. The agent keeps only the facts the reader needs for what they must do after reading, and lists at the top of its answer the ones it left out. It turns flows and comparisons into diagrams and tables, and writes plain sentences a colleague reading a second language understands. A script and a fresh reader check the text before you see it, and an existing text is changed only after you say yes. Other skills can call it on the texts they write. | "make this doc readable for my colleagues"; "rendilo leggibile" |
 
@@ -40,10 +41,12 @@ each one stops and asks you before any step that is yours to decide.
 
 `developing-with-tdd`, `writing-readable-text` and `orchestrating-work-through-subagents`
 need nothing beyond an agent, one that can launch subagents for the last. Every other
-skill writes its text through `writing-readable-text`, so it needs that skill
-installed beside it: `writing-cards`, `planning-cards`, and the three pull request
-skills. `writing-cards` needs your tracker's connection to the agent too;
-`planning-cards` reads the card through it, and asks you for the card's text without it.
+skill writes its text through `writing-readable-text`, so it needs that skill installed
+beside it: `writing-cards`, `planning-cards`, `implementing-plans`, and the three pull
+request skills. `implementing-plans` needs `orchestrating-work-through-subagents` and
+`developing-with-tdd` beside it too, and `gh` for its pull request. `writing-cards` needs
+your tracker's connection to the agent too; `planning-cards` reads the card through it,
+and asks you for the card's text without it.
 
 Where it is installed, `writing-readable-text` uses
 [humanizer](https://github.com/blader/humanizer) to make a text read as a person wrote
@@ -73,7 +76,8 @@ the name in the table, with no prefix: `/reviewing-pull-requests` in Claude Code
 Installing every skill is the safe choice: every skill but `developing-with-tdd` and
 `orchestrating-work-through-subagents` loads `writing-readable-text`, and
 `walking-through-and-reviewing-pull-requests` loads `reviewing-pull-requests` for its
-rules on writing comments, so neither works fully without the skill it loads. To install only some of them, name each with `--skill`,
+rules on writing comments, so neither works fully without the skill it loads. `implementing-plans`
+loads four of the others. To install only some of them, name each with `--skill`,
 as in `npx skills add https://github.com/PaoloLaurenti/ai-skills --skill developing-with-tdd -g`.
 
 On claude.ai, two skills work in a chat: `writing-readable-text` and `writing-cards`.
@@ -95,6 +99,8 @@ with `claude plugin disable`.
   commits, pushes and posts its replies only after a final yes to a list of exactly what
   it will do, or earlier if you ask again after it explains why it waits.
 - **In your code**, `developing-with-tdd` edits files but never commits on its own.
+  `implementing-plans` commits, pushes, opens the pull request and answers the review bot
+  after one yes to that list at the start. It never merges into your main branch.
 - **In your tracker**, `writing-cards` creates or changes cards only after a yes to the
   list of what it will write, changes a card only after a yes to its exact new text, and
   touches only the cards you agreed on. It remembers
