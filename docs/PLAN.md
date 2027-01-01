@@ -7765,6 +7765,57 @@ the behaviour of a module with no tests.
       remove the corresponding duplicates from the personal instructions. Keep the
       pointer to the separate rules for writing and reviewing tests.
 
+## 52. Use Matt Pocock's code review in the pull request skills
+
+*Slug*: `review-with-mattpocock`
+
+Use Matt Pocock's `code-review` (`mattpocock-skills:code-review`) to find problems
+in a change. It checks project standards and the requested behaviour separately.
+It replaces Superpowers' `requesting-code-review` in both pull request workflows.
+The caller still owns the review the requester sees, including how findings are
+checked and how comments or replies reach GitHub.
+
+### Reviewing a pull request
+
+In `reviewing-pull-requests`, give the reviewer the pull request's base and head,
+the changes between them, the project standards, and the requirements from the
+description and its linked issue or plan. Use those sources before asking for
+information and avoid the plugin's setup command, which writes project files. If
+the change has no specification, report that the requirements check was skipped
+and still check the standards. Include the shared code criteria from
+`51 shared-code-development-principles` when that skill is available.
+
+Start the review before drafting comments. Treat its Standards and Spec reports
+as evidence to verify against the exact change. Keep the existing rules for
+selecting actionable findings, writing concrete suggestions and leaving a draft
+for the requester. Carry the same reviewer into
+`walking-through-and-reviewing-pull-requests`, which uses this skill for its findings.
+
+### Addressing a review
+
+Keep `receiving-code-review` as a standalone skill for checking each incoming
+comment before agreeing with it. When all comments have been decided, use Matt
+Pocock's `code-review` on the pending edits, with those decisions as the requirements.
+Its documented comparison to `HEAD` only covers committed changes. Give the
+reviewers an explicit comparison that includes the staged and unstaged changes,
+and identify any new files the checked change adds. Verify this path before
+adopting it, since a review of `HEAD` alone would miss the edits the requester is
+about to approve. The existing final permission to publish still applies.
+
+### Tasks
+
+- [ ] Update both review skills to call Matt Pocock's `code-review` and update
+      the walkthrough where it describes how the reviewer starts.
+- [ ] Document how to make Matt Pocock's skill and the standalone
+      `receiving-code-review` available in Claude Code and Codex. Verify that
+      both workflows can run with the Superpowers plugin disabled and document
+      what the caller does if either dependency is missing.
+- [ ] Update the affected evaluation cases to check that the reviewer examines
+      the right change before drafting. Include a pending edit that exists only
+      in the working tree and check that the final permission remains a separate
+      step. Run the affected review suites and `tools/check.sh`, and bump the
+      plugin version with the skill changes.
+
 ## Completed
 
 **Make the README readable by a first-time reader, read twice by an agent that knew
