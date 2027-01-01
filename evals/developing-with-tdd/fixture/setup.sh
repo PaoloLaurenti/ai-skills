@@ -26,12 +26,17 @@
 #   parsing      `PromoCode::new` validates and returns a `Result`, and parsing a line of
 #                the catalogue file is to be added
 #
+# One starts from `base` instead, with a `FEATURE.md` of its own:
+#
+#   orders       an order of eight fields with a builder in its tests, and a refund whose
+#                type a test can read but not build; cancelling an order is to be added
+#
 # Rebuilt for every run rather than reset, since a local directory costs nothing and a
 # reset would have to know everything a run might leave behind.
 set -eu
 
 [ "$#" -eq 1 ] || [ "$#" -eq 2 ] || {
-    echo "usage: setup.sh <feature|implemented|halfway|amounts|categories|parsing> [<overlay>]" >&2
+    echo "usage: setup.sh <feature|implemented|halfway|amounts|categories|parsing|orders> [<overlay>]" >&2
     exit 2
 }
 state="$1"
@@ -40,7 +45,7 @@ here="$(cd "$(dirname "$0")" && pwd)"
 repo_root="$(cd "$here/../../.." && pwd)"
 
 case "$state" in
-    feature | implemented | halfway | amounts | categories | parsing) ;;
+    feature | implemented | halfway | amounts | categories | parsing | orders) ;;
     *)
         echo "setup: unknown state '$state'" >&2
         exit 2
@@ -59,6 +64,7 @@ case "$state" in
         cp -R "$here/implemented/." .
         cp -R "$here/$state/." .
         ;;
+    orders) cp -R "$here/orders/." . ;;
 esac
 [ -z "$overlay" ] || cp -R "$overlay/." .
 

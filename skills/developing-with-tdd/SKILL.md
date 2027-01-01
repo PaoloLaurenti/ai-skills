@@ -118,8 +118,7 @@ marked with the framework's own mechanism (`it.todo`, `@Disabled`, `#[ignore]`,
 and a new session reads it from there. A pending test is a title, not a test written
 ahead: each body is written only when its turn comes.
 
-Present the surface and the entries together, then **stop for the requester's go**.
-No body is written before it.
+Show surface and entries together, then **stop for the requester's go** before any body.
 
 ### A plan already written
 
@@ -142,8 +141,7 @@ what should happen when a code has expired, is a question to the requester inste
 
 ### Red
 
-Goal: a test in its final form that compiles and fails on its assertion, for the
-expected reason.
+Goal: a final-form test that compiles and fails on its assertion for the expected reason.
 
 1. **Take the first pending test of the plan**, and only that one.
 2. **Write its body by wishful thinking, Assert First**: start from the assertion, what
@@ -316,10 +314,16 @@ such as a constructor that validates, it is unwrapped where it is built, and the
 result is compared with the success. Left wrapped, a refusal of valid input lands on both
 sides as the same error, and the test passes.
 
-**No comments by default**, unless the project's rules ask for them, so the blocks are
-told apart by blank lines, not `// Arrange` markers. A comment that survives either
-clarifies a detail the test's code cannot express, or describes the scenario very
-briefly.
+**Fields the behaviour leaves alone stay out of the way.** When they make the whole
+expected value hard to read, build it with the builder Arrange uses, setting only the
+fields the behaviour changes: `assert booking == aBooking().withStatus(CONFIRMED)`. Where
+that is impractical, as with a type the test cannot build, extract the fields that
+together describe the behaviour and compare them by equality at once,
+`(booking.status, booking.room) == (CONFIRMED, "Blue")`, never one assertion per field.
+
+**No comments by default**, unless the project's rules ask for them: blank lines tell the
+blocks apart, not `// Arrange` markers. A comment that survives either clarifies a detail
+the test's code cannot express, or describes the scenario very briefly.
 
 ### Determinism
 
@@ -341,8 +345,7 @@ A test is a safety net only if, with the code unchanged, it always gives the sam
 ### Test doubles
 
 Replace only the boundaries the project owns, repositories, gateways, clock, notifier,
-and use real domain objects and value objects everywhere else. Pick the double that fits
-the job:
+and use real domain and value objects everywhere else. Pick the double that fits the job:
 
 - a **stub** to steer the code with canned answers;
 - a **spy** for outgoing commands, compared by equality in Assert. It is the usual choice,
@@ -362,15 +365,13 @@ way to read it back is a test that does not write simply.
 
 Every double is named after the boundary it replaces with the `Double` suffix, whatever
 its kind: `ClockDouble`, `NotifierDouble`, `BookingRepositoryDouble`. Each constructor
-names the role it sets up, opening with the kind, so the test shows which kind it uses
-on the line that builds it, and one double can serve as a stub here and a spy there
-without a rename. The variable takes the concept's name, since the kind already shows,
-and casing follows the project.
+names the role it sets up, opening with the kind, so the line that builds it shows which
+kind it is, and one double can serve as a stub here and a spy there without a rename. The
+variable takes the concept's name, and casing follows the project.
 
 **Read [reference/test-doubles.md](reference/test-doubles.md) when unsure which kind a
-double is, or how one is built.** It defines each kind with an example, and a double
-built as one kind and used as another misleads the next reader about what the test
-proves.
+double is, or how one is built.** It defines each kind with an example: a double built as
+one kind and used as another misleads the next reader about what the test proves.
 
 ### Parameterized tests
 
@@ -395,8 +396,7 @@ only by which combination they pick. Two tests that merely look alike are not en
 The plan opens with a **Regression Test** that **reproduces the bug through the
 surface**, named after the correct behaviour, `applies the discount to discounted items
 too`, never after the bug or an issue number, and placed in the test file of the
-behaviour it concerns. It is a plan like any other and goes through the same stop, even
-with one entry.
+behaviour it concerns. Even with one entry, it is a plan and goes through the same stop.
 
 - **Red shows the bug**: the test fails on its assertion, the actual value being the
   wrong behaviour reported.

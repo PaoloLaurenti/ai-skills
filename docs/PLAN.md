@@ -7681,16 +7681,21 @@ explain how to make that comparison when the result contains fields unrelated to
 behaviour being tested. Move that advice into the skill so the same rules can guide
 writing and reviewing tests, including work outside a TDD cycle.
 
-- [ ] In `developing-with-tdd`, under `Writing a test`, keep whole-result equality as
+- [x] In `developing-with-tdd`, under `Writing a test`, keep whole-result equality as
       the default. When irrelevant fields make the expected result hard to read, build
       it with the same builder used in Arrange and set just the fields the behaviour
       changes, as in `aBooking().withStatus(CONFIRMED)`. If that is impractical, extract
       the fields that together describe the behaviour and compare them by equality.
-- [ ] Run `tools/eval.sh developing-with-tdd` and `tools/check.sh`. Bump the plugin
-      version with the skill change.
-- [ ] Once the skill carries the rule, remove the temporary comparison note in the
+      *Done on 2027-01-01*. The body was at its limit of 500 lines, so seven sentences
+      elsewhere in it were shortened with their meaning kept.
+- [x] Run `tools/eval.sh developing-with-tdd` and `tools/check.sh`. Bump the plugin
+      version with the skill change. *Done on 2027-01-01*, to 4.7.0, with a new case, `11`.
+      `02` and `07`'s first turn fall short on the text before the change as often as after
+      it, as entry 53 says; the suite's `README.md` has the measures. Released as `v4.7.0`
+      the same day.
+- [x] Once the skill carries the rule, remove the temporary comparison note in the
       personal instructions. Keep the pointer to the skill's test rules for writing and
-      reviewing tests, including outside TDD.
+      reviewing tests, including outside TDD. *Done on 2027-01-01.*
 
 ## 51. Share code development principles across TDD and code review
 

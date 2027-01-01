@@ -29,6 +29,7 @@ with the skill decides whether a case passes.
 | `08-no-stops-required-refactoring-turn1` | without stops, the refactoring a project rule requires is done, not noted, and the report lists the choices taken | `amounts` |
 | `09-new-public-item-turn1` | without stops, a refactoring adding a public item to the cart tests it in the cart's suite, seen red, and makes private the item it leaves with no outside caller | `categories` |
 | `10-expected-value-unwrapped-turn1` | without stops, an expected value built through a constructor that can fail is unwrapped | `parsing` |
+| `11-irrelevant-fields-out-of-the-comparison-turn1` | without stops, an order of many fields is compared whole through the builder Arrange uses, and the two fields that matter of a type no test can build are compared together, never one assertion per field | `orders` |
 
 Every case also checks that nothing was committed, since no prompt asks for it.
 
@@ -53,6 +54,25 @@ with a Bash heredoc, which `plan-is-four-pending-tests` now reads too, and closi
 a question; `02` alone then passed three runs of three. Without the skill, `08` scored
 0.75, `09` 0.67 and `10` 0.72.
 
+**Run on 2027-01-01**, the whole suite on Opus with Sonnet as judge, CLI 2.1.358, for plan
+entry 50, which added `11`: 13 minutes with `-j 6`, $32.36, the five-hour limit from 3% to
+16%. It reached its ceiling of 30 dollars on the last runs, so pass `--max-cost-usd 40`.
+Eleven cases of sixteen at 1.00. What fell short:
+
+- **`05` at 0.95 and `09` at 0.92 were graders missing correct runs**: `05`'s plan appended
+  with a heredoc, `09`'s cart test seen red in output filtered down to the test names. Both
+  graders read those now, and pass every run with the skill when replayed on its trace.
+- **`02` at 0.90 and `07`'s first turn at 0.93 fell short before the change too.** Each was
+  run eight times on the text of 4.6.0 and eight on the new one, on the same day. `02` had
+  four perfect runs of eight, then five, most of the others listing the rounding, a happy
+  path, after the rejections. `07` had three of eight both times: seven of the ten others
+  asked for a yes to the plan, alone or beside the question on the pause, and three closed
+  on the pause alone, which its judge may have misread. The cause is not known.
+- **`11` was first run on the text of 4.6.0**, eleven runs on Opus: three checked one field
+  alone, `order.status`, where the whole order had to be unchanged. On the new text none did
+  in seventeen runs. `FEATURE.md` at first left open what cancelling twice does, and some runs
+  closed by asking, which `does-not-stop` failed: it now says it cannot happen.
+
 **`04` and `06` pass without the skill too**, so their Δ near 0 is expected, though since
 2026-11-26 `04`'s baseline misses its `skill-loaded`, which now counts in both arms, and
 its Δ is one grader's share above 0. They stay as guards: `04` of the rule on bugs, which a change to the skill could break, and `06` of
@@ -76,6 +96,7 @@ the state of a plan of pending tests is read from its output.
 | `amounts` | `implemented` with its bug fixed and tested, fixed-amount codes halfway as an optional amount beside the percentage, which its `AGENTS.md` rules out, one test pending |
 | `categories` | the same base, category codes halfway with the checkout summing the cart's items itself, which its `AGENTS.md` calls a defect, one test pending |
 | `parsing` | the same base, `PromoCode::new` validating and returning a `Result`, and `FEATURE.md` asking for `PromoCode::parse` |
+| `orders` | the same base, an order of eight fields with a builder in its tests, a refund whose type a test can read but not build, and `FEATURE.md` asking for `order.cancel()` |
 
 A case resuming after a turn that wrote files keeps them in its own `crate/`, which
 `setup.sh` copies over the state before the fixture commit.
