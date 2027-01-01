@@ -7821,6 +7821,49 @@ about to approve. The existing final permission to publish still applies.
       step. Run the affected review suites and `tools/check.sh`, and bump the
       plugin version with the skill changes.
 
+## 53. Find why `developing-with-tdd`'s cases `02` and `07` fall short
+
+*Slug*: `tdd-plan-order-and-pause-question`
+
+*Where it comes from.* The suite run of entry 50, on 2027-01-01, recorded in
+`evals/developing-with-tdd/README.md`. Both cases were then run eight times on the text
+of 4.6.0 and eight on that of 4.7.0, and fell short as often on both, so entry 50 did not
+cause it. On 2026-12-04 `07`'s first turn scored 1.00 and `02` 0.93.
+
+- **`02-plan-and-its-stop-turn1`** had nine perfect runs of sixteen. In six of the other
+  seven the plan lists the rounding of the discount, a happy path by the grader's own
+  words, after the rejections, often as the last entry. In the seventh a judge failed
+  the names of the tests.
+- **`07-plan-review-turn1`** had six perfect runs of sixteen. The plan is already in the
+  test file, and the skill asks first, in a turn of its own, whether to pause after every
+  cycle. Five runs asked for a yes to the plan in the same turn, and two asked for that
+  yes alone. Three closed on the question about the pause alone and failed all the same,
+  which looks like a miss of the judge.
+
+### Possible causes, to check
+
+- **`02`**: the skill's order never says where a rule such as rounding goes, and a reader
+  may take it for an edge case. The grader settles it, the skill does not.
+- **`07`**: "Before the first test" asks for the question on the pause in a turn of its
+  own, while "A plan already written" stops for a go on the plan. Nothing says that the
+  second waits for the answer to the first.
+- **Both**: the model behind `opus`, or the CLI, changed since 2026-12-04.
+
+### Tasks
+
+- [ ] Replay the three replies of `07` that ask about the pause alone under their judge,
+      as `evals/README.md` describes, and fix the criterion or record why they fail. Their
+      reports are in `evals/results/`, which git ignores: if they are gone, run the case
+      again with `--ablation none --runs 8`.
+- [ ] Settle with the requester what the skill should say: where a rule that refines a
+      happy path goes in the plan's order, and whether the question on the pause and the
+      yes to a plan already written may share a turn.
+- [ ] Change `skills/developing-with-tdd/SKILL.md`, whose body is at its limit of 500
+      lines, so each line added needs one taken away. Record the histories again if what
+      a first turn says changes.
+- [ ] Run `02` and `07`'s first turn eight times each against the sixteen runs above, then
+      the suite and `tools/check.sh`, and bump the plugin version.
+
 ## Completed
 
 **Make the README readable by a first-time reader, read twice by an agent that knew
