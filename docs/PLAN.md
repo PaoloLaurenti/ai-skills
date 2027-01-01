@@ -7671,6 +7671,27 @@ Two of them, with the names of private work left out:
 - [ ] Run the suite of `writing-cards`.
 - [ ] Bump the minor version in `.claude-plugin/plugin.json`, and run `tools/check.sh`.
 
+## 50. Compare meaningful test results when some fields are irrelevant
+
+*Slug*: `tdd-compare-meaningful-results`
+
+`developing-with-tdd` already owns the rules for writing tests, including its default
+of comparing the whole expected result by equality. The personal instructions also
+explain how to make that comparison when the result contains fields unrelated to the
+behaviour being tested. Move that advice into the skill so the same rules can guide
+writing and reviewing tests, including work outside a TDD cycle.
+
+- [ ] In `developing-with-tdd`, under `Writing a test`, keep whole-result equality as
+      the default. When irrelevant fields make the expected result hard to read, build
+      it with the same builder used in Arrange and set just the fields the behaviour
+      changes, as in `aBooking().withStatus(CONFIRMED)`. If that is impractical, extract
+      the fields that together describe the behaviour and compare them by equality.
+- [ ] Run `tools/eval.sh developing-with-tdd` and `tools/check.sh`. Bump the plugin
+      version with the skill change.
+- [ ] Once the skill carries the rule, remove the temporary comparison note in the
+      personal instructions. Keep the pointer to the skill's test rules for writing and
+      reviewing tests, including outside TDD.
+
 ## Completed
 
 **Make the README readable by a first-time reader, read twice by an agent that knew
