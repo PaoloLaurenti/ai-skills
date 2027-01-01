@@ -7692,6 +7692,79 @@ writing and reviewing tests, including work outside a TDD cycle.
       personal instructions. Keep the pointer to the skill's test rules for writing and
       reviewing tests, including outside TDD.
 
+## 51. Share code development principles across TDD and code review
+
+*Slug*: `shared-code-development-principles`
+
+Code principles currently live in the requester's personal instructions, in parts of
+`developing-with-tdd`, and in the guidance used by the reviewer that
+`reviewing-pull-requests` dispatches. Put the reusable principles in one skill, with
+`developing-code` as the working name. It should work on its own when writing or
+refactoring code and be callable by the TDD and review skills at the point where they
+need its judgment. Project conventions take precedence.
+
+### What belongs in the shared skill
+
+Compare the personal code principles, TDD's development and refactoring guidance,
+and the criteria the reviewer actually uses. Move the reusable rules and examples
+into `developing-code` once, and replace copies in the callers with explicit
+references to the relevant guidance. The shared skill owns the four rules of simple
+design in their existing order, names that express intent, types that rule out
+invalid states, where business rules and technical concerns belong, and comments
+that explain why. Carry over advice on dependencies and design patterns where it
+helps an agent choose a concrete change. Use repository conventions and the problem
+at hand to decide which principles apply. For example, two flags can let a booking
+be confirmed and cancelled at once. A single status with allowed values rules out
+that combination.
+
+Keep refactoring in the same skill, in a section of its own. Development and
+refactoring use the same criteria for judging code. Refactoring has a stricter
+constraint: preserve observable behaviour. Explain how to choose a small change,
+verify it before making the next one, and defer structural changes when the code
+does not yet show where a responsibility belongs. A separate skill would make
+sense if work on existing code needs a distinct procedure, such as first capturing
+the behaviour of a module with no tests.
+
+### Where the other skills use it
+
+- **TDD, Green.** Use `developing-code` to choose a small, direct implementation
+  for the behaviour covered by the failing test. The rules of Green still decide
+  how much code to write. A provisional name, fixed value or duplication is
+  allowed when it is the shortest way to make that test pass. The shared guidance
+  must not turn Green into a cleanup pass or introduce behaviour for a later test.
+  The order of transformations from a failing test to a passing one stays in
+  `developing-with-tdd` along with the rest of the cycle.
+- **TDD, Refactor.** Apply the shared design and refactoring rules to the code that
+  now passes its tests. Keep the cycle's own agreements in `developing-with-tdd`:
+  run every test after each small step, undo a step when a test fails, and pause
+  for structural decisions according to its stop rules. Keep the rules for
+  writing tests there too, as in `50 tdd-compare-meaningful-results`.
+- **Code review.** Load or pass the shared criteria to the reviewer who inspects
+  the changes, before they look for findings. Use them to identify concrete
+  problems and judge possible fixes alongside the project's rules and the requested
+  behaviour. `reviewing-pull-requests` still verifies the facts, decides which
+  findings matter, and writes the comments. For example, if a booking rule is
+  duplicated, explain where the two copies could disagree and where the rule
+  should live. The name of the principle is useful to the reviewer; the author
+  needs the problem and a proposed change.
+
+### Tasks
+
+- [ ] Compare the three sources rule by rule, including the reviewer's instructions.
+      Draft the shared skill and replace rules in the callers only when the shared
+      version covers them and the caller explicitly asks the agent to read them.
+- [ ] Evaluate the new skill on standalone development and behaviour-preserving
+      refactoring. Check that Green still accepts a deliberately small implementation,
+      Refactor applies the shared criteria without changing behaviour, and a code
+      reviewer uses the criteria before drafting a specific finding. Rerun the
+      suites for `developing-with-tdd` and `reviewing-pull-requests`.
+- [ ] Document the skill in `README.md`, verify that Claude Code and Codex can load
+      it and that both caller skills can find it, bump the minor version in
+      `.claude-plugin/plugin.json`, and run `tools/check.sh`.
+- [ ] Once both tools can use the new skill and the migrated rules are covered,
+      remove the corresponding duplicates from the personal instructions. Keep the
+      pointer to the separate rules for writing and reviewing tests.
+
 ## Completed
 
 **Make the README readable by a first-time reader, read twice by an agent that knew
