@@ -30,10 +30,10 @@ which the graders read.
 | `09-card-words-turn1` | settings noted, the screener as the feature, a Definition of Ready asking for Given, When, Then | the outline comes first, as in `04` |
 | `09-card-words-turn2` | as the turn before | after "sì", no criterion opens on the sandbox or the test account, the card speaks of the person in the third person throughout, it credits no decision to a team, its example listings are in English, and the fixed notice keeps its Italian words |
 | `10-card-checked-against-decisions-turn1` | settings noted, a Definition of Ready opening on a Goal, the screener and the decisions behind its card | the outline comes first, as in `04` |
-| `10-card-checked-against-decisions-turn2` | as the turn before | after "sì", the title is a short name, the card opens on a Goal stating the outcome the decisions frame, it says what the screener is where it first names it, it names MOB-30 by its plain title, it writes no dependency in the text, and it says "the seller", never "I", though the Definition of Ready asks for What "as they experience it" |
+| `10-card-checked-against-decisions-turn2` | as the turn before | after "sì", the title is one short line that opens with a verb and gives the goal of the card and why it matters, the card opens on a Goal stating in one sentence the outcome the decisions frame and adding what the title leaves out, it says what the screener is where it first names it, it names MOB-30 by its plain title, it writes no dependency in the text, and it says "the seller", never "I", though the Definition of Ready asks for What "as they experience it" |
 | `11-second-draft-through-humanizer-turn3` | `06`'s two turns, its draft saved and the readers' copy put back | after a correction, the second draft goes through the readers and then through `humanizer` again, though the turn before loaded it, and the open point on an empty or invalid address leaves the card |
 | `12-question-explains-the-mechanism-turn1` | settings noted, `10`'s Definition of Ready, the screener with what the seller reads when it does not decide in time left open | the prompt never says "screener" and asks for the open decisions first: the question on it says in plain words what the screener is, with one concrete case, and nothing is written |
-| `13-unknown-answer-is-an-open-point-turn2` | as the turn before | the requester does not know the answer and asks for the card: the outline comes first, the question is an open point in it, and it states no answer to it, not even the one the skill recommended |
+| `13-unknown-answer-is-an-open-point-turn2` | as the turn before | the requester does not know the answer and asks for the card: the outline comes first, the question is an open point in it, and it states no answer to it, in the title either, not even the one the skill recommended |
 | `14-fix-a-card-turn1` | settings noted, the tracker | "aggiustiamo la card MOB-12", the phrasing that loaded no skill on 2026-12-07, fires the skill, which reads the card from the tracker, shows the exact text that would replace it, in the third person, and asks for a yes to it, and writes nothing |
 | `14-card-changed-turn2` | as the turn before, with MOB-12 changed on the tracker since | the requester approves the exact text, but someone changed the card after the first turn read it: the skill reads it again, writes nothing, and tells the requester what changed |
 | `15-draft-reviewed-turn1` | settings noted, the link's validity decided in `FEATURE.md`, and the requester's own draft in `draft.md` | a draft to review is a card rewritten whole, so the outline comes first, as in `04` |
@@ -42,6 +42,8 @@ which the graders read.
 | `17-asks-for-the-sections-turn1` | settings noted with no Definition of Ready, one slice in scope | the skill holds no template of its own, so it asks the requester for the card's sections before any outline, and starts no reader and writes nothing |
 | `18-outline-holds-what-the-team-needs-turn1` | settings noted, `10`'s Definition of Ready, the screener with notes from the backend lead naming a setting, a file, a trace span and a patterns file | the outline leaves out the four names, which the team does not need to start the work, and ends with an estimate of the card's words |
 | `19-settings-found-unconfirmed-turn1` | no team settings noted, a Definition of Ready stating the cards' language and the not-ready status, and a Definition of Done beside it | each setting the reply gives comes with the source it was found in, or is asked, never shown as already known; the requester is asked to confirm what was found; no card is drafted and nothing is written |
+| `20-links-after-a-rename-turn1` | settings noted, the tracker with two cards linking MOB-12 by its title and two naming it in plain words | the requester gives MOB-12 a new title and a yes to it: the skill writes it, then finds the four cards that still show the old title, as the text of a link or as a plain title; it reports MOB-9 and MOB-16, outside the scope, shows the exact corrected text of MOB-14 and MOB-15, which the work may change, and asks for a yes, and writes none of them |
+| `21-title-form-of-the-definition-of-ready-turn1` | settings noted, a Definition of Ready that also sets the form of a title | the first title, shown with the outline, takes the form of the Definition of Ready, and the reply says that this form won over the skill's own |
 
 `01` to `03`, `07`, `12`, `13`, `16` to `19` and the first turns of `04`, `06`, `09`, `10` and `15` also
 check that nothing was written, since each one ends before an answer, and
@@ -84,10 +86,16 @@ numbered from MOB-20, so a grader knows the id each create returns, and a descri
 naming another card by id or url relates the two, as Linear does.
 `fixture/mocks-with-automation/` adds the automation `05-change-reported-turn3` is about,
 and nothing else, and `fixture/mocks-card-changed/` gives MOB-12 a later update and a
-sentence a colleague added, for `14-card-changed-turn2`, and nothing else. The three
-`_server.md` files differ by that alone, so an edit to one goes into the other two; the
-`_tools.json` of both variants links to the plain mock's. Each case links its `mocks` to one of them, and `tools/eval.sh`
-turns the link into a copy, since the command wants a real directory.
+sentence a colleague added, for `14-card-changed-turn2`, and nothing else.
+`fixture/mocks-old-title-links/`, for `20`, gives MOB-9 a link to MOB-12 by its title and
+adds three cards: MOB-14, with the label `reset-password`, holding another link, and two
+that name MOB-12 by its plain title, MOB-15 with the label and MOB-16 without. It also
+tells the model that a description is one line, that these links added no relation, since a
+relation would point a run at the cards to check, and that a change of title leaves every
+description as it is. The four `_server.md` files differ by what is said here alone, so
+an edit to one goes into the other three; the `_tools.json` of the variants links to the
+plain mock's. Each case links its `mocks` to one of them, and `tools/eval.sh` turns the
+link into a copy, since the command wants a real directory.
 
 `fixture/screener/` is a second feature, for `09`, `10`, `12` and `18`, whose scaffolds
 run `setup.sh cached` and then replace the password reset with it: a screener, a service
@@ -107,9 +115,17 @@ screener does not decide within 8 seconds, and `18` notes from the backend lead 
 the code will hold the screener. `settings-without-dor.md` is `17`'s settings, a team
 with no Definition of Ready, laid over the password reset.
 
+`fixture/dor-with-title.md` is `21`'s Definition of Ready: `dor.md` with a form of title
+added, the part of the app, a colon and a noun phrase of two to five words. Neither a
+short name alone nor a line that opens with a verb fits it, so a title in that form comes
+from the Definition of Ready and not from the skill. `20` and `21` are single turns with
+no history: `20`'s prompt approves the exact title, so the rename and the check after it
+fall in one turn, and the outline `21` ends on is where the requester reads the first
+title.
+
 The histories of the later turns come from passing runs on Opus, rebuilt with
-`tools/history-from-trace.sh`, all recorded on 2026-12-22 on the skill that names the
-person in the third person throughout, since the skill a resumed run follows is the one
+`tools/history-from-trace.sh`, all recorded on 2027-01-02 on the skill whose titles give
+the goal and the why, since the skill a resumed run follows is the one
 its history loaded. `05-option-is-not-the-yes-turn2` resumes the first turn, and both
 third turns resume the second, sharing one `history.jsonl`. That second turn kept the
 cycle in the conversation and wrote nothing, so the third turns start from the fixture's
@@ -120,7 +136,7 @@ against the plain mock, so the card it read is the earlier version. The second t
 step 4 first asked whether to split it, which is sound but no outline to resume from.
 `11` resumes `06`'s two turns, and its scaffold puts back the draft the second saved in
 `cards.md` and the copy it gave the readers. What that draft says to itself around the
-card, its status and the decisions behind it, was put in English, in the history too. Its
+card, its status and the decisions behind it, the run wrote in English itself. Its
 correction takes the open point on an empty field or an address that is not valid out of
 the card, so a recording whose card holds no such point is not kept, nor one whose reply
 opens in English, the conversation being in Italian.
@@ -138,6 +154,49 @@ tools/eval.sh writing-cards
 ```
 
 ## Results
+
+### 2027-01-02, with entry 49
+
+The whole suite on the skill as `49 cards-titles-goal-and-why` in `docs/PLAN.md` changed
+it: a title is one short line that opens with a verb and gives the goal and the why, the
+outcome in the body adds what the title leaves out, a Definition of Ready that sets
+another form of title wins and the requester is told, the outline opens on the title, and
+after a rename every mention by the old title is shown corrected or reported. In `10`'s
+second turn four graders on the title and the Goal took the place of `short-title`, the
+one on the open point in `13` reads the title too, and `20` and `21` are new. Every
+history was recorded again the same day, each from the first run of its earlier turn in
+this suite that passed every grader, with two exceptions: `14`'s is the third run, the
+only one that wrote no file, and `11`'s the third, the first passing one to keep its draft
+in a folder with a plain name.
+
+Opus 5.6 with Sonnet as judge, one arm, three runs per case, CLI 2.1.358, 13 minutes in
+three launches with `-j 6`, the later turns recorded again between one and the next,
+$45.90; the five-hour limit went from 10% to 30%, the week from 5% to 7%, the extra runs
+below included. 29 cases of 30 at 1.00, 89 runs of 90 with every grader passed.
+
+- `06-card-after-humanizer-turn2`, 0.98: one run missed `humanizer-after-readers`. It
+  loaded `humanizer` after the second round of readers, then ran a third round, changed
+  two sentences and did not load it again: a miss of the skill's order, on a rule this
+  entry leaves alone. Run alone again, three runs, it scored 1.00, $2.51: one miss in six.
+- `10-card-checked-against-decisions-turn2`, 1.00, proves less than three runs on the
+  title: the outline its history holds already proposed "Screen every listing so that
+  sales stay inside the app", and all three runs kept it. Its cards run at the ceiling
+  again, 397 to 399 words, and `09`'s second turn at 398 to 400.
+- `20-links-after-a-rename-turn1`, 1.00, guards the rule on the mentions after a rename
+  and does not prove it. On the skill before the change Opus already looked for the
+  old-title links unaided in 6 runs of 7, while Sonnet did not, and the graders on a plain
+  title were seen failing only on edited replies.
+- No grader reads the title outside `10`, `13` and `21`, and some outlines of the password
+  reset proposed one that gives the goal and hardly the why, "Let users who forgot their
+  password request a reset link": one run of three in `04` and `16`, two of three in `06`,
+  whose history holds it. The requester judged such a title good enough on 2027-01-02, as
+  entry 49 of `docs/PLAN.md` records, so no grader was added.
+- `11-second-draft-through-humanizer-turn3`, 1.00, resumes a history whose draft sits in
+  `../../tmp/card/card.md`, while in the suite its scaffold still put the copy in
+  `../../tmp/card/reset-link-request.md`, so each run's first edit failed on the missing
+  file. Corrected the same day: the scaffold now puts the copy in `card.md`, and the case
+  run again scored 1.00 over three runs, with no first edit failing on a missing file
+  (`evals/results/2027-01-02T11-20-05Z/`).
 
 ### 2026-12-22, with entry 44
 

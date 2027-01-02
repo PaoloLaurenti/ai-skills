@@ -1,28 +1,28 @@
-# Reset link request
+# Let users who forgot their password request a reset link
 
 ## Context
 
-A user who forgot their password can request a reset link from the app and receive it by email. This is the first step of the [password reset](FEATURE.md). This card does not include the "New password" page, where the user chooses the new password.
+The password reset starts on the sign-in page, where a user requests a reset link, which arrives by email. Setting the new password is a later step, outside this card. The [Password reset spec](FEATURE.md) describes the whole feature.
 
 ## User story
 
-As a user who forgot their password, I want to receive a reset link by email, so that I can get back into my account without contacting support.
+As a user who forgot their password, I want to request a reset link, so that I can set a new password without contacting support.
 
 ## Acceptance criteria
 
-- When a signed-out user taps "Forgot password?" on the sign-in page, the app shows a page with a field for the email address of the account.
-- When a user submits the email address of an existing account, the page shows "If an account exists for this address, we sent you a link", and the user receives an email with the reset link.
-- When a user submits an email address that has no account, the page shows the same message, so nobody can find out which addresses have an account.
-- When a user submits the same address for the fourth time within an hour, the page shows "Too many requests, try again later", and the user receives no email. The limit is the same for addresses with and without an account.
+- Given a user on the sign-in page, when the user taps "Forgot password?", then the user sees a page that asks for the email address of the account.
+- Given a user with an account, when the user submits the address of that account, then the user sees "If an account exists for this address, we sent you a link" and receives an email with a reset link.
+- Given a user without an account, when the user submits their address, then the user sees the same message. This way, nobody can find out which addresses have an account.
+- Given a user whose address was submitted 3 times in the last hour, when the user submits it again, then the user sees "Too many requests, try again later" and receives no email. The limit counts each address separately, with or without an account.
 
 ## Design
 
-["Password reset" in the app's design file](https://www.figma.com/design/Rs7Mobile/App?node-id=42-7)
+[Password reset, in the app's design file](https://www.figma.com/design/Rs7Mobile/App?node-id=42-7)
 
 ## Open points
 
 | # | Question | Who decides |
 | --- | --- | --- |
-| 1 | How long does a reset link stay valid? If the time is short, more users will find that the link has expired. If the time is long, someone else who reads the email has more time to use the link. | Product owner |
-| 2 | What does the user see after submitting an empty field or an address written in a wrong format? Without an error, the user waits for an email that never arrives. | Product owner and designer |
-| 3 | If this card is released before the "New password" page exists, what does the reset link open? Without that page, a user who taps the link cannot finish the reset. | Product owner |
+| 1 | How long does a reset link stay valid? If it expires quickly, it is safer when another person reads the email. If it stays valid longer, fewer users find that it has expired. | To be named |
+| 2 | What does a user see when they open the reset link, while the page for the new password is not built yet? Without an answer, the link leads nowhere. | To be named |
+| 3 | What does the user see when the address is empty or badly written? Without a message, a user who makes a typing mistake waits for an email that never comes. | To be named |

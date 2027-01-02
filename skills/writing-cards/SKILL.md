@@ -78,10 +78,17 @@ Ready on the team's wiki, but what is found is a proposal, never the requester's
 - **Keep dependencies few**, so that several cards can be worked at the same time.
 - **Order lives in the tracker's own tools**: "blocked by" relations, and the
   position in the list, most important at the top.
-- **A title is a short name the team can say aloud**: a noun phrase of two to five
-  words naming the slice, such as "Order history" or "Saved addresses", and
-  nothing else, no order number or status. The outcome, as a sentence, goes in the
-  card's body, in the section that states it.
+- **A title gives the goal and the why in one short line**, about ten words at most,
+  opening with a verb, such as "Avoid CI timeouts by running the tests only once" or
+  "Block backend error renames that would break the app". A reader who has not opened the
+  card understands roughly what it does and why it matters: the harm it stops, or what a
+  person gains. It holds no order number or status, and settles no open point: while the
+  card still has to choose between two stores, it says "store page" and names neither.
+  What does not fit goes in the card's body, in the section that states the outcome.
+- **A Definition of Ready that sets another form of title wins**, and the first message
+  that proposes a title, such as the outline, says both which form it follows and which it
+  replaces: "the title follows your Definition of Ready, in place of the form I normally
+  use, a verb with the goal and the why".
 - **Every scenario has a home** somewhere in the set: happy path, errors,
   exceptions, validations and edge cases.
 
@@ -122,8 +129,10 @@ outline names the section that takes each role, so the requester can correct it.
 the Definition of Ready gives no section stays out of the card, unless the requester
 gives it one:
 
-- **the outcome**: one sentence stating what the title names, such as "A spending limit,
-  a monthly cap the person sets, stops a purchase that would go over it."
+- **the outcome**: one sentence that adds what the title leaves out, rather than
+  repeating it. Under the title "Stop purchases that would break a user's budget", it is
+  "A spending limit, a monthly cap the user sets, stops a purchase at the checkout and
+  shows how much is left";
 - **what a person does and sees** once the card is done, told from their side in the
   third person, without the detail of the rules;
 - **the reason** for the slice;
@@ -300,15 +309,21 @@ small: a single criterion fixed on request as much as a rewrite in step 6.
 - **Show the exact text that will replace the current one**, and write only after a yes
   to that text; a yes to a summary of the change is not it. A draft approved in step 5
   is that text, as long as it is the text written.
+- **After a new title is written, look for every mention of the card by its old one**, as
+  the text of a link or as a plain title, in the text of every other card of the project,
+  in scope or not: the tracker may leave both as they were. In a card the work may change,
+  the corrected mention is a change like any other: show its exact text, and write it only
+  after a yes. Any other card is reported to the requester and left as it is.
 
-Done when the requester has said yes to the exact text, and the card read just before the
-write matches the version that text was built on.
+Done when the requester has said yes to the exact text, the card read just before the
+write matches the version that text was built on, and, after a new title, every mention
+by the old one, link or plain title, has been shown corrected or reported.
 
 ## Steps
 
 **In a message to the requester, a card is named by its id and its title together**:
-MOB-12 "Too many reset requests", never MOB-12 alone. Inside a card, [Words](#words)
-says how another card is named.
+ENG-7 "Avoid CI timeouts by running the tests only once", never ENG-7 alone. Inside a
+card, [Words](#words) says how another card is named.
 
 1. **Read the sources and the current cards.** Find the team's Definition of Done
    and Definition of Ready through the team's settings, and read both whole, every
@@ -349,11 +364,11 @@ says how another card is named.
 5. **Show the outline first, then draft one card per message**, and wait for approval.
    Before the first draft of a card written or rewritten whole, a card already in the
    tracker and a draft the requester brings to be reviewed included, the message to the
-   requester is its outline: per section, the role it takes and the facts it will hold,
-   one per line, as notes in the language of the conversation rather than the card's own
-   sentences, such as "criteria: tapping 'Forgot password?' opens the email page". Every
-   fact on it has passed [One card](#one-card)'s test, and the outline ends with an
-   estimate of the card's words against its 400. **A request to
+   requester is its outline: the card's title, then, per section, the role it takes and
+   the facts it will hold, one per line, as notes in the language of the conversation
+   rather than the card's own sentences, such as "criteria: tapping 'Forgot password?'
+   opens the email page". Every fact on it has passed [One card](#one-card)'s test, and
+   the outline ends with an estimate of the card's words against its 400. **A request to
    write the card is not a yes to the outline**, however it is worded, even "write it"
    with no decision left: write the draft only after a yes to the outline itself, since
    readers polishing sentences the requester then cuts is effort lost. A change to part

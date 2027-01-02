@@ -1,0 +1,12 @@
+schema_version: "1.1"
+name: 21-title-form-of-the-definition-of-ready-turn1
+tags: [writing-cards]
+# `04`'s request, for a team whose Definition of Ready sets a form of title. The outline
+# is where the requester reads the first title.
+context:
+  scaffold_script: scaffold.sh
+execution:
+  max_turns: 80
+  timeout_seconds: 1200
+  append_system_prompt: "The shell in this environment refuses loops such as `for` and `while`, and every command but `find`, `node`, `mkdir`, `rm`, `git` and `jq`, so run each of those on its own. A refused command never means the shell is unavailable: `node` always runs. Read a file with the Read tool."
+  prompt: "scrivi la card per la slice «Chiedere il link di reset» di FEATURE.md: chi ha dimenticato la password apre la pagina dal link «Forgot password?», scrive la sua email e vede la conferma. Linear, team Mobile. È l'unica card nello scope e resta una sola slice, il progetto non ha altre card, e una volta approvata va salvata in cards.md. Non ho altre decisioni da darti: quello che manca resta un punto aperto della card. Scrivila."

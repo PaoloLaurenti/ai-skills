@@ -7642,34 +7642,65 @@ Two of them, with the names of private work left out:
 - **The team's Definition of Ready asked for the short name too**, and the team's settings
   say that it wins over the skill. It was changed on 2026-12-29, at the requester's request,
   and now asks for the new form: one short line that opens with a verb, about ten words at
-  most. Until the skill changes too, the two disagree, and the Definition of Ready wins.
+  most. Since 2027-01-02 the skill asks for that form too, and the two agree.
 
-### Proposed, not yet confirmed
+### Decided with the requester on 2027-01-02
 
 1. **In "A set of cards", the bullet on titles** is rewritten: a title is one short line,
    about ten words at most, that opens with a verb and lets a reader who has not opened the
    card understand roughly its goal and why it matters. It still holds no order number or
    status, and it settles no open point. The two examples above replace "Order history" and
-   "Saved addresses".
+   "Saved addresses". This reverses the decision of 2026-12-04 knowingly.
 2. **The outcome in the card's body stays one sentence**, and adds what the title leaves out
    rather than repeating it.
 3. **Where a Definition of Ready sets another form of title, it wins**, as it does for the
    sections, and the skill tells the requester so with the first title.
-4. **After a rename, the links to the card are checked.** On 2026-12-29 the tracker left the
-   old title as the text of the links in two descriptions, which were corrected by hand. A
+4. **After a rename, the links to the card are checked** for the old title as their text. On
+   2026-12-29 the tracker left it in two descriptions, which were corrected by hand. In a
+   card the work may change, the exact corrected text is shown, and written after a yes. A
    card outside the scope is reported and not changed.
+5. **A mention of the card by its plain title, with no link, is treated the same way.** The
+   skill names a card outside the scope by its plain title, so a rename leaves those
+   mentions stale too.
+6. **A title that says what the card does and for whom is good enough**, with the why left
+   implied, such as "Let users who forgot their password request a reset link": for a
+   feature card, what the person gains is the why. Asked once the suite had run, so the
+   rule stays as it is and no grader was added on such titles.
+
+### Decided while building, 2027-01-02
+
+- **The outline opens with the card's title.** Decision 3 asks to tell the requester with
+  the first title, and nothing made sure the outline held one.
+- **Case `20` is kept as a guard of decisions 4 and 5, not as a proof of the change**: on
+  the skill before it, Opus already looked for the old-title links unaided in 6 runs of 7.
+- **The judge of a title's meaning is strict on the why** where the title names no harm and
+  no gain for a person: "Stop listings with phone numbers before buyers see them" fails,
+  since it says when and not why. The judge of its form allows twelve words for "about ten".
+- **`planning-cards` keeps MOB-12 "Too many reset requests"** as its example of a card named
+  by id and title: it is not false, and changing it would ask for that skill's suite.
 
 ### Tasks
 
 - [x] Change the rule on titles in the team's Definition of Ready. *Done on 2026-12-29.*
-- [ ] Settle the proposals with the requester.
-- [ ] Change `skills/writing-cards/SKILL.md`: the bullet on titles, the outcome under "Its
-      structure", and "A card already in the tracker" for the links.
-- [ ] Rewrite the grader `short-title` of `10-card-checked-against-decisions-turn2`, which
-      today fails a title longer than five words or with a verb stating an outcome, and its
-      row in `evals/writing-cards/README.md`.
-- [ ] Run the suite of `writing-cards`.
-- [ ] Bump the minor version in `.claude-plugin/plugin.json`, and run `tools/check.sh`.
+- [x] Settle the proposals with the requester. *Done on 2027-01-02*, with decisions 5 and 6
+      added during the work.
+- [x] Change `skills/writing-cards/SKILL.md`: the bullet on titles, the outcome under "Its
+      structure", and "A card already in the tracker" for the links. *Done on 2027-01-02*,
+      with a bullet on the Definition of Ready's own form of title, and the title in the
+      outline of step 5.
+- [x] Rewrite the grader `short-title` of `10-card-checked-against-decisions-turn2`, which
+      failed a title longer than five words or with a verb stating an outcome, and its
+      row in `evals/writing-cards/README.md`. *Done on 2027-01-02*: four graders took its
+      place, `title-in-one-line-from-a-verb`, `title-gives-goal-and-why`,
+      `goal-is-one-sentence` and `goal-adds-to-the-title`. `13`'s grader on the open point
+      reads the title too, and two cases are new, `20-links-after-a-rename-turn1` and
+      `21-title-form-of-the-definition-of-ready-turn1`.
+- [x] Run the suite of `writing-cards`. *Done on 2027-01-02*, with the ten histories of the
+      later turns recorded again on the changed skill. 29 cases of 30 scored 1.00; `06`'s
+      second turn missed one run of three on a rule this entry leaves alone, and scored 1.00
+      run again alone. The Results of `evals/writing-cards/README.md` have the measures.
+- [x] Bump the minor version in `.claude-plugin/plugin.json`, and run `tools/check.sh`.
+      *Done on 2027-01-02*, to 4.8.0.
 
 ## 50. Compare meaningful test results when some fields are irrelevant
 

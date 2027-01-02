@@ -4,7 +4,7 @@ A card is ready when it has these sections, in this order:
 
 ## Goal
 
-One sentence stating the outcome the title names.
+One sentence stating the outcome of the card.
 
 ## What
 
