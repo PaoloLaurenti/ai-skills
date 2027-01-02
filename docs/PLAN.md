@@ -7700,7 +7700,7 @@ Two of them, with the names of private work left out:
       second turn missed one run of three on a rule this entry leaves alone, and scored 1.00
       run again alone. The Results of `evals/writing-cards/README.md` have the measures.
 - [x] Bump the minor version in `.claude-plugin/plugin.json`, and run `tools/check.sh`.
-      *Done on 2027-01-02*, to 4.8.0.
+      *Done on 2027-01-02*, to 4.8.0. Released as `v4.8.0` the same day.
 
 ## 50. Compare meaningful test results when some fields are irrelevant
 
